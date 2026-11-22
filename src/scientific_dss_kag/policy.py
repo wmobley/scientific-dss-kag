@@ -16,10 +16,12 @@ FORBIDDEN_ENV_NAMES = ("ANTHROPIC_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY", 
 HTTP_CLIENT = re.compile(r"(\bhttpx\.(Async)?Client\b|\bhttpx\.(get|post|put|request|stream)\(|\brequests\.(get|post|put|request|Session)\(|^\s*(import|from)\s+(requests|aiohttp|urllib\.request|http\.client)\b)", re.MULTILINE)
 # Only these modules may open network connections: the LLM adapter, the LLM gateway, the inference client (Vista, chat only), the (non-LLM)
 # catalog, and the Tapis job-output reader (GET only, allowlisted tenant host, used to find a FlexServ job's port and model).
-HTTP_ALLOWED_MODULES = {"openai_provider.py", "gateway.py", "connectors.py", "kag_adapter.py", "inference.py", "tapis_jobs.py"}  # kag_adapter: loopback OpenSPG health check only
+HTTP_ALLOWED_MODULES = {"openai_provider.py", "gateway.py", "connectors.py", "kag_adapter.py", "inference.py", "tapis_jobs.py",
+                        "auth.py", "search_models.py", "tejas_chat.py", "tapis_submit.py"}  # service: sign-in check, search-models pod, Tejas answers, job submission (write path, own module)  # kag_adapter: loopback OpenSPG health check only
 # Secrets that must never appear as literal values in shareable configuration (.env.example, compose files). The local .env is exempt.
-SECRET_ENV_NAMES = ("OPENAI_API_KEY", "DSS_GATEWAY_TOKEN", "DSS_INFER_API_KEY", "DSS_TAPIS_TOKEN", "FLEX_SERVE_TOKEN", "DSS_ADMIN_TOKEN")
-CONFIG_FILES = (".env.example", "compose.yaml", "compose.vector.yaml", ".env")
+SECRET_ENV_NAMES = ("OPENAI_API_KEY", "DSS_GATEWAY_TOKEN", "DSS_INFER_API_KEY", "DSS_TAPIS_TOKEN", "FLEX_SERVE_TOKEN", "DSS_ADMIN_TOKEN",
+                    "DSS_SEARCH_MODELS_SECRET", "DSS_DB_PASSWORD", "DSS_TOKEN_KEY", "TAPIS_TOKEN")
+CONFIG_FILES = (".env.example", "compose.yaml", "compose.vector.yaml", ".env", ".env.service.example", "compose.service.yaml")
 ENV_LINE = re.compile(r"^\s*(?:-\s*)?([A-Z][A-Z0-9_]*)\s*[=:]\s*(.*?)\s*$")
 
 

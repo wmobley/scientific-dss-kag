@@ -12,7 +12,7 @@ import re
 import tempfile
 import threading
 from pathlib import Path
-from .domain import KNOWLEDGE_DIR, layer_name, layer_parts, links_path, load_layer, resource_dir
+from .domain import KNOWLEDGE_DIR, _layer_dirs, layer_name, links_path, load_layer, resource_dir
 from .entities import apply_link_review
 from .retrieval import tokens, vector
 
@@ -203,7 +203,7 @@ def _citation_index(layer):
     """cited_as key -> {"source_id", "title"} from the layer's manifest.json files (empty when there is none). The built-in
     directory is read even when it is not a complete layer: a layer whose text is user-local (edss) keeps its manifest there."""
     index = {}
-    directories = [d for _, d in layer_parts(layer)]
+    directories = [d for _, d in _layer_dirs(layer_name(layer))]
     builtin = resource_dir(KNOWLEDGE_DIR).joinpath(layer)
     if builtin not in directories:
         directories.insert(0, builtin)

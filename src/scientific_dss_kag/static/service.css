@@ -1,0 +1,24 @@
+:root { --bg: #f6f7f9; --card: #fff; --ink: #1d2330; --muted: #5d6676; --line: #dde1e8; --accent: #2b5fb4; --warn: #9a5b00; --bad: #a3262a; --good: #22703a; }
+@media (prefers-color-scheme: dark) { :root { --bg: #14171c; --card: #1d2129; --ink: #e6e9ee; --muted: #9aa3b2; --line: #2e3440; --accent: #7aa7f0; --warn: #e0a44a; --bad: #f07a7e; --good: #6cc48a; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+header { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--card); }
+h1 { font-size: 18px; margin: 0; } h2 { font-size: 16px; margin: 0 0 8px; } h3 { font-size: 14px; margin: 16px 0 6px; }
+main, #signin { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+.muted { color: var(--muted); } .tag { font-size: 11px; padding: 1px 6px; border-radius: 9px; border: 1px solid var(--warn); color: var(--warn); }
+input, textarea, button { font: inherit; color: inherit; }
+input, textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+form { display: flex; gap: 8px; flex-wrap: wrap; } form input { flex: 1 1 260px; } #ask-form { flex-direction: column; }
+button { padding: 7px 12px; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 6px; cursor: pointer; }
+button.secondary, nav button { background: transparent; color: var(--accent); }
+nav { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; } nav button.active { background: var(--accent); color: #fff; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.domain { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; cursor: pointer; }
+.domain.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; } th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.claim { margin: 8px 0; } .cite { font-size: 12px; color: var(--accent); cursor: pointer; text-decoration: underline; margin-right: 6px; border: 0; background: none; padding: 0; }
+.passage { font-size: 13px; background: var(--bg); border-left: 3px solid var(--accent); padding: 6px 10px; margin: 6px 0; white-space: pre-wrap; }
+.error { color: var(--bad); } .ok { color: var(--good); }
+.question { border-top: 1px solid var(--line); padding: 8px 0; } .question .row button { padding: 4px 10px; }
+@media (max-width: 600px) { header { flex-direction: column; } }

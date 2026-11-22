@@ -457,4 +457,12 @@ def create_app(settings=None, provider=None, domain=None, kag=None, store=None, 
     return app
 
 
-app = create_app()
+def _module_app():
+    """DSS_SERVICE_MODE=1 serves the multi-project domain service (service_api.py); otherwise the local testbed."""
+    if os.environ.get("DSS_SERVICE_MODE", "").strip() == "1":
+        from .service_api import create_service_app
+        return create_service_app()
+    return create_app()
+
+
+app = _module_app()

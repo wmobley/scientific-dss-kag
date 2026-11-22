@@ -1,6 +1,6 @@
 # Domain evidence service: ingestion, benchmarking and cited answers on Tapis Pods
 
-**Status:** In Review (design review applied; team review below, to fold into the body after the user decides the open choices)
+**Status:** Implemented in code and run locally (branch `domain-service`, 2026-11-22); phase 0 measurements and deployment pending. Deviations and open gaps under Decisions.
 
 Terms used throughout, defined once:
 - **TACC**: the Texas Advanced Computing Center. **Vista**: its GPU cluster. **Tejas**: TACC's shared model endpoint
@@ -420,6 +420,37 @@ Verdicts: architect "proceed with changes", skeptic "revise", security "revise".
 - Recommendation, not yet a decision: the extended search as the in-depth mode. It is confirmed only once phase 0 re-measures it
   on the deployed path.
 
+- 2026-11-22, implementation deviations:
+  - **Service app:** a separate `service_api.py`, switched on with `DSS_SERVICE_MODE=1`. The testbed `api.py` is unchanged.
+  - **Database domains:** domain and layer files are stored as JSON documents (`domain_documents`, `layer_documents`), so the
+    existing retrieval code loads them unchanged through `use_repository`. Normalised passage tables are deferred.
+  - **Passage vectors:** a per-domain vector cache on the pod's volume (`DSS_DATA_DIR/vectors/domains/<id>`), not pgvector.
+    This is isolated per domain, but the first question on a domain embeds its corpus.
+  - **Sign-in:** checked through Tapis userinfo with a 60-second cache, not local key verification, because no JWT library is
+    approved.
+  - **Web interface:** plain HTML and JavaScript served by the query service, not React, because no npm install is approved.
+  - **Two reviewers:** an edit changes only the question, the reference answer and the expected papers. The project admin
+    settles disagreements through a tie-break route.
+  - **Members and drafts:** members see published domains only, except that they can upload papers to a draft.
+- 2026-11-22, open gaps found in QA:
+  - **Vista steps can't run yet.** Credentials for jobs on a user's behalf need the `cryptography` library and a Tapis OAuth
+    client.
+  - **Worker steps don't check Tejas caps before calling.**
+  - **No time or memory limit per PDF** during extraction.
+  - **No readiness check** waits for FlexServ to finish loading.
+  - **The publish gate** doesn't require questions written by people, and doesn't unpublish when the papers change.
+  - **The usage cap** check is not atomic.
+  - **Thread safety:** a cached `Retriever` serving concurrent requests is untested.
+
 ## User feedback / decisions
+
+- 2026-11-22: "why don't you just build the whole system and we start testing from there?" Approved to implement all phases
+  as code and a local stack; phase 0 measurements run against the built system. Defaults taken where the team review left a
+  choice: both search modes, in-depth marked experimental (choice 1b); search models in-process in the query service with a
+  setting to run them as a separate pod (2a, split-able); membership in a service members table, Tapis roles addable later;
+  every security control from the team review. Deployment to pods, image approval requests and real Vista job submissions on
+  a user's behalf remain external writes that need the user's explicit approval each time.
+- 2026-11-22: existing work committed to branch `experiments-2026-11` (0a9308d); the service is built on branch
+  `domain-service`.
 
 (to be filled in review; decisions already given by the user are recorded under Decisions with "(user)")

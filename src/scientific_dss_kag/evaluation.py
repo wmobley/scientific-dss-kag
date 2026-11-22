@@ -179,6 +179,8 @@ CONFIGURATIONS = {
     # question typing and facet retrieval (2026-11-19): one chat call per question (cached), one rerank per facet
     "facets-vista-xrerank64-cap1": {"mode": "hybrid", "backend": "vista", "fusion": "vector", "strategy": "facets", "candidates": 64, "per_source_cap": 1},
     "facets-vista-xrerank64-cap2": {"mode": "hybrid", "backend": "vista", "fusion": "vector", "strategy": "facets", "candidates": 64, "per_source_cap": 2},
+    # extended: judged search with deeper papers and follow-up papers (strategies.py _extended); one chat call plus re-scorer calls per case.
+    "extended-vista-xrerank64-cap1": {"mode": "hybrid", "backend": "vista", "fusion": "vector", "strategy": "extended", "candidates": 64, "per_source_cap": 1},
     "cards15-xrerank64-cap2": {"mode": "hybrid", "backend": "vista", "fusion": "vector", "strategy": "cards", "candidates": 64, "keep_papers": 15, "per_source_cap": 2},
 }
 VISTA_CONFIGURATIONS = tuple(name for name, c in CONFIGURATIONS.items() if c.get("backend") == "vista")

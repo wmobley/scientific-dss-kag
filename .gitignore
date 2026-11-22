@@ -13,3 +13,6 @@ planning/published.json
 # Admin-created corpora, uploaded documents and local knowledge-layer text stay local
 /data/
 *.jwt
+
+# Service stack secrets (compose.service.yaml)
+.env.service
