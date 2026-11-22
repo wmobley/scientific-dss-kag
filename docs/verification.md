@@ -1234,3 +1234,56 @@ Reading across all three benchmarks (agreement with no answer = 0): mean of the 
 same-pipeline spread is about 0.05, so no single run shows it, but the direction is consistent over seven extended and seven
 default runs. 2 and 4 extra passages per kept paper are indistinguishable on paragraphs; 4 gives more fact passages on the
 sentence set (43 against 40 of 60). Recommended as the default search path.
+
+## 2026-11-22: search models on a processor (search-models image, Linux in Docker on an Apple-silicon laptop)
+
+Image `Dockerfile.search-models` with processor-only PyTorch 2.15.0 and sentence-transformers 6.3.0 (user-approved), models
+built in (5.0 GB). Public text only for the speed test (built-in corpora, passages cut to 1,200 characters):
+
+| work | 2 cores | 4 cores | 16 cores |
+|---|---|---|---|
+| embed one question (Qwen3-Embedding-0.6B) | 0.64 s | 0.30 s | 0.15 s |
+| re-score 64 passages (bge-reranker-v2-m3) | 94 s | 38 s | 12 s |
+| re-score about 750 passages (one in-depth question) | 19 min | 7.3 min | 2.4 min |
+| embed 32 passages | 7.4 min | 3.7 min | 68 s |
+| peak memory | 3.4 GB | 3.4 GB | 3.5 GB |
+
+Re-scorer options on the 60 Yanez single-paper questions with Tejas-marked fact passages (16 cores; cached question and
+passage vectors from the earlier Vista runs; scratchpad `eval_rescorers.py`, ids and numbers only). "Inside the paper": a fact
+passage among the re-scorer's top 1 / 3 / 5 of the right paper's passages. "With 4 extra": first search plus 4 re-scored
+passages of the right paper.
+
+| re-scorer | passages per second | right paper found | fact passage, first search | inside the paper 1 / 3 / 5 | fact passage, with 4 extra |
+|---|---|---|---|---|---|
+| bge-reranker-v2-m3, full (568M parameters) | 7.3 | 45 | 29 | 0.67 / 0.88 / 0.93 | 43 |
+| the same, 8-bit (PyTorch dynamic quantization of linear layers) | 8.2 | 46 | 32 | 0.65 / 0.88 / 0.93 | 44 |
+| cross-encoder/ms-marco-MiniLM-L-6-v2 (23M) | 173 | 46 | 31 | 0.62 / 0.80 / 0.88 | 42 |
+| (earlier, full re-scorer on the Vista GPU) | | 45 | 29 | 0.65 / 0.88 / 0.93 | 43 |
+
+Reading: the full re-scorer on a processor reproduces the Vista numbers. 8-bit loses nothing but gains only about 12% speed
+here (the Arm quantized kernels); on an x86 pod it is usually faster and should be re-measured there. The small re-scorer is
+about 24 times faster (a plain question's 64 passages in about 0.4 s, an in-depth question's ~750 in about 4 s) and loses a
+little inside the paper (top 3: 0.80 against 0.88) but reaches the fact passage end to end on 42 of 60 against 43. Answer
+agreement with the small re-scorer is not yet measured.
+
+## 2026-11-22, 23:00 to 23:30 UTC: the service's path end to end, without Vista (phase 0 a and b together)
+
+Search on a processor in the search-models image (16 cores): the small re-scorer cross-encoder/ms-marco-MiniLM-L-6-v2, the
+small embedder with question and passage vectors from the cache of the earlier Vista runs. Answers and in-depth paper judging
+on Tejas (`Qwen3-32B`, Tejas's name for the model; `Qwen/Qwen3-32B` is rejected there). Judge gpt-oss-120b on Tejas. 84 Yanez
+single-paper questions, plain (`...-tejas-Qwen3-32B-20261122T230143Z`, 341 s, about 4 s a question) and in-depth
+(`...-20261122T232427Z`, 1,363 s, about 16 s a question), one question at a time (three at once stalled the container's shared
+models). About 420 Tejas calls. Agreement counts no answer as 0.
+
+| run | right paper (of 60) | fact passage given (of 60) | agreement, all | single-paper | fact given | no answer |
+|---|---|---|---|---|---|---|
+| default on Vista, full re-scorer (`154610Z`) | 45 | 29 | 0.65 | 0.67 | 0.81 | 7 |
+| in-depth on Vista, runs 1 and 2 (`141913Z`, `150013Z`) | 49 / 47 | 43 / 43 | 0.72 / 0.67 | 0.74 / 0.70 | 0.85 / 0.79 | 6 / 5 |
+| **plain, Tejas + small re-scorer** | 46 | 31 | **0.67** | 0.69 | 0.81 | 5 |
+| **in-depth, Tejas + small re-scorer** | 51 | 41 | **0.70** | 0.71 | 0.80 | 3 |
+
+Question by question: plain on this path against the Vista default 8 better and 7 worse; in-depth against plain on this path 11
+better and 6 worse; in-depth against Vista in-depth run 2, 14 better and 10 worse. Reading: the deployable path (answers on
+Tejas, search on a processor with the small re-scorer) matches the Vista-measured numbers within run-to-run spread (plain 0.67
+against 0.65, in-depth 0.70 against 0.67 to 0.72), which passes the spec's phase 0 criterion (within 0.03), and in-depth still
+leads plain by about the same margin (+0.03 here). Plain needs no GPU at question time and answers in seconds.

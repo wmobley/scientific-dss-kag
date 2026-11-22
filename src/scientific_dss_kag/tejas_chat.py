@@ -3,7 +3,7 @@
 Unlike OpenAIProvider (a 60-attempt per-process budget, sized for the local testbed), the service runs for days and is
 limited by per-user and per-project daily caps (service_api.Limits) and by the gateway's shared rate limit. Same host
 allowlist and settings as OpenAISettings (OPENAI_BASE_URL or DSS_GATEWAY_URL); the answer model is DSS_ANSWER_MODEL
-(default Qwen/Qwen3-32B, the model the experiments used). Never logs or returns request text, replies or keys.
+(default Qwen3-32B, Tejas's name for the model the experiments used). Never logs or returns request text, replies or keys.
 """
 import json
 import os
@@ -15,7 +15,7 @@ from .inference import ChatReply
 from .settings import MODEL_PATTERN, OpenAISettings
 
 MAX_RESPONSE_BYTES = 4 * 1024 * 1024
-DEFAULT_ANSWER_MODEL = "Qwen/Qwen3-32B"
+DEFAULT_ANSWER_MODEL = "Qwen3-32B"  # the name Tejas serves it under (checked 2026-11-22)
 
 
 class TejasError(RuntimeError):

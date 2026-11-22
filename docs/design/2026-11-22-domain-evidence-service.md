@@ -442,6 +442,13 @@ Verdicts: architect "proceed with changes", skeptic "revise", security "revise".
   - **The usage cap** check is not atomic.
   - **Thread safety:** a cached `Retriever` serving concurrent requests is untested.
 
+- 2026-11-22, phase 0 (a) and (b) measured without Vista (verification log): answers on Tejas (`Qwen3-32B`) with search on a
+  processor match the Vista numbers (plain 0.67 against 0.65; in-depth 0.70 against 0.67 to 0.72). On a processor the full
+  re-scorer takes about 9 s for a plain question and 2.4 min for an in-depth one at 16 cores; the small re-scorer
+  `cross-encoder/ms-marco-MiniLM-L-6-v2` is about 24 times faster at a small cost inside papers. Decision (user): the small
+  re-scorer is the search-models pod's default; the full one stays in the image and is what a Vista job serves. 8-bit
+  compression kept quality but was only about 12% faster on Arm; re-measure on an x86 pod if needed.
+
 ## User feedback / decisions
 
 - 2026-11-22: "why don't you just build the whole system and we start testing from there?" Approved to implement all phases

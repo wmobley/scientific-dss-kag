@@ -26,7 +26,7 @@ or with `scripts/service_bootstrap.py`.
 | `gate.py` | Two-reviewer merge, per-set scorecard (no answer counted as 0, known ceilings, papers ingested), publish check |
 | `strategies.py` (`extended`) | The in-depth search: judge papers from their section, 4 more passages per kept paper, follow-ups add up to 8 papers |
 | `search_models.py`, `search_models_service.py` | The small embedder and the re-scorer: from the Vista job, from the search-models pod, or in-process (pending approval of the libraries) |
-| `tejas_chat.py` | Answers and in-depth judging on Tejas (`DSS_ANSWER_MODEL`, default Qwen/Qwen3-32B) |
+| `tejas_chat.py` | Answers and in-depth judging on Tejas (`DSS_ANSWER_MODEL`, default Qwen3-32B) |
 | `worker.py`, `pipelines.py` | The ingestion worker: `process` (extract, match references, cards, embed, draft questions), `check` (second-model check and passage marks), `benchmark` |
 | `tapis_submit.py` | The only code that submits or cancels Tapis jobs; off unless `DSS_ALLOW_JOB_SUBMISSION=1` |
 | `token_vault.py` | Encrypted refresh tokens for long jobs; unavailable until the `cryptography` library is approved |
@@ -60,7 +60,8 @@ The whole stack in containers (database, migrations, query service, worker, sear
 | `DSS_SIGNIN_BASE_URL` | `https://portals.tapis.io` | sign-in tenant |
 | `DSS_DB_HOST`, `DSS_DB_PORT`, `DSS_DB_USER`, `DSS_DB_NAME`, `DSS_DB_PASSWORD`, `DSS_DB_SSLMODE` | loopback, 5439 | database; a Tapis pod host requires `require` or `verify-full` |
 | `DSS_SEARCH_MODELS` | `vista` | `vista`, `remote` (with `DSS_SEARCH_MODELS_URL`, `DSS_SEARCH_MODELS_SECRET`) or `local` |
-| `DSS_ANSWER_MODEL` | `Qwen/Qwen3-32B` | answer model on Tejas |
+| `DSS_SEARCH_MODELS_RERANK_MODEL` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | re-scorer in the search-models pod; `BAAI/bge-reranker-v2-m3` (also in the image) is about 24 times slower on a processor |
+| `DSS_ANSWER_MODEL` | `Qwen3-32B` | answer model on Tejas |
 | `DSS_CAP_USER_DAILY`, `DSS_CAP_PROJECT_DAILY`, `DSS_CAP_IN_DEPTH_USER_DAILY` | 200, 2000, 40 | daily Tejas calls (an in-depth question counts 2) |
 | `DSS_UPLOAD_DIR`, `DSS_UPLOAD_MAX_BYTES`, `DSS_UPLOADS_PER_DOMAIN` | `data/uploads`, 50 MB, 400 | uploaded papers |
 | `DSS_PUBLISH_MIN_QUESTIONS`, `DSS_PUBLISH_MIN_COVERAGE` | 20, 0.6 | publish gate |
@@ -82,8 +83,8 @@ The whole stack in containers (database, migrations, query service, worker, sear
 
 ## Not verified yet
 
-- **Models:** any live answer on Tejas, the search-models pod, and the worker against a real Vista job.
-- **Benchmark numbers:** whether the measured numbers hold on this deployed path. This is phase 0 of the spec.
+- **Models:** the search-models pod itself and the worker against a real Vista job. Answers on Tejas with search on a processor
+  were measured on 2026-11-22 (verification log): plain 0.67, in-depth 0.70, matching the Vista runs.
 - **Tapis contracts:** the Tapis Pods and job-submission request bodies against live Tapis, and the userinfo response shape on
   `portals`.
 - **Storage:** writing passage vectors into the service database. The search uses a per-pod vector cache for now.

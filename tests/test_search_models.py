@@ -235,3 +235,18 @@ def test_factory_selection(monkeypatch):
         search_models_from_env({"DSS_SEARCH_MODELS": "vista"})
     with pytest.raises(ValueError):
         search_models_from_env({**env, "DSS_SEARCH_MODELS_URL": "https://evil.example.com"})
+
+
+def test_pod_default_is_the_small_rescorer_and_can_be_overridden(monkeypatch):
+    import sys, types
+    loaded = []
+    fake = types.ModuleType("sentence_transformers")
+    fake.SentenceTransformer = lambda name: loaded.append(("embed", name))
+    fake.CrossEncoder = lambda name, max_length=512: loaded.append(("rerank", name))
+    monkeypatch.setitem(sys.modules, "sentence_transformers", fake)
+    monkeypatch.delenv("DSS_SEARCH_MODELS_RERANK_MODEL", raising=False)
+    from scientific_dss_kag.search_models import LOCAL_RERANK_MODEL, LocalSearchModels, RERANK_MODEL
+    assert LocalSearchModels().rerank_model == LOCAL_RERANK_MODEL == "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    assert ("rerank", LOCAL_RERANK_MODEL) in loaded
+    monkeypatch.setenv("DSS_SEARCH_MODELS_RERANK_MODEL", RERANK_MODEL)
+    assert LocalSearchModels().rerank_model == "BAAI/bge-reranker-v2-m3"

@@ -75,7 +75,12 @@ def models_from_env():
     from .inference import VistaEmbeddings
     from .search_models import search_models_from_env  # imported lazily: the testbed never needs it
     from .tejas_chat import tejas_chat_from_env
-    search = search_models_from_env()
+    vista_client = None
+    if (os.environ.get("DSS_SEARCH_MODELS") or "").strip().lower() == "vista":
+        from .inference import InferenceClient
+        from .settings import InferenceSettings
+        vista_client = InferenceClient(InferenceSettings.from_env(), attempt_budget=600)
+    search = search_models_from_env(vista_client=vista_client)
     chat, model, error = tejas_chat_from_env()
     return ServiceModels(answer_chat=chat, embedder=None, rerank=search.rerank, answer_model=model, transport_error=error,
                          embedder_for=domain_embedder_factory(search))

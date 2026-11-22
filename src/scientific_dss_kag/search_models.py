@@ -25,7 +25,10 @@ from .context_inference import ClassifierError
 from .settings import LOOPBACK_HOSTS
 
 EMBEDDING_MODEL = "Qwen/Qwen3-Embedding-0.6B"
-RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
+RERANK_MODEL = "BAAI/bge-reranker-v2-m3"  # what a Vista job serves
+# In the search-models pod (processor only) the default is a small re-scorer: about 24 times faster than bge-reranker-v2-m3 on a
+# processor, with answer agreement within run-to-run spread on the Yanez sentence set (verification log, 2026-11-22).
+LOCAL_RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 EMBEDDING_DIMENSION = 1024
 MAX_RERANK_DOCUMENTS = 128      # documents per rerank call
 MAX_EMBED_TEXTS = 64            # texts per embed call
@@ -239,7 +242,7 @@ class LocalSearchModels(SearchModels):
         except ImportError:
             raise RuntimeError(LOCAL_UNAVAILABLE) from None
         self.embedding_model = embedding_model or os.environ.get("DSS_SEARCH_MODELS_EMBED_MODEL") or EMBEDDING_MODEL
-        self.rerank_model = rerank_model or os.environ.get("DSS_SEARCH_MODELS_RERANK_MODEL") or RERANK_MODEL
+        self.rerank_model = rerank_model or os.environ.get("DSS_SEARCH_MODELS_RERANK_MODEL") or LOCAL_RERANK_MODEL
         self._embedder = SentenceTransformer(self.embedding_model)
         self._cross = CrossEncoder(self.rerank_model, max_length=512)
 
