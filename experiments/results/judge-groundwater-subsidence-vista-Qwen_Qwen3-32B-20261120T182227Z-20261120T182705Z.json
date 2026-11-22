@@ -1,0 +1,111 @@
+{
+ "header": {
+  "judged_results": "groundwater-subsidence-vista-Qwen_Qwen3-32B-20261120T182227Z.json",
+  "benchmark": "edss-layer-answers-walling-sentences.draft",
+  "generator_model": "Qwen/Qwen3-32B",
+  "prompt_sha256": "3b310cadd1f1fc64",
+  "verbatim_claims_dropped": 3,
+  "judge_failures": 0,
+  "limitations": "Agreement with a human-reviewed two-sentence reference answer, judged by a model; not a check of scientific truth. Claims repeating passage text verbatim were withheld from the judge, so some answers were judged incomplete."
+ },
+ "rows": [
+  {
+   "case_id": "w2-006-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions stakeholder expectations and the gap between development and market implementation, covering some adoption challenges but omitting funding and integration issues cited in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w2-020-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer states 22.6% unclear, which contradicts the reference's 58.6% figure.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w2-020-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer states 58.6% while the reference answer states 52.3%, which contradicts the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w2-039-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes the reference points about dominance by influential experts and consensus suppressing disagreement, and adds extra issues without contradicting the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w2-041-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly mentions UncertWeb and various methods for characterizing and propagating uncertainty, aligning with the reference answer's content.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w2-055-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly notes that studies have examined factors influencing the selection of MCDM methods, aligning with the reference's claim about investigations into systematic method selection.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w2-082-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions several benefits of model experimentation but does not explicitly state that it improves decision-makers' understanding of influencing factors and system functionality, so it only partially aligns with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w2-085-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies that research has focused on evaluation frameworks and criteria for decision support systems, aligning with the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  }
+ ],
+ "summary": {
+  "vector-vista-xrerank64-cap1": {
+   "counts": {
+    "partially_agrees": 2,
+    "disagrees": 2,
+    "agrees": 4
+   },
+   "judged": 8,
+   "agreement_rate": 0.625,
+   "by_capability": {
+    "factual": {
+     "partially_agrees": 2,
+     "disagrees": 2,
+     "agrees": 4
+    }
+   }
+  }
+ }
+}

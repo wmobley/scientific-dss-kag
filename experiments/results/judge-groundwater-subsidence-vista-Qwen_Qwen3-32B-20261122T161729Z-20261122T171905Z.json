@@ -1,0 +1,297 @@
+{
+ "header": {
+  "judged_results": "groundwater-subsidence-vista-Qwen_Qwen3-32B-20261122T161729Z.json",
+  "benchmark": "edss-layer-answers-walling-paragraphs",
+  "generator_model": "Qwen/Qwen3-32B",
+  "prompt_sha256": "3b310cadd1f1fc64",
+  "verbatim_claims_dropped": 17,
+  "judge_failures": 0,
+  "limitations": "Agreement with a human-reviewed two-sentence reference answer, judged by a model; not a check of scientific truth. Claims repeating passage text verbatim were withheld from the judge, so some answers were judged incomplete."
+ },
+ "rows": [
+  {
+   "case_id": "w-003",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-004",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer captures some differences like integrating models and handling uncertainty, but omits the reference's emphasis on subjective preferences and structuring contested problems, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-005",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions several of the domains such as water, waste (landfill), and resource management but omits others like site selection, waste collection, and energy planning, so it only partially matches the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-008",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions lack of sustained use, aligning partially with the reference, but adds many other factors and does not address the specific decision-maker trust issue.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-009",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly lists the challenges but offers different success factors than the reference, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-014",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies challenges such as limited literature information and stakeholder/end\u2011user participation, aligning with the reference while adding compatible details.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-015",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer does not address the reference's listed steps such as decision type, method selection, model simplicity, uncertainty, and variable results, focusing instead on unrelated development considerations.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-016",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer covers transparency and user-friendly interface but omits the reference's points about relevant queries/results and system restrictiveness, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-022",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer affirms that stakeholder (user) involvement is a key predictor of success in the pre\u2011implementation phase, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-023",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer mentions the importance of stakeholder identification and cites challenges, but does not address the specific difficulty of determining the appropriate number and scope of stakeholders noted in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-030",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer mentions stakeholder involvement and model credibility as sources of credibility, aligning with the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-031",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly emphasizes early and ongoing stakeholder involvement and transparency as key to credibility, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-033",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions general roles for communication but does not include the specific champion and architect roles emphasized in the reference, so it only partially aligns.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-034",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions open communication and mutual learning, aligning with the reference, but adds many unrelated methods and omits the specific feedback and quantifiable measures highlighted in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-037",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes collaborative, iterative involvement of developers and stakeholders in creating conceptual models, aligning with the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-042",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer lists various design considerations but does not address the reference's key point that the type of decision influences design, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-047",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions only multi-criteria decision analysis and omits the other methods (LCA, CBA, knowledge-based) cited in the reference, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "w-048",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer lists various challenges but does not mention the reference's points about rigidity or the suggested integration with machine learning or multi-criteria decision-making as solutions, so it only partially aligns.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-051",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that MADM deals with discrete alternatives while MODM involves continuous optimization, matching the reference distinction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "w-052",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies AHP as the most commonly used method and lists MAUT, PROMETHEE, ELECTRE, and TOPSIS as other frequently used alternatives, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-059",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions simplicity and avoiding complexity, aligning with the reference on developer focus, but its stated primary reason (decision support for complex environmental problems) differs from the reference\u2019s emphasis on improving user understanding and knowledge transfer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-060",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer covers knowledge and variability uncertainties and similar sources, but omits the linguistic and decision-making types mentioned in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-061",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes identifying uncertainties, propagating them through the model, and determining output uncertainty, matching the reference steps.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-064",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions scenario analysis but does not focus on the worst-case or most conservative evaluation emphasized in the reference, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-067",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer notes higher weighting of environmental criteria but does not provide the moral or abstraction reasons given in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-069",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions general procedural and behavioral biases and suggests stakeholder engagement, but does not address the specific asymmetry bias, understatement of economic criteria, or the detailed recommendations from the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  }
+ ],
+ "summary": {
+  "followup-section-dig4": {
+   "counts": {
+    "no_answer": 1,
+    "partially_agrees": 16,
+    "agrees": 8,
+    "disagrees": 1
+   },
+   "judged": 25,
+   "agreement_rate": 0.64,
+   "by_capability": {
+    "citation_tracing": {
+     "partially_agrees": 2
+    },
+    "factual": {
+     "partially_agrees": 12,
+     "agrees": 7,
+     "disagrees": 1
+    },
+    "requirement_translation": {
+     "partially_agrees": 2,
+     "agrees": 1
+    }
+   }
+  }
+ }
+}

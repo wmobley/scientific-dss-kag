@@ -1,0 +1,298 @@
+{
+ "header": {
+  "judged_results": "groundwater-subsidence-vista-Qwen_Qwen3-32B-20261120T145605Z.json",
+  "benchmark": "edss-layer-answers-walling-paragraphs",
+  "generator_model": "Qwen/Qwen3-32B",
+  "prompt_sha256": "3b310cadd1f1fc64",
+  "verbatim_claims_dropped": 50,
+  "judge_failures": 0,
+  "limitations": "Agreement with a human-reviewed two-sentence reference answer, judged by a model; not a check of scientific truth. Claims repeating passage text verbatim were withheld from the judge, so some answers were judged incomplete."
+ },
+ "rows": [
+  {
+   "case_id": "w-003",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies the multi\u2011factorial, uncertain nature of the decision context and recommends specialized decision\u2011support tools, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-004",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes DSS as tools that support decision makers in handling uncertain, contested problems and providing multiple alternatives, which aligns with the reference's description.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-005",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer covers several of the domains listed in the reference (resource, waste, water) but omits others like site selection, energy planning and adds unrelated topics, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-008",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer cites business, cost, and technology challenges rather than the decision-maker trust issues highlighted in the reference, so it does not agree with the reference substance.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 5
+  },
+  {
+   "case_id": "w-009",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer covers the same challenges and mentions stakeholder relationships as a success factor, but omits model validation and skilled developers, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-014",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions literature challenges like integration and lack of organizational support, aligning with the reference's focus on challenges and stakeholder participation, but omits the specific issue of limited initial search results.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "w-015",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions uncertainty analysis and modeling components but omits several key steps like understanding the decision type, selecting a method, and handling variable results, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-016",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer covers transparency and user-friendly interface and relevance aspects but omits the reference's point about determining system restrictiveness, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-022",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer affirms that stakeholder involvement is a critical predictor of success in the pre\u2011implementation phase and elaborates on its benefits, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-023",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer acknowledges the significance of stakeholder identification but mentions different challenges than the reference's focus on determining appropriate number and scope, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "w-030",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer mentions stakeholder involvement and factors related to model credibility such as uncertainty, precision, and information attributes, aligning with the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-031",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes early and ongoing stakeholder involvement and openness about system limitations, matching the reference's key strategies.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-033",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions some relevant communication roles such as boundary spanners and facilitators, but does not include the specific champion and architect roles highlighted in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-034",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer provides additional methods that align with the reference's emphasis on feedback, two-way communication, and learning to improve communication and reduce conflict.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-037",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes collaborative early involvement of developers and stakeholders in creating conceptual models, consistent with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "w-042",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer lists various design factors but does not mention that the type of decision influences the design, so it only partially covers the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-047",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions generic statistical/numerical methods and ontologies but does not cover the specific methods (LCAs, CBAs, multi-criteria, knowledge-based) described in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 7
+  },
+  {
+   "case_id": "w-048",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer lists many challenges but does not mention the reference's suggested solutions of integrating machine learning or multi-criteria decision-making, so it only partially aligns with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-051",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly captures the distinction that MADM deals with a limited set of alternatives while MODM handles a large or continuous set, aligning with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 5
+  },
+  {
+   "case_id": "w-052",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes AHP as the most common method and lists MAUT, PROMETHEE, ELECTRE, and TOPSIS as frequently used, matching the reference while adding extra methods without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-059",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The answer cites different primary reasons and developer priorities than the reference, contradicting its substance.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "w-060",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes the knowledge/variability categories and sources such as external factors, data, models, and parameters, aligning with the reference while adding extra detail without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-061",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes identifying and characterising uncertainties, propagating them through the model, and determining/communicating output uncertainty, matching the reference steps while adding extra detail.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-064",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer discusses evaluating alternatives under uncertainty but does not mention the worst-case or scenario analysis approach highlighted in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-067",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions moral and protected-value reasons for weighting environmental criteria, matching part of the reference, but does not address the abstractness of economic/technical objectives.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-069",
+   "configuration": "facets-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions general MCDA biases but does not identify the specific asymmetry and economic criteria biases nor the recommended concise hierarchies, interactive weighting, and training from the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  }
+ ],
+ "summary": {
+  "facets-vista-xrerank64-cap1": {
+   "counts": {
+    "agrees": 11,
+    "partially_agrees": 13,
+    "disagrees": 2
+   },
+   "judged": 26,
+   "agreement_rate": 0.6731,
+   "by_capability": {
+    "citation_tracing": {
+     "partially_agrees": 2
+    },
+    "factual": {
+     "agrees": 9,
+     "partially_agrees": 10,
+     "disagrees": 2
+    },
+    "requirement_translation": {
+     "partially_agrees": 1,
+     "agrees": 2
+    }
+   }
+  }
+ }
+}

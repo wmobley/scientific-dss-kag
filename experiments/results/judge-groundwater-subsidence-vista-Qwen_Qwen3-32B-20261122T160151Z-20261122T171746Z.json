@@ -1,0 +1,192 @@
+{
+ "header": {
+  "judged_results": "groundwater-subsidence-vista-Qwen_Qwen3-32B-20261122T160151Z.json",
+  "benchmark": "dss-layer-answers-yanez-paragraphs",
+  "generator_model": "Qwen/Qwen3-32B",
+  "prompt_sha256": "3b310cadd1f1fc64",
+  "verbatim_claims_dropped": 5,
+  "judge_failures": 0,
+  "limitations": "Agreement with a human-reviewed two-sentence reference answer, judged by a model; not a check of scientific truth. Claims repeating passage text verbatim were withheld from the judge, so some answers were judged incomplete."
+ },
+ "rows": [
+  {
+   "case_id": "y-121",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that eye\u2011tracking data and classifiers have been used to predict user confusion in real time, matching the reference while adding extra detail.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-125",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer also suggests real-time inference of user characteristics from interaction data, providing an alternative example (eye\u2011tracking) that aligns with the reference approach.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-126",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes task models ranging from low-level interactions to high-level intents and mentions programmatic definitions, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-128",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly captures that expert knowledge guides adaptation decisions based on user characteristics and can be used to design systems that adapt visualizations in combined text and graphics contexts.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-131",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that data-driven algorithms can predict user needs and guide adaptation decisions, aligning with the reference's claim that such algorithms inform the adaptation assignment process.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-152",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions cognitive load and user characteristics, aligning partially with the reference, but omits key factors such as switching cost and visualization appropriateness.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-153",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly lists within-visualization interventions but provides a different description for between-visualization interventions that does not match the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-154",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes the influence of locus of control on visual prompt effectiveness and adds compatible details about cognitive abilities without contradicting the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-156",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer describes clustering and behavior monitoring, which does not match the reference's constraint-based modeling approach for automatic personalized visualizations.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-162",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer describes explicit and implicit feedback instead of the reference's visualization preference, ease-of-use, and relevance/quality of interventions.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-165",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes the same quantitative metrics as the reference (accuracy, completion time, eye-tracking) and adds compatible additional metrics without contradicting the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-167",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes the same objective performance metrics (accuracy and completion time) and eye\u2011tracking measures, matching the reference without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-170",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer mentions user modeling techniques but does not address evaluating time performance or accuracy of adaptation decision-making models as the reference does.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-177",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly notes that users may lack knowledge or interest in customizing and that system\u2011driven adaptation can provide proactive, mixed\u2011initiative support while preserving user control, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-223",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes a study on gaze-driven adaptive interventions in magazine-style narrative visualizations, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  }
+ ],
+ "summary": {
+  "followup-section-dig4": {
+   "counts": {
+    "agrees": 10,
+    "partially_agrees": 3,
+    "disagrees": 2
+   },
+   "judged": 15,
+   "agreement_rate": 0.7667,
+   "by_capability": {
+    "applicability": {
+     "partially_agrees": 1,
+     "agrees": 1
+    },
+    "citation_tracing": {
+     "agrees": 3,
+     "disagrees": 1
+    },
+    "factual": {
+     "agrees": 4,
+     "partially_agrees": 2,
+     "disagrees": 1
+    },
+    "requirement_translation": {
+     "agrees": 2
+    }
+   }
+  }
+ }
+}

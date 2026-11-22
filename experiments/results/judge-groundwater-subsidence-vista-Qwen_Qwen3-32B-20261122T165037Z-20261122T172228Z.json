@@ -1,0 +1,480 @@
+{
+ "header": {
+  "judged_results": "groundwater-subsidence-vista-Qwen_Qwen3-32B-20261122T165037Z.json",
+  "benchmark": "dss-layer-answers-yanez-paragraphs",
+  "generator_model": "Qwen/Qwen3-32B",
+  "prompt_sha256": "3b310cadd1f1fc64",
+  "verbatim_claims_dropped": 48,
+  "judge_failures": 1,
+  "limitations": "Agreement with a human-reviewed two-sentence reference answer, judged by a model; not a check of scientific truth. Claims repeating passage text verbatim were withheld from the judge, so some answers were judged incomplete."
+ },
+ "rows": [
+  {
+   "case_id": "y-005",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer covers personality traits, past experience/expertise, and cognitive abilities, matching the reference without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-006",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer matches the benefit but cites a different research field than the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-011",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies user knowledge limitations and describes adaptive systems providing guidance and recommendations, aligning with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-017",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-018",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer acknowledges that provenance data can be used to infer user characteristics and goals, but it does not mention the specific low-level cognitive traits cited in the reference, so it only partially covers the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "y-019",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly lists the four design dimensions but omits the additional factors mentioned in the reference, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-045",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer correctly names eye-gaze as the primary biometric input but incorrectly lists mouse clicks and search behavior instead of pupil and head distance data.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-048",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer expands on the reference but correctly captures the same insights about using eye\u2011tracking to understand user success, confusion, processing, and modeling via gaze patterns.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-052",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer discusses eye\u2011tracking and adaptation rather than the user\u2011declared demographic, personality, cognitive, expertise, experience, and goal information described in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y-057",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "judge_failed",
+   "reason": "ProviderError",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-058",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-065",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer describes mixed-initiative and Wizard-of-Oz methods, which do not match the reference's focus on users explicitly selecting variables or text for adaptation.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-071",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes the correct statement that need for cognition is positively correlated with visual literacy, and the extra claim about numeracy does not contradict the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-073",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "System answer correctly identifies machine\u2011learning techniques (e.g., Bayesian networks, HMMs) as the primary method, aligning with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-077",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer does not mention logistic regression and instead discusses feature sets, contradicting the reference that logistic regression was most effective.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "y-080",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer cites ResNet and unrelated techniques instead of the VTNet model and data augmentation described in the reference, so it does not agree.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-085",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions neural networks and recommendation algorithms, matching part of the reference, but omits probabilistic generative models and Markov chains, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-087",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer correctly notes data-driven methods are useful when users cannot provide upfront info, but it mischaracterizes when explicit input is appropriate, deviating from the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-091",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions studying personality traits but does not specify which traits or how they affect visual analysis, so it only partially covers the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "y-093",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that locus of control influences user performance and interaction with different visualization styles, matching the reference without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-096",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer contradicts the reference by claiming opposite performance patterns for internal and external locus of control users and adds unrelated claims.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-097",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes high need for cognition leading to more effortful task engagement and low need leading to reliance on heuristics, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y-099",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system notes that personality traits affect visualization performance, aligning partially with the reference, but it omits the specific traits (need for cognition, visual literacy, Neuroticism, Extraversion) cited.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-104",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer acknowledges that visual working memory influences interaction with visualizations but does not address the specific difficulty with interactive elements described in the reference, making it only partially aligned.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-107",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that users with low verbal working memory spend more time processing textual elements, matching the reference conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-108",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions spatial ability and preferences but does not state the inverse correlation between spatial ability and preference for verbal descriptions described in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-112",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that adaptive interventions improve performance for users with low visual literacy, matching the reference's claim.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-113",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that studying cognitive bias aids in creating better adaptive visualizations by identifying biases and improving performance, aligning with the reference's emphasis on mitigating bias to improve visualization systems.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y-116",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes neuroticism, openness, and agreeableness as correlating with visualization preferences, matching the reference, and adds extra information without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y-121",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that eye\u2011tracking data and a classifier have been used to predict user confusion in real time, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-125",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that real-time interaction data can be used to infer user characteristics, matching the reference's approach.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-126",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes task models ranging from low-level interactions to high-level intents and mentions defining and categorizing tasks, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-128",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that expert knowledge guides adaptation decisions based on user characteristics and can be applied to systems combining text and graphics, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-131",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes using data-driven classification and prediction to inform adaptation decisions, aligning with the reference without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-152",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions cognitive load but does not address the key factors of switching cost, visualization appropriateness, or user representation that the reference highlights, so it only partially aligns.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y-153",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer mentions within-visualization techniques like highlighting but does not address between-visualization interventions such as showing prior user interactions.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y-154",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "Both answers state that user characteristics affect the effectiveness of visual prompts, so the system answer agrees with the reference despite focusing on different traits.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y-156",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions generic recommendation and adaptation methods for personalization but does not describe the constraint-based, weight-learning approach specified in the reference, so it only partially covers the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-162",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer discusses various usability dimensions and explicit/implicit feedback, which do not match the reference's two aspects of visualization preference and ease-of-use plus relevance and quality of interventions.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-165",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system mentions accuracy and eye\u2011tracking like the reference but omits completion\u2011time, provenance\u2011based and cognitive\u2011load metrics, so it only partially covers the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y-167",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer mentions accuracy, time on task, and eye-tracking use, covering some reference measures but omits several specific metrics like fixation count and scan path analysis, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y-170",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer does not mention evaluating time performance or accuracy of adaptation decision-making models or user modelling techniques, thus it does not address the reference's evaluation aspects.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y-177",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer captures the same rationale that users may not want or know how to customize, supporting system-driven adaptation, without contradicting the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y-223",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies a study on gaze-driven adaptive interventions in magazine-style narrative visualizations, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  }
+ ],
+ "summary": {
+  "vector-vista-xrerank64-cap1": {
+   "counts": {
+    "agrees": 19,
+    "partially_agrees": 15,
+    "no_answer": 2,
+    "disagrees": 7,
+    "judge_failed": 1
+   },
+   "judged": 41,
+   "agreement_rate": 0.6463,
+   "by_capability": {
+    "applicability": {
+     "partially_agrees": 2,
+     "disagrees": 1,
+     "agrees": 3
+    },
+    "citation_tracing": {
+     "agrees": 5,
+     "disagrees": 2,
+     "partially_agrees": 3
+    },
+    "factual": {
+     "agrees": 9,
+     "partially_agrees": 10,
+     "disagrees": 4
+    },
+    "requirement_translation": {
+     "agrees": 2
+    }
+   }
+  }
+ }
+}

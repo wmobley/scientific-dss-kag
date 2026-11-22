@@ -5,7 +5,7 @@ import re
 from urllib.parse import urlsplit
 import yaml
 from .kag_config import find_base_urls
-from .settings import ALLOWED_LLM_HOSTS, LOOPBACK_HOSTS
+from .settings import ALLOWED_INFER_HOSTS, ALLOWED_LLM_HOSTS, ALLOWED_TAPIS_HOSTS, LOOPBACK_HOSTS
 
 FORBIDDEN_IMPORTS = ("anthropic", "google.generativeai", "google.genai", "cohere", "mistralai", "ollama",
                      "litellm", "groq", "langchain", "together", "replicate", "openai")
@@ -14,8 +14,11 @@ FORBIDDEN_HOSTS = ("api.anthropic.com", "generativelanguage.googleapis.com", "ap
 FORBIDDEN_ENV_NAMES = ("ANTHROPIC_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY", "COHERE_API_KEY",
                        "MISTRAL_API_KEY", "GROQ_API_KEY", "TOGETHER_API_KEY", "OPENROUTER_API_KEY")
 HTTP_CLIENT = re.compile(r"(\bhttpx\.(Async)?Client\b|\bhttpx\.(get|post|put|request|stream)\(|\brequests\.(get|post|put|request|Session)\(|^\s*(import|from)\s+(requests|aiohttp|urllib\.request|http\.client)\b)", re.MULTILINE)
-# Only these modules may open network connections: the LLM adapter, the LLM gateway, the (non-LLM) catalog.
-HTTP_ALLOWED_MODULES = {"openai_provider.py", "gateway.py", "connectors.py", "kag_adapter.py"}  # kag_adapter: loopback OpenSPG health check only
+# Only these modules may open network connections: the LLM adapter, the LLM gateway, the inference client (Vista, chat only), the (non-LLM)
+# catalog, and the Tapis job-output reader (GET only, allowlisted tenant host, used to find a FlexServ job's port and model).
+HTTP_ALLOWED_MODULES = {"openai_provider.py", "gateway.py", "connectors.py", "kag_adapter.py", "inference.py", "tapis_jobs.py"}  # kag_adapter: loopback OpenSPG health check only
+# Secrets that must never appear as literal values in shareable configuration (.env.example, compose files). The local .env is exempt.
+SECRET_ENV_NAMES = ("OPENAI_API_KEY", "DSS_GATEWAY_TOKEN", "DSS_INFER_API_KEY", "DSS_TAPIS_TOKEN", "FLEX_SERVE_TOKEN", "DSS_ADMIN_TOKEN")
 CONFIG_FILES = (".env.example", "compose.yaml", "compose.vector.yaml", ".env")
 ENV_LINE = re.compile(r"^\s*(?:-\s*)?([A-Z][A-Z0-9_]*)\s*[=:]\s*(.*?)\s*$")
 
@@ -74,6 +77,14 @@ def check_config(root, violations, warnings):
                 host = _host_of(value)
                 if host not in ALLOWED_LLM_HOSTS and host not in LOOPBACK_HOSTS:
                     violations.append(f"{name}: {key} host '{host}' is not allowlisted")
+            elif key == "DSS_INFER_BASE_URL" and value and not value.startswith("$"):
+                if _host_of(value) not in ALLOWED_INFER_HOSTS:
+                    violations.append(f"{name}: {key} host '{_host_of(value)}' is not an allowlisted inference host")
+            elif key == "DSS_TAPIS_BASE_URL" and value and not value.startswith("$"):
+                if _host_of(value) not in ALLOWED_TAPIS_HOSTS:
+                    violations.append(f"{name}: {key} host '{_host_of(value)}' is not an allowlisted Tapis tenant host")
+            elif key in SECRET_ENV_NAMES and name != ".env" and value.strip("'\"") and not value.startswith("$"):
+                violations.append(f"{name}: {key} has a literal value; secrets belong only in the local, ignored .env")
             elif key == "LANGSMITH_TRACING" and value.strip("'\"").lower() == "true":
                 warnings.append(f"{name}: LANGSMITH_TRACING=true would send prompts to a second third party")
 
@@ -124,4 +135,5 @@ def check_policy(root="."):
     check_config(root, violations, warnings)
     check_openspg(root, violations)
     return {"policy": "openai-compatible-single-endpoint", "ok": not violations,
-            "violations": violations, "warnings": warnings, "allowed_hosts": sorted(ALLOWED_LLM_HOSTS)}
+            "violations": violations, "warnings": warnings, "allowed_hosts": sorted(ALLOWED_LLM_HOSTS), "allowed_inference_hosts": sorted(ALLOWED_INFER_HOSTS),
+            "allowed_tapis_hosts": sorted(ALLOWED_TAPIS_HOSTS)}

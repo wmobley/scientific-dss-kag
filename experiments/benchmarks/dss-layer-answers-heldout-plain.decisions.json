@@ -1,0 +1,90 @@
+{
+  "note": "Human decisions on dss-layer-answers-heldout-plain.draft.json. The draft itself is never edited.",
+  "decisions": {
+    "p01-highlighting-all-readers": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p02-need-for-cognition": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p03-confusion-detection": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p04-early-gaze-prediction": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p05-working-memory-support": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p06-customization-uptake": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p07-personality-accuracy": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p08-rl-adaptation": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p09-narrative-extraction": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p10-recommendation-dimensions": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p11-liu-survey-scope": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p12-xu-survey-questions": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p13-synthetic-user-eval": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p14-abilities-in-dss": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "x05-eye-tracking-field-tool": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "x06-working-memory-model-outputs": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "adv04-mouse-confusion": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    }
+  }
+}

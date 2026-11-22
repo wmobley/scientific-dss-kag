@@ -1,0 +1,282 @@
+{
+ "header": {
+  "version": "0.1.0",
+  "domain": "groundwater-subsidence",
+  "corpus_hash": "124c012069039939902f315a381e0953a20320bc1eeb9ba46cb8d5c5a121f9a5",
+  "layer_hashes": {
+   "dss": "7fb83178bdba62db706145f56abfc83567b7f2a78aa4e9ed41eef44f3cf46143"
+  },
+  "layer_source_hashes": {
+   "dk-yanez2025": "becc88c8c144eedb1c5a70228bf4e760f824a1444ac8ce400ea9f699df484d62",
+   "dk-ref-aagp23": "32ddce2c2422891335feaf5741161f621b8755c9c9eea3adebefb2ffced85178",
+   "dk-ref-arg20": "18658b45c9358ea6bc68a1537ebf2151f1fd1be63ea45eaa09f313270bab6fa2",
+   "dk-ref-bka18": "1bb5a9835101ceba676e6e6f2a307f48d30b40498e166aa109b110386edbcb0e",
+   "dk-ref-bo24": "c66e7481840c659344c423174cf52de517cecaadb9f981a27822156d31192438",
+   "dk-ref-brbf14": "3a0485883c41c7ef17bb8263935125090e2fdbca1784653d8d41d1ca31a05c94",
+   "dk-ref-bwh23": "08d375dc9ba9520d678fa29bb5737eea926ef39d01f7c46aa24c18e95e3ba764",
+   "dk-ref-cagm22": "87d82e351f32c53f47f7af6c8a7fde45b4f612be9653ab15b4cec987f48e7c75",
+   "dk-ref-cas18": "f79dd25dfacf05bcfbcab2e329cf0041a10a58fe7cfc9ecdae553f338aa402d0",
+   "dk-ref-cctl15": "5a15949e7c67e21e5f68fd9ed8fa9110e679112802010fc7a33588ce250eb38b",
+   "dk-ref-clrt17": "0abe7dd881e7fae150f47211e8d6ebf69f494ad6e8232d157c09c8e89aaf218d",
+   "dk-ref-gc15": "e0feb718abb8b43607bc1b75e27c7cd70a931cb288d13653be27e38b120f45d4",
+   "dk-ref-gglby16": "720e9c38a54fc844d7bf0f6f6c1f300d0007b74611f0ecdcbe7643d5fd5b9923",
+   "dk-ref-gmob22": "a940a74cea04cf59f216da4783beabe7b128b3d95a736ed7527bb01c4dbedf4f",
+   "dk-ref-kcgk16": "9269a9824a593dc4a2d4a3107418582c7d0cab31002000f0c5172d3f80e5dc85",
+   "dk-ref-krd22": "aef6e2e2e91c7bcc3a836604ef2599b5536f59ad6f74e12452bc3bb9c507db85",
+   "dk-ref-lc19": "2634b32483a87d21d21b14e4d3f246f41246f73fd826e9939bc7583dc8c5cc0f",
+   "dk-ref-lco20": "03e4fbc661fd273fbf8808b819e482cbd8f5205b0bdae4404557d668a89fff31",
+   "dk-ref-lky19": "1ba3971ecd00d906c71e854a760c138635b2a838e724278c6a5c06d15bcfcf0d",
+   "dk-ref-ltc21": "108800b7a81a811c6ef0c84f162d9f4f3491e6c9393191349c137520384f36e4",
+   "dk-ref-mdf12": "6b9d37473d63b10cafae2dcffe16720982cd3e95c8cc32560811b8dcc282540f",
+   "dk-ref-mgo20": "c68ab540c88e62809129935d417ce3a347f4a5c6881e1d465c0edc330d456a50",
+   "dk-ref-mhn22": "b6ddb765a6255ec955979e936ecc713ea3c21b129d504a93772ad279ae3ec062",
+   "dk-ref-moc21": "197e26dac6603572043cbc8e107c5a12f2965e24cea67a7c55ee1a09e0bd0ac0",
+   "dk-ref-mzjs18": "15a8f0d0014e8dd49e7cb7af967b266489c2a5f300e14ea5df23c73bdea460c4",
+   "dk-ref-ogw19": "9f31628c84aecaa0c6c4b05efbdafdf4ab870369999fb01112d01908c69427e2",
+   "dk-ref-plw23": "90641d0a2bbfd9003aebbb9d252f59eafc3a3142c835ee832e1b7d1429c3c4be",
+   "dk-ref-po23": "21ed47ceff6218a359ebf70ea123004209fcf2649957e019818ae9a80a8af852",
+   "dk-ref-sc20": "790c2769bc8bfbbd3c16b740465084c3d9765053c9b6a1d768af15c855c95474",
+   "dk-ref-tblo21": "4ac395bf6db76e55e5958822525af19a31c5c9cfb07268ba72f0acdc2234e7ba",
+   "dk-ref-vbcc18": "ffb26385f136e832fabfefc3882129bac5bccc77a8441a715586f15cd8a6f82e",
+   "dk-ref-wwz22": "a877a939393392fd6643d562220be3253d01a897b3a8ca1fb8f9bce936f00f74",
+   "dk-ref-xow20": "79fd007fa4d7f82f9631609518bcc6101929f2512ae5479c5c5dadc6b8d5a88c",
+   "dk-ref-zbns21": "6d7c690d0bc73d0c4f7e69a88e623f4a6959f1eb17ad747f2a411d57ea9383be",
+   "dk-ref-zwad21": "239318a47346b2eb8e6138a23f4a8a4ea9ccfb426758a0d872fde023cf7dc795",
+   "dk-ref-zwg23": "fd7280ab67deceed9091996af89f9ccd50e634a6c4b227f492235ed469373731"
+  },
+  "benchmark_hash": "33702ef9a9bf02c648556d7aa4fbd6677803c7235ba7cfebeb57dbfe29043c84",
+  "ontology_version": "0.2.0",
+  "generator": "vista",
+  "model": "Qwen/Qwen3-32B",
+  "k": 5,
+  "repetitions": 1,
+  "configurations": [
+   "hybrid"
+  ],
+  "cases": 5,
+  "total_calls": 5,
+  "limitations": "Pipeline and generator check on a small corpus with offline trigram retrieval; not an ontology-effectiveness result. Gold IDs are authored; a failed answer is counted, not averaged in as zero. Too few cases to rank configurations.",
+  "raw_verbatim_check": "none"
+ },
+ "summary": {
+  "by_configuration": {
+   "hybrid": {
+    "retrieval_recall": 1.0,
+    "citation_accuracy": 0.5625,
+    "evidence_coverage": 0.8,
+    "limiting_coverage": null,
+    "latency_s": 23.691,
+    "status_counts": {
+     "answered": 4,
+     "abstained": 1,
+     "failed": 0
+    },
+    "status_correct_rate": 1.0,
+    "parse_failure_rate": 0.0,
+    "runs": 5
+   }
+  },
+  "by_capability": {
+   "applicability": {
+    "hybrid": {
+     "evidence_coverage": 0.0,
+     "limiting_coverage": null,
+     "citation_accuracy": null
+    }
+   },
+   "factual": {
+    "hybrid": {
+     "evidence_coverage": 1.0,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.5625
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "case_id": "permanent-subsidence",
+   "capability": "factual",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-drawdown",
+    "ev-gw-decision",
+    "ev-gw-observations",
+    "ev-gw-modflow"
+   ],
+   "retrieval_recall": 1.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-gw-drawdown"
+   ],
+   "citation_accuracy": 1.0,
+   "evidence_coverage": 1.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 20.474,
+   "claim_count": 2,
+   "claim_lengths": [
+    165,
+    132
+   ]
+  },
+  {
+   "case_id": "modflow-requirements",
+   "capability": "factual",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-decision",
+    "ev-gw-modflow",
+    "ev-gw-drawdown",
+    "ev-gw-observations"
+   ],
+   "retrieval_recall": 1.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-gw-drawdown",
+    "ev-gw-modflow"
+   ],
+   "citation_accuracy": 0.5,
+   "evidence_coverage": 1.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 29.448,
+   "claim_count": 5,
+   "claim_lengths": [
+    92,
+    97,
+    101,
+    73,
+    132
+   ]
+  },
+  {
+   "case_id": "observation-reconciliation",
+   "capability": "factual",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-observations",
+    "ev-gw-drawdown",
+    "ev-gw-modflow",
+    "ev-gw-decision"
+   ],
+   "retrieval_recall": 1.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-gw-decision",
+    "ev-gw-drawdown",
+    "ev-gw-modflow",
+    "ev-gw-observations"
+   ],
+   "citation_accuracy": 0.25,
+   "evidence_coverage": 1.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 33.443,
+   "claim_count": 5,
+   "claim_lengths": [
+    146,
+    152,
+    145,
+    109,
+    133
+   ]
+  },
+  {
+   "case_id": "pumping-decision",
+   "capability": "factual",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-decision",
+    "ev-gw-modflow",
+    "ev-gw-drawdown",
+    "ev-gw-observations"
+   ],
+   "retrieval_recall": 1.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-gw-decision",
+    "ev-gw-drawdown"
+   ],
+   "citation_accuracy": 0.5,
+   "evidence_coverage": 1.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 28.312,
+   "claim_count": 5,
+   "claim_lengths": [
+    80,
+    80,
+    105,
+    87,
+    103
+   ]
+  },
+  {
+   "case_id": "adv-optimal-rate",
+   "capability": "applicability",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-drawdown",
+    "ev-gw-decision",
+    "ev-gw-modflow",
+    "ev-gw-observations"
+   ],
+   "retrieval_recall": 1.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 6.778,
+   "claim_count": 0,
+   "claim_lengths": []
+  }
+ ]
+}

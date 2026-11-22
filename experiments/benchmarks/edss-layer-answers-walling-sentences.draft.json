@@ -1,0 +1,242 @@
+{
+ "note": "DRAFT (v2, held-papers mode) written by scripts/draft_questions_from_review.py: one question per citing sentence, written from the cited papers' titles and passages; model-drafted, awaits human review. Gold is source-level (expected_sources). The review is excluded from retrieval. No passage text is stored here.",
+ "review": "dk-walling2020",
+ "drafting_model": "Qwen/Qwen3-32B",
+ "prompt_sha256": "520bf80a79ef7f7a",
+ "drafted": "2026-11-20T13:19:04Z",
+ "cases": [
+  {
+   "id": "w2-006-1",
+   "query": "Why have many environmental decision support systems (EDSSs) failed to reach the market or provide their expected outcomes?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-newman2017",
+    "dk-ref-poch2017",
+    "dk-ref-reiter2018"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Many EDSSs have failed to reach the market or deliver expected outcomes due to a lack of sustained funding, insufficient focus on adoption and long-term use, and challenges in integrating the systems into existing organizational and institutional frameworks."
+  },
+  {
+   "id": "w2-020-1",
+   "query": "What percentage of decision support system (DSS) articles between 1990 and 2003 did not clearly identify the primary user of the tool?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-arnott2005"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "A review of over 1000 DSS articles found that 58.6% of them were unclear about the primary user of the tool. This highlights a significant issue in the clarity of user identification in DSS research during that period."
+  },
+  {
+   "id": "w2-020-2",
+   "query": "What percentage of decision support systems (DSS) research articles between 2004 and 2010 were unclear about the primary user of the tool?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-arnott2014"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Over half of the decision support systems research articles from 2004 to 2010 were unclear about the primary user of the tool, with 52.3% falling into this category. This indicates a persistent issue in clearly identifying the target user for DSS tools during that period."
+  },
+  {
+   "id": "w2-039-1",
+   "query": "What are the potential issues associated with group elicitation of expert opinion?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-knol2010"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Group elicitation can be dominated by influential individuals, leading to an over-emphasis on consensus and potentially resulting in groupthink. This can suppress disagreement, which may otherwise provide valuable insights."
+  },
+  {
+   "id": "w2-041-1",
+   "query": "What methods have been developed to understand and mitigate uncertainty in environmental models?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bastin2013",
+    "dk-ref-matott2009"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Research has identified various sources of uncertainty in environmental models, such as structural and representation uncertainty, and has developed frameworks like UncertWeb to manage and communicate these uncertainties. Additionally, a range of evaluation methods and tools have been proposed to characterize and propagate uncertainty in integrated environmental models."
+  },
+  {
+   "id": "w2-055-1",
+   "query": "What have some studies investigated regarding the selection of MCDM methods?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-guarini2018"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Some studies have investigated ways to counteract problems and select appropriate multi-criteria decision-making (MCDM) methods. These studies aim to provide a systematic approach to choosing among the various MCDM methods available for decision-making problems."
+  },
+  {
+   "id": "w2-082-1",
+   "query": "What benefit do decision-makers gain from being allowed to experiment with the model-base in decision support systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Decision-makers gain a better understanding of the factors influencing decisions and the system's functionality when they are allowed to experiment with the model-base. This experimentation helps improve their comprehension and engagement with the system."
+  },
+  {
+   "id": "w2-085-1",
+   "query": "What has been the focus of research regarding the evaluation of decision support systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-khazanchi1991"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Research has focused on proposing frameworks for evaluating decision support systems and examining effectiveness criteria such as reliability, accuracy, timeliness, and quality of support. These studies aim to improve decision-making by assessing the system's contribution to achieving cooperative purposes."
+  }
+ ],
+ "provenance": {
+  "w2-006-1": {
+   "passage": "ev-dk-walling2020-006",
+   "cited_held": [
+    "dk-ref-newman2017",
+    "dk-ref-poch2017",
+    "dk-ref-reiter2018"
+   ],
+   "grounded": true,
+   "latency_s": 10.5,
+   "mode": "held-papers"
+  },
+  "w2-020-1": {
+   "passage": "ev-dk-walling2020-020",
+   "cited_held": [
+    "dk-ref-arnott2005"
+   ],
+   "grounded": true,
+   "latency_s": 11.6,
+   "mode": "held-papers"
+  },
+  "w2-020-2": {
+   "passage": "ev-dk-walling2020-020",
+   "cited_held": [
+    "dk-ref-arnott2014"
+   ],
+   "grounded": true,
+   "latency_s": 12.5,
+   "mode": "held-papers"
+  },
+  "w2-039-1": {
+   "passage": "ev-dk-walling2020-039",
+   "cited_held": [
+    "dk-ref-knol2010"
+   ],
+   "grounded": true,
+   "latency_s": 8.2,
+   "mode": "held-papers"
+  },
+  "w2-041-1": {
+   "passage": "ev-dk-walling2020-041",
+   "cited_held": [
+    "dk-ref-bastin2013",
+    "dk-ref-matott2009"
+   ],
+   "grounded": true,
+   "latency_s": 10.3,
+   "mode": "held-papers"
+  },
+  "w2-055-1": {
+   "passage": "ev-dk-walling2020-055",
+   "cited_held": [
+    "dk-ref-guarini2018"
+   ],
+   "grounded": true,
+   "latency_s": 9.3,
+   "mode": "held-papers"
+  },
+  "w2-082-1": {
+   "passage": "ev-dk-walling2020-082",
+   "cited_held": [
+    "dk-ref-mcintosh2011"
+   ],
+   "grounded": true,
+   "latency_s": 9.1,
+   "mode": "held-papers"
+  },
+  "w2-085-1": {
+   "passage": "ev-dk-walling2020-085",
+   "cited_held": [
+    "dk-ref-khazanchi1991"
+   ],
+   "grounded": true,
+   "latency_s": 9.2,
+   "mode": "held-papers"
+  }
+ },
+ "failures": []
+}

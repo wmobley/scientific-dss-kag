@@ -1,0 +1,873 @@
+{
+ "header": {
+  "judged_results": "groundwater-subsidence-vista-Qwen_Qwen3-32B-20261122T141913Z.json",
+  "benchmark": "dss-layer-answers-yanez-sentences",
+  "generator_model": "Qwen/Qwen3-32B",
+  "prompt_sha256": "3b310cadd1f1fc64",
+  "verbatim_claims_dropped": 82,
+  "judge_failures": 0,
+  "limitations": "Agreement with a human-reviewed two-sentence reference answer, judged by a model; not a check of scientific truth. Claims repeating passage text verbatim were withheld from the judge, so some answers were judged incomplete."
+ },
+ "rows": [
+  {
+   "case_id": "y2-015-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly describes the focus on individual differences but incorrectly states the survey period as 2008-2020 instead of 1987-2020.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-040-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies the historical difficulty of capturing and analyzing user and environmental information, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-040-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that adaptive visualization systems can provide personalized interventions and recommendations using user data and characteristics, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-041-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions mouse clicks and keyboard presses, which are in the reference, but omits mouse movements and menu selections, so it only partially covers the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-043-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer supports that user preferences can be predicted, aligning with the reference's affirmative claim, and adds extra detail without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-043-3",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that interaction data can predict task performance, learning, emotions, and knowledge, matching and expanding on the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-044-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that interaction data is unavailable in non\u2011interactive visualizations and cannot capture perceptual processes, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-044-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer lists some of the biometric data (heart rate, GSR, EEG) but omits others mentioned in the reference (respiratory rate, facial expressions, fNIRS) and adds non\u2011biometric data, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-046-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that biometric data, including eye gaze, can be collected without explicit user input, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-049-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies facial analysis as the common method, matching the reference's mention of facial recognition.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-050-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that fNIRS can measure brain activity differences due to visual design, matching the reference's conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-051-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that GSR and eye tracking were used to measure arousal and valence, matching the reference, and adds extra non-contradictory details.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-053-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer mentions personalization of weather visualizations but focuses on clustering, interaction data, and eye-tracking rather than the location, season, and time of day factors cited in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-053-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer claims visualizations may discard information and require manual effort, contradicting the reference's emphasis on techniques that preserve visual significance during resizing.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-053-3",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes ViSizer as a framework that resizes visualizations while preserving important regions using deformation, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-054-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer states that multi\u2011scale navigation does not provide benefits and can perform worse on large displays, matching the reference\u2019s claim that such techniques can counteract the benefits of larger screens.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-054-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-059-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes clustering similar users and using their visualization settings to predict preferences, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-060-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer lists different challenges and does not address the expense and calibration issues noted in the reference, so it only partially covers the reference points.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-064-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer lists interaction and gaze data instead of the demographics, explicit goals, visual preferences, and confusion cited in the reference, thus addressing a different set of information.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-069-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-069-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that expertise with simple and complex bar graphs was measured via self-reported frequency in a pre-questionnaire, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-070-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer restates that cognitive abilities such as perceptual speed predict which visualization technique is most effective, matching the reference conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-072-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that machine learning models can infer user cognitive abilities from eye gaze data, matching the reference and adding compatible details.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-075-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer mentions using eye\u2011tracking features but does not specify stepwise linear regression or long\u2011term user characteristics.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-076-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer affirms that binary groupings of user characteristics are sufficient and effective for user models, matching the reference conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-079-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies Random Forest as the most effective classifier for predicting user states, matching the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-079-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that Random Forest can predict both visual working memory and perceptual speed using eye-tracking and interaction data, matching the reference conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-082-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that clustering groups users by similarity of interaction data to infer and personalize visualization preferences for new users, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-084-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that unsupervised keyphrase extraction methods like SIFRank with SqueezeBERT are used to infer user research interests, matching the reference, and the additional details do not contradict it.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-084-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that NLP extracts keywords from user-saved fragments and builds task models that are updated in real time as users modify those fragments, matching the reference while adding extra but non-contradictory details.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-084-3",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that personality scores are derived by linearly combining LIWC category scores with Yarkoni's correlation coefficients, matching the reference method.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-089-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer does not mention interpretability, the key advantage cited in the reference, and instead describes different benefits, so it does not agree with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-090-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes a user representation as a model of user characteristics, matching the reference definition without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-090-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer discusses user characteristics but does not provide the specific term 'individual differences' requested by the question.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "y2-092-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly states the internal and external categories but omits the occasional intermediate class mentioned in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-094-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 5
+  },
+  {
+   "case_id": "y2-094-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer states that high locus of control users perform better with complex and unfamiliar visualizations compared to low locus of control users, matching the reference conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-098-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that need for cognition can predict visualization performance, matching the reference conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-100-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies neuroticism and extraversion as traits linked to improved interface manipulation performance, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "y2-102-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer notes that perceptual speed predicts visualization effectiveness, matching the reference\u2019s general claim, but it omits the specific finding about colored boxes vs radar graph.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "y2-102-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly states that perceptual speed can be predicted with eye\u2011tracking data, but it omits the role of user interaction data and the claim that combining both yields the most accurate prediction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-102-3",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 5
+  },
+  {
+   "case_id": "y2-102-4",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer reports a similar accuracy (~59%) using eye-tracking data, which aligns with the reference's 58.92% figure.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-103-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer states that high visual working memory users have lower times to first fixation, matching the reference without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-103-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer claims that combining eye-gaze and interaction data improves prediction accuracy, which contradicts the reference stating eye-gaze alone is more accurate.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "y2-105-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions that user characteristics like working memory and locus of control interact with visualization types, aligning with the reference, but it omits the specific claim that these interactions do not affect elementary tasks and adds unrelated details, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-109-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions only a few of the cited abilities (spatial abilities, verbal working memory) and adds others not listed, covering only part of the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-110-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that bar graphs and radar graphs were used, matching the reference, and the extra details do not contradict the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-115-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes using optimization-based recoloring methods to tailor documents for color\u2011blind viewers, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-115-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that a slider enables real-time interactive color correction, matching the reference's description.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-117-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes cognitive load as the mental effort and limited working memory resources required for a task, aligning with the reference definition despite adding extra detail.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-117-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly reports that participants showed split, individual differences in cognitive difficulty for bar versus pie charts, matching the reference's conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-119-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer describes methods and tools for adapting visualizations to various screen sizes while preserving important information, which aligns with the reference's claim about content-aware retargeting.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-119-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes ViSizer as a framework that resizes visualizations while preserving important regions, matching the reference's core claim.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-123-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer discusses cognitive abilities and traits influencing preferences, not how users express intent through goals, tasks, or desired visualization properties as described in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-123-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions frustration but omits confidence and attention while adding unrelated states, so it only partially matches the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-123-3",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes analysis goals as high-level user objectives that guide visualization, consistent with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-123-4",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-129-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer describes clustering and the Apriori algorithm, which contradicts the reference's use of an interactive genetic algorithm.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-129-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes using composition rules like union to combine visualization components, matching the reference's substance.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-130-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes composition rules as conditions for combining visualization techniques and testing compatibility, visibility, and distinguishability, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-132-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes examples of genetic algorithms used for visualizations without user adaptation, matching the reference, despite adding extra details.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-133-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that VizAssist incorporates user preferences through an interactive genetic algorithm with fitness based on user feedback, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-140-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies dynamic, gaze\u2011based highlighting to guide user attention, matching the reference example.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-143-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes Domino as a technique for presenting data subsets and their relationships and for extracting, comparing, and manipulating those subsets across multiple datasets, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-145-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions gaze-based recommendations but omits the time-series feature component, so it only partially matches the reference method.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-147-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that user interaction history can be modeled with Markov chains to predict future data requests for prefetching, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-147-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that the study used fixations to adapt the legend's content and placement to reduce time spent searching, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-148-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes background dynamic back-end adaptations, including pre-fetching and precomputation, without altering the display, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-149-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that adaptive interventions use eye-tracking to dynamically highlight relevant data points when users read related sentences, matching the reference description.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-150-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes gaze-driven, dynamically highlighted interventions that guide attention, matching the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-151-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer describes a Markov chain model for pre-fetching, which differs from the reference's middleware layer approach, so it does not agree with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-157-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes a user-adaptive visualization system that infers user goals from interaction patterns and recommends alternate visualizations, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-161-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that the authors performed a user study comparing VizAssist with a manual interface, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-166-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that a mixed-effect model was used to analyze performance differences, matching the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-171-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions self-reported (questionnaire) methods but adds many other techniques not covered by the reference, so it only partially aligns with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-171-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-172-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies a data\u2011gathering method (eye\u2011tracking) used in controlled lab experiments, which aligns with the reference\u2019s description of experiments with participants.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-172-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer states eye-tracking was used, which contradicts the reference's claim that crowdsourced methods were used.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-173-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions aspects of case studies but emphasizes evaluation of adaptive interventions rather than the in\u2011depth examination of specific instances highlighted in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-173-2",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions user interaction data and adaptation scenarios but does not address the specific network model demonstration and data analysis scenarios cited in the reference, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-174-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer states eye-tracking data is used to simulate interactions, contradicting the reference which says algorithms simulate interactions without real user input.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-236-1",
+   "configuration": "followup-section-dig4",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes MOCCA's collaborative filtering based on cultural similarity and learning from users' manual interface changes, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  }
+ ],
+ "summary": {
+  "followup-section-dig4": {
+   "counts": {
+    "partially_agrees": 17,
+    "agrees": 52,
+    "disagrees": 9,
+    "abstained": 4,
+    "no_answer": 2
+   },
+   "judged": 78,
+   "agreement_rate": 0.7756,
+   "by_capability": {
+    "applicability": {
+     "agrees": 3,
+     "disagrees": 1,
+     "partially_agrees": 3
+    },
+    "citation_tracing": {
+     "agrees": 6,
+     "disagrees": 1
+    },
+    "factual": {
+     "partially_agrees": 14,
+     "agrees": 41,
+     "disagrees": 7
+    },
+    "requirement_translation": {
+     "agrees": 2
+    }
+   }
+  }
+ }
+}

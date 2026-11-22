@@ -1,0 +1,15 @@
+{
+  "note": "Human decisions on dss-layer-answers-heldout.draft.json. The draft itself is never edited.",
+  "decisions": {
+    "p01-highlighting-all-readers": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "p02-need-for-cognition": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    }
+  }
+}

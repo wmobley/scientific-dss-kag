@@ -1,0 +1,4 @@
+{
+  "note": "Links from dss-layer passages to dss-layer entities. Every link is a candidate until a person records it as reviewed (scientific-dss link-review --layer dss); only reviewed links affect retrieval and GET /guidance.",
+  "links": []
+}

@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/scientific-dss/decision-pathways> a owl:Ontology ;
-    owl:versionInfo "0.1.0" ; rdfs:comment "Synthetic namespace for an initial research ontology; no OWL imports or external reasoning implied." .
+    owl:versionInfo "0.2.0" ; rdfs:comment "Synthetic namespace for an initial research ontology; no OWL imports or external reasoning implied. 0.2.0 adds a layer-neutral evidence-to-guidance chain (Publication, Finding, Guidance, ApplicabilityCondition, Requirement, Artifact) used by both the domain layer and the shared generalized-DSS knowledge layer." .
 
 dp:DecisionProblem a owl:Class ; rdfs:label "DecisionProblem" ; rdfs:comment "A bounded decision question and its context." .
 dp:Stakeholder a owl:Class ; rdfs:label "Stakeholder" ; rdfs:comment "An actor affected by or participating in a decision." .
@@ -21,6 +21,16 @@ dp:ScientificVariable a owl:Class ; rdfs:label "ScientificVariable" ; rdfs:comme
 dp:Assumption a owl:Class ; rdfs:label "Assumption" ; rdfs:comment "A condition under which a method or claim is considered applicable." .
 dp:ValidationActivity a owl:Class ; rdfs:label "ValidationActivity" ; rdfs:comment "An activity assessing a model, dataset, claim, or pathway." .
 dp:DecisionPathway a owl:Class ; rdfs:label "DecisionPathway" ; rdfs:comment "A project-specific connection between objectives, information needs and alternatives." .
+
+# 0.2.0: evidence-to-guidance chain. Layer-neutral: the same classes hold a visualization principle, a decision-analytic
+# practice such as multi-objective optimization, or a domain modelling convention. Review versus primary study, and the
+# topic of a guidance, are application-layer attributes (kind, topic), not subclasses.
+dp:Publication a owl:Class ; rdfs:label "Publication" ; rdfs:comment "A review, primary study or report that evidence passages come from and that cites or is cited by other publications." .
+dp:Finding a owl:Class ; rdfs:label "Finding" ; rdfs:comment "An empirical result reported by a publication, which supports or contradicts a scientific claim." .
+dp:Guidance a owl:Class ; rdfs:label "Guidance" ; rdfs:comment "An actionable recommendation justified by one or more scientific claims; it guides an artifact, method, model or dataset." .
+dp:ApplicabilityCondition a owl:Class ; rdfs:label "ApplicabilityCondition" ; rdfs:comment "Where a guidance applies: decision-pathway phase, decision-chain classes, user characteristics, component." .
+dp:Requirement a owl:Class ; rdfs:label "Requirement" ; rdfs:comment "A testable requirement derived from a guidance, with acceptance criteria." .
+dp:Artifact a owl:Class ; rdfs:label "Artifact" ; rdfs:comment "A thing a DSS produces or presents: a figure, dashboard, legend, report or agent recommendation." .
 
 dp:hasObjective a owl:ObjectProperty ; rdfs:domain dp:DecisionProblem ; rdfs:range dp:Objective .
 
@@ -47,6 +57,26 @@ dp:supports a owl:ObjectProperty ; rdfs:domain dp:Evidence ; rdfs:range dp:Scien
 dp:evaluatedBy a owl:ObjectProperty ; rdfs:domain dp:ComputationalModel ; rdfs:range dp:ValidationActivity .
 
 dp:formulates a owl:ObjectProperty ; rdfs:domain dp:DecisionPathway ; rdfs:range dp:DecisionProblem .
+
+dp:about a owl:ObjectProperty ; rdfs:domain dp:Evidence ; rdfs:range owl:Thing ; rdfs:comment "Links a piece of evidence to a specific entity (an instance of a chain class). Optional; each link carries its own review status in the application layer." .
+
+# 0.2.0 relations. All are directed; the application validates exact domain and range, except `guides`, whose targets are
+# the allowlisted classes Artifact, ScientificMethod, ComputationalModel and Dataset in the same knowledge layer.
+dp:cites a owl:ObjectProperty ; rdfs:domain dp:Publication ; rdfs:range dp:Publication ; rdfs:comment "A publication cites another; a review cites the primary studies it synthesizes." .
+
+dp:reports a owl:ObjectProperty ; rdfs:domain dp:Publication ; rdfs:range dp:Finding ; rdfs:comment "A publication reports an empirical finding." .
+
+dp:findingSupports a owl:ObjectProperty ; rdfs:domain dp:Finding ; rdfs:range dp:ScientificClaim ; rdfs:comment "A finding supports a claim. Distinct from dp:supports, whose domain is Evidence." .
+
+dp:contradicts a owl:ObjectProperty ; rdfs:domain dp:Finding ; rdfs:range dp:ScientificClaim ; rdfs:comment "A finding conflicts with a claim." .
+
+dp:justifies a owl:ObjectProperty ; rdfs:domain dp:ScientificClaim ; rdfs:range dp:Guidance ; rdfs:comment "An assessed claim provides the rationale for a guidance." .
+
+dp:appliesUnder a owl:ObjectProperty ; rdfs:domain dp:Guidance ; rdfs:range dp:ApplicabilityCondition ; rdfs:comment "The conditions under which a guidance applies." .
+
+dp:derivesRequirement a owl:ObjectProperty ; rdfs:domain dp:Guidance ; rdfs:range dp:Requirement ; rdfs:comment "A guidance is translated into a testable requirement." .
+
+dp:guides a owl:ObjectProperty ; rdfs:domain dp:Guidance ; rdfs:range owl:Thing ; rdfs:comment "What a guidance is about. Allowed targets: Artifact, ScientificMethod, ComputationalModel, Dataset (application allowlist GUIDES_TARGETS), in the same knowledge layer." .
 
 dp:sourceId a owl:DatatypeProperty ; rdfs:domain dp:Evidence ; rdfs:range xsd:string .
 

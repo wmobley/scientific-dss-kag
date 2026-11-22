@@ -13,7 +13,14 @@ dp:EvidenceShape a sh:NodeShape ;
     sh:property [ sh:path dp:passage ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path dp:start ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:lessThan dp:end ] ;
     sh:property [ sh:path dp:end ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
-    sh:property [ sh:path dp:reviewStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "candidate" "reviewed" "rejected" ) ] .
+    sh:property [ sh:path dp:reviewStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "candidate" "reviewed" "rejected" ) ] ;
+    sh:property [ sh:path dp:about ; sh:nodeKind sh:IRI ] .
+
+# A citation must name a publication (an IRI), never free text.
+dp:PublicationShape a sh:NodeShape ;
+    sh:targetClass dp:Publication ;
+    sh:property [ sh:path dp:cites ; sh:nodeKind sh:IRI ; sh:class dp:Publication ] ;
+    sh:property [ sh:path dp:reports ; sh:nodeKind sh:IRI ] .
 
 dp:DecisionPathwayShape a sh:NodeShape ;
     sh:targetClass dp:DecisionPathway ;

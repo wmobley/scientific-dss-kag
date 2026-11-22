@@ -6,3 +6,12 @@
 # Missing provenance and pathway fields; must fail SHACL.
 dp:invalidEvidence a dp:Evidence ; dp:passage "Unattributed synthetic claim" .
 dp:invalidPathway a dp:DecisionPathway ; dp:objective "Choose a method" .
+
+# An about link must point at an entity (an IRI), not at free text.
+dp:invalidLink a dp:Evidence ; dp:sourceId "synthetic-002" ;
+    dp:sourceHash "f3c88a3f7596877e727975066c0345bb898ace88574254d6a5c2c75a3e48f1b1" ;
+    dp:passage "Synthetic passage." ; dp:start 0 ; dp:end 18 ; dp:reviewStatus "candidate" ;
+    dp:about "MODFLOW 6" .
+
+# A citation must point at a publication, not at free text.
+dp:invalidCiting a dp:Publication ; dp:cites "Smith 2020" .

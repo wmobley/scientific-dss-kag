@@ -1,0 +1,6 @@
+{
+  "name": "dss",
+  "title": "Generalized DSS knowledge: presentation, decision-analytic methodology, process",
+  "benchmark": "dss-layer-answers",
+  "note": "Shared knowledge layer loaded beside every decision domain. Only redistributable text is committed here; copyrighted sources are added locally under $DSS_DATA_DIR/knowledge/dss with the same files."
+}

@@ -9,3 +9,7 @@ dist/
 work/
 *.log
 planning/published.json
+
+# Admin-created corpora, uploaded documents and local knowledge-layer text stay local
+/data/
+*.jwt

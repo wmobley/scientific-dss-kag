@@ -13,7 +13,7 @@ import tempfile
 import threading
 from urllib.parse import urlsplit
 import httpx
-from .kag_citations import CitationError, answer_tags, resolve_citations
+from .kag_citations import CitationError, answer_tags, claim_citations, resolve_citations
 from .retrieval import IntegrationUnavailable
 from .settings import LOOPBACK_HOSTS
 
@@ -111,14 +111,21 @@ class KagAdapter:
         evidence = {e.id: e for e in retriever.evidence if e.review_status == "reviewed"}
         try:
             ranked = resolve_citations(result, evidence, retriever.sources)
+            claims = claim_citations(result["answer"], result.get("answer_chunks"), evidence, retriever.sources) \
+                if result.get("answer_chunks") is not None else None
         except CitationError as exc:
             raise KagUnavailable("kag_invalid_result", f"KAG result rejected: {exc}.") from None
         return {"mode": "kag", "backend": "kag", "embedding_usage": [], "query": request.query, "context": request.context,
-                "corpus_hash": retriever.corpus_hash, "synthetic": True, "method": "kag-solver (OpenSPG v0.8 / KAG v0.8.0, local)",
+                "corpus_hash": retriever.corpus_hash, "synthetic": bool(retriever.corpus.get("synthetic", True)), "method": "kag-solver (OpenSPG v0.8 / KAG v0.8.0, local)",
                 "results": [{"score": score, "evidence": e.model_dump(), "source": retriever.sources[e.source_id]}
                             for score, e in ranked[:request.k]],
                 "kag_answer": result["answer"], "answer_reference_tags": answer_tags(result["answer"]),
-                "attribution": "The retrieved set is resolved to canonical evidence IDs and verified against our passages. "
-                               "Tags inside the answer text (chunk:N_M) are KAG-internal and not independently verified, so no per-sentence citation is claimed.",
+                "answer_claims": claims[0] if claims else None, "answer_uncited_text": claims[1] if claims else None,
+                "attribution": ("The retrieved set is resolved to canonical evidence IDs and verified against our passages. Each citation tag in the "
+                                "answer is resolved through the exact list the model was shown and verified the same way, so answer_claims names "
+                                "the passage each claim was attributed to. That is attribution, not proof that the passage supports the claim.")
+                               if claims else
+                               ("The retrieved set is resolved to canonical evidence IDs and verified against our passages. This result carries no tag "
+                                "mapping, so tags inside the answer text (chunk:N_M) are unverified and no per-claim citation is claimed."),
                 "limitations": "Synthetic teaching corpus; KAG scores are not probabilities or scientific confidence; the answer text is generated "
-                               "by a model and was seen in a different language than the question. No scientific validation."}
+                               "by a model and may be wrong or unsupported by its citations. No scientific validation."}

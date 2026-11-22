@@ -1,0 +1,5 @@
+{
+ "note": "No hand-authored entities for the test corpus; Publication entities come from scripts/publications_from_manifest.py and anything else is model-drafted under review.",
+ "entities": [],
+ "edges": []
+}

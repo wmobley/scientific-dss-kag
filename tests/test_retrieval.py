@@ -64,3 +64,18 @@ def test_evaluation_reproducible(retriever):
 
 def test_duplicate_metric_preserves_original_rank():
     assert metrics(['wrong','wrong','a'],['a'],3)['reciprocal_rank'] == 1/3
+
+
+def test_fusion_vector_drops_the_token_overlap_ranking(pilot):
+    # A passage that shares words with the question but has no vector similarity above zero is ranked by rrf and absent under vector fusion.
+    from scientific_dss_kag.models import RetrievalRequest
+    from scientific_dss_kag.retrieval import Retriever
+    r = Retriever(domain="groundwater-subsidence")
+    rrf = r.retrieve(RetrievalRequest(query="MODFLOW", mode="hybrid", k=5))
+    vec = r.retrieve(RetrievalRequest(query="MODFLOW", mode="hybrid", k=5, fusion="vector"))
+    assert rrf["method"] == "rrf(token-overlap,signed-char-trigram-256)" and vec["method"] == "rrf(signed-char-trigram-256)"
+    assert [x["evidence"]["id"] for x in vec["results"]]  # the vector signal alone still ranks
+    assert all(x["score"] <= y["score"] for x, y in zip(vec["results"][1:], vec["results"]))
+    import pytest
+    with pytest.raises(ValueError, match="fusion"):
+        r.retrieve(RetrievalRequest(query="MODFLOW", mode="lexical", k=5, fusion="vector"))
