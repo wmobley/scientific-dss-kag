@@ -1,0 +1,3083 @@
+{
+ "note": "DRAFT written by scripts/draft_questions_from_review.py; questions and reference answers are model-drafted and await human review. Gold is source-level (expected_sources). The review is excluded from retrieval. No passage text is stored here.",
+ "review": "dk-walling2020",
+ "drafting_model": "Qwen/Qwen3-32B",
+ "prompt_sha256": "8de66b2819595ef9",
+ "drafted": "2026-11-18T18:53:25Z",
+ "cases": [
+  {
+   "id": "w-003",
+   "query": "What makes decision-making in certain contexts highly complex, and what kind of tools are recommended to address this complexity?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-reichert2015"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Decision-making in these contexts is complex due to the need to balance social, economic, technical, and environmental factors, along with multiple alternatives and uncertainties. Specialized tools like decision support systems are recommended to manage this complexity."
+  },
+  {
+   "id": "w-004",
+   "query": "What distinguishes decision support systems from traditional models or decision trees in terms of their purpose and functionality?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Decision support systems are designed to help decision-makers choose among alternatives when no solution is objectively better, relying on subjective preferences. They go beyond traditional models by structuring contested problems, increasing decision transparency, and promoting user understanding and learning."
+  },
+  {
+   "id": "w-005",
+   "query": "What are some of the environmental domains where Environmental Decision Support Systems (EDSSs) have been applied, according to the literature?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-latawiec2017",
+    "dk-ref-san2017",
+    "dk-ref-trivyza2018"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Environmental Decision Support Systems have been applied in various domains such as environmental management, site selection, waste collection, water quality management, resource management, and energy planning. These systems help in evaluating alternatives and managing environmental impacts in these areas."
+  },
+  {
+   "id": "w-006",
+   "query": "Why have most Environmental Decision Support Systems (EDSSs) not succeeded in reaching the market or delivering their expected outcomes?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-newman2017",
+    "dk-ref-poch2017",
+    "dk-ref-reiter2018"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "A majority of EDSSs have not succeeded in reaching the market or achieving their expected outcomes despite decades of development. This issue has been observed and reported in multiple studies."
+  },
+  {
+   "id": "w-008",
+   "query": "Why do many expert decision support systems (EDSSs) fail to achieve widespread use or long-term adoption in practice?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-poch2017",
+    "dk-ref-reiter2018"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Many EDSSs do not become widely used or remain in use because decision-makers often stop relying on them once they understand the decision process or when the system's conclusions differ from their own. This has been observed across multiple studies, indicating a general trend of limited practical success for these systems."
+  },
+  {
+   "id": "w-009",
+   "query": "What are the main challenges and success factors in the development of environmental decision support systems (EDSSs)?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "The development of EDSSs faces challenges in engagement, adoption, business and technology, and evaluation. Success factors include strong stakeholder relationships, thorough model validation, and skilled developers."
+  },
+  {
+   "id": "w-010",
+   "query": "Is there a comprehensive literature review that provides guidance for developing robust and successful EDSSs?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "There is currently no extensive literature review that provides such guidance, despite the interest in this area. Some studies have been conducted, but they do not cover the topic comprehensively."
+  },
+  {
+   "id": "w-014",
+   "query": "What challenges are associated with identifying and reviewing environmental decision support systems (EDSSs) based on literature?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-abelein2015",
+    "dk-ref-arnott2005",
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "The initial search for EDSSs using various environmental and decision support system-related terms yielded limited useful information. As a result, researchers had to rely on a more detailed review of challenges and considerations influencing the success of EDSSs, including stakeholder identification and participation."
+  },
+  {
+   "id": "w-015",
+   "query": "What are the key steps involved in the model-oriented approach to decision support system development?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-matott2009",
+    "dk-ref-mcintosh2005",
+    "dk-ref-mcintosh2011",
+    "dk-ref-uusitalo2015",
+    "dk-ref-yan2003"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "The model-oriented approach includes understanding the type of decision to be supported, selecting a decision support method, determining the simplicity of the models, dealing with uncertainty, and handling variable results. These steps guide the development process to ensure effective decision-making."
+  },
+  {
+   "id": "w-016",
+   "query": "What are the key considerations for designing an effective and user-friendly system that provides transparent and useful results?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-licitra2017",
+    "dk-ref-mcintosh2005"
+   ],
+   "capability": "requirement_translation",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Designing an effective system involves providing relevant queries and results, ensuring transparency about how results are achieved and their limitations, creating a user-friendly interface, and determining the appropriate level of system restrictiveness."
+  },
+  {
+   "id": "w-020",
+   "query": "What percentage of Decision Support System (DSS) articles were unclear about the primary user of their tool in the periods 1990–2003 and 2004–2010?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-arnott2005",
+    "dk-ref-arnott2014"
+   ],
+   "capability": "citation_tracing",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Over 50% of DSS articles were unclear about the primary user of their tool in both the 1990–2003 and 2004–2010 periods. Specifically, 58.6% were unclear in the earlier period, and 52.3% in the later period."
+  },
+  {
+   "id": "w-021",
+   "query": "What percentage of decision support system projects failed to involve stakeholders or outline end users in the context of environmental management and natural hazards risk reduction?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-newman2017"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Over 10% of environmental management projects using decision support systems did not involve stakeholders, and 22% of natural hazards risk reduction projects did not specify their end users."
+  },
+  {
+   "id": "w-022",
+   "query": "What role does stakeholder involvement play in the success of information system development, particularly in the pre-implementation phase?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-abelein2015"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Stakeholder involvement is a key predictor of success in the pre-implementation phase of information system development. It contributes to success by providing necessary knowledge, guiding development, and increasing adoption through feedback."
+  },
+  {
+   "id": "w-023",
+   "query": "What is the significance of stakeholder identification in the design of EDSS, and what challenges are associated with it?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-jepsen2009",
+    "dk-ref-leventon2016",
+    "dk-ref-sharp1999"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Stakeholder identification is a crucial initial step in the design of EDSS, but it is often difficult to implement consistently and reliably. Methods typically involve categorizing stakeholders using interviews or workshops, yet determining the appropriate number and scope of stakeholders remains a significant challenge."
+  },
+  {
+   "id": "w-030",
+   "query": "What factors contribute to the credibility of a system in the context of developer-stakeholder relationships?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-saundersnewton2001"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Credibility in this context is linked to the believability that the system can deliver the expected outcomes. It can arise from stakeholder involvement as well as the credibility of the model and data used."
+  },
+  {
+   "id": "w-031",
+   "query": "What are the key strategies for ensuring credibility in a system through stakeholder involvement and transparency?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "requirement_translation",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "To ensure credibility, stakeholders should be involved early and throughout the project, especially in problem elicitation and model selection. Transparency is also essential, which can be achieved by being open about system limitations and ensuring stakeholders understand how the system operates."
+  },
+  {
+   "id": "w-033",
+   "query": "What roles are important for ensuring effective communication between developers and stakeholders in the context of expert decision support systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2011",
+    "dk-ref-reiter2018"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Having individuals such as champions or representatives within target organizations and project architects is important for promoting communication between developers and stakeholders. Champions improve user satisfaction and adoption, while architects ensure integration and stakeholder management."
+  },
+  {
+   "id": "w-034",
+   "query": "What methods can be used to improve communication and reduce conflict in multidisciplinary project teams involving stakeholders?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-robertson2000"
+   ],
+   "capability": "requirement_translation",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Providing stakeholders with feedback and using a quantifiable measure for each requirement can help bridge communication gaps and show stakeholders that their input is valued. Two-way communication where all parties are open to learning from each other is also emphasized as important."
+  },
+  {
+   "id": "w-037",
+   "query": "How do developers and stakeholders collaboratively contribute to the development of conceptual models during the early stages of system development?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-marttunen2017"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Developers and stakeholders collaboratively create baseline conceptual models by working through incomplete data and problem domain understanding. This process is often iterative and involves learning experiences that help align both parties' understanding of the problem and potential solutions."
+  },
+  {
+   "id": "w-039",
+   "query": "What are the challenges associated with eliciting expert knowledge in environmental modelling, particularly in terms of elicitation settings?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-knol2010"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Eliciting expert knowledge in environmental modelling involves challenges related to the type of information sought and the method and setting of elicitation. Individual elicitation can introduce interviewer bias, while group elicitation may lead to dominance by certain individuals, overemphasis on consensus, or groupthink."
+  },
+  {
+   "id": "w-041",
+   "query": "What areas of environmental modelling have been well-researched, and what area is notably under-researched according to the literature?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bastin2013",
+    "dk-ref-matott2009",
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Environmental modelling has seen extensive research in model development, integrated frameworks, uncertainty management, stakeholder involvement, and model validation. However, the challenges faced by decision-making models remain notably under-investigated."
+  },
+  {
+   "id": "w-042",
+   "query": "What factors influence the design of a decision support system based on the type of decision being supported?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2005",
+    "dk-ref-pidd1997"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "The type of decision being supported significantly affects the design of a decision support system. It influences the level of user control, the structure of models used, and the system requirements."
+  },
+  {
+   "id": "w-047",
+   "query": "What are the different types of methods used in decision support systems for environmental management, and how do they compare?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-barbier1990",
+    "dk-ref-garridobaserba2016",
+    "dk-ref-latawiec2017",
+    "dk-ref-lohri2013",
+    "dk-ref-san2017",
+    "dk-ref-turner2016"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Decision support systems in environmental management use methods like life cycle assessments, cost-benefit analyses, multi-criteria decision-making, and knowledge-based approaches. While LCAs and CBAs provide quantitative evaluations, knowledge-based systems aim to mimic human decision-making but face implementation challenges."
+  },
+  {
+   "id": "w-048",
+   "query": "What are the challenges and potential solutions in the development and application of knowledge-based systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-horng2017",
+    "dk-ref-licitra2017"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Developing knowledge-based systems requires significant time and effort, and they often face limitations due to their rigidity. However, these systems can be enhanced by integrating them with machine learning methods or multi-criteria decision-making approaches to improve their flexibility and applicability."
+  },
+  {
+   "id": "w-051",
+   "query": "What are the two main categories of MCDM methods, and how do they differ in their approach to decision-making?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-deb2014",
+    "dk-ref-karimi2011",
+    "dk-ref-zavadskas2014"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "The two main categories of MCDM methods are multi-attribute decision-making (MADM) and multi-objective decision-making (MODM). MADM involves ranking a set of predetermined alternatives, while MODM focuses on finding an optimal solution or set of solutions from a large or infinite set of alternatives using objective functions."
+  },
+  {
+   "id": "w-052",
+   "query": "Which MADM method is most commonly used in environmental applications, and what are some other frequently used alternatives?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-cegan2017",
+    "dk-ref-goulart2017",
+    "dk-ref-kabir2014",
+    "dk-ref-mardani2015"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "AHP is the most commonly used MADM method in environmental applications, with MAUT, PROMETHEE, ELECTRE, and TOPSIS also being frequently used. These methods differ in their operational approaches, such as pairwise comparisons, utility functions, outranking processes, and distance to ideal point methods."
+  },
+  {
+   "id": "w-055",
+   "query": "What is a common recommendation for addressing the differences between MCDM methods in decision-making, and what is a practical limitation of this recommendation?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-guarini2018"
+   ],
+   "capability": "applicability",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "A common recommendation is to use multiple MCDM methods to provide a more comprehensive understanding of the decision problem. However, this approach can be time-consuming, especially with methods like AHP that require pairwise comparisons."
+  },
+  {
+   "id": "w-059",
+   "query": "What is a key reason for using EDSSs, and what should developers focus on when creating them?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "A key reason for using EDSSs is to improve users' understanding of their problem situation and transfer knowledge effectively. Developers should focus on implementing the least complex methods and models that still provide quality results to enhance transparency and user efficiency."
+  },
+  {
+   "id": "w-060",
+   "query": "What are the different types of uncertainties and their sources in the development process?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-refsgaard2007",
+    "dk-ref-walker2003"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Uncertainties can be categorized into knowledge, variability, linguistic, and decision-making types. They may arise from variations or lack of knowledge in external factors, data, models, parameters, and the system itself."
+  },
+  {
+   "id": "w-061",
+   "query": "What are the key steps that should be followed when dealing with uncertainty in environmental modelling?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-guillaume2012",
+    "dk-ref-matott2009",
+    "dk-ref-refsgaard2007",
+    "dk-ref-uusitalo2015"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "When addressing uncertainty in environmental modelling, it is important to first identify and describe the uncertainties, including their type and source. Then, these uncertainties should be propagated through the models, and finally, the output uncertainty should be determined."
+  },
+  {
+   "id": "w-062",
+   "query": "What method is recommended for handling uncertainty in long-forecast decisions or situations with hard-to-estimate outcomes, and how can stakeholders be involved in this process?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-maier2016"
+   ],
+   "capability": "requirement_translation",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Scenario analysis is recommended for handling uncertainty in long-term or complex decisions, as it involves constructing and evaluating a range of plausible scenarios. Stakeholders should be included in discussions about uncertainty to identify their priorities and help them understand how uncertainty is managed."
+  },
+  {
+   "id": "w-064",
+   "query": "What approach did some researchers suggest for evaluating alternatives in the context of decision-making under uncertainty?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "citation_tracing",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Some researchers suggested evaluating alternatives using the worst-case or most conservative conditions rather than a range of conditions. This approach aligns with the use of scenario analysis over sensitivity analysis for decision-making."
+  },
+  {
+   "id": "w-067",
+   "query": "Why do decision-makers tend to prioritize environmental and social criteria over economic or technical objectives in decision support systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-marttunen2018"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Decision-makers often prioritize environmental and social criteria because doing so is seen as more socially or morally acceptable compared to favoring economic benefits. Another reason is that higher-level criteria like economic or technical objectives may be too abstract for decision-makers to effectively apply."
+  },
+  {
+   "id": "w-069",
+   "query": "What biases have been identified in environmental and energy-related decision analysis, and what recommendations have been proposed to address them?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-marttunen2018"
+   ],
+   "capability": "citation_tracing",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "The analysis found that asymmetry bias and an understatement of economic criteria are present in environmental and energy-related decision analysis, but no evidence of equalizing bias was found. To address these issues, recommendations include creating concise and symmetric hierarchies, using interactive and iterative weight elicitation methods, and providing training to participants."
+  },
+  {
+   "id": "w-076",
+   "query": "Why is it important for high-stakes decision-making systems to be interpretable rather than just explainable?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-reiter2018"
+   ],
+   "capability": "requirement_translation",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Interpretable systems are important because explanations often omit critical information and are not sufficiently helpful to users. Ensuring interpretability helps establish a clear causal link between system recommendations and the data they are based on."
+  },
+  {
+   "id": "w-082",
+   "query": "How does the restrictiveness of a decision support system affect its usability and user satisfaction?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "System restrictiveness significantly impacts usability, often leading to lower user satisfaction or reduced efficiency. Users tend to prefer systems that allow more experimentation, even if they are more complex, as this helps them understand the system better."
+  },
+  {
+   "id": "w-085",
+   "query": "What is a key limitation in the application of evaluation methodologies for EDSSs?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-khazanchi1991",
+    "dk-ref-mcintosh2011"
+   ],
+   "capability": "factual",
+   "layers": [
+    "edss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "rubric": "Although various evaluation methodologies for EDSSs have been proposed, their application is limited due to the lack of clearly defined evaluation criteria. This hinders their reliability and widespread use."
+  }
+ ],
+ "provenance": {
+  "w-003": {
+   "passage": "ev-dk-walling2020-003",
+   "cited_keys": [
+    "French2005",
+    "Liu2008",
+    "Matthies2007",
+    "Reichert2015"
+   ],
+   "cited_held": [
+    "dk-ref-reichert2015"
+   ],
+   "cited_not_held": [
+    "French2005",
+    "Liu2008",
+    "Matthies2007"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.4,
+   "verification": {
+    "dk-ref-reichert2015": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-reichert2015-004",
+      "ev-dk-ref-reichert2015-005",
+      "ev-dk-ref-reichert2015-085"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-reichert2015-004",
+      "ev-dk-ref-reichert2015-005",
+      "ev-dk-ref-reichert2015-064",
+      "ev-dk-ref-reichert2015-067",
+      "ev-dk-ref-reichert2015-070",
+      "ev-dk-ref-reichert2015-085"
+     ],
+     "reason": "The paper explains that decision-making in environmental contexts is complex due to diverse societal perspectives and unpredictable system consequences, and recommends decision support techniques to manage this complexity.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:41:04Z"
+    }
+   }
+  },
+  "w-004": {
+   "passage": "ev-dk-walling2020-004",
+   "cited_keys": [
+    "Buchanan1998",
+    "McIntosh2011",
+    "Saaty2008"
+   ],
+   "cited_held": [
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_held": [
+    "Buchanan1998",
+    "Saaty2008"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.7,
+   "verification": {
+    "dk-ref-mcintosh2011": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-mcintosh2011-012"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-117",
+      "ev-dk-ref-mcintosh2011-141",
+      "ev-dk-ref-mcintosh2011-133",
+      "ev-dk-ref-mcintosh2011-021",
+      "ev-dk-ref-mcintosh2011-012",
+      "ev-dk-ref-mcintosh2011-123"
+     ],
+     "reason": "Passage 5 explains that DSS, particularly EDSS, are designed to support decision-making in uncertain and contested contexts, improve decision transparency, and allow users to engage with the decision process, which aligns with the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:41:12Z"
+    }
+   }
+  },
+  "w-005": {
+   "passage": "ev-dk-walling2020-005",
+   "cited_keys": [
+    "Assaf2008",
+    "Bertanza2016",
+    "Carrick2007",
+    "Castillo2017",
+    "Comas2004",
+    "Dong2013",
+    "Hobbs2012",
+    "Horn2003",
+    "Johnson1986",
+    "Kumar2017",
+    "Latawiec2017",
+    "Maeda1984",
+    "Massei2014",
+    "Naz2017",
+    "Negahban1995",
+    "Nicholson2013",
+    "Oliver2012",
+    "Passuello2012",
+    "Rada2013",
+    "Rahman2012",
+    "Rossman1980",
+    "San2017",
+    "Trivyza2018"
+   ],
+   "cited_held": [
+    "dk-ref-latawiec2017",
+    "dk-ref-san2017",
+    "dk-ref-trivyza2018"
+   ],
+   "cited_not_held": [
+    "Assaf2008",
+    "Bertanza2016",
+    "Carrick2007",
+    "Castillo2017",
+    "Comas2004",
+    "Dong2013",
+    "Hobbs2012",
+    "Horn2003",
+    "Johnson1986",
+    "Kumar2017",
+    "Maeda1984",
+    "Massei2014",
+    "Naz2017",
+    "Negahban1995",
+    "Nicholson2013",
+    "Oliver2012",
+    "Passuello2012",
+    "Rada2013",
+    "Rahman2012",
+    "Rossman1980"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.9,
+   "verification": {
+    "dk-ref-latawiec2017": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-latawiec2017-015"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-latawiec2017-015",
+      "ev-dk-ref-latawiec2017-005",
+      "ev-dk-ref-latawiec2017-083",
+      "ev-dk-ref-latawiec2017-102",
+      "ev-dk-ref-latawiec2017-094",
+      "ev-dk-ref-latawiec2017-084"
+     ],
+     "reason": "Passage 1 mentions the use of spatial decision support systems in evaluating land use options and includes examples like soil treatments and biochar, which are related to environmental management, but it does not explicitly list the full range of environmental domains mentioned in the reference answ",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:41:20Z"
+    },
+    "dk-ref-san2017": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-san2017-026",
+      "ev-dk-ref-san2017-066",
+      "ev-dk-ref-san2017-054"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-san2017-008",
+      "ev-dk-ref-san2017-026",
+      "ev-dk-ref-san2017-030",
+      "ev-dk-ref-san2017-066",
+      "ev-dk-ref-san2017-067",
+      "ev-dk-ref-san2017-054"
+     ],
+     "reason": "The paper discusses the application of a decision support system (GISWASTE) in waste management, specifically for food waste valorisation, and mentions environmental assessments, but it does not explicitly list the broader range of environmental domains (e.g., water quality, energy planning) mention",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:41:29Z"
+    },
+    "dk-ref-trivyza2018": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-trivyza2018-001",
+      "ev-dk-ref-trivyza2018-092",
+      "ev-dk-ref-trivyza2018-016",
+      "ev-dk-ref-trivyza2018-018"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-trivyza2018-004",
+      "ev-dk-ref-trivyza2018-120",
+      "ev-dk-ref-trivyza2018-001",
+      "ev-dk-ref-trivyza2018-092",
+      "ev-dk-ref-trivyza2018-016",
+      "ev-dk-ref-trivyza2018-018"
+     ],
+     "reason": "The paper discusses the application of a decision support method in the context of ship energy systems to enhance environmental and economic sustainability, but it does not explicitly list the broader environmental domains such as environmental management, site selection, or water quality management",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:41:38Z"
+    }
+   }
+  },
+  "w-006": {
+   "passage": "ev-dk-walling2020-006",
+   "cited_keys": [
+    "French2005",
+    "Hamouda2009",
+    "Mysiak2005",
+    "Newman2017",
+    "Poch2017",
+    "Reiter2018",
+    "Uran2003",
+    "Zasada2017"
+   ],
+   "cited_held": [
+    "dk-ref-newman2017",
+    "dk-ref-poch2017",
+    "dk-ref-reiter2018"
+   ],
+   "cited_not_held": [
+    "French2005",
+    "Hamouda2009",
+    "Mysiak2005",
+    "Uran2003",
+    "Zasada2017"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.9,
+   "verification": {
+    "dk-ref-newman2017": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-newman2017-204"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-newman2017-071",
+      "ev-dk-ref-newman2017-204",
+      "ev-dk-ref-newman2017-143",
+      "ev-dk-ref-newman2017-257",
+      "ev-dk-ref-newman2017-215",
+      "ev-dk-ref-newman2017-171"
+     ],
+     "reason": "Passage 2 cites a paper that directly addresses Environmental Decision Support Systems (EDSS) development, challenges, and best practices, which is clearly relevant, but the provided passages do not explicitly answer why most EDSSs have not succeeded in reaching the market or delivering expected out",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:41:47Z"
+    },
+    "dk-ref-poch2017": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-poch2017-005",
+      "ev-dk-ref-poch2017-061",
+      "ev-dk-ref-poch2017-008"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-poch2017-003",
+      "ev-dk-ref-poch2017-005",
+      "ev-dk-ref-poch2017-061",
+      "ev-dk-ref-poch2017-008",
+      "ev-dk-ref-poch2017-006",
+      "ev-dk-ref-poch2017-046"
+     ],
+     "reason": "The passages discuss the challenges EDSSs face in crossing the 'death valley' from academic conception to market implementation, which directly addresses the question of why most EDSSs have not succeeded in reaching the market or delivering expected outcomes.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:41:55Z"
+    },
+    "dk-ref-reiter2018": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-reiter2018-062",
+      "ev-dk-ref-reiter2018-058",
+      "ev-dk-ref-reiter2018-025"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-reiter2018-062",
+      "ev-dk-ref-reiter2018-006",
+      "ev-dk-ref-reiter2018-001",
+      "ev-dk-ref-reiter2018-058",
+      "ev-dk-ref-reiter2018-049",
+      "ev-dk-ref-reiter2018-025"
+     ],
+     "reason": "The paper addresses the issue of EDSSs not succeeding in reaching the market or delivering expected outcomes by discussing the lack of organizational support, insufficient funding, and the failure to sustain application beyond the development phase.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:42:02Z"
+    }
+   }
+  },
+  "w-008": {
+   "passage": "ev-dk-walling2020-008",
+   "cited_keys": [
+    "Hamouda2009",
+    "Mysiak2005",
+    "Poch2017",
+    "Reiter2018",
+    "Zasada2017"
+   ],
+   "cited_held": [
+    "dk-ref-poch2017",
+    "dk-ref-reiter2018"
+   ],
+   "cited_not_held": [
+    "Hamouda2009",
+    "Mysiak2005",
+    "Zasada2017"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 10.7,
+   "verification": {
+    "dk-ref-poch2017": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-poch2017-054",
+      "ev-dk-ref-poch2017-055",
+      "ev-dk-ref-poch2017-061"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-poch2017-003",
+      "ev-dk-ref-poch2017-046",
+      "ev-dk-ref-poch2017-063",
+      "ev-dk-ref-poch2017-054",
+      "ev-dk-ref-poch2017-055",
+      "ev-dk-ref-poch2017-061"
+     ],
+     "reason": "The paper discusses factors influencing EDSS adoption, such as user trust, validation, and the role of end-users and internal champions, but does not explicitly state that decision-makers stop relying on EDSSs once they understand the process or when conclusions differ from their own.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:42:11Z"
+    },
+    "dk-ref-reiter2018": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-reiter2018-062",
+      "ev-dk-ref-reiter2018-058",
+      "ev-dk-ref-reiter2018-057",
+      "ev-dk-ref-reiter2018-007",
+      "ev-dk-ref-reiter2018-001"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-reiter2018-062",
+      "ev-dk-ref-reiter2018-058",
+      "ev-dk-ref-reiter2018-057",
+      "ev-dk-ref-reiter2018-006",
+      "ev-dk-ref-reiter2018-007",
+      "ev-dk-ref-reiter2018-001"
+     ],
+     "reason": "The paper discusses reasons for limited adoption of EDSS, such as lack of organizational support, short-term funding, and failure to sustain use beyond the research phase, but does not explicitly mention decision-makers stopping reliance on EDSS once they understand the process or when conclusions d",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:42:21Z"
+    }
+   }
+  },
+  "w-009": {
+   "passage": "ev-dk-walling2020-009",
+   "cited_keys": [
+    "McIntosh2011",
+    "Merritt2017"
+   ],
+   "cited_held": [
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_held": [
+    "Merritt2017"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.9,
+   "verification": {
+    "dk-ref-mcintosh2011": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-mcintosh2011-041",
+      "ev-dk-ref-mcintosh2011-087"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-041",
+      "ev-dk-ref-mcintosh2011-001",
+      "ev-dk-ref-mcintosh2011-003",
+      "ev-dk-ref-mcintosh2011-020",
+      "ev-dk-ref-mcintosh2011-021",
+      "ev-dk-ref-mcintosh2011-087"
+     ],
+     "reason": "Passage 1 discusses challenges in EDSS adoption and use, linking them to the development process rather than the end product, while passage 6 outlines key success factors such as long-term usability and thorough planning, aligning with the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:42:29Z"
+    }
+   }
+  },
+  "w-010": {
+   "passage": "ev-dk-walling2020-010",
+   "cited_keys": [
+    "McIntosh2011",
+    "Merritt2017"
+   ],
+   "cited_held": [
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_held": [
+    "Merritt2017"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.1,
+   "verification": {
+    "dk-ref-mcintosh2011": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-009",
+      "ev-dk-ref-mcintosh2011-013",
+      "ev-dk-ref-mcintosh2011-016",
+      "ev-dk-ref-mcintosh2011-015",
+      "ev-dk-ref-mcintosh2011-091",
+      "ev-dk-ref-mcintosh2011-019"
+     ],
+     "reason": "The paper discusses challenges and best practices in EDSS development but does not address the existence or absence of a comprehensive literature review on the topic.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:42:35Z"
+    }
+   }
+  },
+  "w-014": {
+   "passage": "ev-dk-walling2020-014",
+   "cited_keys": [
+    "Abelein2015",
+    "Arnott2005",
+    "Bano2015",
+    "Basco-Carrera2017",
+    "Black2014",
+    "Horne2016",
+    "Jakeman2006",
+    "Krueger2012",
+    "Lautenbach2009",
+    "McIntosh2011",
+    "Voinov2010",
+    "Voinov2016",
+    "Zasada2017"
+   ],
+   "cited_held": [
+    "dk-ref-abelein2015",
+    "dk-ref-arnott2005",
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_held": [
+    "Bano2015",
+    "Basco-Carrera2017",
+    "Black2014",
+    "Horne2016",
+    "Jakeman2006",
+    "Krueger2012",
+    "Lautenbach2009",
+    "Voinov2010",
+    "Voinov2016",
+    "Zasada2017"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 11.0,
+   "verification": {
+    "dk-ref-abelein2015": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-abelein2015-001",
+      "ev-dk-ref-abelein2015-031"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-abelein2015-001",
+      "ev-dk-ref-abelein2015-170",
+      "ev-dk-ref-abelein2015-081",
+      "ev-dk-ref-abelein2015-189",
+      "ev-dk-ref-abelein2015-031",
+      "ev-dk-ref-abelein2015-023"
+     ],
+     "reason": "The paper discusses challenges in identifying relevant literature on user participation in software systems, which is related to the question, but does not specifically address environmental decision support systems (EDSSs).",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:42:42Z"
+    },
+    "dk-ref-arnott2005": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-arnott2005-080",
+      "ev-dk-ref-arnott2005-002"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-arnott2005-024",
+      "ev-dk-ref-arnott2005-106",
+      "ev-dk-ref-arnott2005-105",
+      "ev-dk-ref-arnott2005-001",
+      "ev-dk-ref-arnott2005-080",
+      "ev-dk-ref-arnott2005-002"
+     ],
+     "reason": "The paper discusses challenges in DSS research, including poor identification of clients and users, and a crisis of relevance, which partially aligns with the challenges in identifying and reviewing EDSSs, but does not specifically address environmental contexts or stakeholder participation.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:42:50Z"
+    },
+    "dk-ref-mcintosh2011": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-mcintosh2011-014",
+      "ev-dk-ref-mcintosh2011-089"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-014",
+      "ev-dk-ref-mcintosh2011-001",
+      "ev-dk-ref-mcintosh2011-020",
+      "ev-dk-ref-mcintosh2011-003",
+      "ev-dk-ref-mcintosh2011-021",
+      "ev-dk-ref-mcintosh2011-089"
+     ],
+     "reason": "Passages 1 and 6 discuss the challenges in identifying and reviewing EDSSs, including limited guidance for developers and difficulties in assessing success based on use and structure.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:42:57Z"
+    }
+   }
+  },
+  "w-015": {
+   "passage": "ev-dk-walling2020-015",
+   "cited_keys": [
+    "Arroyo2018",
+    "Ascough2008",
+    "Aulinas2011",
+    "Belton1985",
+    "Bertanza2016",
+    "De2007",
+    "Delden2011",
+    "Hajkowicz2008",
+    "Hepting2007",
+    "Huang2011",
+    "Jakeman2003",
+    "Janssen2001",
+    "Kryszkiewicz1998",
+    "Massei2014",
+    "Matott2009",
+    "McIntosh2005",
+    "McIntosh2011",
+    "Merritt2017",
+    "Oliver2012",
+    "Olson1995",
+    "Pesonen1998",
+    "Pick2013",
+    "Reichert2005",
+    "Ren2017",
+    "Sojda2012",
+    "Uran2003",
+    "Uusitalo2015",
+    "Yan2003"
+   ],
+   "cited_held": [
+    "dk-ref-matott2009",
+    "dk-ref-mcintosh2005",
+    "dk-ref-mcintosh2011",
+    "dk-ref-uusitalo2015",
+    "dk-ref-yan2003"
+   ],
+   "cited_not_held": [
+    "Arroyo2018",
+    "Ascough2008",
+    "Aulinas2011",
+    "Belton1985",
+    "Bertanza2016",
+    "De2007",
+    "Delden2011",
+    "Hajkowicz2008",
+    "Hepting2007",
+    "Huang2011",
+    "Jakeman2003",
+    "Janssen2001",
+    "Kryszkiewicz1998",
+    "Massei2014",
+    "Merritt2017",
+    "Oliver2012",
+    "Olson1995",
+    "Pesonen1998",
+    "Pick2013",
+    "Reichert2005",
+    "Ren2017",
+    "Sojda2012",
+    "Uran2003"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.3,
+   "verification": {
+    "dk-ref-matott2009": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-matott2009-052",
+      "ev-dk-ref-matott2009-099",
+      "ev-dk-ref-matott2009-056",
+      "ev-dk-ref-matott2009-046",
+      "ev-dk-ref-matott2009-106",
+      "ev-dk-ref-matott2009-057"
+     ],
+     "reason": "The passages do not describe the key steps involved in the model-oriented approach to decision support system development as outlined in the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:43:03Z"
+    },
+    "dk-ref-mcintosh2005": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2005-021",
+      "ev-dk-ref-mcintosh2005-007",
+      "ev-dk-ref-mcintosh2005-049",
+      "ev-dk-ref-mcintosh2005-044",
+      "ev-dk-ref-mcintosh2005-002",
+      "ev-dk-ref-mcintosh2005-065"
+     ],
+     "reason": "The paper discusses the challenges and requirements of developing computer-based models for decision support, but it does not explicitly outline the key steps involved in the model-oriented approach to decision support system development as described in the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:43:10Z"
+    },
+    "dk-ref-mcintosh2011": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-mcintosh2011-086",
+      "ev-dk-ref-mcintosh2011-014"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-086",
+      "ev-dk-ref-mcintosh2011-133",
+      "ev-dk-ref-mcintosh2011-112",
+      "ev-dk-ref-mcintosh2011-014",
+      "ev-dk-ref-mcintosh2011-141",
+      "ev-dk-ref-mcintosh2011-021"
+     ],
+     "reason": "The passages mention aspects of DSS/EDSS development and highlight the need for a guide, but they do not explicitly outline the key steps in the model-oriented approach as described in the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:43:17Z"
+    },
+    "dk-ref-uusitalo2015": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-uusitalo2015-039",
+      "ev-dk-ref-uusitalo2015-079",
+      "ev-dk-ref-uusitalo2015-049",
+      "ev-dk-ref-uusitalo2015-050",
+      "ev-dk-ref-uusitalo2015-060",
+      "ev-dk-ref-uusitalo2015-001"
+     ],
+     "reason": "The paper focuses on evaluating uncertainty in deterministic models for decision support and does not outline the key steps involved in the model-oriented approach to decision support system development.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:43:23Z"
+    },
+    "dk-ref-yan2003": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-yan2003-001",
+      "ev-dk-ref-yan2003-002",
+      "ev-dk-ref-yan2003-017",
+      "ev-dk-ref-yan2003-007",
+      "ev-dk-ref-yan2003-006",
+      "ev-dk-ref-yan2003-022"
+     ],
+     "reason": "The paper discusses the development of a specific decision support system for heart disease diagnosis using a multilayer perceptron neural network, but it does not address the general model-oriented approach or outline the key steps involved in such an approach to decision support system development",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:43:31Z"
+    }
+   }
+  },
+  "w-016": {
+   "passage": "ev-dk-walling2020-016",
+   "cited_keys": [
+    "Bertanza2016",
+    "Chaudhry1996",
+    "Hamouda2009",
+    "Licitra2017",
+    "Liu2008",
+    "McIntosh2005",
+    "Merritt2017",
+    "Parikh2001",
+    "Rhee2008",
+    "Rudin2018",
+    "Uran2003",
+    "Van2012"
+   ],
+   "cited_held": [
+    "dk-ref-licitra2017",
+    "dk-ref-mcintosh2005"
+   ],
+   "cited_not_held": [
+    "Bertanza2016",
+    "Chaudhry1996",
+    "Hamouda2009",
+    "Liu2008",
+    "Merritt2017",
+    "Parikh2001",
+    "Rhee2008",
+    "Rudin2018",
+    "Uran2003",
+    "Van2012"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.7,
+   "verification": {
+    "dk-ref-licitra2017": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-licitra2017-010",
+      "ev-dk-ref-licitra2017-044",
+      "ev-dk-ref-licitra2017-016"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-licitra2017-010",
+      "ev-dk-ref-licitra2017-030",
+      "ev-dk-ref-licitra2017-044",
+      "ev-dk-ref-licitra2017-029",
+      "ev-dk-ref-licitra2017-016",
+      "ev-dk-ref-licitra2017-031"
+     ],
+     "reason": "The paper discusses considerations such as transparency, limitations of algorithms, and the need for sociotechnical solutions, but does not explicitly address user-friendly interface design or query/result relevance.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:43:39Z"
+    },
+    "dk-ref-mcintosh2005": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-mcintosh2005-033",
+      "ev-dk-ref-mcintosh2005-013",
+      "ev-dk-ref-mcintosh2005-020"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2005-021",
+      "ev-dk-ref-mcintosh2005-033",
+      "ev-dk-ref-mcintosh2005-022",
+      "ev-dk-ref-mcintosh2005-065",
+      "ev-dk-ref-mcintosh2005-013",
+      "ev-dk-ref-mcintosh2005-020"
+     ],
+     "reason": "The paper discusses considerations such as usability, transparency, and supporting negotiation processes, but it does not explicitly address the full scope of the question, particularly the aspects of relevant queries/results and system restrictiveness.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-19T03:43:46Z"
+    }
+   }
+  },
+  "w-020": {
+   "passage": "ev-dk-walling2020-020",
+   "cited_keys": [
+    "Arnott2005",
+    "Arnott2014"
+   ],
+   "cited_held": [
+    "dk-ref-arnott2005",
+    "dk-ref-arnott2014"
+   ],
+   "cited_not_held": [],
+   "answerable_without_citations": false,
+   "latency_s": 14.1,
+   "verification": {
+    "dk-ref-arnott2005": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-arnott2005-071",
+      "ev-dk-ref-arnott2005-080"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-arnott2005-071",
+      "ev-dk-ref-arnott2005-001",
+      "ev-dk-ref-arnott2005-072",
+      "ev-dk-ref-arnott2005-043",
+      "ev-dk-ref-arnott2005-081",
+      "ev-dk-ref-arnott2005-080"
+     ],
+     "reason": "Passages 1 and 6 explicitly state that 58.6% of DSS articles were unclear about the primary user in the 1990–2003 period, and the reference answer aligns with this figure.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:47:31Z"
+    },
+    "dk-ref-arnott2014": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-arnott2014-097",
+      "ev-dk-ref-arnott2014-103",
+      "ev-dk-ref-arnott2014-096",
+      "ev-dk-ref-arnott2014-156",
+      "ev-dk-ref-arnott2014-090",
+      "ev-dk-ref-arnott2014-002"
+     ],
+     "reason": "The passages do not provide the percentage of DSS articles that were unclear about the primary user of their tool in the specified time periods.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:47:36Z"
+    }
+   }
+  },
+  "w-021": {
+   "passage": "ev-dk-walling2020-021",
+   "cited_keys": [
+    "Newman2017",
+    "Zasada2017"
+   ],
+   "cited_held": [
+    "dk-ref-newman2017"
+   ],
+   "cited_not_held": [
+    "Zasada2017"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.0,
+   "verification": {
+    "dk-ref-newman2017": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-newman2017-038",
+      "ev-dk-ref-newman2017-002",
+      "ev-dk-ref-newman2017-001",
+      "ev-dk-ref-newman2017-112",
+      "ev-dk-ref-newman2017-059",
+      "ev-dk-ref-newman2017-204"
+     ],
+     "reason": "The passages do not provide the specific percentages of decision support system projects that failed to involve stakeholders or outline end users in the context of environmental management and natural hazards risk reduction.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:47:43Z"
+    }
+   }
+  },
+  "w-022": {
+   "passage": "ev-dk-walling2020-022",
+   "cited_keys": [
+    "Abelein2015",
+    "Bano2015",
+    "Black2014",
+    "Díez2009",
+    "Hajkowicz2008",
+    "Horne2016",
+    "Jakeman2006",
+    "Merritt2017",
+    "Pacheco2007",
+    "Tsouvalis2012",
+    "Voinov2008",
+    "Voinov2010"
+   ],
+   "cited_held": [
+    "dk-ref-abelein2015"
+   ],
+   "cited_not_held": [
+    "Bano2015",
+    "Black2014",
+    "Díez2009",
+    "Hajkowicz2008",
+    "Horne2016",
+    "Jakeman2006",
+    "Merritt2017",
+    "Pacheco2007",
+    "Tsouvalis2012",
+    "Voinov2008",
+    "Voinov2010"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.9,
+   "verification": {
+    "dk-ref-abelein2015": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-abelein2015-151",
+      "ev-dk-ref-abelein2015-142"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-abelein2015-151",
+      "ev-dk-ref-abelein2015-189",
+      "ev-dk-ref-abelein2015-179",
+      "ev-dk-ref-abelein2015-190",
+      "ev-dk-ref-abelein2015-174",
+      "ev-dk-ref-abelein2015-142"
+     ],
+     "reason": "The paper discusses stakeholder involvement in system development, particularly in the pre-implementation phase, but does not explicitly state that stakeholder involvement is a key predictor of success or elaborate on how it increases adoption through feedback.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:47:50Z"
+    }
+   }
+  },
+  "w-023": {
+   "passage": "ev-dk-walling2020-023",
+   "cited_keys": [
+    "Alexander2005",
+    "Black2014",
+    "Gregory2012",
+    "Jepsen2009",
+    "Kotir2017",
+    "Krupa2016",
+    "Leventon2016",
+    "Pacheco2007",
+    "Pacheco2012",
+    "Reed2009",
+    "Sharp1999"
+   ],
+   "cited_held": [
+    "dk-ref-jepsen2009",
+    "dk-ref-leventon2016",
+    "dk-ref-sharp1999"
+   ],
+   "cited_not_held": [
+    "Alexander2005",
+    "Black2014",
+    "Gregory2012",
+    "Kotir2017",
+    "Krupa2016",
+    "Pacheco2007",
+    "Pacheco2012",
+    "Reed2009"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 10.1,
+   "verification": {
+    "dk-ref-jepsen2009": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-jepsen2009-062",
+      "ev-dk-ref-jepsen2009-009",
+      "ev-dk-ref-jepsen2009-005"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-jepsen2009-062",
+      "ev-dk-ref-jepsen2009-009",
+      "ev-dk-ref-jepsen2009-050",
+      "ev-dk-ref-jepsen2009-059",
+      "ev-dk-ref-jepsen2009-005",
+      "ev-dk-ref-jepsen2009-003"
+     ],
+     "reason": "The paper discusses the significance of stakeholder identification in projects and highlights challenges such as determining the importance of stakeholders, lack of practical techniques for identification, and the need for iterative and dynamic analysis.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:47:57Z"
+    },
+    "dk-ref-leventon2016": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-leventon2016-024",
+      "ev-dk-ref-leventon2016-027",
+      "ev-dk-ref-leventon2016-023",
+      "ev-dk-ref-leventon2016-025"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-leventon2016-031",
+      "ev-dk-ref-leventon2016-024",
+      "ev-dk-ref-leventon2016-021",
+      "ev-dk-ref-leventon2016-027",
+      "ev-dk-ref-leventon2016-023",
+      "ev-dk-ref-leventon2016-025"
+     ],
+     "reason": "The paper discusses the importance of stakeholder identification in the design of a methodology for transdisciplinary research, highlights the challenges in determining appropriate stakeholder scope, and describes practical difficulties in implementation, aligning with the question.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:48:05Z"
+    },
+    "dk-ref-sharp1999": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-sharp1999-001",
+      "ev-dk-ref-sharp1999-010",
+      "ev-dk-ref-sharp1999-009"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-sharp1999-001",
+      "ev-dk-ref-sharp1999-011",
+      "ev-dk-ref-sharp1999-010",
+      "ev-dk-ref-sharp1999-009",
+      "ev-dk-ref-sharp1999-013",
+      "ev-dk-ref-sharp1999-004"
+     ],
+     "reason": "The paper discusses the importance of stakeholder identification in the requirements engineering process and highlights the challenges in consistently and reliably identifying stakeholders, aligning with the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:48:12Z"
+    }
+   }
+  },
+  "w-030": {
+   "passage": "ev-dk-walling2020-030",
+   "cited_keys": [
+    "Aumann2011",
+    "Delden2011",
+    "Merritt2017",
+    "Saunders-Newton2001",
+    "Voinov2016"
+   ],
+   "cited_held": [
+    "dk-ref-saundersnewton2001"
+   ],
+   "cited_not_held": [
+    "Aumann2011",
+    "Delden2011",
+    "Merritt2017",
+    "Voinov2016"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.7,
+   "verification": {
+    "dk-ref-saundersnewton2001": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-saundersnewton2001-018",
+      "ev-dk-ref-saundersnewton2001-016",
+      "ev-dk-ref-saundersnewton2001-053"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-saundersnewton2001-058",
+      "ev-dk-ref-saundersnewton2001-018",
+      "ev-dk-ref-saundersnewton2001-067",
+      "ev-dk-ref-saundersnewton2001-077",
+      "ev-dk-ref-saundersnewton2001-016",
+      "ev-dk-ref-saundersnewton2001-053"
+     ],
+     "reason": "The paper discusses credibility in the context of computational decision support models and touches on trust and believability, but it does not explicitly mention stakeholder involvement or the role of model and data credibility as stated in the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:48:20Z"
+    }
+   }
+  },
+  "w-031": {
+   "passage": "ev-dk-walling2020-031",
+   "cited_keys": [
+    "Liu2008",
+    "McIntosh2011"
+   ],
+   "cited_held": [
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_held": [
+    "Liu2008"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.2,
+   "verification": {
+    "dk-ref-mcintosh2011": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-mcintosh2011-099",
+      "ev-dk-ref-mcintosh2011-084",
+      "ev-dk-ref-mcintosh2011-045"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-099",
+      "ev-dk-ref-mcintosh2011-012",
+      "ev-dk-ref-mcintosh2011-059",
+      "ev-dk-ref-mcintosh2011-084",
+      "ev-dk-ref-mcintosh2011-045",
+      "ev-dk-ref-mcintosh2011-138"
+     ],
+     "reason": "The passages emphasize stakeholder involvement throughout the project, transparency about system limitations, and strategies for meaningful stakeholder contribution, which align with the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:48:27Z"
+    }
+   }
+  },
+  "w-033": {
+   "passage": "ev-dk-walling2020-033",
+   "cited_keys": [
+    "Delden2011",
+    "McIntosh2011",
+    "Reiter2018"
+   ],
+   "cited_held": [
+    "dk-ref-mcintosh2011",
+    "dk-ref-reiter2018"
+   ],
+   "cited_not_held": [
+    "Delden2011"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.7,
+   "verification": {
+    "dk-ref-mcintosh2011": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-mcintosh2011-099"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-076",
+      "ev-dk-ref-mcintosh2011-133",
+      "ev-dk-ref-mcintosh2011-099",
+      "ev-dk-ref-mcintosh2011-092",
+      "ev-dk-ref-mcintosh2011-045",
+      "ev-dk-ref-mcintosh2011-086"
+     ],
+     "reason": "Passage 3 explicitly mentions the role of finding a champion to promote the EDSS at different levels of the organization, which aligns with the reference answer's mention of champions and their role in communication and adoption.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:48:34Z"
+    },
+    "dk-ref-reiter2018": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-reiter2018-062",
+      "ev-dk-ref-reiter2018-036",
+      "ev-dk-ref-reiter2018-022",
+      "ev-dk-ref-reiter2018-006",
+      "ev-dk-ref-reiter2018-060",
+      "ev-dk-ref-reiter2018-003"
+     ],
+     "reason": "The paper discusses the importance of stakeholder engagement and communication in the development of environmental decision support systems, but it does not mention specific roles such as champions or project architects that are highlighted in the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:48:41Z"
+    }
+   }
+  },
+  "w-034": {
+   "passage": "ev-dk-walling2020-034",
+   "cited_keys": [
+    "Robertson2000"
+   ],
+   "cited_held": [
+    "dk-ref-robertson2000"
+   ],
+   "cited_not_held": [],
+   "answerable_without_citations": false,
+   "latency_s": 9.8,
+   "verification": {
+    "dk-ref-robertson2000": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-robertson2000-077",
+      "ev-dk-ref-robertson2000-067",
+      "ev-dk-ref-robertson2000-038",
+      "ev-dk-ref-robertson2000-093"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-robertson2000-077",
+      "ev-dk-ref-robertson2000-094",
+      "ev-dk-ref-robertson2000-074",
+      "ev-dk-ref-robertson2000-067",
+      "ev-dk-ref-robertson2000-038",
+      "ev-dk-ref-robertson2000-093"
+     ],
+     "reason": "The paper emphasizes the importance of early stakeholder involvement, transparent and two-way communication, mutual problem framing, and addressing societal dissent to improve communication and reduce conflict in multidisciplinary project teams.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:48:48Z"
+    }
+   }
+  },
+  "w-037": {
+   "passage": "ev-dk-walling2020-037",
+   "cited_keys": [
+    "Black2014",
+    "Gregory2012",
+    "Marttunen2017",
+    "Voinov2010"
+   ],
+   "cited_held": [
+    "dk-ref-marttunen2017"
+   ],
+   "cited_not_held": [
+    "Black2014",
+    "Gregory2012",
+    "Voinov2010"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.6,
+   "verification": {
+    "dk-ref-marttunen2017": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-marttunen2017-100",
+      "ev-dk-ref-marttunen2017-097"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-marttunen2017-097",
+      "ev-dk-ref-marttunen2017-088",
+      "ev-dk-ref-marttunen2017-100",
+      "ev-dk-ref-marttunen2017-083",
+      "ev-dk-ref-marttunen2017-105",
+      "ev-dk-ref-marttunen2017-104"
+     ],
+     "reason": "Passages 3 and 1 describe how developers and stakeholders collaboratively use methods like SSM and MCDA to create conceptual models, involving iterative processes and aligning understanding of the problem and solutions.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:48:56Z"
+    }
+   }
+  },
+  "w-039": {
+   "passage": "ev-dk-walling2020-039",
+   "cited_keys": [
+    "Ayyub2001",
+    "Janis1972",
+    "Knol2010",
+    "Krueger2012"
+   ],
+   "cited_held": [
+    "dk-ref-knol2010"
+   ],
+   "cited_not_held": [
+    "Ayyub2001",
+    "Janis1972",
+    "Krueger2012"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 10.7,
+   "verification": {
+    "dk-ref-knol2010": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-knol2010-038",
+      "ev-dk-ref-knol2010-078",
+      "ev-dk-ref-knol2010-004",
+      "ev-dk-ref-knol2010-089",
+      "ev-dk-ref-knol2010-003",
+      "ev-dk-ref-knol2010-002"
+     ],
+     "reason": "The passages do not discuss the challenges of elicitation settings such as interviewer bias in individual settings or groupthink in group settings.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:49:01Z"
+    }
+   }
+  },
+  "w-041": {
+   "passage": "ev-dk-walling2020-041",
+   "cited_keys": [
+    "Argent2004",
+    "Argent2009",
+    "Augusiak2014",
+    "Bastin2013",
+    "Bennett2013",
+    "Delden2011",
+    "Jakeman2003",
+    "Jakeman2006",
+    "Kelly2013",
+    "Kloprogge2011",
+    "Laniak2013",
+    "Matott2009",
+    "Matthews2011",
+    "McIntosh2011",
+    "Merritt2017",
+    "Parker2002",
+    "Schmolke2010",
+    "Voinov2008",
+    "Voinov2010",
+    "Voinov2016",
+    "Warmink2010"
+   ],
+   "cited_held": [
+    "dk-ref-bastin2013",
+    "dk-ref-matott2009",
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_held": [
+    "Argent2004",
+    "Argent2009",
+    "Augusiak2014",
+    "Bennett2013",
+    "Delden2011",
+    "Jakeman2003",
+    "Jakeman2006",
+    "Kelly2013",
+    "Kloprogge2011",
+    "Laniak2013",
+    "Matthews2011",
+    "Merritt2017",
+    "Parker2002",
+    "Schmolke2010",
+    "Voinov2008",
+    "Voinov2010",
+    "Voinov2016",
+    "Warmink2010"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.3,
+   "verification": {
+    "dk-ref-bastin2013": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-bastin2013-005",
+      "ev-dk-ref-bastin2013-001",
+      "ev-dk-ref-bastin2013-024"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-bastin2013-005",
+      "ev-dk-ref-bastin2013-203",
+      "ev-dk-ref-bastin2013-213",
+      "ev-dk-ref-bastin2013-152",
+      "ev-dk-ref-bastin2013-001",
+      "ev-dk-ref-bastin2013-024"
+     ],
+     "reason": "The paper discusses uncertainty management and model integration, which are mentioned in the reference answer, but it does not explicitly address the well-researched areas or directly identify decision-making models as under-researched.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:49:09Z"
+    },
+    "dk-ref-matott2009": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-matott2009-030",
+      "ev-dk-ref-matott2009-095",
+      "ev-dk-ref-matott2009-058",
+      "ev-dk-ref-matott2009-009"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-matott2009-030",
+      "ev-dk-ref-matott2009-065",
+      "ev-dk-ref-matott2009-095",
+      "ev-dk-ref-matott2009-058",
+      "ev-dk-ref-matott2009-107",
+      "ev-dk-ref-matott2009-009"
+     ],
+     "reason": "The paper discusses environmental modelling topics such as sensitivity analysis, uncertainty, and model evaluation, which are related to the well-researched areas mentioned in the question, but it does not explicitly identify decision-making models as under-researched.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:49:17Z"
+    },
+    "dk-ref-mcintosh2011": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-021",
+      "ev-dk-ref-mcintosh2011-006",
+      "ev-dk-ref-mcintosh2011-097",
+      "ev-dk-ref-mcintosh2011-119",
+      "ev-dk-ref-mcintosh2011-116",
+      "ev-dk-ref-mcintosh2011-124"
+     ],
+     "reason": "The passages do not explicitly identify the well-researched areas or the under-researched area of decision-making models in environmental modelling.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:49:23Z"
+    }
+   }
+  },
+  "w-042": {
+   "passage": "ev-dk-walling2020-042",
+   "cited_keys": [
+    "Gorry1971",
+    "McIntosh2005",
+    "Pidd1997"
+   ],
+   "cited_held": [
+    "dk-ref-mcintosh2005",
+    "dk-ref-pidd1997"
+   ],
+   "cited_not_held": [
+    "Gorry1971"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.5,
+   "verification": {
+    "dk-ref-mcintosh2005": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-mcintosh2005-044",
+      "ev-dk-ref-mcintosh2005-002",
+      "ev-dk-ref-mcintosh2005-049"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2005-044",
+      "ev-dk-ref-mcintosh2005-007",
+      "ev-dk-ref-mcintosh2005-002",
+      "ev-dk-ref-mcintosh2005-029",
+      "ev-dk-ref-mcintosh2005-027",
+      "ev-dk-ref-mcintosh2005-049"
+     ],
+     "reason": "The paper discusses how the decision context influences model design requirements, including user control, model structure, and system flexibility, which aligns with the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:49:29Z"
+    },
+    "dk-ref-pidd1997": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-pidd1997-024",
+      "ev-dk-ref-pidd1997-013",
+      "ev-dk-ref-pidd1997-011",
+      "ev-dk-ref-pidd1997-020",
+      "ev-dk-ref-pidd1997-007",
+      "ev-dk-ref-pidd1997-033"
+     ],
+     "reason": "The passages discuss System Dynamics modeling and educational use of a textbook, but do not address factors influencing the design of a decision support system based on the type of decision being supported.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:49:36Z"
+    }
+   }
+  },
+  "w-047": {
+   "passage": "ev-dk-walling2020-047",
+   "cited_keys": [
+    "Balkema2001",
+    "Barbier1990",
+    "Bertanza2016",
+    "Garrido-Baserba2016",
+    "Hamouda2012",
+    "Kalbar2016",
+    "Karmperis2013",
+    "Latawiec2017",
+    "Lohri2013",
+    "Makropoulos2008",
+    "Mendes1994",
+    "Molinos-Senante2010",
+    "Molinos-Senante2012",
+    "Pasqualino2009",
+    "Pearce1988",
+    "Rahman2012",
+    "San2017",
+    "Turner2016"
+   ],
+   "cited_held": [
+    "dk-ref-barbier1990",
+    "dk-ref-garridobaserba2016",
+    "dk-ref-latawiec2017",
+    "dk-ref-lohri2013",
+    "dk-ref-san2017",
+    "dk-ref-turner2016"
+   ],
+   "cited_not_held": [
+    "Balkema2001",
+    "Bertanza2016",
+    "Hamouda2012",
+    "Kalbar2016",
+    "Karmperis2013",
+    "Makropoulos2008",
+    "Mendes1994",
+    "Molinos-Senante2010",
+    "Molinos-Senante2012",
+    "Pasqualino2009",
+    "Pearce1988",
+    "Rahman2012"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 10.2,
+   "verification": {
+    "dk-ref-barbier1990": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-barbier1990-008",
+      "ev-dk-ref-barbier1990-001",
+      "ev-dk-ref-barbier1990-024",
+      "ev-dk-ref-barbier1990-002",
+      "ev-dk-ref-barbier1990-022"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-barbier1990-008",
+      "ev-dk-ref-barbier1990-001",
+      "ev-dk-ref-barbier1990-024",
+      "ev-dk-ref-barbier1990-002",
+      "ev-dk-ref-barbier1990-022",
+      "ev-dk-ref-barbier1990-025"
+     ],
+     "reason": "The paper discusses cost-benefit analysis (CBA) and its integration with sustainability, including the use of compensating projects, but does not mention other methods like life cycle assessments, multi-criteria decision-making, or knowledge-based approaches.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:49:44Z"
+    },
+    "dk-ref-garridobaserba2016": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-garridobaserba2016-006",
+      "ev-dk-ref-garridobaserba2016-008",
+      "ev-dk-ref-garridobaserba2016-001"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-garridobaserba2016-006",
+      "ev-dk-ref-garridobaserba2016-058",
+      "ev-dk-ref-garridobaserba2016-059",
+      "ev-dk-ref-garridobaserba2016-062",
+      "ev-dk-ref-garridobaserba2016-008",
+      "ev-dk-ref-garridobaserba2016-001"
+     ],
+     "reason": "The paper discusses the use of environmental decision support systems (EDSS) and integrates methods such as life cycle assessments, multi-criteria decision analysis, and knowledge-based approaches, which directly address the question.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:49:52Z"
+    },
+    "dk-ref-latawiec2017": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-latawiec2017-015",
+      "ev-dk-ref-latawiec2017-014",
+      "ev-dk-ref-latawiec2017-050",
+      "ev-dk-ref-latawiec2017-047"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-latawiec2017-015",
+      "ev-dk-ref-latawiec2017-083",
+      "ev-dk-ref-latawiec2017-014",
+      "ev-dk-ref-latawiec2017-050",
+      "ev-dk-ref-latawiec2017-007",
+      "ev-dk-ref-latawiec2017-047"
+     ],
+     "reason": "The paper discusses methods such as GIS-based spatial decision support systems, multicriteria decision-making, and life cycle assessments in the context of environmental management, particularly for biochar use, but does not mention cost-benefit analysis or knowledge-based approaches, and does not p",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:50:02Z"
+    },
+    "dk-ref-lohri2013": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-lohri2013-015",
+      "ev-dk-ref-lohri2013-002"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-lohri2013-015",
+      "ev-dk-ref-lohri2013-064",
+      "ev-dk-ref-lohri2013-002",
+      "ev-dk-ref-lohri2013-009",
+      "ev-dk-ref-lohri2013-012",
+      "ev-dk-ref-lohri2013-062"
+     ],
+     "reason": "The paper discusses the use of Multi-Criteria Decision Analysis in decision support systems for environmental management, but it does not mention other methods like life cycle assessments or cost-benefit analyses, nor does it provide a comparative analysis of different methods.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:50:10Z"
+    },
+    "dk-ref-san2017": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-san2017-015",
+      "ev-dk-ref-san2017-020",
+      "ev-dk-ref-san2017-021"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-san2017-044",
+      "ev-dk-ref-san2017-066",
+      "ev-dk-ref-san2017-020",
+      "ev-dk-ref-san2017-021",
+      "ev-dk-ref-san2017-060",
+      "ev-dk-ref-san2017-015"
+     ],
+     "reason": "The paper discusses the use of multi-criteria decision analysis (MCDA), specifically the Analytic Hierarchy Process (AHP), in environmental decision-making, and describes different methods for criteria weighing, but it does not mention life cycle assessments, cost-benefit analyses, or knowledge-base",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:50:19Z"
+    },
+    "dk-ref-turner2016": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-turner2016-008",
+      "ev-dk-ref-turner2016-003",
+      "ev-dk-ref-turner2016-081",
+      "ev-dk-ref-turner2016-016"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-turner2016-008",
+      "ev-dk-ref-turner2016-003",
+      "ev-dk-ref-turner2016-081",
+      "ev-dk-ref-turner2016-016",
+      "ev-dk-ref-turner2016-098",
+      "ev-dk-ref-turner2016-099"
+     ],
+     "reason": "The paper discusses the use of life cycle assessment (LCA) and material flow analysis (MFA) in decision support for solid waste management, but does not mention cost-benefit analysis, multi-criteria decision-making, or knowledge-based approaches.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:50:28Z"
+    }
+   }
+  },
+  "w-048": {
+   "passage": "ev-dk-walling2020-048",
+   "cited_keys": [
+    "Castillo2017",
+    "Dutta2014",
+    "Horng2017",
+    "Licitra2017",
+    "Pick2013",
+    "Sharma2017"
+   ],
+   "cited_held": [
+    "dk-ref-horng2017",
+    "dk-ref-licitra2017"
+   ],
+   "cited_not_held": [
+    "Castillo2017",
+    "Dutta2014",
+    "Pick2013",
+    "Sharma2017"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.4,
+   "verification": {
+    "dk-ref-horng2017": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-horng2017-007"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-horng2017-057",
+      "ev-dk-ref-horng2017-039",
+      "ev-dk-ref-horng2017-042",
+      "ev-dk-ref-horng2017-061",
+      "ev-dk-ref-horng2017-007",
+      "ev-dk-ref-horng2017-055"
+     ],
+     "reason": "Passage 5 discusses the challenges in implementing clinical decision support systems in emergency departments, such as difficulty in tailoring and implementing systems, and the lack of structured data. However, it does not explicitly mention the potential solutions like integrating with machine lear",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:50:36Z"
+    },
+    "dk-ref-licitra2017": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-licitra2017-044",
+      "ev-dk-ref-licitra2017-012",
+      "ev-dk-ref-licitra2017-010"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-licitra2017-013",
+      "ev-dk-ref-licitra2017-044",
+      "ev-dk-ref-licitra2017-047",
+      "ev-dk-ref-licitra2017-012",
+      "ev-dk-ref-licitra2017-010",
+      "ev-dk-ref-licitra2017-046"
+     ],
+     "reason": "The paper discusses challenges in the use of knowledge-based systems, such as rigidity and inscrutability, and suggests solutions like technical and sociotechnical improvements, training, and embedding warning mechanisms, but does not explicitly mention integrating with machine learning or multi-cri",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:50:45Z"
+    }
+   }
+  },
+  "w-051": {
+   "passage": "ev-dk-walling2020-051",
+   "cited_keys": [
+    "An2018",
+    "Deb2014",
+    "Dursun2016",
+    "Haastrup1998",
+    "Jia2016",
+    "Karimi2011",
+    "Kumar2017",
+    "Ruiz-Padillo2016",
+    "Zavadskas2014",
+    "Zendehdel2009",
+    "Zhang2011"
+   ],
+   "cited_held": [
+    "dk-ref-deb2014",
+    "dk-ref-karimi2011",
+    "dk-ref-zavadskas2014"
+   ],
+   "cited_not_held": [
+    "An2018",
+    "Dursun2016",
+    "Haastrup1998",
+    "Jia2016",
+    "Kumar2017",
+    "Ruiz-Padillo2016",
+    "Zendehdel2009",
+    "Zhang2011"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 11.3,
+   "verification": {
+    "dk-ref-deb2014": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-deb2014-125",
+      "ev-dk-ref-deb2014-127",
+      "ev-dk-ref-deb2014-129",
+      "ev-dk-ref-deb2014-126",
+      "ev-dk-ref-deb2014-152",
+      "ev-dk-ref-deb2014-005"
+     ],
+     "reason": "The passages discuss the integration of EMO with MCDM techniques and various approaches to decision-making, but they do not define or distinguish between the two main categories of MCDM methods, MADM and MODM.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:50:52Z"
+    },
+    "dk-ref-karimi2011": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-karimi2011-003",
+      "ev-dk-ref-karimi2011-008",
+      "ev-dk-ref-karimi2011-039",
+      "ev-dk-ref-karimi2011-011",
+      "ev-dk-ref-karimi2011-027",
+      "ev-dk-ref-karimi2011-004"
+     ],
+     "reason": "The passages focus on the AHP and fuzzy AHP methods, their applications, and advantages, but do not mention or distinguish between the two main categories of MCDM methods (MADM and MODM) or their differing approaches to decision-making.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:51:00Z"
+    },
+    "dk-ref-zavadskas2014": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-zavadskas2014-007",
+      "ev-dk-ref-zavadskas2014-011"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-zavadskas2014-007",
+      "ev-dk-ref-zavadskas2014-006",
+      "ev-dk-ref-zavadskas2014-011",
+      "ev-dk-ref-zavadskas2014-025",
+      "ev-dk-ref-zavadskas2014-002",
+      "ev-dk-ref-zavadskas2014-030"
+     ],
+     "reason": "Passages 1 and 3 clearly distinguish between MADM and MODM, describing MADM as dealing with discrete, predetermined alternatives and MODM as a continuous method for finding optimal solutions.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:51:07Z"
+    }
+   }
+  },
+  "w-052": {
+   "passage": "ev-dk-walling2020-052",
+   "cited_keys": [
+    "Achillas2013",
+    "Behzadian2010",
+    "Benayoun1966",
+    "Brans1982",
+    "Brans2005",
+    "Cegan2017",
+    "Fishburn1970",
+    "Goulart2017",
+    "Herva2013",
+    "Huang2011",
+    "Huber1974",
+    "Hwang1981",
+    "Kabir2014",
+    "Kumar2017",
+    "Mardani2015",
+    "Mareschal1984",
+    "Raiffa1975",
+    "Saaty1977",
+    "Saaty1980",
+    "Saaty2008",
+    "Vaidya2006",
+    "Wallenius2008"
+   ],
+   "cited_held": [
+    "dk-ref-cegan2017",
+    "dk-ref-goulart2017",
+    "dk-ref-kabir2014",
+    "dk-ref-mardani2015"
+   ],
+   "cited_not_held": [
+    "Achillas2013",
+    "Behzadian2010",
+    "Benayoun1966",
+    "Brans1982",
+    "Brans2005",
+    "Fishburn1970",
+    "Herva2013",
+    "Huang2011",
+    "Huber1974",
+    "Hwang1981",
+    "Kumar2017",
+    "Mareschal1984",
+    "Raiffa1975",
+    "Saaty1977",
+    "Saaty1980",
+    "Saaty2008",
+    "Vaidya2006",
+    "Wallenius2008"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 11.3,
+   "verification": {
+    "dk-ref-cegan2017": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-cegan2017-021",
+      "ev-dk-ref-cegan2017-001"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-cegan2017-021",
+      "ev-dk-ref-cegan2017-031",
+      "ev-dk-ref-cegan2017-019",
+      "ev-dk-ref-cegan2017-001",
+      "ev-dk-ref-cegan2017-032",
+      "ev-dk-ref-cegan2017-003"
+     ],
+     "reason": "Passages 1 and 4 explicitly state that AHP/ANP and MAUT/MAVT are the most frequently used MADM methods in environmental applications, and also mention other frequently used methods like TOPSIS and outranking, which includes PROMETHEE and ELECTRE.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:51:16Z"
+    },
+    "dk-ref-goulart2017": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-goulart2017-098",
+      "ev-dk-ref-goulart2017-071"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-goulart2017-046",
+      "ev-dk-ref-goulart2017-039",
+      "ev-dk-ref-goulart2017-098",
+      "ev-dk-ref-goulart2017-014",
+      "ev-dk-ref-goulart2017-071",
+      "ev-dk-ref-goulart2017-017"
+     ],
+     "reason": "Passages 3 and 5 explicitly mention AHP as the most commonly used MADM method in environmental applications (specifically SWM), and also list other frequently used alternatives such as ANP, MAUT, TOPSIS, PROMETHEE, and ELECTRE.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:51:25Z"
+    },
+    "dk-ref-kabir2014": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-kabir2014-038",
+      "ev-dk-ref-kabir2014-258"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-kabir2014-017",
+      "ev-dk-ref-kabir2014-038",
+      "ev-dk-ref-kabir2014-058",
+      "ev-dk-ref-kabir2014-011",
+      "ev-dk-ref-kabir2014-258",
+      "ev-dk-ref-kabir2014-010"
+     ],
+     "reason": "Passage 2 states that AHP is the most commonly applied method (24%), and passage 5 lists AHP, ELECTRE, and PROMETHEE as used in environmental applications, supporting the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:51:32Z"
+    },
+    "dk-ref-mardani2015": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-mardani2015-107"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mardani2015-028",
+      "ev-dk-ref-mardani2015-017",
+      "ev-dk-ref-mardani2015-024",
+      "ev-dk-ref-mardani2015-318",
+      "ev-dk-ref-mardani2015-029",
+      "ev-dk-ref-mardani2015-107"
+     ],
+     "reason": "Passage 6 explicitly states that AHP is the most commonly used technique in the energy, environmental, and sustainability fields, and also lists other frequently used methods such as TOPSIS, ANP, PROMETHEE, ELECTRE, and VIKOR, aligning with the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:51:41Z"
+    }
+   }
+  },
+  "w-055": {
+   "passage": "ev-dk-walling2020-055",
+   "cited_keys": [
+    "Ananda2009",
+    "Buchholz2009",
+    "De2000",
+    "De2004",
+    "Guarini2018",
+    "Guitouni1998",
+    "Hobbs2012",
+    "Kangas2005",
+    "Løken2007",
+    "Mysiak2005",
+    "Triantaphyllou1989",
+    "Wang2009",
+    "Yeh2002",
+    "Zanakis1998"
+   ],
+   "cited_held": [
+    "dk-ref-guarini2018"
+   ],
+   "cited_not_held": [
+    "Ananda2009",
+    "Buchholz2009",
+    "De2000",
+    "De2004",
+    "Guitouni1998",
+    "Hobbs2012",
+    "Kangas2005",
+    "Løken2007",
+    "Mysiak2005",
+    "Triantaphyllou1989",
+    "Wang2009",
+    "Yeh2002",
+    "Zanakis1998"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.7,
+   "verification": {
+    "dk-ref-guarini2018": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-guarini2018-003",
+      "ev-dk-ref-guarini2018-007",
+      "ev-dk-ref-guarini2018-010",
+      "ev-dk-ref-guarini2018-008",
+      "ev-dk-ref-guarini2018-102",
+      "ev-dk-ref-guarini2018-080"
+     ],
+     "reason": "The paper discusses the selection of appropriate MCDM methods for specific decision-making problems but does not mention the recommendation to use multiple MCDM methods or its practical limitations such as being time-consuming.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:51:48Z"
+    }
+   }
+  },
+  "w-059": {
+   "passage": "ev-dk-walling2020-059",
+   "cited_keys": [
+    "Hajkowicz2008",
+    "Jakeman2003",
+    "McIntosh2011"
+   ],
+   "cited_held": [
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_held": [
+    "Hajkowicz2008",
+    "Jakeman2003"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.3,
+   "verification": {
+    "dk-ref-mcintosh2011": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-mcintosh2011-004",
+      "ev-dk-ref-mcintosh2011-091"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-004",
+      "ev-dk-ref-mcintosh2011-016",
+      "ev-dk-ref-mcintosh2011-015",
+      "ev-dk-ref-mcintosh2011-091",
+      "ev-dk-ref-mcintosh2011-095",
+      "ev-dk-ref-mcintosh2011-042"
+     ],
+     "reason": "The paper discusses the importance of ease of use and simplicity in EDSS development, which partially supports the reference answer, but does not explicitly mention improving users' understanding or transferring knowledge as a key reason for using EDSSs.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:51:56Z"
+    }
+   }
+  },
+  "w-060": {
+   "passage": "ev-dk-walling2020-060",
+   "cited_keys": [
+    "Ascough2008",
+    "Refsgaard2007",
+    "Walker2003",
+    "Warmink2010"
+   ],
+   "cited_held": [
+    "dk-ref-refsgaard2007",
+    "dk-ref-walker2003"
+   ],
+   "cited_not_held": [
+    "Ascough2008",
+    "Warmink2010"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.4,
+   "verification": {
+    "dk-ref-refsgaard2007": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-refsgaard2007-064",
+      "ev-dk-ref-refsgaard2007-068",
+      "ev-dk-ref-refsgaard2007-057",
+      "ev-dk-ref-refsgaard2007-061"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-refsgaard2007-064",
+      "ev-dk-ref-refsgaard2007-007",
+      "ev-dk-ref-refsgaard2007-068",
+      "ev-dk-ref-refsgaard2007-057",
+      "ev-dk-ref-refsgaard2007-031",
+      "ev-dk-ref-refsgaard2007-061"
+     ],
+     "reason": "The paper discusses sources and types of uncertainty in the modelling process, such as context, inputs, model structure, and parameters, but does not explicitly mention the four categories (knowledge, variability, linguistic, and decision-making) identified in the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:52:04Z"
+    },
+    "dk-ref-walker2003": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-walker2003-058",
+      "ev-dk-ref-walker2003-070"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-walker2003-008",
+      "ev-dk-ref-walker2003-070",
+      "ev-dk-ref-walker2003-058",
+      "ev-dk-ref-walker2003-064",
+      "ev-dk-ref-walker2003-073",
+      "ev-dk-ref-walker2003-071"
+     ],
+     "reason": "The paper discusses epistemic and variability uncertainties and their sources, but it does not explicitly mention the other types (linguistic and decision-making) or provide a complete categorization as in the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:52:12Z"
+    }
+   }
+  },
+  "w-061": {
+   "passage": "ev-dk-walling2020-061",
+   "cited_keys": [
+    "Guillaume2012",
+    "Jakeman2006",
+    "Matott2009",
+    "Morgan1992",
+    "Refsgaard2007",
+    "Reichert2005",
+    "Uusitalo2015",
+    "Voinov2016"
+   ],
+   "cited_held": [
+    "dk-ref-guillaume2012",
+    "dk-ref-matott2009",
+    "dk-ref-refsgaard2007",
+    "dk-ref-uusitalo2015"
+   ],
+   "cited_not_held": [
+    "Jakeman2006",
+    "Morgan1992",
+    "Reichert2005",
+    "Voinov2016"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.3,
+   "verification": {
+    "dk-ref-guillaume2012": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-guillaume2012-085",
+      "ev-dk-ref-guillaume2012-084",
+      "ev-dk-ref-guillaume2012-024"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-guillaume2012-085",
+      "ev-dk-ref-guillaume2012-004",
+      "ev-dk-ref-guillaume2012-083",
+      "ev-dk-ref-guillaume2012-084",
+      "ev-dk-ref-guillaume2012-024",
+      "ev-dk-ref-guillaume2012-022"
+     ],
+     "reason": "The paper discusses identifying uncertainties, propagating them through models, and managing residual uncertainties, which aligns with the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:52:18Z"
+    },
+    "dk-ref-matott2009": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-matott2009-001",
+      "ev-dk-ref-matott2009-011"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-matott2009-095",
+      "ev-dk-ref-matott2009-079",
+      "ev-dk-ref-matott2009-065",
+      "ev-dk-ref-matott2009-058",
+      "ev-dk-ref-matott2009-001",
+      "ev-dk-ref-matott2009-011"
+     ],
+     "reason": "Passages 5 and 6 discuss the evaluation of uncertainty in integrated environmental models, including the classification of uncertainty types and the importance of identifying and characterizing uncertainty, which aligns with the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:52:25Z"
+    },
+    "dk-ref-refsgaard2007": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-refsgaard2007-061",
+      "ev-dk-ref-refsgaard2007-011",
+      "ev-dk-ref-refsgaard2007-075"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-refsgaard2007-061",
+      "ev-dk-ref-refsgaard2007-001",
+      "ev-dk-ref-refsgaard2007-002",
+      "ev-dk-ref-refsgaard2007-011",
+      "ev-dk-ref-refsgaard2007-007",
+      "ev-dk-ref-refsgaard2007-075"
+     ],
+     "reason": "The paper outlines the key steps of identifying and characterising uncertainties early in the modelling process, which aligns with the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:52:32Z"
+    },
+    "dk-ref-uusitalo2015": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-uusitalo2015-016",
+      "ev-dk-ref-uusitalo2015-019",
+      "ev-dk-ref-uusitalo2015-002"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-uusitalo2015-008",
+      "ev-dk-ref-uusitalo2015-084",
+      "ev-dk-ref-uusitalo2015-016",
+      "ev-dk-ref-uusitalo2015-001",
+      "ev-dk-ref-uusitalo2015-019",
+      "ev-dk-ref-uusitalo2015-002"
+     ],
+     "reason": "The paper discusses uncertainty in environmental modelling, including identifying types of uncertainty and the need to evaluate output uncertainty, but it does not explicitly outline the key steps of identifying, propagating, and determining output uncertainty as stated in the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:52:40Z"
+    }
+   }
+  },
+  "w-062": {
+   "passage": "ev-dk-walling2020-062",
+   "cited_keys": [
+    "Hamilton2019",
+    "Liu2008",
+    "Maier2016",
+    "Voinov2008"
+   ],
+   "cited_held": [
+    "dk-ref-maier2016"
+   ],
+   "cited_not_held": [
+    "Hamilton2019",
+    "Liu2008",
+    "Voinov2008"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 10.6,
+   "verification": {
+    "dk-ref-maier2016": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-maier2016-015",
+      "ev-dk-ref-maier2016-003",
+      "ev-dk-ref-maier2016-065",
+      "ev-dk-ref-maier2016-021",
+      "ev-dk-ref-maier2016-020",
+      "ev-dk-ref-maier2016-070"
+     ],
+     "reason": "The passages discuss the concept of deep uncertainty and the limitations of traditional probabilistic methods, but they do not mention scenario analysis or stakeholder involvement in handling uncertainty.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:52:46Z"
+    }
+   }
+  },
+  "w-064": {
+   "passage": "ev-dk-walling2020-064",
+   "cited_keys": [
+    "Amann2011",
+    "McIntosh2011"
+   ],
+   "cited_held": [
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_held": [
+    "Amann2011"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.7,
+   "verification": {
+    "dk-ref-mcintosh2011": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-mcintosh2011-061"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-010",
+      "ev-dk-ref-mcintosh2011-061",
+      "ev-dk-ref-mcintosh2011-075",
+      "ev-dk-ref-mcintosh2011-132",
+      "ev-dk-ref-mcintosh2011-060",
+      "ev-dk-ref-mcintosh2011-101"
+     ],
+     "reason": "Passage 2 explicitly mentions evaluating options against the worst-case, most conservative conditions, which aligns with the reference answer.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:52:51Z"
+    }
+   }
+  },
+  "w-067": {
+   "passage": "ev-dk-walling2020-067",
+   "cited_keys": [
+    "Gregory2012",
+    "Keeney2002",
+    "Marttunen2018"
+   ],
+   "cited_held": [
+    "dk-ref-marttunen2018"
+   ],
+   "cited_not_held": [
+    "Gregory2012",
+    "Keeney2002"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.6,
+   "verification": {
+    "dk-ref-marttunen2018": {
+     "verdict": "supported",
+     "supporting_passages": [
+      "ev-dk-ref-marttunen2018-099",
+      "ev-dk-ref-marttunen2018-093"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-marttunen2018-003",
+      "ev-dk-ref-marttunen2018-099",
+      "ev-dk-ref-marttunen2018-176",
+      "ev-dk-ref-marttunen2018-093",
+      "ev-dk-ref-marttunen2018-098",
+      "ev-dk-ref-marttunen2018-145"
+     ],
+     "reason": "Passages 2 and 4 explain that environmental and social objectives receive higher weights because they are considered more morally and ethically important, and they are less subject to trade-offs with economic objectives.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:52:59Z"
+    }
+   }
+  },
+  "w-069": {
+   "passage": "ev-dk-walling2020-069",
+   "cited_keys": [
+    "Marttunen2018"
+   ],
+   "cited_held": [
+    "dk-ref-marttunen2018"
+   ],
+   "cited_not_held": [],
+   "answerable_without_citations": false,
+   "latency_s": 11.3,
+   "verification": {
+    "dk-ref-marttunen2018": {
+     "verdict": "partial",
+     "supporting_passages": [
+      "ev-dk-ref-marttunen2018-003",
+      "ev-dk-ref-marttunen2018-119"
+     ],
+     "shown_passages": [
+      "ev-dk-ref-marttunen2018-001",
+      "ev-dk-ref-marttunen2018-006",
+      "ev-dk-ref-marttunen2018-008",
+      "ev-dk-ref-marttunen2018-003",
+      "ev-dk-ref-marttunen2018-119",
+      "ev-dk-ref-marttunen2018-149"
+     ],
+     "reason": "The paper addresses biases in environmental and energy-related decision analysis and mentions the need for improved practices, but the specific biases (asymmetry and understatement of economic criteria) and the exact recommendations (concise hierarchies, iterative methods, training) are not explicit",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:53:08Z"
+    }
+   }
+  },
+  "w-076": {
+   "passage": "ev-dk-walling2020-076",
+   "cited_keys": [
+    "Reiter2018",
+    "Rudin2018"
+   ],
+   "cited_held": [
+    "dk-ref-reiter2018"
+   ],
+   "cited_not_held": [
+    "Rudin2018"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 9.0,
+   "verification": {
+    "dk-ref-reiter2018": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-reiter2018-039",
+      "ev-dk-ref-reiter2018-022",
+      "ev-dk-ref-reiter2018-062",
+      "ev-dk-ref-reiter2018-034",
+      "ev-dk-ref-reiter2018-040",
+      "ev-dk-ref-reiter2018-003"
+     ],
+     "reason": "The passages do not address the distinction between interpretability and explainability in high-stakes decision-making systems.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:53:13Z"
+    }
+   }
+  },
+  "w-082": {
+   "passage": "ev-dk-walling2020-082",
+   "cited_keys": [
+    "Chaudhry1996",
+    "McIntosh2011",
+    "Parikh2001",
+    "Pfeiffer2014",
+    "Rhee2008",
+    "Voinov2016"
+   ],
+   "cited_held": [
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_held": [
+    "Chaudhry1996",
+    "Parikh2001",
+    "Pfeiffer2014",
+    "Rhee2008",
+    "Voinov2016"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.7,
+   "verification": {
+    "dk-ref-mcintosh2011": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-069",
+      "ev-dk-ref-mcintosh2011-115",
+      "ev-dk-ref-mcintosh2011-133",
+      "ev-dk-ref-mcintosh2011-059",
+      "ev-dk-ref-mcintosh2011-106",
+      "ev-dk-ref-mcintosh2011-141"
+     ],
+     "reason": "The passages do not directly address how the restrictiveness of a decision support system affects its usability and user satisfaction.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:53:18Z"
+    }
+   }
+  },
+  "w-085": {
+   "passage": "ev-dk-walling2020-085",
+   "cited_keys": [
+    "Adelman1992",
+    "Boukhayma2015",
+    "Delden2011",
+    "Goeller1988",
+    "Hamilton2019",
+    "Inman2011",
+    "Jakeman2006",
+    "Khazanchi1991",
+    "McIntosh2011",
+    "Mysiak2005",
+    "Rhee2008",
+    "Sojda2004",
+    "Sojda2007"
+   ],
+   "cited_held": [
+    "dk-ref-khazanchi1991",
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_held": [
+    "Adelman1992",
+    "Boukhayma2015",
+    "Delden2011",
+    "Goeller1988",
+    "Hamilton2019",
+    "Inman2011",
+    "Jakeman2006",
+    "Mysiak2005",
+    "Rhee2008",
+    "Sojda2004",
+    "Sojda2007"
+   ],
+   "answerable_without_citations": false,
+   "latency_s": 8.2,
+   "verification": {
+    "dk-ref-khazanchi1991": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-khazanchi1991-024",
+      "ev-dk-ref-khazanchi1991-036",
+      "ev-dk-ref-khazanchi1991-008",
+      "ev-dk-ref-khazanchi1991-005",
+      "ev-dk-ref-khazanchi1991-039",
+      "ev-dk-ref-khazanchi1991-035"
+     ],
+     "reason": "The paper discusses evaluation frameworks and methodologies for DSSs, but it does not explicitly mention a key limitation related to the lack of clearly defined evaluation criteria for EDSSs.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:53:24Z"
+    },
+    "dk-ref-mcintosh2011": {
+     "verdict": "not_supported",
+     "supporting_passages": [],
+     "shown_passages": [
+      "ev-dk-ref-mcintosh2011-020",
+      "ev-dk-ref-mcintosh2011-013",
+      "ev-dk-ref-mcintosh2011-091",
+      "ev-dk-ref-mcintosh2011-070",
+      "ev-dk-ref-mcintosh2011-016",
+      "ev-dk-ref-mcintosh2011-089"
+     ],
+     "reason": "The paper discusses challenges in EDSS development and use, and mentions limited literature on EDSS evaluation, but it does not explicitly state that the lack of clearly defined evaluation criteria is a key limitation.",
+     "model": "Qwen/Qwen3-32B",
+     "checked": "2026-11-18T19:53:31Z"
+    }
+   }
+  }
+ },
+ "failures": [
+  {
+   "passage": "ev-dk-walling2020-084",
+   "error": "only cited paper (dk-ref-ceccaroni2001) is in the manifest but was skipped at build; case dropped"
+  }
+ ],
+ "verification": {
+  "model": "Qwen/Qwen3-32B",
+  "prompt_sha256": "565d5a3593fc1ee8",
+  "note": "Per gold paper: whether the paper's best passages answer the question, as judged by the drafting model family; a screening aid for the human review, not a decision."
+ }
+}

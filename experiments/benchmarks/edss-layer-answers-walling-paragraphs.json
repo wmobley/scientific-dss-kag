@@ -1,0 +1,573 @@
+{
+  "note": "Accepted one by one from edss-layer-answers-walling-paragraphs.draft.json in the review UI by wmobley; edits are applied.",
+  "review": "dk-walling2020",
+  "held_out": [
+    {
+      "id": "w-010",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "w-039",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "w-055",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "w-062",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "w-076",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "w-082",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "w-085",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    }
+  ],
+  "cases": [
+    {
+      "id": "w-003",
+      "query": "What makes decision-making in certain contexts highly complex, and what kind of tools are recommended to address this complexity?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-reichert2015"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Decision-making in these contexts is complex due to the need to balance social, economic, technical, and environmental factors, along with multiple alternatives and uncertainties. Specialized tools like decision support systems are recommended to manage this complexity."
+    },
+    {
+      "id": "w-004",
+      "query": "What distinguishes decision support systems from traditional models or decision trees in terms of their purpose and functionality?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mcintosh2011"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Decision support systems are designed to help decision-makers choose among alternatives when no solution is objectively better, relying on subjective preferences. They go beyond traditional models by structuring contested problems, increasing decision transparency, and promoting user understanding and learning."
+    },
+    {
+      "id": "w-005",
+      "query": "What are some of the environmental domains where Environmental Decision Support Systems (EDSSs) have been applied, according to the literature?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-latawiec2017",
+        "dk-ref-san2017",
+        "dk-ref-trivyza2018"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Environmental Decision Support Systems have been applied in various domains such as environmental management, site selection, waste collection, water quality management, resource management, and energy planning. These systems help in evaluating alternatives and managing environmental impacts in these areas."
+    },
+    {
+      "id": "w-008",
+      "query": "Why do many expert decision support systems (EDSSs) fail to achieve widespread use or long-term adoption in practice?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-poch2017",
+        "dk-ref-reiter2018"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Many EDSSs do not become widely used or remain in use because decision-makers often stop relying on them once they understand the decision process or when the system's conclusions differ from their own. This has been observed across multiple studies, indicating a general trend of limited practical success for these systems."
+    },
+    {
+      "id": "w-009",
+      "query": "What are the main challenges and success factors in the development of environmental decision support systems (EDSSs)?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mcintosh2011"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "The development of EDSSs faces challenges in engagement, adoption, business and technology, and evaluation. Success factors include strong stakeholder relationships, thorough model validation, and skilled developers."
+    },
+    {
+      "id": "w-014",
+      "query": "What challenges are associated with identifying and reviewing environmental decision support systems (EDSSs) based on literature?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-abelein2015",
+        "dk-ref-arnott2005",
+        "dk-ref-mcintosh2011"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "The initial search for EDSSs using various environmental and decision support system-related terms yielded limited useful information. As a result, researchers had to rely on a more detailed review of challenges and considerations influencing the success of EDSSs, including stakeholder identification and participation."
+    },
+    {
+      "id": "w-015",
+      "query": "What are the key steps involved in the model-oriented approach to decision support system development?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-matott2009",
+        "dk-ref-mcintosh2005",
+        "dk-ref-mcintosh2011",
+        "dk-ref-uusitalo2015",
+        "dk-ref-yan2003"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "The model-oriented approach includes understanding the type of decision to be supported, selecting a decision support method, determining the simplicity of the models, dealing with uncertainty, and handling variable results. These steps guide the development process to ensure effective decision-making."
+    },
+    {
+      "id": "w-016",
+      "query": "What are the key considerations for designing an effective and user-friendly system that provides transparent and useful results?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-licitra2017",
+        "dk-ref-mcintosh2005"
+      ],
+      "capability": "requirement_translation",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Designing an effective system involves providing relevant queries and results, ensuring transparency about how results are achieved and their limitations, creating a user-friendly interface, and determining the appropriate level of system restrictiveness."
+    },
+    {
+      "id": "w-022",
+      "query": "What role does stakeholder involvement play in the success of information system development, particularly in the pre-implementation phase?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-abelein2015"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Stakeholder involvement is a key predictor of success in the pre-implementation phase of information system development. It contributes to success by providing necessary knowledge, guiding development, and increasing adoption through feedback."
+    },
+    {
+      "id": "w-023",
+      "query": "What is the significance of stakeholder identification in the design of EDSS, and what challenges are associated with it?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-jepsen2009",
+        "dk-ref-leventon2016",
+        "dk-ref-sharp1999"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Stakeholder identification is a crucial initial step in the design of EDSS, but it is often difficult to implement consistently and reliably. Methods typically involve categorizing stakeholders using interviews or workshops, yet determining the appropriate number and scope of stakeholders remains a significant challenge."
+    },
+    {
+      "id": "w-030",
+      "query": "What factors contribute to the credibility of a system in the context of developer-stakeholder relationships?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-saundersnewton2001"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Credibility in this context is linked to the believability that the system can deliver the expected outcomes. It can arise from stakeholder involvement as well as the credibility of the model and data used."
+    },
+    {
+      "id": "w-031",
+      "query": "What are the key strategies for ensuring credibility in a system through stakeholder involvement and transparency?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mcintosh2011"
+      ],
+      "capability": "requirement_translation",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "To ensure credibility, stakeholders should be involved early and throughout the project, especially in problem elicitation and model selection. Transparency is also essential, which can be achieved by being open about system limitations and ensuring stakeholders understand how the system operates."
+    },
+    {
+      "id": "w-033",
+      "query": "What roles are important for ensuring effective communication between developers and stakeholders in the context of expert decision support systems?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mcintosh2011",
+        "dk-ref-reiter2018"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Having individuals such as champions or representatives within target organizations and project architects is important for promoting communication between developers and stakeholders. Champions improve user satisfaction and adoption, while architects ensure integration and stakeholder management."
+    },
+    {
+      "id": "w-034",
+      "query": "What methods can be used to improve communication and reduce conflict in multidisciplinary project teams involving stakeholders?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-robertson2000"
+      ],
+      "capability": "requirement_translation",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Providing stakeholders with feedback and using a quantifiable measure for each requirement can help bridge communication gaps and show stakeholders that their input is valued. Two-way communication where all parties are open to learning from each other is also emphasized as important."
+    },
+    {
+      "id": "w-037",
+      "query": "How do developers and stakeholders collaboratively contribute to the development of conceptual models during the early stages of system development?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-marttunen2017"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Developers and stakeholders collaboratively create baseline conceptual models by working through incomplete data and problem domain understanding. This process is often iterative and involves learning experiences that help align both parties' understanding of the problem and potential solutions."
+    },
+    {
+      "id": "w-042",
+      "query": "What factors influence the design of a decision support system?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mcintosh2005",
+        "dk-ref-pidd1997"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "The type of decision being supported significantly affects the design of a decision support system. It influences the level of user control, the structure of models used, and the system requirements."
+    },
+    {
+      "id": "w-047",
+      "query": "What are the different types of methods used in decision support systems for environmental management, and how do they compare?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-barbier1990",
+        "dk-ref-garridobaserba2016",
+        "dk-ref-latawiec2017",
+        "dk-ref-lohri2013",
+        "dk-ref-san2017",
+        "dk-ref-turner2016"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Decision support systems in environmental management use methods like life cycle assessments, cost-benefit analyses, multi-criteria decision-making, and knowledge-based approaches. While LCAs and CBAs provide quantitative evaluations, knowledge-based systems aim to mimic human decision-making but face implementation challenges."
+    },
+    {
+      "id": "w-048",
+      "query": "What are the challenges and potential solutions in the development and application of knowledge-based systems?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-horng2017",
+        "dk-ref-licitra2017"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Developing knowledge-based systems requires significant time and effort, and they often face limitations due to their rigidity. However, these systems can be enhanced by integrating them with machine learning methods or multi-criteria decision-making approaches to improve their flexibility and applicability."
+    },
+    {
+      "id": "w-051",
+      "query": "What are the two main categories of MCDM methods, and how do they differ in their approach to decision-making?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-deb2014",
+        "dk-ref-karimi2011",
+        "dk-ref-zavadskas2014"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "The two main categories of MCDM methods are multi-attribute decision-making (MADM) and multi-objective decision-making (MODM). MADM involves ranking a set of predetermined alternatives, while MODM focuses on finding an optimal solution or set of solutions from a large or infinite set of alternatives using objective functions."
+    },
+    {
+      "id": "w-052",
+      "query": "Which MADM method is most commonly used in environmental applications, and what are some other frequently used alternatives?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-cegan2017",
+        "dk-ref-goulart2017",
+        "dk-ref-kabir2014",
+        "dk-ref-mardani2015"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "AHP is the most commonly used MADM method in environmental applications, with MAUT, PROMETHEE, ELECTRE, and TOPSIS also being frequently used. These methods differ in their operational approaches, such as pairwise comparisons, utility functions, outranking processes, and distance to ideal point methods."
+    },
+    {
+      "id": "w-059",
+      "query": "What is a key reason for using EDSSs, and what should developers focus on when creating them?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mcintosh2011"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "A key reason for using EDSSs is to improve users' understanding of their problem situation and transfer knowledge effectively. Developers should focus on implementing the least complex methods and models that still provide quality results to enhance transparency and user efficiency."
+    },
+    {
+      "id": "w-060",
+      "query": "What are the different types of uncertainties and their sources in the development process?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-refsgaard2007",
+        "dk-ref-walker2003"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Uncertainties can be categorized into knowledge, variability, linguistic, and decision-making types. They may arise from variations or lack of knowledge in external factors, data, models, parameters, and the system itself."
+    },
+    {
+      "id": "w-061",
+      "query": "What are the key steps that should be followed when dealing with uncertainty in environmental modelling?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-guillaume2012",
+        "dk-ref-matott2009",
+        "dk-ref-refsgaard2007",
+        "dk-ref-uusitalo2015"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "When addressing uncertainty in environmental modelling, it is important to first identify and describe the uncertainties, including their type and source. Then, these uncertainties should be propagated through the models, and finally, the output uncertainty should be determined."
+    },
+    {
+      "id": "w-064",
+      "query": "What approach can we use to evaluate alternatives in the context of decision-making under uncertainty?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mcintosh2011"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Some researchers suggested evaluating alternatives using the worst-case or most conservative conditions rather than a range of conditions. This approach aligns with the use of scenario analysis over sensitivity analysis for decision-making."
+    },
+    {
+      "id": "w-067",
+      "query": "Why do decision-makers tend to prioritize environmental and social criteria over economic or technical objectives in decision support systems?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-marttunen2018"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Decision-makers often prioritize environmental and social criteria because doing so is seen as more socially or morally acceptable compared to favoring economic benefits. Another reason is that higher-level criteria like economic or technical objectives may be too abstract for decision-makers to effectively apply."
+    },
+    {
+      "id": "w-069",
+      "query": "What biases have been identified in environmental and energy-related decision analysis, and what recommendations have been proposed to address them?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-marttunen2018"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "The analysis found that asymmetry bias and an understatement of economic criteria are present in environmental and energy-related decision analysis, but no evidence of equalizing bias was found. To address these issues, recommendations include creating concise and symmetric hierarchies, using interactive and iterative weight elicitation methods, and providing training to participants."
+    }
+  ]
+}

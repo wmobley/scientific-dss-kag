@@ -15,6 +15,11 @@ NAMESPACE = re.compile(r"[A-Z][A-Za-z0-9]{0,15}")  # KAG requires this for proje
 CSV_COLUMNS = ("idx", "title", "text")
 
 
+# KAG looks answer prompts up as "<biz_scene>_<name>" and falls back to "default_<name>" for everything else.
+# scripts/kag_prompts defines "dss_*" answer prompts without the Chinese worked example in KAG's default.
+ANSWER_PROMPT_SCENE = "dss"
+
+
 def render_kag_config(template, *, gateway_url, gateway_token, openie_model, chat_model, embedding_model,
                       vector_dimensions, namespace, host_addr="http://127.0.0.1:8887"):
     """Return a new config dict. Raises ValueError for anything that could bypass the gateway."""
@@ -39,7 +44,7 @@ def render_kag_config(template, *, gateway_url, gateway_token, openie_model, cha
     config["vectorize_model"].clear()
     config["vectorize_model"].update(type="openai", base_url=endpoint, api_key=gateway_token, model=embedding_model,
                                      vector_dimensions=int(vector_dimensions), enable_check=False)
-    config["project"].update(namespace=namespace, host_addr=host_addr, language="en", biz_scene="default")
+    config["project"].update(namespace=namespace, host_addr=host_addr, language="en", biz_scene=ANSWER_PROMPT_SCENE)
     pipeline = config["kag_builder_pipeline"]
     pipeline["scanner"] = {"type": "csv_scanner"}
     pipeline["chain"]["reader"] = {"type": "dict_reader", "id_col": "idx", "name_col": "title", "content_col": "text"}

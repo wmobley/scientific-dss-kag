@@ -1,0 +1,298 @@
+{
+ "header": {
+  "judged_results": "groundwater-subsidence-vista-Qwen_Qwen3-32B-20261119T034603Z.json",
+  "benchmark": "edss-layer-answers-walling-paragraphs",
+  "generator_model": "Qwen/Qwen3-32B",
+  "prompt_sha256": "3b310cadd1f1fc64",
+  "verbatim_claims_dropped": 25,
+  "judge_failures": 0,
+  "limitations": "Agreement with a human-reviewed two-sentence reference answer, judged by a model; not a check of scientific truth. Claims repeating passage text verbatim were withheld from the judge, so some answers were judged incomplete."
+ },
+ "rows": [
+  {
+   "case_id": "w-003",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies the multi\u2011factor complexity and recommends decision support systems (EDSS), aligning with the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-004",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions some differences like user focus and broader techniques, but omits the reference's emphasis on subjective preferences and structuring contested problems.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-005",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions some domains such as landfill and natural resource management but does not cover all the domains listed in the reference, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-008",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions adoption and stakeholder engagement issues, which is related but does not address the reference's specific reason that decision-makers stop relying on EDSSs once they understand the process or disagree with conclusions.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-009",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions community engagement and stakeholder collaboration, aligning with some reference points, but omits many listed challenges and success factors, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-014",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions general complexity of EDSSs but does not address the literature search limitations or stakeholder considerations highlighted in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "w-015",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer only mentions uncertainty and general modeling aspects, missing several specific steps like understanding decision type, selecting a method, model simplicity, and handling variable results.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-016",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer covers transparency and user-friendly interfaces but omits the reference's point about determining the appropriate level of system restrictiveness.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-022",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer affirms that stakeholder involvement is a critical predictor of success in the pre\u2011implementation phase, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-023",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly captures the importance of stakeholder identification and its challenges, aligning with the reference answer's substance.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-030",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer covers stakeholder involvement and adds trust factors, but omits the reference's emphasis on model and data credibility, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-031",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes stakeholder involvement and transparency as key strategies, aligning with the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-033",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer discusses communication roles but omits the specific champion and architect roles cited in the reference, so it only partially aligns.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-034",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer discusses stakeholder inclusion, analysis, and role clarification to improve communication and reduce conflict, but it does not mention feedback or quantifiable measures highlighted in the reference, so it only partially aligns.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-037",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes developers and stakeholders working together early and iteratively to define the conceptual model, aligning with the reference without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-042",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions factors like user needs, objectives, and problem structure, which touches on decision type but does not explicitly state that the type of decision drives design as the reference does, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-047",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions general methods but omits the specific methods (LCAs, CBAs, multi-criteria, knowledge-based) and their comparison described in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "w-048",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions flexibility aspects but does not address the significant time/effort challenge or propose integrating machine learning or multi-criteria decision-making as solutions.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-051",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 5
+  },
+  {
+   "case_id": "w-052",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies AHP as the most commonly used method and lists MAUT, PROMETHEE, ELECTRE, and TOPSIS as frequently used alternatives, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-059",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer cites different reasons (decision consistency) and developer priorities (longevity, sustainability) that contradict the reference's focus on user understanding and simplicity.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-060",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes the knowledge/epistemic and variability/aleatory categories and mentions sources such as data, models, and parameters, matching the reference without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-061",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes identifying uncertainties, propagating them through models, and determining output uncertainty, matching the reference steps while adding extra detail.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-064",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer discusses general methods for handling uncertainty but does not mention the worst-case or scenario analysis approach emphasized in the reference, so it only partially covers the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-067",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that environmental and social criteria are prioritized due to moral and ethical importance, aligning with the reference explanation.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-069",
+   "configuration": "hypo-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer cites equalizing bias and omits the asymmetry and economic criteria biases and the specific recommendations from the reference, contradicting the reference content.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  }
+ ],
+ "summary": {
+  "hypo-vista-xrerank64-cap1": {
+   "counts": {
+    "agrees": 9,
+    "partially_agrees": 14,
+    "no_answer": 1,
+    "disagrees": 2
+   },
+   "judged": 25,
+   "agreement_rate": 0.64,
+   "by_capability": {
+    "citation_tracing": {
+     "partially_agrees": 1,
+     "disagrees": 1
+    },
+    "factual": {
+     "agrees": 8,
+     "partially_agrees": 11,
+     "disagrees": 1
+    },
+    "requirement_translation": {
+     "partially_agrees": 2,
+     "agrees": 1
+    }
+   }
+  }
+ }
+}

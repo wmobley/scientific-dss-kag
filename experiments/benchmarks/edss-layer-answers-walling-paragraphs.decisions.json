@@ -1,0 +1,199 @@
+{
+  "note": "Human decisions on edss-layer-answers-walling-paragraphs.draft.json. The draft itself is never edited.",
+  "decisions": {
+    "w-003": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-004": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-005": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-006": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-008": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-009": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-010": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "w-014": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-015": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-016": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-020": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-021": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-022": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-023": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-030": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-031": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-033": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-034": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-037": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-039": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "w-041": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-042": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18",
+      "query": "What factors influence the design of a decision support system?"
+    },
+    "w-047": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-048": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-051": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-052": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-055": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "w-059": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-060": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-061": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-062": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "w-064": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18",
+      "query": "What approach can we use to evaluate alternatives in the context of decision-making under uncertainty?"
+    },
+    "w-067": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-069": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "w-076": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "w-082": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "w-085": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    }
+  }
+}

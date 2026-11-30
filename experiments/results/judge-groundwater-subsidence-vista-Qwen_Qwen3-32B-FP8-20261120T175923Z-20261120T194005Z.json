@@ -1,0 +1,781 @@
+{
+ "header": {
+  "judged_results": "groundwater-subsidence-vista-Qwen_Qwen3-32B-FP8-20261120T175923Z.json",
+  "benchmark": "dss-layer-answers-yanez-sentences",
+  "generator_model": "Qwen/Qwen3-32B-FP8",
+  "prompt_sha256": "3b310cadd1f1fc64",
+  "verbatim_claims_dropped": 33,
+  "judge_failures": 0,
+  "limitations": "Agreement with a human-reviewed two-sentence reference answer, judged by a model; not a check of scientific truth. Claims repeating passage text verbatim were withheld from the judge, so some answers were judged incomplete."
+ },
+ "rows": [
+  {
+   "case_id": "y2-015-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer incorrectly states the survey period as 2008-2020, contradicting the reference's 1987-2020, despite matching the focus.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-040-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions a historical one-size-fits-all limitation but does not address the specific difficulty of capturing and analyzing user and environmental information or privacy concerns, so it only partially aligns with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-040-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that adaptive visualization systems can provide personalized interventions and recommendations by using user data and cognitive traits, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-041-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions using interaction logs and behavior patterns to infer intent, aligning with the reference's idea, but it does not enumerate the specific interaction types listed in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-043-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that user preferences can be used to predict future tasks, aligning with the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-043-3",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that interaction data can predict user knowledge, learning, task performance, and emotions, matching the reference without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-044-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer claims interaction data can be used (though limited) in noninteractive systems, contradicting the reference that states interaction data is unavailable in such systems.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-044-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer lists visual attributes (position, color, size) as biometric data and omits the physiological measures cited in the reference, contradicting the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-046-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that biometric data can be collected without explicit user input, matching the reference conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-049-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-050-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer affirms that fNIRS can be used to assess the impact of visual design, which aligns with the reference's conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "y2-051-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer mentions eye-tracking and pupil size but omits the galvanic skin response device and adds unrelated measures, so it only partially matches the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-053-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer mentions personalization but omits the location, season, and time-of-day factors described in the reference, so it only partially aligns.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-053-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer discusses various techniques for adapting visualizations to different screen sizes but does not mention the specific network visualization retargeting approach, so it only partially aligns with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-053-3",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes ViSizer as a framework that resizes visualizations while preserving the significance of regions, matching the reference without contradiction.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-054-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer states that multi-scale navigation can counteract benefits of larger displays, matching the reference conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "y2-054-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-059-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that preferences are predicted using similar users' histories, matching the reference, and adds non-contradictory extra details.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-060-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer lists different challenges and does not mention the expense and calibration issues cited in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-064-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions preferences and abilities but omits demographics, explicit analysis goals, and confusion, so it only partially covers the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-069-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-069-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that a pre-questionnaire with self-reported expertise for simple and complex bar graphs was used, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-070-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer affirms that cognitive abilities predict visualization effectiveness and that tailoring to individual differences can improve performance, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-072-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that machine learning models can infer cognitive abilities from eye gaze data, matching the reference and adding compatible details.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-075-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer mentions predictive/machine learning models using eye-tracking data and user characteristics but does not specify the stepwise linear regression models referenced.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-076-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that categorical, binary groupings can be used to represent user characteristics in user models, matching the reference conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-079-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer does not identify random forest as the most effective classifier and instead mentions different classifiers and prediction targets, contradicting the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "y2-079-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer confirms that a random forest can predict both visual working memory and perceptual speed using eye-tracking and interaction data, matching the reference conclusion.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-082-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes clustering users by interaction similarity and inferring new users' preferences from their cluster, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-084-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that unsupervised keyphrase extraction methods such as SIFRank with SqueezeBERT are used to infer user research interests, matching the reference while adding non-contradictory details.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-084-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer accurately reflects the reference by describing analysis of saved text fragments, keyword scoring, and real-time updating of task models, with only additional non-contradictory details.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-084-3",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer mentions using LIWC scores to infer traits but omits the reference to Yarkoni\u2019s correlation coefficients, so it only partially matches the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "y2-089-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer highlights simulation and generalization benefits, not the interpretability advantage described in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-090-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly describes a user representation as a model storing user characteristics, consistent with the reference definition.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-090-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer describes user characteristics but does not provide the term 'individual differences' requested by the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "y2-092-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly states internal and external categories but omits the occasional intermediate class mentioned in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "y2-094-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-094-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-098-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-100-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-102-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-102-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-102-3",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-102-4",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-103-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-103-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-105-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-109-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-110-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-115-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-115-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-117-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-117-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-119-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-119-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-123-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-123-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-123-3",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-123-4",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-129-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-129-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-130-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-132-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-133-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-140-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-143-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-145-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-147-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-147-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-148-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-149-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-150-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-151-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-157-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-161-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-166-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-171-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-171-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-172-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-172-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-173-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-173-2",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-174-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "y2-236-1",
+   "configuration": "vector-vista-xrerank64-cap1",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  }
+ ],
+ "summary": {
+  "vector-vista-xrerank64-cap1": {
+   "counts": {
+    "disagrees": 6,
+    "partially_agrees": 10,
+    "agrees": 17,
+    "abstained": 3,
+    "no_answer": 48
+   },
+   "judged": 33,
+   "agreement_rate": 0.6667,
+   "by_capability": {
+    "applicability": {
+     "agrees": 1,
+     "partially_agrees": 1
+    },
+    "citation_tracing": {
+     "agrees": 2
+    },
+    "factual": {
+     "disagrees": 6,
+     "partially_agrees": 9,
+     "agrees": 13
+    },
+    "requirement_translation": {
+     "agrees": 1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,451 @@
+{
+  "note": "Human decisions on dss-layer-answers-yanez-sentences.draft.json. The draft itself is never edited.",
+  "decisions": {
+    "y2-015-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-040-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-040-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-041-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-043-1": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-043-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-043-3": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-044-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-044-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-046-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-049-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-050-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-051-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-053-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-053-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-053-3": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-054-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-054-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-059-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-060-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-064-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-069-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-069-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-070-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-072-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-075-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-076-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-079-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-079-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-082-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-084-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-084-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-084-3": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-089-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-090-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-090-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-092-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-094-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-094-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-098-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-100-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-102-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-102-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-102-3": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-102-4": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20",
+      "rubric": "A study achieved 58.92% accuracy in predicting visual working memory using eye-gaze data."
+    },
+    "y2-103-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-103-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-105-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-110-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-115-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-115-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-117-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-117-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-119-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-119-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-123-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-123-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-123-3": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-123-4": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-124-1": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-129-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-129-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-130-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-132-1": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-132-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-133-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-109-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-145-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-147-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-147-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-148-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-149-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-150-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-140-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-143-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-151-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-157-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-157-2": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-161-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-163-1": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-166-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-171-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-171-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-172-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-172-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-173-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-173-2": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-174-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "y2-236-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    }
+  }
+}

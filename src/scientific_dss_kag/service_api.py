@@ -1,0 +1,516 @@
+"""The deployed query service (docs/design/2026-11-22-domain-evidence-service.md). Runs when DSS_SERVICE_MODE=1; the local
+single-domain testbed in api.py is unchanged.
+
+Every route except /health and the static interface requires sign-in (auth.py); every domain-scoped route resolves the
+domain's project server-side and checks membership (404 for non-members). Model calls go through `ServiceModels` so the
+search models (Vista job, search-models pod or in-process) and the answer model (Tejas) are injected. Usage caps are checked
+before any model call and fail closed. Logs never contain question, passage, answer or token text.
+"""
+import hashlib
+import logging
+import os
+import secrets
+import time
+from dataclasses import dataclass, field
+from importlib.resources import files
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Literal
+
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse, JSONResponse, Response
+from pydantic import BaseModel, Field
+
+from . import __version__
+from . import gate
+from .auth import authenticator_from_env, make_dependencies
+from .domain import use_repository
+from .repository import DomainCache, StoreRepository
+from .store import ID_PATTERN, NotFound, StoreError, new_id, store_from_env
+
+log = logging.getLogger("scientific_dss_kag.service")
+
+PLAIN_CONFIG = "vector-vista-xrerank64-cap1"
+IN_DEPTH_CONFIG = "extended-vista-xrerank64-cap1"
+MAX_JSON_BYTES = 64 * 1024
+PDF_MAGIC = b"%PDF-"
+
+
+def _int_env(name, default):
+    try:
+        return int(os.environ.get(name, default))
+    except ValueError:
+        return default
+
+
+@dataclass
+class Limits:
+    """Daily model-call caps (Tejas calls; an in-depth question counts as 2). Checked before the call, fail closed."""
+    user_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_USER_DAILY", 200))
+    project_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_PROJECT_DAILY", 2000))
+    in_depth_user_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_IN_DEPTH_USER_DAILY", 40))
+    upload_bytes: int = field(default_factory=lambda: _int_env("DSS_UPLOAD_MAX_BYTES", 50 * 1024 * 1024))
+    uploads_per_domain: int = field(default_factory=lambda: _int_env("DSS_UPLOADS_PER_DOMAIN", 400))
+
+
+@dataclass
+class ServiceModels:
+    """The model calls a question needs. answer_chat(messages, max_tokens, timeout) -> reply with content/finish_reason/
+    model/usage (answers, and the extended search's paper judging and follow-ups); embedder: an object with
+    embedding_scores(query, evidence, corpus_hash) (the `vista` backend interface); rerank(query, documents, top_n) ->
+    [(index, score)]; answer_model: a label for results; transport_error: the exception class a failed call raises."""
+    answer_chat: object
+    embedder: object
+    rerank: object
+    answer_model: str
+    transport_error: type = Exception
+    embedder_for: object = None  # callable(domain_id) -> embedder with a vector cache of that domain only
+
+    def embedder_of(self, domain_id):
+        return self.embedder_for(domain_id) if self.embedder_for else self.embedder
+
+
+def models_from_env():
+    """Search models from search_models.py (DSS_SEARCH_MODELS=vista|remote|local); answers from Tejas through the gateway."""
+    from .inference import VistaEmbeddings
+    from .search_models import search_models_from_env  # imported lazily: the testbed never needs it
+    from .tejas_chat import tejas_chat_from_env
+    vista_client = None
+    if (os.environ.get("DSS_SEARCH_MODELS") or "").strip().lower() == "vista":
+        from .inference import InferenceClient
+        from .settings import InferenceSettings
+        vista_client = InferenceClient(InferenceSettings.from_env(), attempt_budget=600)
+    search = search_models_from_env(vista_client=vista_client)
+    chat, model, error = tejas_chat_from_env()
+    return ServiceModels(answer_chat=chat, embedder=None, rerank=search.rerank, answer_model=model, transport_error=error,
+                         embedder_for=domain_embedder_factory(search))
+
+
+def domain_embedder_factory(search):
+    """VistaEmbeddings over any client with embed() and settings.embedding_model, with one vector cache per domain (ids, hashes
+    and numbers only) under DSS_DATA_DIR/vectors/domains/<domain id>, so no project's vectors are read for another's search."""
+    from .inference import VistaEmbeddings
+    base = Path(os.environ.get("DSS_DATA_DIR", "") or "data") / "vectors" / "domains"
+    cache = {}
+
+    def embedder_for(domain_id):
+        if not ID_PATTERN.fullmatch(domain_id or ""):
+            raise ValueError("invalid domain id")
+        if domain_id not in cache:
+            cache[domain_id] = VistaEmbeddings(search, cache_dir=base / domain_id)
+        return cache[domain_id]
+    return embedder_for
+
+
+class AskRequest(BaseModel):
+    query: str = Field(min_length=3, max_length=2000)
+    mode: Literal["plain", "in_depth"] = "plain"
+    k: int = Field(default=8, ge=1, le=12)
+
+
+class ProjectRequest(BaseModel):
+    id: str = Field(pattern=ID_PATTERN.pattern, max_length=60)
+    title: str = Field(min_length=1, max_length=200)
+
+
+class MemberRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=128)
+    role: Literal["admin", "reviewer", "member"] = "member"
+
+
+class DomainRequest(BaseModel):
+    project_id: str = Field(pattern=ID_PATTERN.pattern, max_length=60)
+    id: str = Field(pattern=ID_PATTERN.pattern, max_length=60)
+    title: str = Field(min_length=1, max_length=200)
+    layers: list[str] = Field(default_factory=list, max_length=5)
+
+
+class JobRequest(BaseModel):
+    kind: Literal["process", "check", "benchmark"]
+
+
+class Reference(BaseModel):
+    key: str = Field(min_length=1, max_length=120)
+    title: str | None = Field(default=None, max_length=500)
+    doi: str | None = Field(default=None, max_length=200)
+    year: int | None = Field(default=None, ge=1800, le=2100)
+
+
+class ReferencesRequest(BaseModel):
+    review_upload: str | None = Field(default=None, pattern=r"up-[0-9a-f]{12}")
+    references: list[Reference] = Field(default_factory=list, max_length=1000)
+
+
+class ReviewRequest(BaseModel):
+    decision: Literal["accept", "edit", "reject"]
+    edited_case: dict | None = None
+    note: str | None = Field(default=None, max_length=1000)
+
+
+class HumanQuestionRequest(BaseModel):
+    id: str = Field(pattern=r"[A-Za-z0-9_.-]{1,80}")
+    query: str = Field(min_length=3, max_length=2000)
+    rubric: str = Field(min_length=3, max_length=4000)
+    expected_sources: list[str] = Field(default_factory=list, max_length=20)
+
+
+def create_service_app(store=None, authenticator=None, models=None, upload_dir=None, limits=None, cache=None, project_creators=None):
+    store = store if store is not None else store_from_env()
+    authenticator = authenticator or authenticator_from_env()
+    limits = limits or Limits()
+    cache = cache or DomainCache(store, size=_int_env("DSS_DOMAIN_CACHE", 4))
+    upload_dir = Path(upload_dir or os.environ.get("DSS_UPLOAD_DIR", "") or "data/uploads")
+    creators = set(project_creators if project_creators is not None else filter(None, os.environ.get("DSS_PROJECT_CREATORS", "").split(",")))
+    holder = {"models": models}
+    current_user, member_of, project_role = make_dependencies(authenticator, store)
+
+    def get_models():
+        if holder["models"] is None:
+            try:
+                holder["models"] = models_from_env()
+            except (ImportError, ValueError, RuntimeError):
+                raise HTTPException(503, {"code": "models_unavailable", "message": "The search and answer models are not configured."}) from None
+        return holder["models"]
+
+    app = FastAPI(title="Scientific DSS domain evidence service", version=__version__, docs_url=None, redoc_url=None)
+
+    @app.middleware("http")
+    async def guard(request, call_next):
+        is_upload = request.method == "POST" and request.url.path.endswith("/uploads")
+        limit = limits.upload_bytes if is_upload else MAX_JSON_BYTES
+        length = request.headers.get("content-length")
+        if length and (not length.isdigit() or int(length) > limit):
+            return JSONResponse({"detail": {"code": "too_large", "message": "Request too large."}}, status_code=413)
+        chunks, total = [], 0
+        async for chunk in request.stream():
+            total += len(chunk)
+            if total > limit:
+                return JSONResponse({"detail": {"code": "too_large", "message": "Request too large."}}, status_code=413)
+            chunks.append(chunk)
+        request._body = b"".join(chunks)
+        started = time.monotonic()
+        response = await call_next(request)
+        principal = getattr(request.state, "principal", None)
+        log.info("request path=%s status=%s user=%s ms=%d", request.scope.get("route").path if request.scope.get("route") else "-",
+                 response.status_code, principal.username if principal else "-", int((time.monotonic() - started) * 1000))
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Content-Security-Policy"] = ("default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+                                                       "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        return response
+
+    @app.exception_handler(NotFound)
+    async def not_found(request, exc):
+        return JSONResponse({"detail": {"code": "not_found", "message": "Not found."}}, status_code=404)
+
+    @app.exception_handler(StoreError)
+    async def store_error(request, exc):
+        return JSONResponse({"detail": {"code": "invalid", "message": str(exc)}}, status_code=422)
+
+    # ---- public ----
+    @app.get("/health")
+    def health():
+        return {"status": "ok", "version": __version__, "service": True}
+
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    def index():
+        return HTMLResponse(files("scientific_dss_kag").joinpath("static/service.html").read_text())
+
+    @app.get("/service.js", include_in_schema=False)
+    def index_js():
+        return Response(files("scientific_dss_kag").joinpath("static/service.js").read_text(), media_type="text/javascript")
+
+    @app.get("/service.css", include_in_schema=False)
+    def index_css():
+        return Response(files("scientific_dss_kag").joinpath("static/service.css").read_text(), media_type="text/css")
+
+    # ---- the signed-in user ----
+    @app.get("/me")
+    def me(user=Depends(current_user)):
+        return {"username": user.username, "projects": store.memberships(user.username), "can_create_projects": user.username in creators}
+
+    @app.get("/domains")
+    def my_domains(user=Depends(current_user)):
+        out = []
+        for project_id, role in sorted(store.memberships(user.username).items()):
+            for d in store.project_domains(project_id):
+                if d["status"] != "published" and role == "member":
+                    continue  # members see published domains; reviewers and admins also see work in progress
+                runs = store.benchmark_runs(project_id, d["id"])
+                card = gate.scorecard(runs[-1], store.domain_questions(project_id, d["id"]), _coverage(project_id, d["id"])) if runs else None
+                out.append({"id": d["id"], "project_id": project_id, "title": d["title"], "status": d["status"], "role": role,
+                            "published_at": d["published_at"], "scorecard": card})
+        return {"domains": out}
+
+    # ---- projects ----
+    @app.post("/projects", status_code=201)
+    def create_project(body: ProjectRequest, user=Depends(current_user)):
+        if user.username not in creators:
+            raise HTTPException(403, {"code": "not_allowed", "message": "Ask a service administrator to create projects."})
+        return store.create_project(body.id, body.title, user.username)
+
+    @app.get("/projects/{project_id}/members")
+    def list_members(scope=Depends(project_role("member"))):
+        return {"members": [{"username": m["username"], "role": m["role"]} for m in store.members(scope["project_id"])]}
+
+    @app.post("/projects/{project_id}/members")
+    def set_member(body: MemberRequest, scope=Depends(project_role("admin"))):
+        store.set_member(scope["project_id"], body.username, body.role, scope["principal"].username)
+        cache.drop_project(scope["project_id"])
+        return {"username": body.username, "role": body.role}
+
+    @app.delete("/projects/{project_id}/members/{username}")
+    def remove_member(username: str, scope=Depends(project_role("admin"))):
+        store.remove_member(scope["project_id"], username, scope["principal"].username)
+        cache.drop_project(scope["project_id"])
+        store.delete_user_token(username) if not store.memberships(username) else None  # no projects left: drop stored credentials
+        return {"removed": username}
+
+    # ---- domains ----
+    @app.post("/domains", status_code=201)
+    def create_domain(body: DomainRequest, user=Depends(current_user)):
+        if store.role(body.project_id, user.username) != "admin":
+            raise HTTPException(404, {"code": "not_found", "message": "No such project."})
+        for layer in body.layers:
+            if not store.layer_visible(layer, body.project_id):
+                raise HTTPException(422, {"code": "invalid_layer", "message": "A layer is not available to this project."})
+        record = store.create_domain(body.project_id, body.id, body.title, user.username)
+        store.put_document(body.project_id, body.id, "domain.json", {"name": body.id, "title": body.title, "layers": body.layers})
+        for filename, empty in (("corpus.json", {"synthetic": False, "sources": [], "evidence": []}), ("catalog.json", {"models": [], "variables": []}),
+                                ("pathway.json", {}), ("crosswalk.json", {"entries": []})):
+            store.put_document(body.project_id, body.id, filename, empty)
+        return record
+
+    @app.get("/domains/{domain_id}")
+    def domain_detail(scope=Depends(member_of("member"))):
+        project_id, domain_id = scope["project_id"], scope["domain_id"]
+        record = store.domain(project_id, domain_id)
+        runs = store.benchmark_runs(project_id, domain_id)
+        questions = store.domain_questions(project_id, domain_id)
+        return {**record, "role": scope["role"], "coverage": _coverage(project_id, domain_id),
+                "scorecard": gate.scorecard(runs[-1], questions, _coverage(project_id, domain_id)) if runs else None}
+
+    @app.get("/domains/{domain_id}/sources")
+    def domain_sources(scope=Depends(member_of("member"))):
+        corpus = store.document(scope["project_id"], scope["domain_id"], "corpus.json") or {}
+        return {"sources": [{k: s.get(k) for k in ("id", "title", "authors", "year", "venue", "doi")} for s in corpus.get("sources", [])]}
+
+    @app.get("/domains/{domain_id}/passages/{evidence_id}")
+    def passage(evidence_id: str, scope=Depends(member_of("member"))):
+        retriever = _retriever(scope)
+        e = retriever._by_id.get(evidence_id)
+        if e is None:
+            raise HTTPException(404, {"code": "not_found", "message": "Not found."})
+        source = retriever._all_sources.get(e.source_id, {})
+        return {"id": e.id, "source_id": e.source_id, "title": source.get("title"), "passage": e.passage}
+
+    # ---- uploads ----
+    @app.post("/domains/{domain_id}/uploads", status_code=201)
+    async def upload(request: Request, filename: str = "paper.pdf", reference_key: str | None = None, scope=Depends(member_of("member", drafts=True))):
+        body = await request.body()
+        if request.headers.get("content-type", "").split(";")[0].strip() != "application/pdf" or not body.startswith(PDF_MAGIC):
+            raise HTTPException(415, {"code": "not_pdf", "message": "Upload a PDF file (Content-Type: application/pdf)."})
+        project_id, domain_id = scope["project_id"], scope["domain_id"]
+        if len(store.domain_uploads(project_id, domain_id)) >= limits.uploads_per_domain:
+            raise HTTPException(429, {"code": "quota", "message": "This domain has reached its upload quota."})
+        upload_id = new_id("up")
+        target = upload_dir / project_id / domain_id
+        target.mkdir(parents=True, exist_ok=True, mode=0o700)
+        record = {"id": upload_id, "sha256": hashlib.sha256(body).hexdigest(), "filename": Path(filename).name[:200] or "paper.pdf",
+                  "bytes": len(body), "reference_key": (reference_key or None) and reference_key[:200], "uploaded_by": scope["principal"].username}
+        store.put_upload(project_id, domain_id, record)
+        path = target / f"{upload_id}.pdf"
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(body)
+        store.audit(project_id, scope["principal"].username, "upload", {"domain": domain_id, "upload": upload_id, "bytes": len(body)})
+        return {"id": upload_id, "sha256": record["sha256"], "bytes": len(body)}
+
+    @app.get("/domains/{domain_id}/uploads")
+    def uploads(scope=Depends(member_of("member", drafts=True))):
+        return {"uploads": store.domain_uploads(scope["project_id"], scope["domain_id"]), "coverage": _coverage(scope["project_id"], scope["domain_id"])}
+
+    # ---- pipeline jobs ----
+    @app.post("/domains/{domain_id}/jobs", status_code=202)
+    def start_job(body: JobRequest, scope=Depends(member_of("admin"))):
+        return store.create_job(scope["project_id"], scope["domain_id"], body.kind, {}, scope["principal"].username)
+
+    @app.get("/domains/{domain_id}/jobs")
+    def jobs(scope=Depends(member_of("reviewer"))):
+        return {"jobs": store.domain_jobs(scope["project_id"], scope["domain_id"])}
+
+    @app.post("/domains/{domain_id}/jobs/{job_id}/cancel")
+    def cancel_job(job_id: str, scope=Depends(member_of("admin"))):
+        job = store.job(scope["project_id"], job_id)
+        if job is None or job["domain_id"] != scope["domain_id"]:
+            raise HTTPException(404, {"code": "not_found", "message": "Not found."})
+        if job["state"] in ("queued", "running", "waiting"):
+            store.update_job(job_id, state="cancelled")
+            store.audit(scope["project_id"], scope["principal"].username, "job.cancel", {"job": job_id})
+        return store.job(scope["project_id"], job_id)
+
+    @app.post("/domains/{domain_id}/jobs/{job_id}/retry", status_code=202)
+    def retry_job(job_id: str, scope=Depends(member_of("admin"))):
+        """Re-queue a failed or cancelled job; finished steps are skipped when it runs again."""
+        job = store.job(scope["project_id"], job_id)
+        if job is None or job["domain_id"] != scope["domain_id"]:
+            raise HTTPException(404, {"code": "not_found", "message": "Not found."})
+        retryable = ["failed", "cancelled"] + (["running", "waiting"] if _stale(job) else [])  # a worker that died left it running
+        if not any(store.update_job(job_id, state="queued", expected_state=s) for s in retryable):
+            raise HTTPException(409, {"code": "not_retryable", "message": "Only a failed, cancelled or stalled job can be retried."})
+        store.audit(scope["project_id"], scope["principal"].username, "job.retry", {"job": job_id})
+        return store.job(scope["project_id"], job_id)
+
+    @app.put("/domains/{domain_id}/references")
+    def set_references(body: ReferencesRequest, scope=Depends(member_of("admin"))):
+        """The base review (an upload id) and its reference list, which the match_references step checks uploads against."""
+        project_id, domain_id = scope["project_id"], scope["domain_id"]
+        if body.review_upload and body.review_upload not in {u["id"] for u in store.domain_uploads(project_id, domain_id)}:
+            raise HTTPException(422, {"code": "unknown_upload", "message": "The review must be one of this domain's uploads."})
+        document = store.document(project_id, domain_id, "domain.json") or {}
+        document.update({"review_upload": body.review_upload, "references": [r.model_dump(exclude_none=True) for r in body.references]})
+        store.put_document(project_id, domain_id, "domain.json", document)
+        store.audit(project_id, scope["principal"].username, "domain.references", {"domain": domain_id, "references": len(body.references)})
+        return {"review_upload": body.review_upload, "references": len(body.references)}
+
+    # ---- question review ----
+    @app.get("/domains/{domain_id}/questions")
+    def questions(scope=Depends(member_of("reviewer"))):
+        project_id, domain_id = scope["project_id"], scope["domain_id"]
+        qs = store.domain_questions(project_id, domain_id)
+        reviews = store.question_reviews(project_id, domain_id)
+        merged = gate.merge_reviews(qs, reviews)
+        mine = {r["question_id"]: r["decision"] for r in reviews if r["reviewer"] == scope["principal"].username}
+        return {"questions": [{"id": q["id"], "question_set": q["question_set"], "origin": q["origin"], "case": q["case"], "check": q["check"],
+                               "my_decision": mine.get(q["id"])} for q in qs],
+                "accepted": len(merged["accepted"]), "pending": merged["pending"], "rejected": merged["rejected"], "disagreements": merged["disagreements"]}
+
+    @app.post("/domains/{domain_id}/questions/{question_id}/review")
+    def review(question_id: str, body: ReviewRequest, scope=Depends(member_of("reviewer"))):
+        store.record_review(scope["project_id"], scope["domain_id"], question_id, scope["principal"].username, body.decision, body.edited_case, body.note)
+        return {"question_id": question_id, "decision": body.decision}
+
+    @app.post("/domains/{domain_id}/questions/{question_id}/settle")
+    def settle(question_id: str, body: ReviewRequest, scope=Depends(member_of("admin"))):
+        """The project admin's tie-break on a reviewer disagreement; it decides the question regardless of the two reviews."""
+        store.record_review(scope["project_id"], scope["domain_id"], question_id, gate.SETTLED_PREFIX + scope["principal"].username,
+                            body.decision, body.edited_case, body.note)
+        return {"question_id": question_id, "settled": body.decision}
+
+    @app.post("/domains/{domain_id}/questions", status_code=201)
+    def add_human_question(body: HumanQuestionRequest, scope=Depends(member_of("reviewer"))):
+        case = {"id": body.id, "query": body.query, "rubric": body.rubric, "expected_sources": body.expected_sources, "context": ["Evidence"],
+                "capability": "factual", "layers": ["domain"], "exclude_sources": [], "written_by": scope["principal"].username}
+        if store.question(scope["project_id"], scope["domain_id"], body.id) is not None:
+            raise HTTPException(409, {"code": "exists", "message": "A question with this id exists; choose another id."})
+        store.put_question(scope["project_id"], scope["domain_id"], body.id, "human", "human", case)
+        return {"id": body.id}
+
+    # ---- benchmark and publishing ----
+    @app.get("/domains/{domain_id}/benchmark")
+    def benchmark(scope=Depends(member_of("member"))):
+        project_id, domain_id = scope["project_id"], scope["domain_id"]
+        runs = store.benchmark_runs(project_id, domain_id)
+        questions = store.domain_questions(project_id, domain_id)
+        return {"runs": [{"id": r["id"], "corpus_version": r["corpus_version"], "created_at": r["created_at"], "header": r["header"]} for r in runs],
+                "scorecard": gate.scorecard(runs[-1], questions, _coverage(project_id, domain_id)) if runs else None}
+
+    @app.post("/domains/{domain_id}/publish")
+    def publish(scope=Depends(member_of("admin"))):
+        project_id, domain_id = scope["project_id"], scope["domain_id"]
+        merged = gate.merge_reviews(store.domain_questions(project_id, domain_id), store.question_reviews(project_id, domain_id))
+        ok, reasons = gate.publish_check(store.domain(project_id, domain_id), store.benchmark_runs(project_id, domain_id), merged, _coverage(project_id, domain_id))
+        if not ok:
+            raise HTTPException(409, {"code": "not_ready", "message": "This domain cannot be published yet.", "reasons": reasons})
+        store.set_domain_status(project_id, domain_id, "published", scope["principal"].username)
+        return store.domain(project_id, domain_id)
+
+    # ---- asking ----
+    @app.post("/domains/{domain_id}/ask")
+    def ask(body: AskRequest, scope=Depends(member_of("member"))):
+        project_id, domain_id, user = scope["project_id"], scope["domain_id"], scope["principal"].username
+        record = store.domain(project_id, domain_id)
+        if record["status"] != "published" and scope["role"] == "member":
+            raise HTTPException(404, {"code": "not_found", "message": "No such domain."})
+        calls = 2 if body.mode == "in_depth" else 1
+        if store.usage(username=user) + calls > limits.user_daily or store.usage(project_id=project_id) + calls > limits.project_daily:
+            raise HTTPException(429, {"code": "daily_limit", "message": "The daily question limit is reached; try again tomorrow."})
+        if body.mode == "in_depth" and store.usage(username=user, kind="in_depth") + calls > limits.in_depth_user_daily:
+            raise HTTPException(429, {"code": "daily_limit", "message": "The daily in-depth limit is reached; use plain mode."})
+        models = get_models()
+        with use_repository(StoreRepository(store, project_id)):
+            retriever = cache.get(project_id, domain_id)
+            try:
+                retrieval = _search(retriever, models, body)
+            except Exception as exc:  # the search models or the in-depth judging call failed: nothing to charge for the answer
+                if body.mode == "in_depth":
+                    store.add_usage(user, project_id, body.mode, 1)  # the judging call may have been spent
+                log.warning("search failed: %s", type(exc).__name__)
+                raise HTTPException(503, {"code": "search_unavailable", "message": "The search models are not reachable; try again shortly."}) from None
+            answer = _answer(models, body.query, retrieval)  # never raises: failures come back as status "failed"
+        store.add_usage(user, project_id, body.mode, calls)
+        store.audit(project_id, user, "ask", {"domain": domain_id, "mode": body.mode, "status": answer.get("status"), "passages": len(retrieval.get("results", []))})
+        card = None
+        runs = store.benchmark_runs(project_id, domain_id)
+        if runs:
+            card = gate.scorecard(runs[-1], store.domain_questions(project_id, domain_id), _coverage(project_id, domain_id))
+        return {"mode": body.mode, "experimental": body.mode == "in_depth", "answer": answer,
+                "citations": [_citation(r) for r in retrieval.get("results", [])], "scorecard": card}
+
+    # ---- helpers ----
+    def _retriever(scope):
+        with use_repository(StoreRepository(store, scope["project_id"])):
+            return cache.get(scope["project_id"], scope["domain_id"])
+
+    def _coverage(project_id, domain_id):
+        document = store.document(project_id, domain_id, "domain.json") or {}
+        return document.get("coverage")  # written by the match_references step: {"ingested", "cited", "missing"}
+
+    return app
+
+
+def _stale(job):
+    """A running or waiting job whose worker has not reported for DSS_JOB_STALE_MINUTES (default 180: a Vista wait is long)."""
+    import datetime
+    try:
+        updated = datetime.datetime.fromisoformat(str(job["updated_at"]).replace(" ", "T"))
+    except ValueError:
+        return False
+    if updated.tzinfo is None:
+        updated = updated.replace(tzinfo=datetime.timezone.utc)
+    age = datetime.datetime.now(datetime.timezone.utc) - updated
+    return age.total_seconds() > 60 * _int_env("DSS_JOB_STALE_MINUTES", 180)
+
+
+def _search(retriever, models, body):
+    from .evaluation import retrieve_for
+    from .strategies import RetrievalStrategies
+    case = SimpleNamespace(query=body.query, layers=sorted(retriever.layers) + ["domain"], exclude_sources=[], entities=[])
+    summaries = {}
+    for doc in _documents(retriever, "cards.json"):
+        for card in doc.get("cards", []):
+            if card.get("source_id") and card.get("summary"):
+                summaries[card["source_id"]] = card["summary"]
+    embedder = models.embedder_of(retriever.domain)
+    strategies = RetrievalStrategies(retriever, models.answer_chat, embedder, rerank=models.rerank, candidates=64, per_source_cap=1,
+                                     summaries=summaries)
+    config = IN_DEPTH_CONFIG if body.mode == "in_depth" else PLAIN_CONFIG
+    return retrieve_for(retriever, case, config, body.k, embedder=embedder, strategies=strategies)
+
+
+def _documents(retriever, filename):
+    """The domain's optional document (e.g. cards.json written by the cards step), read through the active repository."""
+    from .domain import load_optional
+    document = load_optional(retriever.domain, filename)
+    return [document] if isinstance(document, dict) else []
+
+
+def _answer(models, query, retrieval):
+    from .answers import VistaAnswerer
+    return VistaAnswerer(models.answer_chat, models.answer_model, models.transport_error, label="tejas").answer(query, retrieval)
+
+
+def _citation(result):
+    e = result.get("evidence", {})
+    return {"id": e.get("id"), "source_id": e.get("source_id"), "layer": result.get("layer"), "score": result.get("score")}

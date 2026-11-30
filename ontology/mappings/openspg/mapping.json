@@ -1,6 +1,6 @@
 {
   "status": "draft-unverified",
-  "ontology_version": "0.1.0",
+  "ontology_version": "0.2.0",
   "namespace": "https://example.org/scientific-dss/decision-pathways#",
   "spg_namespace": "DecisionPathways",
   "classes": {
@@ -18,7 +18,13 @@
     "https://example.org/scientific-dss/decision-pathways#ScientificVariable": "DecisionPathways.ScientificVariable",
     "https://example.org/scientific-dss/decision-pathways#Assumption": "DecisionPathways.Assumption",
     "https://example.org/scientific-dss/decision-pathways#ValidationActivity": "DecisionPathways.ValidationActivity",
-    "https://example.org/scientific-dss/decision-pathways#DecisionPathway": "DecisionPathways.DecisionPathway"
+    "https://example.org/scientific-dss/decision-pathways#DecisionPathway": "DecisionPathways.DecisionPathway",
+    "https://example.org/scientific-dss/decision-pathways#Publication": "DecisionPathways.Publication",
+    "https://example.org/scientific-dss/decision-pathways#Finding": "DecisionPathways.Finding",
+    "https://example.org/scientific-dss/decision-pathways#Guidance": "DecisionPathways.Guidance",
+    "https://example.org/scientific-dss/decision-pathways#ApplicabilityCondition": "DecisionPathways.ApplicabilityCondition",
+    "https://example.org/scientific-dss/decision-pathways#Requirement": "DecisionPathways.Requirement",
+    "https://example.org/scientific-dss/decision-pathways#Artifact": "DecisionPathways.Artifact"
   },
   "relations": [
     {
@@ -111,6 +117,83 @@
       "target": "DecisionProblem",
       "spg_relation": "formulates",
       "semantics": "Directed relation only; OWL domain/range inference and constraints not preserved."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#cites",
+      "source": "Publication",
+      "target": "Publication",
+      "spg_relation": "cites",
+      "semantics": "Directed relation only; OWL domain/range inference and constraints not preserved."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#reports",
+      "source": "Publication",
+      "target": "Finding",
+      "spg_relation": "reports",
+      "semantics": "Directed relation only; OWL domain/range inference and constraints not preserved."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#findingSupports",
+      "source": "Finding",
+      "target": "ScientificClaim",
+      "spg_relation": "findingSupports",
+      "semantics": "Directed relation only; OWL domain/range inference and constraints not preserved."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#contradicts",
+      "source": "Finding",
+      "target": "ScientificClaim",
+      "spg_relation": "contradicts",
+      "semantics": "Directed relation only; OWL domain/range inference and constraints not preserved."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#justifies",
+      "source": "ScientificClaim",
+      "target": "Guidance",
+      "spg_relation": "justifies",
+      "semantics": "Directed relation only; OWL domain/range inference and constraints not preserved."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#appliesUnder",
+      "source": "Guidance",
+      "target": "ApplicabilityCondition",
+      "spg_relation": "appliesUnder",
+      "semantics": "Directed relation only; OWL domain/range inference and constraints not preserved."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#derivesRequirement",
+      "source": "Guidance",
+      "target": "Requirement",
+      "spg_relation": "derivesRequirement",
+      "semantics": "Directed relation only; OWL domain/range inference and constraints not preserved."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#guides",
+      "source": "Guidance",
+      "target": "Artifact",
+      "spg_relation": "guidesArtifact",
+      "semantics": "Projection of dp:guides (range owl:Thing, application allowlist GUIDES_TARGETS) onto one concrete target type; the four guides* relations share one RDF property."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#guides",
+      "source": "Guidance",
+      "target": "ScientificMethod",
+      "spg_relation": "guidesMethod",
+      "semantics": "Projection of dp:guides (range owl:Thing, application allowlist GUIDES_TARGETS) onto one concrete target type; the four guides* relations share one RDF property."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#guides",
+      "source": "Guidance",
+      "target": "ComputationalModel",
+      "spg_relation": "guidesModel",
+      "semantics": "Projection of dp:guides (range owl:Thing, application allowlist GUIDES_TARGETS) onto one concrete target type; the four guides* relations share one RDF property."
+    },
+    {
+      "rdf_property": "https://example.org/scientific-dss/decision-pathways#guides",
+      "source": "Guidance",
+      "target": "Dataset",
+      "spg_relation": "guidesDataset",
+      "semantics": "Projection of dp:guides (range owl:Thing, application allowlist GUIDES_TARGETS) onto one concrete target type; the four guides* relations share one RDF property."
     }
   ],
   "literal_properties": {
@@ -131,7 +214,8 @@
   "losses": [
     "No OWL reasoning or SHACL validation is imported.",
     "Cardinality, datatype and controlled-value constraints are enforced outside SPG.",
-    "Canonical RDF identifiers must be retained in the ingestion identifier mapping."
+    "Canonical RDF identifiers must be retained in the ingestion identifier mapping.",
+    "Entity attributes (layer, Publication kind, Guidance topic, ApplicabilityCondition phase/classes/users/component) are application data, not projected."
   ],
   "upstream_syntax_reference": "https://github.com/OpenSPG/KAG/blob/master/kag/examples/medicine/schema/Medicine.schema"
 }

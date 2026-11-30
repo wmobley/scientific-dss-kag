@@ -1,0 +1,1641 @@
+{
+ "note": "Generalized DSS knowledge entities drafted by the assistant on 2026-11-17 from the Yanez et al. 2025 review and six primary studies. IDs start with urn:dss:. Edges stay inside this layer; domain classes are reached through ApplicabilityCondition attributes.classes. Everything here is a candidate reading of the literature until a person reviews the links that ground it.",
+ "entities": [
+  {
+   "id": "urn:dss:publication:yanez2025",
+   "class": "Publication",
+   "label": "Yanez et al. 2025, The State of the Art in User-Adaptive Visualizations (review)",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "the review",
+    "Yanez et al.",
+    "STAR"
+   ],
+   "attributes": {
+    "kind": "review",
+    "source": "dk-yanez2025"
+   }
+  },
+  {
+   "id": "urn:dss:publication:cch14a",
+   "class": "Publication",
+   "label": "Carenini et al. 2014, Highlighting interventions and user differences",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Carenini et al.",
+    "CCH*14a"
+   ],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-cch14a"
+   }
+  },
+  {
+   "id": "urn:dss:publication:tc14",
+   "class": "Publication",
+   "label": "Toker and Conati 2014, Eye tracking to understand user differences with highlighting interventions",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Toker and Conati",
+    "TC14"
+   ],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-tc14"
+   }
+  },
+  {
+   "id": "urn:dss:publication:zcy11",
+   "class": "Publication",
+   "label": "Ziemkiewicz et al. 2011, How locus of control influences compatibility with visualization style",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Ziemkiewicz et al. 2011",
+    "ZCY*11"
+   ],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-zcy11"
+   }
+  },
+  {
+   "id": "urn:dss:publication:zoc13",
+   "class": "Publication",
+   "label": "Ziemkiewicz et al. 2013, How visualization layout relates to locus of control",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Ziemkiewicz et al. 2013",
+    "ZOC*13"
+   ],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-zoc13"
+   }
+  },
+  {
+   "id": "urn:dss:publication:cosm20",
+   "class": "Publication",
+   "label": "Crouser et al. 2020, Locus of control in complex analytic workflows",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Crouser et al.",
+    "COSM20"
+   ],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-cosm20"
+   }
+  },
+  {
+   "id": "urn:dss:publication:gc15",
+   "class": "Publication",
+   "label": "Gingerich and Conati 2015, User and task models from eye gaze for adaptive highlighting",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Gingerich and Conati",
+    "GC15"
+   ],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-gc15"
+   }
+  },
+  {
+   "id": "urn:dss:publication:oyc15",
+   "class": "Publication",
+   "label": "Ottley et al. 2015, locus of control and analysis strategies with hierarchical visualizations (cited; not held locally)",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Ottley et al. 2015",
+    "OYC15"
+   ],
+   "attributes": {
+    "kind": "primary"
+   }
+  },
+  {
+   "id": "urn:dss:publication:slc20",
+   "class": "Publication",
+   "label": "Sheidin et al. 2020, user characteristics in time series visualizations (cited; not held locally)",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Sheidin et al.",
+    "SLC*20"
+   ],
+   "attributes": {
+    "kind": "primary"
+   }
+  },
+  {
+   "id": "urn:dss:publication:blic21",
+   "class": "Publication",
+   "label": "Barral et al. 2021, gaze-driven highlighting in narrative visualizations (cited; not held locally)",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Barral et al.",
+    "BLIC21"
+   ],
+   "attributes": {
+    "kind": "primary"
+   }
+  },
+  {
+   "id": "urn:dss:publication:ltc21",
+   "class": "Publication",
+   "label": "Lallé et al. 2021, gaze-driven adaptive interventions for magazine-style narrative visualizations",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Lallé et al. 2021",
+    "LTC21"
+   ],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-ltc21"
+   }
+  },
+  {
+   "id": "urn:dss:publication:lc19",
+   "class": "Publication",
+   "label": "Lallé and Conati 2019, the role of user differences in customization",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "Lallé and Conati",
+    "LC19"
+   ],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-lc19"
+   }
+  },
+  {
+   "id": "urn:dss:finding:highlighting-beats-no-intervention",
+   "class": "Finding",
+   "label": "de-emphasis performed best and no intervention worst; bolding and connected arrows also helped, average reference lines did not",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "highlighting helps",
+    "de-emphasis performed best"
+   ]
+  },
+  {
+   "id": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "class": "Finding",
+   "label": "differences between highlighting interventions shrink for complex tasks and depend on perceptual speed and verbal working memory",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:finding:least-effective-intervention-is-a-distractor",
+   "class": "Finding",
+   "label": "gaze data show the least effective highlighting intervention acting as a distractor",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "distractor"
+   ]
+  },
+  {
+   "id": "urn:dss:finding:prescribed-highlighting-half-found-distracting",
+   "class": "Finding",
+   "label": "prescribed gaze-driven highlighting was rated useful and easy to use, but half of participants flagged it as distracting",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:finding:low-visual-literacy-benefits-most-from-highlights",
+   "class": "Finding",
+   "label": "users with low visual literacy gained the most accuracy from eye-tracking-based highlights",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "class": "Finding",
+   "label": "participants with an internal locus of control performed worse with containment-metaphor layouts; external locus of control performed well with both",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "locus of control and layout"
+   ]
+  },
+  {
+   "id": "urn:dss:finding:external-loc-more-efficient-with-guided-exploration",
+   "class": "Finding",
+   "label": "users with an external locus of control were more efficient when exploration was guided or restricted",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:finding:internal-loc-better-with-complex-unfamiliar-visualizations",
+   "class": "Finding",
+   "label": "users with a high (internal) locus of control performed better with complex and less familiar visualizations",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:finding:internal-loc-higher-interaction-volume",
+   "class": "Finding",
+   "label": "trained analysts with a more internal locus of control showed higher interaction volume and more complete data coverage",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:finding:gaze-predicts-task-type-and-performance",
+   "class": "Finding",
+   "label": "logistic regression on gaze features predicted task type and user performance well above baseline; interface-independent features were comparable or better",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:finding:users-do-not-customize",
+   "class": "Finding",
+   "label": "users often do not want or know how to customize interfaces, including visualizations",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:finding:interaction-data-reliable-biometrics-noisy",
+   "class": "Finding",
+   "label": "system interaction data are readily available and robust, while biometric data need sensors and are noise-prone",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "class": "ScientificClaim",
+   "label": "automatic highlighting interventions improve visualization task performance",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "highlighting improves performance",
+    "automatic highlighting as an adaptive intervention"
+   ]
+  },
+  {
+   "id": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "class": "ScientificClaim",
+   "label": "locus of control moderates which visualization layouts a user performs well with",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "locus of control",
+    "internal locus of control",
+    "external locus of control"
+   ]
+  },
+  {
+   "id": "urn:dss:claim:guided-exploration-helps-external-loc",
+   "class": "ScientificClaim",
+   "label": "guided or restricted exploration helps users with an external locus of control",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:claim:adaptation-must-preserve-user-control",
+   "class": "ScientificClaim",
+   "label": "system-driven adaptation should be a dialogue that leaves the user in ultimate control",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "user control",
+    "mixed-initiative"
+   ]
+  },
+  {
+   "id": "urn:dss:claim:user-state-inferable-from-interaction-and-gaze",
+   "class": "ScientificClaim",
+   "label": "task, performance and some traits can be inferred from interaction logs and gaze data",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:claim:switching-visualizations-costs-cognition",
+   "class": "ScientificClaim",
+   "label": "changing between visualizations during analysis imposes a cognitive cost",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:uncertainty:when-to-adapt",
+   "class": "Uncertainty",
+   "label": "when to adapt (adaptation assignment) is the least researched component; timing of adaptation is open",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "when to adapt",
+    "adaptation timing"
+   ]
+  },
+  {
+   "id": "urn:dss:guidance:adjustable-guidance-degree",
+   "class": "Guidance",
+   "label": "offer adjustable degrees of guidance (orienting, directing, prescribing) and default to the lighter degrees",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "adjustable guidance",
+    "degree of guidance"
+   ],
+   "attributes": {
+    "topic": "presentation"
+   }
+  },
+  {
+   "id": "urn:dss:guidance:user-keeps-control-of-adaptations",
+   "class": "Guidance",
+   "label": "let the user accept, reject, reverse or customize every adaptation (mixed-initiative)",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "user control of adaptation"
+   ],
+   "attributes": {
+    "topic": "presentation"
+   }
+  },
+  {
+   "id": "urn:dss:guidance:match-layout-to-locus-of-control",
+   "class": "Guidance",
+   "label": "prefer familiar, implicit layouts for internal-locus-of-control users; containment or complex layouts are acceptable for external-locus-of-control users",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "layout and locus of control"
+   ],
+   "attributes": {
+    "topic": "presentation"
+   }
+  },
+  {
+   "id": "urn:dss:guidance:avoid-switching-visualizations-mid-analysis",
+   "class": "Guidance",
+   "label": "adapt within the current visualization for transient states and avoid switching visualization types during analysis",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "avoid switching views"
+   ],
+   "attributes": {
+    "topic": "presentation"
+   }
+  },
+  {
+   "id": "urn:dss:guidance:make-automatic-highlighting-optional",
+   "class": "Guidance",
+   "label": "make automatic highlighting optional and reversible because it distracts a sizeable share of users",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "optional highlighting"
+   ],
+   "attributes": {
+    "topic": "presentation"
+   }
+  },
+  {
+   "id": "urn:dss:guidance:infer-user-state-from-interaction-first",
+   "class": "Guidance",
+   "label": "infer task and user state from interaction logs before relying on biometric sensors; use gaze where available",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "interaction-based user modelling"
+   ],
+   "attributes": {
+    "topic": "methodology"
+   }
+  },
+  {
+   "id": "urn:dss:guidance:evaluate-adaptation-on-performance-and-workload",
+   "class": "Guidance",
+   "label": "evaluate adaptive features with controlled comparisons measuring accuracy, time, cognitive load and intervention relevance, not satisfaction alone",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "evaluate adaptation"
+   ],
+   "attributes": {
+    "topic": "process"
+   }
+  },
+  {
+   "id": "urn:dss:condition:evaluation-presenting-alternatives-to-mixed-users",
+   "class": "ApplicabilityCondition",
+   "label": "Evaluation and Choice phase, presenting alternatives and trade-offs to stakeholders of mixed expertise",
+   "origin": "assistant_draft_2026-11-17",
+   "attributes": {
+    "phase": "EvaluationChoice",
+    "classes": [
+     "Alternative",
+     "Stakeholder",
+     "Objective"
+    ],
+    "user_characteristics": [
+     "novice",
+     "expert",
+     "external locus of control"
+    ],
+    "component": "trade-off plot"
+   }
+  },
+  {
+   "id": "urn:dss:condition:any-phase-system-driven-adaptation",
+   "class": "ApplicabilityCondition",
+   "label": "any phase in which the system changes the interface on the user's behalf",
+   "origin": "assistant_draft_2026-11-17",
+   "attributes": {
+    "classes": [
+     "Stakeholder"
+    ],
+    "component": "interface adaptation"
+   }
+  },
+  {
+   "id": "urn:dss:condition:locus-of-control-known",
+   "class": "ApplicabilityCondition",
+   "label": "the user's locus of control is measured or inferred",
+   "origin": "assistant_draft_2026-11-17",
+   "attributes": {
+    "classes": [
+     "Stakeholder"
+    ],
+    "user_characteristics": [
+     "internal locus of control",
+     "external locus of control"
+    ],
+    "component": "hierarchy layout"
+   }
+  },
+  {
+   "id": "urn:dss:condition:transient-user-state",
+   "class": "ApplicabilityCondition",
+   "label": "adapting to short-term states such as cognitive load or a current analysis goal",
+   "origin": "assistant_draft_2026-11-17",
+   "attributes": {
+    "phase": "EvaluationChoice",
+    "classes": [
+     "Uncertainty",
+     "Alternative"
+    ],
+    "component": "view switching"
+   }
+  },
+  {
+   "id": "urn:dss:condition:development-user-modelling",
+   "class": "ApplicabilityCondition",
+   "label": "Development phase, choosing how to model the user",
+   "origin": "assistant_draft_2026-11-17",
+   "attributes": {
+    "phase": "Development",
+    "classes": [
+     "InformationNeed",
+     "Dataset",
+     "ScientificMethod"
+    ],
+    "component": "user model"
+   }
+  },
+  {
+   "id": "urn:dss:condition:evaluating-an-adaptive-dss",
+   "class": "ApplicabilityCondition",
+   "label": "evaluating an adaptive decision-support interface",
+   "origin": "assistant_draft_2026-11-17",
+   "attributes": {
+    "phase": "EvaluationChoice",
+    "classes": [
+     "ValidationActivity"
+    ],
+    "component": "evaluation protocol"
+   }
+  },
+  {
+   "id": "urn:dss:requirement:assistance-level-selectable",
+   "class": "Requirement",
+   "label": "the assistance level (orient, direct, prescribe) is user-selectable; acceptance: a control exists, the default is orienting, a change takes effect without reload",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:requirement:adaptations-reversible",
+   "class": "Requirement",
+   "label": "every system adaptation can be accepted, rejected or reversed; acceptance: each adaptation exposes an undo that restores the prior state",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:requirement:highlighting-toggle",
+   "class": "Requirement",
+   "label": "automatic highlighting can be switched off; acceptance: a persistent toggle exists and is honoured on reload",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:requirement:preserve-context-on-view-change",
+   "class": "Requirement",
+   "label": "a view change keeps the user's selection and viewport context; acceptance: selections persist across the switch",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:requirement:evaluation-measures-performance-and-workload",
+   "class": "Requirement",
+   "label": "evaluations record accuracy, completion time, cognitive load and perceived intrusiveness; acceptance: the protocol lists all four",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:artifact:adaptive-highlight",
+   "class": "Artifact",
+   "label": "automatic highlight of data relevant to the current task",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "highlighting",
+    "automatic highlighting",
+    "highlighting interventions",
+    "highlighting intervention",
+    "de-emphasis",
+    "bolding",
+    "visual prompts",
+    "adaptive highlighting"
+   ]
+  },
+  {
+   "id": "urn:dss:artifact:recommendation-panel",
+   "class": "Artifact",
+   "label": "panel of suggested visualizations or next steps",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "recommendations"
+   ]
+  },
+  {
+   "id": "urn:dss:artifact:hierarchy-layout",
+   "class": "Artifact",
+   "label": "layout of a hierarchical visualization (list vs containment)",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:artifact:view-switch",
+   "class": "Artifact",
+   "label": "switching the displayed visualization type during analysis",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:artifact:interface-adaptation",
+   "class": "Artifact",
+   "label": "any system-driven change to the interface",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "id": "urn:dss:method:interaction-log-modelling",
+   "class": "ScientificMethod",
+   "label": "modelling user state from system interaction logs",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "interaction logs",
+    "interaction data",
+    "system interactions",
+    "interaction history",
+    "interaction-based"
+   ]
+  },
+  {
+   "id": "urn:dss:method:eye-tracking-modelling",
+   "class": "ScientificMethod",
+   "label": "modelling user characteristics from eye-gaze data",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "eye tracking",
+    "eye-tracking",
+    "gaze data",
+    "eye gaze",
+    "gaze"
+   ]
+  },
+  {
+   "id": "urn:dss:method:controlled-user-study",
+   "class": "ScientificMethod",
+   "label": "controlled user study comparing adaptive and non-adaptive conditions",
+   "origin": "assistant_draft_2026-11-17",
+   "aliases": [
+    "user study"
+   ]
+  },
+  {
+   "id": "urn:dss:finding:switching-visualizations-costs-cognition",
+   "class": "Finding",
+   "origin": "assistant_draft_2026-11-17",
+   "label": "switching between visualizations during analysis imposes a cognitive cost; Sheidin et al. caution against interventions that switch visualizations"
+  },
+  {
+   "id": "urn:dss:finding:adaptive-vs-control-comparison-measured-performance",
+   "class": "Finding",
+   "origin": "assistant_draft_2026-11-17",
+   "label": "Lallé et al. compared control and adaptive groups on task performance to measure the effect of gaze-driven highlighting; evaluations in the field use accuracy, time, eye-tracking, provenance and cognitive-load metrics"
+  },
+  {
+   "id": "urn:dss:claim:adaptation-effects-need-quantitative-evaluation",
+   "class": "ScientificClaim",
+   "origin": "assistant_draft_2026-11-17",
+   "label": "the effect of an adaptive intervention must be established with quantitative performance and workload measures, not user satisfaction alone",
+   "aliases": [
+    "evaluate adaptation quantitatively"
+   ]
+  },
+  {
+   "id": "urn:dss:method:machine-learning-user-modelling",
+   "class": "ScientificMethod",
+   "origin": "assistant_draft_2026-11-17",
+   "label": "statistical and machine-learning user modelling (regression, classifiers, deep learning) from input signals",
+   "aliases": [
+    "model users",
+    "user modelling",
+    "user modeling",
+    "classifiers",
+    "machine learning",
+    "deep learning",
+    "regression models",
+    "techniques to model users"
+   ]
+  },
+  {
+   "id": "urn:dss:publication:usgs2023",
+   "class": "Publication",
+   "label": "Survey, So, you want to build a decision-support tool? Assessing successes, barriers, and lessons learned for tool des",
+   "origin": "manifest_2026-11-18",
+   "aliases": [
+    "Survey 2023"
+   ],
+   "attributes": {
+    "kind": "report",
+    "source": "dk-usgs2023"
+   }
+  },
+  {
+   "id": "urn:dss:publication:aagp23",
+   "class": "Publication",
+   "label": "Andreou et al., Human-centered Information Visualization Adaptation Engine",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-aagp23"
+   }
+  },
+  {
+   "id": "urn:dss:publication:arg20",
+   "class": "Publication",
+   "label": "Alves et al., Exploring How Personality Models Information Visualization Preferences",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-arg20"
+   }
+  },
+  {
+   "id": "urn:dss:publication:bka18",
+   "class": "Publication",
+   "label": "Bodily et al., Open learner models and learning analytics dashboards: a systematic review",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-bka18"
+   }
+  },
+  {
+   "id": "urn:dss:publication:bo24",
+   "class": "Publication",
+   "label": "Battle, What Do We Mean When We Say “Insight”? A Formal Synthesis of Existing Theory",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-bo24"
+   }
+  },
+  {
+   "id": "urn:dss:publication:brbf14",
+   "class": "Publication",
+   "label": "Boy et al., A Principled Way of Assessing Visualization Literacy",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-brbf14"
+   }
+  },
+  {
+   "id": "urn:dss:publication:bwh23",
+   "class": "Publication",
+   "label": "Bancilhon et al., Why Combining Text and Visualization Could Improve Bayesian Reasoning: A Cognitive Load Perspective",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-bwh23"
+   }
+  },
+  {
+   "id": "urn:dss:publication:cagm22",
+   "class": "Publication",
+   "label": "Ceneda et al., Show Me Your Face: Towards an Automated Method to Provide Timely Guidance in Visual Analytics",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-cagm22"
+   }
+  },
+  {
+   "id": "urn:dss:publication:cas18",
+   "class": "Publication",
+   "label": "Collins et al., Guidance in the human–machine analytics process",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-cas18"
+   }
+  },
+  {
+   "id": "urn:dss:publication:cctl15",
+   "class": "Publication",
+   "label": "Conati et al., Towards User-Adaptive Information Visualization",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-cctl15"
+   }
+  },
+  {
+   "id": "urn:dss:publication:clrt17",
+   "class": "Publication",
+   "label": "Conati et al., Further Results on Predicting Cognitive Abilities for Adaptive Visualizations",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-clrt17"
+   }
+  },
+  {
+   "id": "urn:dss:publication:gglby16",
+   "class": "Publication",
+   "label": "Graells-Garrido et al., Data Portraits and Intermediary Topics: Encouraging Exploration of Politically Diverse Profiles",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-gglby16"
+   }
+  },
+  {
+   "id": "urn:dss:publication:gmob22",
+   "class": "Publication",
+   "label": "Gathani et al., A Grammar‐Based Approach for Applying Visualization Taxonomies to Interaction Logs",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-gmob22"
+   }
+  },
+  {
+   "id": "urn:dss:publication:kcgk16",
+   "class": "Publication",
+   "label": "Kangasrääsiö et al., Interactive Modeling of Concept Drift and Errors in Relevance Feedback",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-kcgk16"
+   }
+  },
+  {
+   "id": "urn:dss:publication:krd22",
+   "class": "Publication",
+   "label": "Kim et al., Cicero: A Declarative Grammar for Responsive Visualization",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-krd22"
+   }
+  },
+  {
+   "id": "urn:dss:publication:lco20",
+   "class": "Publication",
+   "label": "Liu et al., Survey on Individual Differences in Visualization",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-lco20"
+   }
+  },
+  {
+   "id": "urn:dss:publication:lky19",
+   "class": "Publication",
+   "label": "Lee et al., The Correlation between Users’ Cognitive Characteristics and Visualization Literacy",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-lky19"
+   }
+  },
+  {
+   "id": "urn:dss:publication:mdf12",
+   "class": "Publication",
+   "label": "Micallef et al., Assessing the Effect of Visualizations on Bayesian Reasoning through Crowdsourcing",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-mdf12"
+   }
+  },
+  {
+   "id": "urn:dss:publication:mgo20",
+   "class": "Publication",
+   "label": "Monadjemi et al., Competing Models: Inferring Exploration Patterns and Information Relevance via Bayesian Model Selection",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-mgo20"
+   }
+  },
+  {
+   "id": "urn:dss:publication:mhn22",
+   "class": "Publication",
+   "label": "Monadjemi et al., Guided Data Discovery in Interactive Visualizations via Active Search",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-mhn22"
+   }
+  },
+  {
+   "id": "urn:dss:publication:moc21",
+   "class": "Publication",
+   "label": "Mosca et al., Does Interaction Improve Bayesian Reasoning with Visualization?",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-moc21"
+   }
+  },
+  {
+   "id": "urn:dss:publication:mzjs18",
+   "class": "Publication",
+   "label": "Metoyer et al., Coupling Story to Visualization: Using Textual Analysis as a Bridge Between Data and Interpretation",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-mzjs18"
+   }
+  },
+  {
+   "id": "urn:dss:publication:ogw19",
+   "class": "Publication",
+   "label": "Ottley et al., Follow The Clicks: Learning and Anticipating Mouse Interactions During Exploratory Data Analysis",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-ogw19"
+   }
+  },
+  {
+   "id": "urn:dss:publication:plw23",
+   "class": "Publication",
+   "label": "Pandey et al., GenoREC: A Recommendation System for Interactive Genomics Data Visualization",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-plw23"
+   }
+  },
+  {
+   "id": "urn:dss:publication:po23",
+   "class": "Publication",
+   "label": "Pandey, Mini‐VLAT: A Short and Effective Measure of Visualization Literacy",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-po23"
+   }
+  },
+  {
+   "id": "urn:dss:publication:sc20",
+   "class": "Publication",
+   "label": "Sims, A Neural Architecture for Detecting User Confusion in Eye-tracking Data",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-sc20"
+   }
+  },
+  {
+   "id": "urn:dss:publication:tblo21",
+   "class": "Publication",
+   "label": "Todi et al., Adapting User Interfaces with Model-based Reinforcement Learning",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-tblo21"
+   }
+  },
+  {
+   "id": "urn:dss:publication:vbcc18",
+   "class": "Publication",
+   "label": "Vanderdonckt et al., Cloud Menus: a Circular Adaptive Menu for Small Screens",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-vbcc18"
+   }
+  },
+  {
+   "id": "urn:dss:publication:wwz22",
+   "class": "Publication",
+   "label": "Wu et al., MultiVision: Designing Analytical Dashboards with Deep Learning Based Recommendation",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-wwz22"
+   }
+  },
+  {
+   "id": "urn:dss:publication:xow20",
+   "class": "Publication",
+   "label": "Xu et al., Survey on the Analysis of User Interactions and Visualization Provenance",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-xow20"
+   }
+  },
+  {
+   "id": "urn:dss:publication:zbns21",
+   "class": "Publication",
+   "label": "Zong et al., Lyra 2: Designing Interactive Visualizations by Demonstration",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-zbns21"
+   }
+  },
+  {
+   "id": "urn:dss:publication:zwad21",
+   "class": "Publication",
+   "label": "Zhang et al., Using Cognitive Models to Train Warm Start Reinforcement Learning Agents for Human-Computer Interactions",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-zwad21"
+   }
+  },
+  {
+   "id": "urn:dss:publication:zwg23",
+   "class": "Publication",
+   "label": "Zhou et al., A Design Space for Surfacing Content Recommendations in Visual Analytic Platforms",
+   "origin": "manifest_2026-11-18",
+   "aliases": [],
+   "attributes": {
+    "kind": "primary",
+    "source": "dk-ref-zwg23"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:cch14a",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:tc14",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:zcy11",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:zoc13",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:cosm20",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:gc15",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:oyc15",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:slc20",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:blic21",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:ltc21",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:lc19",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:cch14a",
+   "relation": "reports",
+   "to": "urn:dss:finding:highlighting-beats-no-intervention",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:cch14a",
+   "relation": "reports",
+   "to": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:tc14",
+   "relation": "reports",
+   "to": "urn:dss:finding:least-effective-intervention-is-a-distractor",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:blic21",
+   "relation": "reports",
+   "to": "urn:dss:finding:prescribed-highlighting-half-found-distracting",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:ltc21",
+   "relation": "reports",
+   "to": "urn:dss:finding:low-visual-literacy-benefits-most-from-highlights",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:zcy11",
+   "relation": "reports",
+   "to": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:zoc13",
+   "relation": "reports",
+   "to": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:oyc15",
+   "relation": "reports",
+   "to": "urn:dss:finding:external-loc-more-efficient-with-guided-exploration",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:slc20",
+   "relation": "reports",
+   "to": "urn:dss:finding:internal-loc-better-with-complex-unfamiliar-visualizations",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:cosm20",
+   "relation": "reports",
+   "to": "urn:dss:finding:internal-loc-higher-interaction-volume",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:gc15",
+   "relation": "reports",
+   "to": "urn:dss:finding:gaze-predicts-task-type-and-performance",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:lc19",
+   "relation": "reports",
+   "to": "urn:dss:finding:users-do-not-customize",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "reports",
+   "to": "urn:dss:finding:interaction-data-reliable-biometrics-noisy",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:highlighting-beats-no-intervention",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:low-visual-literacy-benefits-most-from-highlights",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:internal-loc-better-with-complex-unfamiliar-visualizations",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:external-loc-more-efficient-with-guided-exploration",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:guided-exploration-helps-external-loc",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:internal-loc-higher-interaction-volume",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:guided-exploration-helps-external-loc",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:users-do-not-customize",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:adaptation-must-preserve-user-control",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:gaze-predicts-task-type-and-performance",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:user-state-inferable-from-interaction-and-gaze",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:interaction-data-reliable-biometrics-noisy",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:user-state-inferable-from-interaction-and-gaze",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:least-effective-intervention-is-a-distractor",
+   "relation": "contradicts",
+   "to": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:prescribed-highlighting-half-found-distracting",
+   "relation": "contradicts",
+   "to": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "relation": "contradicts",
+   "to": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "relation": "justifies",
+   "to": "urn:dss:guidance:adjustable-guidance-degree",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:claim:adaptation-must-preserve-user-control",
+   "relation": "justifies",
+   "to": "urn:dss:guidance:adjustable-guidance-degree",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:claim:adaptation-must-preserve-user-control",
+   "relation": "justifies",
+   "to": "urn:dss:guidance:user-keeps-control-of-adaptations",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "relation": "justifies",
+   "to": "urn:dss:guidance:make-automatic-highlighting-optional",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "relation": "justifies",
+   "to": "urn:dss:guidance:match-layout-to-locus-of-control",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:claim:guided-exploration-helps-external-loc",
+   "relation": "justifies",
+   "to": "urn:dss:guidance:adjustable-guidance-degree",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:claim:switching-visualizations-costs-cognition",
+   "relation": "justifies",
+   "to": "urn:dss:guidance:avoid-switching-visualizations-mid-analysis",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:claim:user-state-inferable-from-interaction-and-gaze",
+   "relation": "justifies",
+   "to": "urn:dss:guidance:infer-user-state-from-interaction-first",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:adjustable-guidance-degree",
+   "relation": "appliesUnder",
+   "to": "urn:dss:condition:evaluation-presenting-alternatives-to-mixed-users",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:user-keeps-control-of-adaptations",
+   "relation": "appliesUnder",
+   "to": "urn:dss:condition:any-phase-system-driven-adaptation",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:user-keeps-control-of-adaptations",
+   "relation": "appliesUnder",
+   "to": "urn:dss:condition:evaluation-presenting-alternatives-to-mixed-users",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:match-layout-to-locus-of-control",
+   "relation": "appliesUnder",
+   "to": "urn:dss:condition:locus-of-control-known",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:avoid-switching-visualizations-mid-analysis",
+   "relation": "appliesUnder",
+   "to": "urn:dss:condition:transient-user-state",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:make-automatic-highlighting-optional",
+   "relation": "appliesUnder",
+   "to": "urn:dss:condition:any-phase-system-driven-adaptation",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:infer-user-state-from-interaction-first",
+   "relation": "appliesUnder",
+   "to": "urn:dss:condition:development-user-modelling",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:evaluate-adaptation-on-performance-and-workload",
+   "relation": "appliesUnder",
+   "to": "urn:dss:condition:evaluating-an-adaptive-dss",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:adjustable-guidance-degree",
+   "relation": "derivesRequirement",
+   "to": "urn:dss:requirement:assistance-level-selectable",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:user-keeps-control-of-adaptations",
+   "relation": "derivesRequirement",
+   "to": "urn:dss:requirement:adaptations-reversible",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:make-automatic-highlighting-optional",
+   "relation": "derivesRequirement",
+   "to": "urn:dss:requirement:highlighting-toggle",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:avoid-switching-visualizations-mid-analysis",
+   "relation": "derivesRequirement",
+   "to": "urn:dss:requirement:preserve-context-on-view-change",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:evaluate-adaptation-on-performance-and-workload",
+   "relation": "derivesRequirement",
+   "to": "urn:dss:requirement:evaluation-measures-performance-and-workload",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:adjustable-guidance-degree",
+   "relation": "guides",
+   "to": "urn:dss:artifact:adaptive-highlight",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:adjustable-guidance-degree",
+   "relation": "guides",
+   "to": "urn:dss:artifact:recommendation-panel",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:user-keeps-control-of-adaptations",
+   "relation": "guides",
+   "to": "urn:dss:artifact:interface-adaptation",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:make-automatic-highlighting-optional",
+   "relation": "guides",
+   "to": "urn:dss:artifact:adaptive-highlight",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:match-layout-to-locus-of-control",
+   "relation": "guides",
+   "to": "urn:dss:artifact:hierarchy-layout",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:avoid-switching-visualizations-mid-analysis",
+   "relation": "guides",
+   "to": "urn:dss:artifact:view-switch",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:infer-user-state-from-interaction-first",
+   "relation": "guides",
+   "to": "urn:dss:method:interaction-log-modelling",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:infer-user-state-from-interaction-first",
+   "relation": "guides",
+   "to": "urn:dss:method:eye-tracking-modelling",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:evaluate-adaptation-on-performance-and-workload",
+   "relation": "guides",
+   "to": "urn:dss:method:controlled-user-study",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:slc20",
+   "relation": "reports",
+   "to": "urn:dss:finding:switching-visualizations-costs-cognition",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "reports",
+   "to": "urn:dss:finding:switching-visualizations-costs-cognition",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:switching-visualizations-costs-cognition",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:switching-visualizations-costs-cognition",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:ltc21",
+   "relation": "reports",
+   "to": "urn:dss:finding:adaptive-vs-control-comparison-measured-performance",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "reports",
+   "to": "urn:dss:finding:adaptive-vs-control-comparison-measured-performance",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:adaptive-vs-control-comparison-measured-performance",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:adaptation-effects-need-quantitative-evaluation",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:finding:prescribed-highlighting-half-found-distracting",
+   "relation": "findingSupports",
+   "to": "urn:dss:claim:adaptation-effects-need-quantitative-evaluation",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:claim:adaptation-effects-need-quantitative-evaluation",
+   "relation": "justifies",
+   "to": "urn:dss:guidance:evaluate-adaptation-on-performance-and-workload",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:guidance:infer-user-state-from-interaction-first",
+   "relation": "guides",
+   "to": "urn:dss:method:machine-learning-user-modelling",
+   "origin": "assistant_draft_2026-11-17"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:aagp23",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:arg20",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:bka18",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:bo24",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:brbf14",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:bwh23",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:cagm22",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:cas18",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:cctl15",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:clrt17",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:gglby16",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:gmob22",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:kcgk16",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:krd22",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:lco20",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:lky19",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:mdf12",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:mgo20",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:mhn22",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:moc21",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:mzjs18",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:ogw19",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:plw23",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:po23",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:sc20",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:tblo21",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:vbcc18",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:wwz22",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:xow20",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:zbns21",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:zwad21",
+   "origin": "manifest_2026-11-18"
+  },
+  {
+   "from": "urn:dss:publication:yanez2025",
+   "relation": "cites",
+   "to": "urn:dss:publication:zwg23",
+   "origin": "manifest_2026-11-18"
+  }
+ ]
+}

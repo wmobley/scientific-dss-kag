@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain Evidence Service</title>
+<link rel="stylesheet" href="/service.css">
+</head>
+<body>
+<header>
+  <h1>Domain evidence</h1>
+  <div id="who" class="muted">Not signed in</div>
+</header>
+
+<section id="signin" class="card">
+  <h2>Sign in</h2>
+  <p class="muted">Paste a Tapis access token from the <code>portals</code> tenant. It is kept only in this page's memory and sent
+  only to this service.</p>
+  <form id="signin-form">
+    <input id="token" type="password" autocomplete="off" placeholder="Tapis access token" aria-label="Tapis access token">
+    <button type="submit">Sign in</button>
+  </form>
+  <details><summary>Local development</summary>
+    <form id="dev-form"><input id="dev-user" placeholder="username (DSS_AUTH_MODE=dev, loopback only)" aria-label="Development user"><button type="submit">Use</button></form>
+  </details>
+</section>
+
+<main id="app" hidden>
+  <nav>
+    <button data-tab="ask" class="active">Ask</button>
+    <button data-tab="review">Review questions</button>
+    <button data-tab="build">Build domain</button>
+  </nav>
+
+  <section id="domains" class="card">
+    <h2>Your domains</h2>
+    <div id="domain-list" class="muted">Loading…</div>
+  </section>
+
+  <section id="tab-ask" class="card tab">
+    <h2>Ask <span id="ask-domain" class="muted"></span></h2>
+    <form id="ask-form">
+      <textarea id="query" rows="3" maxlength="2000" placeholder="Ask a question about this domain's literature"></textarea>
+      <div class="row">
+        <label><input type="radio" name="mode" value="plain" checked> Plain</label>
+        <label><input type="radio" name="mode" value="in_depth"> In depth <span class="tag">experimental</span></label>
+        <button type="submit">Ask</button>
+      </div>
+    </form>
+    <div id="answer"></div>
+  </section>
+
+  <section id="tab-review" class="card tab" hidden>
+    <h2>Review questions <span id="review-domain" class="muted"></span></h2>
+    <p class="muted">A question enters the benchmark only when two reviewers both accept it. Your decisions are independent of
+    the other reviewer's.</p>
+    <div id="review-summary"></div>
+    <div id="review-list"></div>
+  </section>
+
+  <section id="tab-build" class="card tab" hidden>
+    <h2>Build domain <span id="build-domain" class="muted"></span></h2>
+    <h3>Upload papers</h3>
+    <form id="upload-form"><input id="pdf" type="file" accept="application/pdf" multiple aria-label="PDF files"><button type="submit">Upload</button></form>
+    <div id="uploads"></div>
+    <h3>Pipeline</h3>
+    <div class="row">
+      <button data-job="process">Process papers</button>
+      <button data-job="check">Check drafted questions</button>
+      <button data-job="benchmark">Run benchmark</button>
+      <button id="publish">Publish</button>
+    </div>
+    <div id="jobs"></div>
+    <div id="publish-result"></div>
+  </section>
+</main>
+<script src="/service.js"></script>
+</body>
+</html>

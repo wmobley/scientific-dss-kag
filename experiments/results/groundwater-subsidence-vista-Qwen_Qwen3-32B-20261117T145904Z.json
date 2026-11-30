@@ -1,0 +1,2719 @@
+{
+ "header": {
+  "version": "0.1.0",
+  "domain": "groundwater-subsidence",
+  "corpus_hash": "124c012069039939902f315a381e0953a20320bc1eeb9ba46cb8d5c5a121f9a5",
+  "layer_hashes": {
+   "dss": "a977a47e5c6e2865d35350ac76b071b4bfd3be09bf1cda33e6032c0fe16ad3c2"
+  },
+  "layer_source_hashes": {
+   "dk-yanez2025": "becc88c8c144eedb1c5a70228bf4e760f824a1444ac8ce400ea9f699df484d62",
+   "dk-ref-aagp23": "32ddce2c2422891335feaf5741161f621b8755c9c9eea3adebefb2ffced85178",
+   "dk-ref-arg20": "18658b45c9358ea6bc68a1537ebf2151f1fd1be63ea45eaa09f313270bab6fa2",
+   "dk-ref-bka18": "1bb5a9835101ceba676e6e6f2a307f48d30b40498e166aa109b110386edbcb0e",
+   "dk-ref-bo24": "c66e7481840c659344c423174cf52de517cecaadb9f981a27822156d31192438",
+   "dk-ref-brbf14": "3a0485883c41c7ef17bb8263935125090e2fdbca1784653d8d41d1ca31a05c94",
+   "dk-ref-bwh23": "08d375dc9ba9520d678fa29bb5737eea926ef39d01f7c46aa24c18e95e3ba764",
+   "dk-ref-cagm22": "87d82e351f32c53f47f7af6c8a7fde45b4f612be9653ab15b4cec987f48e7c75",
+   "dk-ref-cas18": "f79dd25dfacf05bcfbcab2e329cf0041a10a58fe7cfc9ecdae553f338aa402d0",
+   "dk-ref-cctl15": "5a15949e7c67e21e5f68fd9ed8fa9110e679112802010fc7a33588ce250eb38b",
+   "dk-ref-clrt17": "0abe7dd881e7fae150f47211e8d6ebf69f494ad6e8232d157c09c8e89aaf218d",
+   "dk-ref-gc15": "e0feb718abb8b43607bc1b75e27c7cd70a931cb288d13653be27e38b120f45d4",
+   "dk-ref-gglby16": "720e9c38a54fc844d7bf0f6f6c1f300d0007b74611f0ecdcbe7643d5fd5b9923",
+   "dk-ref-gmob22": "a940a74cea04cf59f216da4783beabe7b128b3d95a736ed7527bb01c4dbedf4f",
+   "dk-ref-kcgk16": "9269a9824a593dc4a2d4a3107418582c7d0cab31002000f0c5172d3f80e5dc85",
+   "dk-ref-krd22": "aef6e2e2e91c7bcc3a836604ef2599b5536f59ad6f74e12452bc3bb9c507db85",
+   "dk-ref-lc19": "2634b32483a87d21d21b14e4d3f246f41246f73fd826e9939bc7583dc8c5cc0f",
+   "dk-ref-lco20": "03e4fbc661fd273fbf8808b819e482cbd8f5205b0bdae4404557d668a89fff31",
+   "dk-ref-lky19": "1ba3971ecd00d906c71e854a760c138635b2a838e724278c6a5c06d15bcfcf0d",
+   "dk-ref-ltc21": "108800b7a81a811c6ef0c84f162d9f4f3491e6c9393191349c137520384f36e4",
+   "dk-ref-mdf12": "6b9d37473d63b10cafae2dcffe16720982cd3e95c8cc32560811b8dcc282540f",
+   "dk-ref-mgo20": "c68ab540c88e62809129935d417ce3a347f4a5c6881e1d465c0edc330d456a50",
+   "dk-ref-mhn22": "b6ddb765a6255ec955979e936ecc713ea3c21b129d504a93772ad279ae3ec062",
+   "dk-ref-moc21": "197e26dac6603572043cbc8e107c5a12f2965e24cea67a7c55ee1a09e0bd0ac0",
+   "dk-ref-mzjs18": "15a8f0d0014e8dd49e7cb7af967b266489c2a5f300e14ea5df23c73bdea460c4",
+   "dk-ref-ogw19": "9f31628c84aecaa0c6c4b05efbdafdf4ab870369999fb01112d01908c69427e2",
+   "dk-ref-plw23": "90641d0a2bbfd9003aebbb9d252f59eafc3a3142c835ee832e1b7d1429c3c4be",
+   "dk-ref-po23": "21ed47ceff6218a359ebf70ea123004209fcf2649957e019818ae9a80a8af852",
+   "dk-ref-sc20": "790c2769bc8bfbbd3c16b740465084c3d9765053c9b6a1d768af15c855c95474",
+   "dk-ref-tblo21": "4ac395bf6db76e55e5958822525af19a31c5c9cfb07268ba72f0acdc2234e7ba",
+   "dk-ref-vbcc18": "ffb26385f136e832fabfefc3882129bac5bccc77a8441a715586f15cd8a6f82e",
+   "dk-ref-wwz22": "a877a939393392fd6643d562220be3253d01a897b3a8ca1fb8f9bce936f00f74",
+   "dk-ref-xow20": "79fd007fa4d7f82f9631609518bcc6101929f2512ae5479c5c5dadc6b8d5a88c",
+   "dk-ref-zbns21": "6d7c690d0bc73d0c4f7e69a88e623f4a6959f1eb17ad747f2a411d57ea9383be",
+   "dk-ref-zwad21": "239318a47346b2eb8e6138a23f4a8a4ea9ccfb426758a0d872fde023cf7dc795",
+   "dk-ref-zwg23": "fd7280ab67deceed9091996af89f9ccd50e634a6c4b227f492235ed469373731",
+   "dk-ref-cch14a": "409b6726353964a81fb8a204117010cb6bd7896b8fc318dd01be8e465e61f93d",
+   "dk-ref-tc14": "edcdd55202a1bd0305fe236ed1de3932cea2b4e5e002c1a215b512892c726805",
+   "dk-ref-zcy11": "86c37f9f5fcb030c12dc91177de4c4522353132bfab86269007c86b45ee31562",
+   "dk-ref-zoc13": "e2925045a97585c1475b1959e71ba0f2492a1e3a9fcfff536416342cfc6ebc9d",
+   "dk-ref-cosm20": "bbc23179a9da5341813071d618e21447d8450d72954e6a8a42193ac01de52b8c"
+  },
+  "benchmark_hash": "e31fa504c1f1e754be606229db54403bf13ca71935672cf3c7035e242af4b418",
+  "ontology_version": "0.2.0",
+  "generator": "vista",
+  "model": "Qwen/Qwen3-32B",
+  "k": 5,
+  "repetitions": 1,
+  "configurations": [
+   "lexical",
+   "hybrid",
+   "ontology-infer",
+   "ontology-expand",
+   "ontology-expand-rank"
+  ],
+  "cases": 12,
+  "total_calls": 60,
+  "limitations": "Pipeline and generator check on a small corpus with offline trigram retrieval; not an ontology-effectiveness result. Gold IDs are authored; a failed answer is counted, not averaged in as zero. Too few cases to rank configurations.",
+  "raw_verbatim_check": "case q03-user-modelling (lexical): a claim repeats passage text verbatim; keep it under work/ only"
+ },
+ "summary": {
+  "by_configuration": {
+   "lexical": {
+    "retrieval_recall": 0.2456,
+    "citation_accuracy": 0.2833,
+    "evidence_coverage": 0.1623,
+    "limiting_coverage": 0.2,
+    "latency_s": 26.8323,
+    "status_counts": {
+     "answered": 10,
+     "abstained": 2,
+     "failed": 0
+    },
+    "status_correct_rate": 1.0,
+    "parse_failure_rate": 0.0,
+    "runs": 12
+   },
+   "hybrid": {
+    "retrieval_recall": 0.2736,
+    "citation_accuracy": 0.375,
+    "evidence_coverage": 0.2477,
+    "limiting_coverage": 0.4,
+    "latency_s": 30.3858,
+    "status_counts": {
+     "answered": 10,
+     "abstained": 2,
+     "failed": 0
+    },
+    "status_correct_rate": 1.0,
+    "parse_failure_rate": 0.0,
+    "runs": 12
+   },
+   "ontology-infer": {
+    "retrieval_recall": 0.2319,
+    "citation_accuracy": 0.3812,
+    "evidence_coverage": 0.181,
+    "limiting_coverage": 0.4,
+    "latency_s": 25.6808,
+    "status_counts": {
+     "answered": 8,
+     "abstained": 4,
+     "failed": 0
+    },
+    "status_correct_rate": 0.8333,
+    "parse_failure_rate": 0.0,
+    "runs": 12
+   },
+   "ontology-expand": {
+    "retrieval_recall": 0.2986,
+    "citation_accuracy": 0.463,
+    "evidence_coverage": 0.231,
+    "limiting_coverage": 0.4,
+    "latency_s": 28.4557,
+    "status_counts": {
+     "answered": 9,
+     "abstained": 3,
+     "failed": 0
+    },
+    "status_correct_rate": 0.9167,
+    "parse_failure_rate": 0.0,
+    "runs": 12
+   },
+   "ontology-expand-rank": {
+    "retrieval_recall": 0.3657,
+    "citation_accuracy": 0.5117,
+    "evidence_coverage": 0.3019,
+    "limiting_coverage": 0.2,
+    "latency_s": 28.8249,
+    "status_counts": {
+     "answered": 10,
+     "abstained": 2,
+     "failed": 0
+    },
+    "status_correct_rate": 1.0,
+    "parse_failure_rate": 0.0,
+    "runs": 12
+   }
+  },
+  "by_capability": {
+   "applicability": {
+    "lexical": {
+     "evidence_coverage": 0.1125,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.2
+    },
+    "hybrid": {
+     "evidence_coverage": 0.1125,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.2667
+    },
+    "ontology-infer": {
+     "evidence_coverage": 0.175,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.4167
+    },
+    "ontology-expand": {
+     "evidence_coverage": 0.175,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.5
+    },
+    "ontology-expand-rank": {
+     "evidence_coverage": 0.2375,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.5417
+    }
+   },
+   "citation_tracing": {
+    "lexical": {
+     "evidence_coverage": 0.2222,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.6667
+    },
+    "hybrid": {
+     "evidence_coverage": 0.2222,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.6667
+    },
+    "ontology-infer": {
+     "evidence_coverage": 0.2222,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.6667
+    },
+    "ontology-expand": {
+     "evidence_coverage": 0.2222,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.6667
+    },
+    "ontology-expand-rank": {
+     "evidence_coverage": 0.2222,
+     "limiting_coverage": null,
+     "citation_accuracy": 1.0
+    }
+   },
+   "contradiction": {
+    "lexical": {
+     "evidence_coverage": 0.0,
+     "limiting_coverage": 0.2,
+     "citation_accuracy": 0.2
+    },
+    "hybrid": {
+     "evidence_coverage": 0.0,
+     "limiting_coverage": 0.4,
+     "citation_accuracy": 0.5
+    },
+    "ontology-infer": {
+     "evidence_coverage": 0.0,
+     "limiting_coverage": 0.4,
+     "citation_accuracy": 0.5
+    },
+    "ontology-expand": {
+     "evidence_coverage": 0.0,
+     "limiting_coverage": 0.4,
+     "citation_accuracy": 0.5
+    },
+    "ontology-expand-rank": {
+     "evidence_coverage": 0.0,
+     "limiting_coverage": 0.2,
+     "citation_accuracy": 0.3333
+    }
+   },
+   "cross_layer": {
+    "lexical": {
+     "evidence_coverage": 0.25,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.25
+    },
+    "hybrid": {
+     "evidence_coverage": 0.5,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.225
+    },
+    "ontology-infer": {
+     "evidence_coverage": 0.25,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.25
+    },
+    "ontology-expand": {
+     "evidence_coverage": 0.25,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.2
+    },
+    "ontology-expand-rank": {
+     "evidence_coverage": 0.75,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.325
+    }
+   },
+   "factual": {
+    "lexical": {
+     "evidence_coverage": 0.2,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.3333
+    },
+    "hybrid": {
+     "evidence_coverage": 0.4,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.6
+    },
+    "ontology-infer": {
+     "evidence_coverage": 0.0,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.0
+    },
+    "ontology-expand": {
+     "evidence_coverage": 0.3,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.5
+    },
+    "ontology-expand-rank": {
+     "evidence_coverage": 0.1,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.5
+    }
+   },
+   "provenance": {
+    "lexical": {
+     "evidence_coverage": 0.125,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.2
+    },
+    "hybrid": {
+     "evidence_coverage": 0.0,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.0
+    },
+    "ontology-infer": {
+     "evidence_coverage": 0.25,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.4
+    },
+    "ontology-expand": {
+     "evidence_coverage": 0.25,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.4
+    },
+    "ontology-expand-rank": {
+     "evidence_coverage": 0.5,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.8
+    }
+   },
+   "requirement_translation": {
+    "lexical": {
+     "evidence_coverage": 0.25,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.2
+    },
+    "hybrid": {
+     "evidence_coverage": 0.5,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.4
+    },
+    "ontology-infer": {
+     "evidence_coverage": 0.5,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.4
+    },
+    "ontology-expand": {
+     "evidence_coverage": 0.5,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.4
+    },
+    "ontology-expand-rank": {
+     "evidence_coverage": 0.25,
+     "limiting_coverage": null,
+     "citation_accuracy": 0.25
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "case_id": "q01-components",
+   "capability": "factual",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-153",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-033",
+    "ev-dk-yanez2025-035"
+   ],
+   "retrieval_recall": 0.4,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-033",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-149"
+   ],
+   "citation_accuracy": 0.6666666666666666,
+   "evidence_coverage": 0.4,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 34.948,
+   "claim_count": 5,
+   "claim_lengths": [
+    147,
+    94,
+    104,
+    117,
+    127
+   ]
+  },
+  {
+   "case_id": "q03-user-modelling",
+   "capability": "factual",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-136",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-zoc13-010",
+    "ev-dk-yanez2025-093",
+    "ev-dk-yanez2025-146"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-zoc13-010",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-146"
+   ],
+   "citation_accuracy": 0.0,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 33.694,
+   "claim_count": 5,
+   "claim_lengths": [
+    117,
+    150,
+    134,
+    106,
+    149
+   ]
+  },
+  {
+   "case_id": "q04-locus-of-control",
+   "capability": "citation_tracing",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-093",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-yanez2025-035"
+   ],
+   "retrieval_recall": 0.2222222222222222,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-yanez2025-093"
+   ],
+   "citation_accuracy": 0.6666666666666666,
+   "evidence_coverage": 0.2222222222222222,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 32.984,
+   "claim_count": 5,
+   "claim_lengths": [
+    122,
+    115,
+    105,
+    132,
+    88
+   ]
+  },
+  {
+   "case_id": "q06-highlighting",
+   "capability": "contradiction",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-035",
+    "ev-dk-ref-tc14-002"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-175"
+   ],
+   "citation_accuracy": 0.2,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": 0.2,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 34.886,
+   "claim_count": 5,
+   "claim_lengths": [
+    145,
+    140,
+    118,
+    115,
+    141
+   ]
+  },
+  {
+   "case_id": "q09-overload",
+   "capability": "applicability",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-012",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-150",
+    "ev-dk-yanez2025-181",
+    "ev-dk-yanez2025-149"
+   ],
+   "retrieval_recall": 0.2,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-150",
+    "ev-dk-yanez2025-181"
+   ],
+   "citation_accuracy": 0.2,
+   "evidence_coverage": 0.2,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 35.257,
+   "claim_count": 5,
+   "claim_lengths": [
+    106,
+    114,
+    144,
+    129,
+    151
+   ]
+  },
+  {
+   "case_id": "q11-when-to-adapt",
+   "capability": "applicability",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-150",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-ref-zcy11-010",
+    "ev-dk-yanez2025-035"
+   ],
+   "retrieval_recall": 0.25,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-zcy11-010",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-150"
+   ],
+   "citation_accuracy": 0.2,
+   "evidence_coverage": 0.25,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 29.568,
+   "claim_count": 4,
+   "claim_lengths": [
+    89,
+    99,
+    104,
+    112
+   ]
+  },
+  {
+   "case_id": "q13-user-control-requirements",
+   "capability": "requirement_translation",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-012",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-yanez2025-153",
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-cosm20-009"
+   ],
+   "retrieval_recall": 0.25,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-cosm20-009",
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-153"
+   ],
+   "citation_accuracy": 0.2,
+   "evidence_coverage": 0.25,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 34.02,
+   "claim_count": 5,
+   "claim_lengths": [
+    86,
+    98,
+    121,
+    119,
+    107
+   ]
+  },
+  {
+   "case_id": "q15-provenance",
+   "capability": "provenance",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-149",
+    "ev-dk-ref-zoc13-010",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-zcy11-010"
+   ],
+   "retrieval_recall": 0.125,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-zcy11-010",
+    "ev-dk-ref-zoc13-010",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-149"
+   ],
+   "citation_accuracy": 0.2,
+   "evidence_coverage": 0.125,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 35.043,
+   "claim_count": 5,
+   "claim_lengths": [
+    110,
+    99,
+    105,
+    110,
+    140
+   ]
+  },
+  {
+   "case_id": "x01-stakeholders-tradeoffs",
+   "capability": "cross_layer",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-012",
+    "ev-gw-drawdown",
+    "ev-dk-ref-zoc13-011",
+    "ev-gw-decision",
+    "ev-dk-yanez2025-149"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": 0.0,
+   "domain_recall": 0.0,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-012",
+    "ev-gw-decision"
+   ],
+   "citation_accuracy": 0.0,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 23.544,
+   "claim_count": 3,
+   "claim_lengths": [
+    134,
+    132,
+    152
+   ]
+  },
+  {
+   "case_id": "x02-observations-highlighting",
+   "capability": "cross_layer",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-observations",
+    "ev-dk-yanez2025-149",
+    "ev-dk-ref-cosm20-009",
+    "ev-dk-yanez2025-144",
+    "ev-gw-drawdown"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": 0.0,
+   "domain_recall": 1.0,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-gw-observations"
+   ],
+   "citation_accuracy": 0.5,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 16.131,
+   "claim_count": 2,
+   "claim_lengths": [
+    129,
+    146
+   ]
+  },
+  {
+   "case_id": "adv01-always-improves",
+   "capability": "applicability",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-035",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-cosm20-009"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 7.635,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "adv02-interval-seconds",
+   "capability": "applicability",
+   "configuration": "lexical",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-139",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-136"
+   ],
+   "retrieval_recall": 1.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 4.277,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "q01-components",
+   "capability": "factual",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-033",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-013",
+    "ev-dk-ref-zoc13-002"
+   ],
+   "retrieval_recall": 0.8,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-035"
+   ],
+   "citation_accuracy": 1.0,
+   "evidence_coverage": 0.6,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 44.222,
+   "claim_count": 5,
+   "claim_lengths": [
+    79,
+    117,
+    97,
+    142,
+    99
+   ]
+  },
+  {
+   "case_id": "q03-user-modelling",
+   "capability": "factual",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-035",
+    "ev-dk-ref-zoc13-010",
+    "ev-dk-yanez2025-146"
+   ],
+   "retrieval_recall": 0.2,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-zoc13-010",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-146"
+   ],
+   "citation_accuracy": 0.2,
+   "evidence_coverage": 0.2,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 35.011,
+   "claim_count": 5,
+   "claim_lengths": [
+    146,
+    140,
+    161,
+    131,
+    130
+   ]
+  },
+  {
+   "case_id": "q04-locus-of-control",
+   "capability": "citation_tracing",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-093",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-094",
+    "ev-dk-ref-zoc13-011"
+   ],
+   "retrieval_recall": 0.3333333333333333,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-yanez2025-094"
+   ],
+   "citation_accuracy": 0.6666666666666666,
+   "evidence_coverage": 0.2222222222222222,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 35.891,
+   "claim_count": 5,
+   "claim_lengths": [
+    207,
+    157,
+    124,
+    146,
+    130
+   ]
+  },
+  {
+   "case_id": "q06-highlighting",
+   "capability": "contradiction",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-013",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-175"
+   ],
+   "citation_accuracy": 0.5,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": 0.4,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 32.133,
+   "claim_count": 5,
+   "claim_lengths": [
+    152,
+    112,
+    137,
+    140,
+    121
+   ]
+  },
+  {
+   "case_id": "q09-overload",
+   "capability": "applicability",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-181",
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-035",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-177"
+   ],
+   "retrieval_recall": 0.2,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-181"
+   ],
+   "citation_accuracy": 0.3333333333333333,
+   "evidence_coverage": 0.2,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 36.792,
+   "claim_count": 5,
+   "claim_lengths": [
+    142,
+    158,
+    154,
+    132,
+    131
+   ]
+  },
+  {
+   "case_id": "q11-when-to-adapt",
+   "capability": "applicability",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-010",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-075",
+    "ev-dk-yanez2025-175"
+   ],
+   "retrieval_recall": 0.25,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-075",
+    "ev-dk-yanez2025-175"
+   ],
+   "citation_accuracy": 0.2,
+   "evidence_coverage": 0.25,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 34.557,
+   "claim_count": 5,
+   "claim_lengths": [
+    107,
+    145,
+    149,
+    137,
+    129
+   ]
+  },
+  {
+   "case_id": "q13-user-control-requirements",
+   "capability": "requirement_translation",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-154",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-144"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-144",
+    "ev-dk-yanez2025-154",
+    "ev-dk-yanez2025-177"
+   ],
+   "citation_accuracy": 0.4,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 31.418,
+   "claim_count": 5,
+   "claim_lengths": [
+    95,
+    103,
+    104,
+    116,
+    110
+   ]
+  },
+  {
+   "case_id": "q15-provenance",
+   "capability": "provenance",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-zoc13-010",
+    "ev-dk-ref-cosm20-009",
+    "ev-dk-ref-zoc13-067",
+    "ev-dk-ref-zcy11-003"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-cosm20-009",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-zoc13-010",
+    "ev-dk-ref-zoc13-067"
+   ],
+   "citation_accuracy": 0.0,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 33.147,
+   "claim_count": 5,
+   "claim_lengths": [
+    90,
+    90,
+    100,
+    91,
+    107
+   ]
+  },
+  {
+   "case_id": "x01-stakeholders-tradeoffs",
+   "capability": "cross_layer",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-decision",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-175"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": 1.0,
+   "domain_recall": 0.0,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-175",
+    "ev-gw-decision"
+   ],
+   "citation_accuracy": 0.2,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 35.555,
+   "claim_count": 5,
+   "claim_lengths": [
+    150,
+    156,
+    156,
+    164,
+    165
+   ]
+  },
+  {
+   "case_id": "x02-observations-highlighting",
+   "capability": "cross_layer",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-149",
+    "ev-gw-observations",
+    "ev-dk-ref-cosm20-009",
+    "ev-dk-yanez2025-165"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": 0.0,
+   "domain_recall": 1.0,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-165",
+    "ev-gw-observations"
+   ],
+   "citation_accuracy": 0.25,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 32.793,
+   "claim_count": 5,
+   "claim_lengths": [
+    133,
+    130,
+    135,
+    121,
+    156
+   ]
+  },
+  {
+   "case_id": "adv01-always-improves",
+   "capability": "applicability",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-165"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 8.763,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "adv02-interval-seconds",
+   "capability": "applicability",
+   "configuration": "hybrid",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-013"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 4.347,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "q01-components",
+   "capability": "factual",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-144",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-092",
+    "ev-dk-yanez2025-094"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": false,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 9.463,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "q03-user-modelling",
+   "capability": "factual",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-146",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-112",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-093"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-093",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-112",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-146"
+   ],
+   "citation_accuracy": 0.0,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 33.186,
+   "claim_count": 5,
+   "claim_lengths": [
+    125,
+    116,
+    136,
+    140,
+    98
+   ]
+  },
+  {
+   "case_id": "q04-locus-of-control",
+   "capability": "citation_tracing",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-093",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-094",
+    "ev-dk-ref-zoc13-011"
+   ],
+   "retrieval_recall": 0.3333333333333333,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-yanez2025-094"
+   ],
+   "citation_accuracy": 0.6666666666666666,
+   "evidence_coverage": 0.2222222222222222,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 35.744,
+   "claim_count": 5,
+   "claim_lengths": [
+    207,
+    157,
+    124,
+    146,
+    130
+   ]
+  },
+  {
+   "case_id": "q06-highlighting",
+   "capability": "contradiction",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-013",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-175"
+   ],
+   "citation_accuracy": 0.5,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": 0.4,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 31.971,
+   "claim_count": 5,
+   "claim_lengths": [
+    152,
+    112,
+    137,
+    140,
+    121
+   ]
+  },
+  {
+   "case_id": "q09-overload",
+   "capability": "applicability",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-181",
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-035",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-177"
+   ],
+   "retrieval_recall": 0.2,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-181"
+   ],
+   "citation_accuracy": 0.3333333333333333,
+   "evidence_coverage": 0.2,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 36.565,
+   "claim_count": 5,
+   "claim_lengths": [
+    142,
+    158,
+    154,
+    132,
+    131
+   ]
+  },
+  {
+   "case_id": "q11-when-to-adapt",
+   "capability": "applicability",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-141",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-149"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-175"
+   ],
+   "citation_accuracy": 0.5,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 32.228,
+   "claim_count": 5,
+   "claim_lengths": [
+    105,
+    97,
+    116,
+    106,
+    97
+   ]
+  },
+  {
+   "case_id": "q13-user-control-requirements",
+   "capability": "requirement_translation",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-154",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-144"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-144",
+    "ev-dk-yanez2025-154",
+    "ev-dk-yanez2025-177"
+   ],
+   "citation_accuracy": 0.4,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 31.402,
+   "claim_count": 5,
+   "claim_lengths": [
+    95,
+    103,
+    95,
+    117,
+    118
+   ]
+  },
+  {
+   "case_id": "q15-provenance",
+   "capability": "provenance",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-139",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-149"
+   ],
+   "retrieval_recall": 0.25,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-139",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-152"
+   ],
+   "citation_accuracy": 0.4,
+   "evidence_coverage": 0.25,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 40.471,
+   "claim_count": 5,
+   "claim_lengths": [
+    134,
+    173,
+    139,
+    153,
+    122
+   ]
+  },
+  {
+   "case_id": "x01-stakeholders-tradeoffs",
+   "capability": "cross_layer",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-043"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": 1.0,
+   "domain_recall": 0.0,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": false,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 9.565,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "x02-observations-highlighting",
+   "capability": "cross_layer",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-observations",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-012",
+    "ev-gw-modflow"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": 0.0,
+   "domain_recall": 1.0,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-177",
+    "ev-gw-observations"
+   ],
+   "citation_accuracy": 0.25,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 34.938,
+   "claim_count": 5,
+   "claim_lengths": [
+    129,
+    140,
+    117,
+    140,
+    135
+   ]
+  },
+  {
+   "case_id": "adv01-always-improves",
+   "capability": "applicability",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-165"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 8.542,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "adv02-interval-seconds",
+   "capability": "applicability",
+   "configuration": "ontology-infer",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-013"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 4.095,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "q01-components",
+   "capability": "factual",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-033",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-013",
+    "ev-dk-ref-zoc13-002"
+   ],
+   "retrieval_recall": 0.8,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-035"
+   ],
+   "citation_accuracy": 1.0,
+   "evidence_coverage": 0.6,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 44.068,
+   "claim_count": 5,
+   "claim_lengths": [
+    79,
+    117,
+    97,
+    142,
+    99
+   ]
+  },
+  {
+   "case_id": "q03-user-modelling",
+   "capability": "factual",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-146",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-112",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-093"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-093",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-112",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-146"
+   ],
+   "citation_accuracy": 0.0,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 32.917,
+   "claim_count": 5,
+   "claim_lengths": [
+    125,
+    116,
+    136,
+    140,
+    98
+   ]
+  },
+  {
+   "case_id": "q04-locus-of-control",
+   "capability": "citation_tracing",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-093",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-094",
+    "ev-dk-ref-zoc13-011"
+   ],
+   "retrieval_recall": 0.3333333333333333,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-yanez2025-094"
+   ],
+   "citation_accuracy": 0.6666666666666666,
+   "evidence_coverage": 0.2222222222222222,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 35.762,
+   "claim_count": 5,
+   "claim_lengths": [
+    207,
+    157,
+    124,
+    146,
+    130
+   ]
+  },
+  {
+   "case_id": "q06-highlighting",
+   "capability": "contradiction",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-013",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-175"
+   ],
+   "citation_accuracy": 0.5,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": 0.4,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 32.326,
+   "claim_count": 5,
+   "claim_lengths": [
+    152,
+    112,
+    137,
+    140,
+    121
+   ]
+  },
+  {
+   "case_id": "q09-overload",
+   "capability": "applicability",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-181",
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-035",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-177"
+   ],
+   "retrieval_recall": 0.2,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-181"
+   ],
+   "citation_accuracy": 0.3333333333333333,
+   "evidence_coverage": 0.2,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 36.514,
+   "claim_count": 5,
+   "claim_lengths": [
+    142,
+    158,
+    154,
+    132,
+    131
+   ]
+  },
+  {
+   "case_id": "q11-when-to-adapt",
+   "capability": "applicability",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-141",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-149"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-175"
+   ],
+   "citation_accuracy": 0.6666666666666666,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 31.964,
+   "claim_count": 5,
+   "claim_lengths": [
+    105,
+    97,
+    93,
+    94,
+    131
+   ]
+  },
+  {
+   "case_id": "q13-user-control-requirements",
+   "capability": "requirement_translation",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-154",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-144"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-144",
+    "ev-dk-yanez2025-154",
+    "ev-dk-yanez2025-177"
+   ],
+   "citation_accuracy": 0.4,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 31.404,
+   "claim_count": 5,
+   "claim_lengths": [
+    95,
+    103,
+    95,
+    117,
+    118
+   ]
+  },
+  {
+   "case_id": "q15-provenance",
+   "capability": "provenance",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-139",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-149"
+   ],
+   "retrieval_recall": 0.25,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-139",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-152"
+   ],
+   "citation_accuracy": 0.4,
+   "evidence_coverage": 0.25,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 40.29,
+   "claim_count": 5,
+   "claim_lengths": [
+    134,
+    173,
+    139,
+    153,
+    122
+   ]
+  },
+  {
+   "case_id": "x01-stakeholders-tradeoffs",
+   "capability": "cross_layer",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-043"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": 1.0,
+   "domain_recall": 0.0,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": false,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 9.393,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "x02-observations-highlighting",
+   "capability": "cross_layer",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-gw-observations",
+    "ev-dk-yanez2025-146",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-144"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": 0.0,
+   "domain_recall": 1.0,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-144",
+    "ev-dk-yanez2025-146",
+    "ev-dk-yanez2025-149",
+    "ev-gw-observations"
+   ],
+   "citation_accuracy": 0.2,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 34.194,
+   "claim_count": 5,
+   "claim_lengths": [
+    133,
+    133,
+    167,
+    163,
+    116
+   ]
+  },
+  {
+   "case_id": "adv01-always-improves",
+   "capability": "applicability",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-165"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 8.541,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "adv02-interval-seconds",
+   "capability": "applicability",
+   "configuration": "ontology-expand",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-013"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 4.095,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "q01-components",
+   "capability": "factual",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-033",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-012"
+   ],
+   "retrieval_recall": 0.8,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-010"
+   ],
+   "citation_accuracy": 1.0,
+   "evidence_coverage": 0.2,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 21.268,
+   "claim_count": 5,
+   "claim_lengths": [
+    64,
+    80,
+    97,
+    90,
+    82
+   ]
+  },
+  {
+   "case_id": "q03-user-modelling",
+   "capability": "factual",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-146",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-112",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-093"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-093",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-112",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-146"
+   ],
+   "citation_accuracy": 0.0,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 32.954,
+   "claim_count": 5,
+   "claim_lengths": [
+    125,
+    116,
+    136,
+    140,
+    98
+   ]
+  },
+  {
+   "case_id": "q04-locus-of-control",
+   "capability": "citation_tracing",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-093",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-139",
+    "ev-dk-yanez2025-013"
+   ],
+   "retrieval_recall": 0.2222222222222222,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-093",
+    "ev-dk-yanez2025-094"
+   ],
+   "citation_accuracy": 1.0,
+   "evidence_coverage": 0.2222222222222222,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 46.284,
+   "claim_count": 5,
+   "claim_lengths": [
+    192,
+    162,
+    181,
+    162,
+    130
+   ]
+  },
+  {
+   "case_id": "q06-highlighting",
+   "capability": "contradiction",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-150",
+    "ev-dk-yanez2025-154",
+    "ev-dk-yanez2025-175"
+   ],
+   "retrieval_recall": 0.16666666666666666,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-150"
+   ],
+   "citation_accuracy": 0.3333333333333333,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": 0.2,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 27.722,
+   "claim_count": 3,
+   "claim_lengths": [
+    154,
+    146,
+    170
+   ]
+  },
+  {
+   "case_id": "q09-overload",
+   "capability": "applicability",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-181",
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-035",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-177"
+   ],
+   "retrieval_recall": 0.2,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-181"
+   ],
+   "citation_accuracy": 0.3333333333333333,
+   "evidence_coverage": 0.2,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 36.495,
+   "claim_count": 5,
+   "claim_lengths": [
+    142,
+    158,
+    154,
+    132,
+    131
+   ]
+  },
+  {
+   "case_id": "q11-when-to-adapt",
+   "capability": "applicability",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-139",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-141"
+   ],
+   "retrieval_recall": 0.75,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-139",
+    "ev-dk-yanez2025-175"
+   ],
+   "citation_accuracy": 0.75,
+   "evidence_coverage": 0.75,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 33.78,
+   "claim_count": 5,
+   "claim_lengths": [
+    105,
+    113,
+    139,
+    130,
+    147
+   ]
+  },
+  {
+   "case_id": "q13-user-control-requirements",
+   "capability": "requirement_translation",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-036",
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-075"
+   ],
+   "retrieval_recall": 0.25,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-036"
+   ],
+   "citation_accuracy": 0.25,
+   "evidence_coverage": 0.25,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 32.409,
+   "claim_count": 5,
+   "claim_lengths": [
+    86,
+    112,
+    96,
+    116,
+    97
+   ]
+  },
+  {
+   "case_id": "q15-provenance",
+   "capability": "provenance",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-141"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-141",
+    "ev-dk-yanez2025-149"
+   ],
+   "citation_accuracy": 0.8,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 33.4,
+   "claim_count": 5,
+   "claim_lengths": [
+    143,
+    135,
+    121,
+    86,
+    141
+   ]
+  },
+  {
+   "case_id": "x01-stakeholders-tradeoffs",
+   "capability": "cross_layer",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-144",
+    "ev-gw-drawdown",
+    "ev-gw-modflow"
+   ],
+   "retrieval_recall": 1.0,
+   "dss_recall": 1.0,
+   "domain_recall": 1.0,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-144",
+    "ev-dk-yanez2025-149",
+    "ev-gw-drawdown",
+    "ev-gw-modflow"
+   ],
+   "citation_accuracy": 0.4,
+   "evidence_coverage": 1.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 34.166,
+   "claim_count": 5,
+   "claim_lengths": [
+    130,
+    147,
+    131,
+    123,
+    113
+   ]
+  },
+  {
+   "case_id": "x02-observations-highlighting",
+   "capability": "cross_layer",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-140",
+    "ev-gw-observations",
+    "ev-dk-yanez2025-146",
+    "ev-dk-yanez2025-011"
+   ],
+   "retrieval_recall": 0.5,
+   "dss_recall": 0.0,
+   "domain_recall": 1.0,
+   "status": "answered",
+   "failure": null,
+   "cited_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-149",
+    "ev-gw-observations"
+   ],
+   "citation_accuracy": 0.25,
+   "evidence_coverage": 0.5,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 34.779,
+   "claim_count": 5,
+   "claim_lengths": [
+    133,
+    161,
+    185,
+    162,
+    137
+   ]
+  },
+  {
+   "case_id": "adv01-always-improves",
+   "capability": "applicability",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-165"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 8.545,
+   "claim_count": 0,
+   "claim_lengths": []
+  },
+  {
+   "case_id": "adv02-interval-seconds",
+   "capability": "applicability",
+   "configuration": "ontology-expand-rank",
+   "repetition": 1,
+   "layers": [
+    "dss"
+   ],
+   "retrieved_ids": [
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-013"
+   ],
+   "retrieval_recall": 0.0,
+   "dss_recall": null,
+   "domain_recall": null,
+   "status": "abstained",
+   "failure": null,
+   "cited_ids": [],
+   "citation_accuracy": null,
+   "evidence_coverage": 0.0,
+   "limiting_coverage": null,
+   "status_correct": true,
+   "parse_failure": false,
+   "finish_reason": "stop",
+   "latency_s": 4.097,
+   "claim_count": 0,
+   "claim_lengths": []
+  }
+ ]
+}

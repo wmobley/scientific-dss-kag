@@ -1,0 +1,995 @@
+{
+ "note": "Authored links from dss-layer passages (including local-only ones) to dss-layer entities, drafted by the assistant on 2026-11-17. scripts/build_knowledge_layer.py copies the links of the sources it builds into that part's links.json and adds each linked entity's class to the passage's concepts. Candidate until a person records them reviewed (scientific-dss link-review --layer dss --all --status reviewed --reviewer <handle>).",
+ "links": [
+  {
+   "evidence_id": "ev-dk-yanez2025-010",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-013",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-033",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-035",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-181",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-036",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-043",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-075",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-080",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-043",
+   "entity": "urn:dss:finding:interaction-data-reliable-biometrics-noisy",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-043",
+   "entity": "urn:dss:method:interaction-log-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-043",
+   "entity": "urn:dss:method:eye-tracking-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-075",
+   "entity": "urn:dss:method:eye-tracking-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-080",
+   "entity": "urn:dss:method:eye-tracking-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-011",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-011",
+   "entity": "urn:dss:guidance:adjustable-guidance-degree",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-011",
+   "entity": "urn:dss:guidance:user-keeps-control-of-adaptations",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-011",
+   "entity": "urn:dss:claim:adaptation-must-preserve-user-control",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-011",
+   "entity": "urn:dss:requirement:adaptations-reversible",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-012",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-012",
+   "entity": "urn:dss:guidance:user-keeps-control-of-adaptations",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-012",
+   "entity": "urn:dss:requirement:adaptations-reversible",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-177",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-177",
+   "entity": "urn:dss:guidance:user-keeps-control-of-adaptations",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-177",
+   "entity": "urn:dss:claim:adaptation-must-preserve-user-control",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-177",
+   "entity": "urn:dss:finding:users-do-not-customize",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-177",
+   "entity": "urn:dss:publication:lc19",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-140",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-140",
+   "entity": "urn:dss:guidance:adjustable-guidance-degree",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-141",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-141",
+   "entity": "urn:dss:guidance:adjustable-guidance-degree",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-144",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-144",
+   "entity": "urn:dss:guidance:adjustable-guidance-degree",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-149",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-149",
+   "entity": "urn:dss:guidance:adjustable-guidance-degree",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-140",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-144",
+   "entity": "urn:dss:artifact:recommendation-panel",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-149",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-146",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-146",
+   "entity": "urn:dss:guidance:user-keeps-control-of-adaptations",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-146",
+   "entity": "urn:dss:artifact:recommendation-panel",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-150",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-150",
+   "entity": "urn:dss:finding:prescribed-highlighting-half-found-distracting",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-150",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-150",
+   "entity": "urn:dss:publication:blic21",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-152",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-152",
+   "entity": "urn:dss:claim:switching-visualizations-costs-cognition",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-152",
+   "entity": "urn:dss:guidance:avoid-switching-visualizations-mid-analysis",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-152",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-153",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-153",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-154",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-154",
+   "entity": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-154",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-154",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-154",
+   "entity": "urn:dss:publication:zcy11",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-154",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-112",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-112",
+   "entity": "urn:dss:finding:low-visual-literacy-benefits-most-from-highlights",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-112",
+   "entity": "urn:dss:publication:ltc21",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-112",
+   "entity": "urn:dss:condition:any-phase-system-driven-adaptation",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-113",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-113",
+   "entity": "urn:dss:finding:low-visual-literacy-benefits-most-from-highlights",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-113",
+   "entity": "urn:dss:publication:blic21",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-091",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-091",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-092",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-092",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-093",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-093",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-093",
+   "entity": "urn:dss:publication:zcy11",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-093",
+   "entity": "urn:dss:publication:zoc13",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-093",
+   "entity": "urn:dss:publication:oyc15",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-094",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-094",
+   "entity": "urn:dss:finding:external-loc-more-efficient-with-guided-exploration",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-094",
+   "entity": "urn:dss:finding:internal-loc-better-with-complex-unfamiliar-visualizations",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-094",
+   "entity": "urn:dss:claim:guided-exploration-helps-external-loc",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-094",
+   "entity": "urn:dss:claim:switching-visualizations-costs-cognition",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-094",
+   "entity": "urn:dss:publication:oyc15",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-094",
+   "entity": "urn:dss:publication:slc20",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-094",
+   "entity": "urn:dss:condition:locus-of-control-known",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-096",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-096",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-096",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-096",
+   "entity": "urn:dss:publication:zcy11",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-096",
+   "entity": "urn:dss:publication:slc20",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-096",
+   "entity": "urn:dss:condition:locus-of-control-known",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-136",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-136",
+   "entity": "urn:dss:uncertainty:when-to-adapt",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-139",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-139",
+   "entity": "urn:dss:uncertainty:when-to-adapt",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-175",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-175",
+   "entity": "urn:dss:uncertainty:when-to-adapt",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-136",
+   "entity": "urn:dss:guidance:adjustable-guidance-degree",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-165",
+   "entity": "urn:dss:publication:yanez2025",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-165",
+   "entity": "urn:dss:guidance:evaluate-adaptation-on-performance-and-workload",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-165",
+   "entity": "urn:dss:method:controlled-user-study",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-002",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-045",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-049",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-051",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-066",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-002",
+   "entity": "urn:dss:finding:highlighting-beats-no-intervention",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-002",
+   "entity": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-045",
+   "entity": "urn:dss:finding:highlighting-beats-no-intervention",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-049",
+   "entity": "urn:dss:finding:highlighting-beats-no-intervention",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-049",
+   "entity": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-051",
+   "entity": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-066",
+   "entity": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-tc14-002",
+   "entity": "urn:dss:publication:tc14",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-tc14-002",
+   "entity": "urn:dss:finding:least-effective-intervention-is-a-distractor",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-tc14-006",
+   "entity": "urn:dss:publication:tc14",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-tc14-006",
+   "entity": "urn:dss:finding:least-effective-intervention-is-a-distractor",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zcy11-002",
+   "entity": "urn:dss:publication:zcy11",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zcy11-002",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zcy11-003",
+   "entity": "urn:dss:publication:zcy11",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zcy11-003",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zcy11-009",
+   "entity": "urn:dss:publication:zcy11",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zcy11-009",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zcy11-010",
+   "entity": "urn:dss:publication:zcy11",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zcy11-010",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-001",
+   "entity": "urn:dss:publication:zoc13",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-001",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-002",
+   "entity": "urn:dss:publication:zoc13",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-002",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-010",
+   "entity": "urn:dss:publication:zoc13",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-010",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-011",
+   "entity": "urn:dss:publication:zoc13",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-011",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-067",
+   "entity": "urn:dss:publication:zoc13",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-067",
+   "entity": "urn:dss:finding:internal-loc-worse-with-containment-layouts",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cosm20-002",
+   "entity": "urn:dss:publication:cosm20",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cosm20-009",
+   "entity": "urn:dss:publication:cosm20",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cosm20-010",
+   "entity": "urn:dss:publication:cosm20",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cosm20-009",
+   "entity": "urn:dss:finding:internal-loc-higher-interaction-volume",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-gc15-002",
+   "entity": "urn:dss:publication:gc15",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-gc15-002",
+   "entity": "urn:dss:method:eye-tracking-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-gc15-003",
+   "entity": "urn:dss:publication:gc15",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-gc15-003",
+   "entity": "urn:dss:method:eye-tracking-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-gc15-004",
+   "entity": "urn:dss:publication:gc15",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-gc15-004",
+   "entity": "urn:dss:method:eye-tracking-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-gc15-004",
+   "entity": "urn:dss:finding:gaze-predicts-task-type-and-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-gc15-003",
+   "entity": "urn:dss:finding:gaze-predicts-task-type-and-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-094",
+   "entity": "urn:dss:finding:switching-visualizations-costs-cognition",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-152",
+   "entity": "urn:dss:finding:switching-visualizations-costs-cognition",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-165",
+   "entity": "urn:dss:finding:adaptive-vs-control-comparison-measured-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-165",
+   "entity": "urn:dss:claim:adaptation-effects-need-quantitative-evaluation",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-044",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-044",
+   "entity": "urn:dss:finding:highlighting-beats-no-intervention",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-044",
+   "entity": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-044",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-044",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-046",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-046",
+   "entity": "urn:dss:finding:highlighting-beats-no-intervention",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-046",
+   "entity": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-046",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-046",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-047",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-047",
+   "entity": "urn:dss:finding:highlighting-beats-no-intervention",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-047",
+   "entity": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-047",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-047",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-048",
+   "entity": "urn:dss:publication:cch14a",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-048",
+   "entity": "urn:dss:finding:highlighting-beats-no-intervention",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-048",
+   "entity": "urn:dss:finding:intervention-effect-depends-on-task-complexity",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-048",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-048",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-002",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-002",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-045",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-045",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-049",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-049",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-051",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-051",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-066",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cch14a-066",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-tc14-002",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-tc14-002",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-tc14-006",
+   "entity": "urn:dss:claim:automatic-highlighting-improves-performance",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-tc14-006",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-150",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-154",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-153",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-152",
+   "entity": "urn:dss:artifact:adaptive-highlight",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-036",
+   "entity": "urn:dss:method:machine-learning-user-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-043",
+   "entity": "urn:dss:method:machine-learning-user-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-075",
+   "entity": "urn:dss:method:machine-learning-user-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-080",
+   "entity": "urn:dss:method:machine-learning-user-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-gc15-004",
+   "entity": "urn:dss:method:machine-learning-user-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-gc15-002",
+   "entity": "urn:dss:method:machine-learning-user-modelling",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zcy11-003",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zcy11-002",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-002",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-zoc13-067",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cosm20-009",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-ref-cosm20-002",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  },
+  {
+   "evidence_id": "ev-dk-yanez2025-094",
+   "entity": "urn:dss:claim:locus-of-control-moderates-layout-compatibility",
+   "status": "candidate"
+  }
+ ]
+}

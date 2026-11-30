@@ -13,6 +13,10 @@
       ],
       "limitations": [
         "No runnable model or calibrated parameters provided"
+      ],
+      "aliases": [
+        "MODFLOW 6",
+        "MF6"
       ]
     },
     {
@@ -28,6 +32,10 @@
       ],
       "limitations": [
         "No runnable model or calibrated parameters provided"
+      ],
+      "aliases": [
+        "MODFLOW 2005",
+        "MODFLOW-2005"
       ]
     }
   ],
@@ -37,35 +45,52 @@
       "label": "groundwater head",
       "unit": "m",
       "svo_uri": null,
-      "alignment_status": "requires_expert_mapping"
+      "alignment_status": "requires_expert_mapping",
+      "aliases": [
+        "hydraulic head",
+        "head"
+      ]
     },
     {
       "id": "urn:example:variable:land-subsidence",
       "label": "land surface subsidence",
       "unit": "m",
       "svo_uri": null,
-      "alignment_status": "requires_expert_mapping"
+      "alignment_status": "requires_expert_mapping",
+      "aliases": [
+        "land subsidence",
+        "subsidence"
+      ]
     },
     {
       "id": "urn:example:variable:hydraulic-conductivity",
       "label": "aquifer hydraulic conductivity",
       "unit": "m/d",
       "svo_uri": null,
-      "alignment_status": "requires_expert_mapping"
+      "alignment_status": "requires_expert_mapping",
+      "aliases": [
+        "hydraulic conductivity"
+      ]
     },
     {
       "id": "urn:example:variable:pumping-rate",
       "label": "well pumping volume flow rate",
       "unit": "m3/d",
       "svo_uri": null,
-      "alignment_status": "requires_expert_mapping"
+      "alignment_status": "requires_expert_mapping",
+      "aliases": [
+        "pumping rate"
+      ]
     },
     {
       "id": "urn:example:variable:drawdown",
       "label": "groundwater drawdown",
       "unit": "m",
       "svo_uri": null,
-      "alignment_status": "requires_expert_mapping"
+      "alignment_status": "requires_expert_mapping",
+      "aliases": [
+        "drawdown"
+      ]
     }
   ]
 }

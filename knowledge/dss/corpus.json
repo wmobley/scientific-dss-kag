@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "synthetic": false,
+  "note": "Built-in part of the dss layer. Sources must be public-domain or otherwise redistributable; see README.md. Local, non-redistributable text lives in $DSS_DATA_DIR/knowledge/dss/corpus.json.",
+  "sources": [],
+  "evidence": []
+}

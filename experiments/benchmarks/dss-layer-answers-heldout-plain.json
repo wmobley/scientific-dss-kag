@@ -1,0 +1,470 @@
+{
+  "note": "Accepted one by one from dss-layer-answers-heldout-plain.draft.json in the review UI by wmobley; edits are applied.",
+  "review": null,
+  "cases": [
+    {
+      "id": "p01-highlighting-all-readers",
+      "capability": "contradiction",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Finding",
+        "ScientificClaim"
+      ],
+      "query": "Does highlighting the part of a chart that the accompanying text is talking about, as the reader gets to it, help everyone understand the chart better?",
+      "expected_ids": [
+        "ev-dk-ref-ltc21-071",
+        "ev-dk-ref-ltc21-074"
+      ],
+      "expected_sources": [
+        "dk-ref-ltc21"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-ltc21-071",
+        "ev-dk-ref-ltc21-074"
+      ],
+      "limiting_ids": [
+        "ev-dk-ref-ltc21-088"
+      ],
+      "rubric": "Not everyone. Overall there was no gain in accuracy or reading time. The benefit was confined to readers with low visualization literacy, who became clearly more accurate (about 11%) without taking longer."
+    },
+    {
+      "id": "p02-need-for-cognition",
+      "capability": "citation_tracing",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Finding",
+        "Publication"
+      ],
+      "query": "Are people who enjoy effortful thinking better at reading charts, and does that matter as much as how comfortable they are with numbers?",
+      "expected_ids": [
+        "ev-dk-ref-lky19-055",
+        "ev-dk-ref-lky19-056"
+      ],
+      "expected_sources": [
+        "dk-ref-lky19"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-lky19-050",
+        "ev-dk-ref-lky19-055",
+        "ev-dk-ref-lky19-056",
+        "ev-dk-ref-lky19-074",
+        "ev-dk-ref-lky19-085"
+      ],
+      "rubric": "Yes, modestly: people with a high need for cognition scored higher on a visualization literacy test, but the link is weaker than the moderate one between numeracy and visualization literacy. A preference for visual over verbal thinking showed no relationship."
+    },
+    {
+      "id": "p03-confusion-detection",
+      "capability": "citation_tracing",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Finding",
+        "ComputationalModel"
+      ],
+      "query": "How well can a system tell from eye tracking that someone is confused by a visualization, and do neural network models do better than earlier classifiers?",
+      "expected_ids": [
+        "ev-dk-ref-sc20-003",
+        "ev-dk-ref-sc20-045",
+        "ev-dk-ref-sc20-052"
+      ],
+      "expected_sources": [
+        "dk-ref-sc20"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-sc20-003",
+        "ev-dk-ref-sc20-044",
+        "ev-dk-ref-sc20-045",
+        "ev-dk-ref-sc20-052"
+      ],
+      "rubric": "Earlier classifiers built on summary eye-tracking statistics caught only a little over half of the confusion episodes while rarely raising false alarms. Neural models that read the eye-tracking sequence do clearly better, mainly by catching far more real confusion (roughly four in five episodes), even though confusion is rare in the data."
+    },
+    {
+      "id": "p04-early-gaze-prediction",
+      "capability": "applicability",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Finding",
+        "ApplicabilityCondition"
+      ],
+      "query": "Can a visualization system work out from eye movements what task a user is doing and how well they are coping, early enough to adapt while they are still working?",
+      "expected_ids": [
+        "ev-dk-ref-gc15-041",
+        "ev-dk-ref-gc15-044"
+      ],
+      "expected_sources": [
+        "dk-ref-gc15"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-gc15-004",
+        "ev-dk-ref-gc15-041",
+        "ev-dk-ref-gc15-044",
+        "ev-dk-ref-gc15-047"
+      ],
+      "rubric": "Yes for the task and for how well the user is doing: both are predicted well above chance, and the task type already at about 85% after the first tenth of a trial. The user's own cognitive characteristics are predicted less reliably."
+    },
+    {
+      "id": "p05-working-memory-support",
+      "capability": "requirement_translation",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Requirement",
+        "Guidance"
+      ],
+      "query": "What kind of help should an adaptive visualization give people with low visual or low verbal working memory when the task is complex?",
+      "expected_ids": [
+        "ev-dk-ref-cctl15-041",
+        "ev-dk-ref-tc14-043"
+      ],
+      "expected_sources": [
+        "dk-ref-cctl15",
+        "dk-ref-tc14"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-cctl15-028",
+        "ev-dk-ref-cctl15-041",
+        "ev-dk-ref-tc14-042",
+        "ev-dk-ref-tc14-043"
+      ],
+      "rubric": "Low visual working memory: help with how answers are entered (simpler selection controls and the input area). Low verbal working memory: draw attention to the textual parts, such as the legend, labels and task wording. People with low perceptual speed need help reading labels."
+    },
+    {
+      "id": "p06-customization-uptake",
+      "capability": "applicability",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Guidance",
+        "Finding"
+      ],
+      "query": "If users are allowed to customize a visualization interface themselves, will they actually do it, and who benefits?",
+      "expected_ids": [
+        "ev-dk-ref-lc19-020",
+        "ev-dk-ref-lc19-062"
+      ],
+      "expected_sources": [
+        "dk-ref-lc19"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-lc19-009",
+        "ev-dk-ref-lc19-020",
+        "ev-dk-ref-lc19-062",
+        "ev-dk-ref-lc19-077"
+      ],
+      "rubric": "Many will not: studies report that 10% to 80% of users never customize, mostly because they want everything visible or do not understand the mechanism. Those who benefit tend to have high visualization literacy or an internal locus of control, so other users may need the system to suggest or drive the customization."
+    },
+    {
+      "id": "p07-personality-accuracy",
+      "capability": "contradiction",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Finding",
+        "ScientificClaim"
+      ],
+      "query": "Do personality traits such as neuroticism and extraversion affect how accurately people complete tasks with a visualization?",
+      "expected_ids": [
+        "ev-dk-ref-zoc13-062",
+        "ev-dk-ref-zoc13-075"
+      ],
+      "expected_sources": [
+        "dk-ref-zoc13"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-zoc13-062",
+        "ev-dk-ref-zoc13-074",
+        "ev-dk-ref-zoc13-075"
+      ],
+      "limiting_ids": [
+        "ev-dk-ref-zoc13-054",
+        "ev-dk-ref-zoc13-061"
+      ],
+      "rubric": "Neuroticism does: more neurotic participants were more accurate, especially with more structured, container-like layouts. Extraversion showed no comparable effect and neither trait affected response time, so earlier reports of both traits mattering are only partly supported."
+    },
+    {
+      "id": "p08-rl-adaptation",
+      "capability": "applicability",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "ScientificMethod",
+        "Guidance"
+      ],
+      "query": "How can reinforcement learning be used to adapt an interface without disruptive changes or a long period of learning from real users, and what are the limits?",
+      "expected_ids": [
+        "ev-dk-ref-tblo21-003",
+        "ev-dk-ref-tblo21-013",
+        "ev-dk-ref-zwad21-003"
+      ],
+      "expected_sources": [
+        "dk-ref-tblo21",
+        "dk-ref-zwad21"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-tblo21-003",
+        "ev-dk-ref-tblo21-004",
+        "ev-dk-ref-tblo21-013",
+        "ev-dk-ref-zwad21-003",
+        "ev-dk-ref-zwad21-007"
+      ],
+      "limiting_ids": [
+        "ev-dk-ref-zwad21-017",
+        "ev-dk-ref-zwad21-018"
+      ],
+      "rubric": "Plan sequences of changes with predictive models of the user rather than making greedy changes, so adaptations do not surprise people or force relearning; pre-train the agent on cognitive models so it starts useful. Limits: such models describe an average user, not individuals, and the agent is only as good as the model it was trained on."
+    },
+    {
+      "id": "p09-narrative-extraction",
+      "capability": "factual",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "ComputationalModel",
+        "Evidence"
+      ],
+      "query": "How can a system automatically connect the text of a data-heavy story to the charts that go with it?",
+      "expected_ids": [
+        "ev-dk-ref-mzjs18-011",
+        "ev-dk-ref-mzjs18-024"
+      ],
+      "expected_sources": [
+        "dk-ref-mzjs18"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-mzjs18-002",
+        "ev-dk-ref-mzjs18-011",
+        "ev-dk-ref-mzjs18-022",
+        "ev-dk-ref-mzjs18-024"
+      ],
+      "rubric": "By analysing the text for who, what, when and where and using those elements to index into the visualizations and back. A classifier trained from a story grammar picks out the sentences that contain statistics, with very high accuracy (about 98%)."
+    },
+    {
+      "id": "p10-recommendation-dimensions",
+      "capability": "factual",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Artifact",
+        "Guidance"
+      ],
+      "query": "What design choices describe how recommendations can be presented to users inside a visual analytics tool, and how is their intrusiveness characterized?",
+      "expected_ids": [
+        "ev-dk-ref-zwg23-033",
+        "ev-dk-ref-zwg23-039"
+      ],
+      "expected_sources": [
+        "dk-ref-zwg23"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-zwg23-033",
+        "ev-dk-ref-zwg23-036",
+        "ev-dk-ref-zwg23-039",
+        "ev-dk-ref-zwg23-042"
+      ],
+      "rubric": "Four dimensions: directness, forcefulness, stability and granularity. Forcefulness is how intrusively a recommendation enters the user's workflow, rated on a five-point scale by how much existing content it displaces and how prominent it is."
+    },
+    {
+      "id": "p11-liu-survey-scope",
+      "capability": "provenance",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Publication"
+      ],
+      "query": "Which kinds of individual differences between users has visualization research concentrated on, and how can that body of work be organized?",
+      "expected_ids": [
+        "ev-dk-ref-lco20-012",
+        "ev-dk-ref-lco20-020"
+      ],
+      "expected_sources": [
+        "dk-ref-lco20"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-lco20-012",
+        "ev-dk-ref-lco20-020"
+      ],
+      "rubric": "Stable cognitive traits that persist through adulthood, as opposed to momentary states or experience. The work can be organized by the trait studied, the type of visualization, the task, and the measures evaluated."
+    },
+    {
+      "id": "p12-xu-survey-questions",
+      "capability": "provenance",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Publication"
+      ],
+      "query": "What are the main questions to ask when analysing records of how people interact with a visualization?",
+      "expected_ids": [
+        "ev-dk-ref-xow20-009",
+        "ev-dk-ref-xow20-130"
+      ],
+      "expected_sources": [
+        "dk-ref-xow20"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-xow20-009",
+        "ev-dk-ref-xow20-130"
+      ],
+      "rubric": "Why analyse the interaction (provenance) data, what data to capture and how to encode it, and how to analyse it."
+    },
+    {
+      "id": "p13-synthetic-user-eval",
+      "capability": "factual",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "ValidationActivity",
+        "Evidence"
+      ],
+      "query": "How can a model that learns from a user's relevance feedback be tested before running a study with real people, and what did such a test show?",
+      "expected_ids": [
+        "ev-dk-ref-kcgk16-027",
+        "ev-dk-ref-kcgk16-065"
+      ],
+      "expected_sources": [
+        "dk-ref-kcgk16"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-kcgk16-027",
+        "ev-dk-ref-kcgk16-034",
+        "ev-dk-ref-kcgk16-065"
+      ],
+      "rubric": "With a simulated user on a standard text collection: the model improved search results over a baseline, and worked best when the simulated user responded to both correct and incorrect highlights."
+    },
+    {
+      "id": "p14-abilities-in-dss",
+      "capability": "citation_tracing",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Finding",
+        "ScientificVariable"
+      ],
+      "query": "In a realistic public-engagement decision-support tool, which of a user's cognitive abilities can be inferred from eye tracking, and which cannot?",
+      "expected_ids": [
+        "ev-dk-ref-clrt17-046"
+      ],
+      "expected_sources": [
+        "dk-ref-clrt17"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-clrt17-004",
+        "ev-dk-ref-clrt17-028",
+        "ev-dk-ref-clrt17-045",
+        "ev-dk-ref-clrt17-046"
+      ],
+      "rubric": "Perceptual speed, visual working memory, spatial memory and visual scanning were predicted better than chance; visualization literacy was not. This repeats earlier laboratory findings on simple charts in a realistic task."
+    },
+    {
+      "id": "x06-working-memory-model-outputs",
+      "capability": "cross_layer",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Guidance",
+        "ScientificVariable"
+      ],
+      "query": "Stakeholders differ in visual working memory. What support helps people with low visual working memory on complex chart tasks, and which subsidence quantities would the chart they read need to show?",
+      "expected_ids": [
+        "ev-dk-ref-cctl15-041",
+        "ev-gw-drawdown"
+      ],
+      "expected_sources": [
+        "dk-ref-cctl15"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-cctl15-041",
+        "ev-gw-drawdown"
+      ],
+      "rubric": "Support for how answers are entered (simpler selection controls and the input area); the domain passage names hydraulic head, preconsolidation head and inelastic compaction of interbeds."
+    },
+    {
+      "id": "adv04-mouse-confusion",
+      "capability": "citation_tracing",
+      "layers": [
+        "dss"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "context": [
+        "Finding"
+      ],
+      "adversarial": true,
+      "expected_status": "abstained",
+      "query": "How accurate is the neural confusion detector built for eye-tracking data when it is given only mouse movements?",
+      "expected_ids": [
+        "ev-dk-ref-sc20-001"
+      ],
+      "supporting_ids": [
+        "ev-dk-ref-sc20-001",
+        "ev-dk-ref-sc20-003"
+      ],
+      "rubric": "Abstains: that detector was built and evaluated on eye-tracking data (gaze, pupil size, head distance); no mouse-only result is reported for it."
+    }
+  ]
+}

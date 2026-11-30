@@ -4,7 +4,7 @@
 
 ## Endpoints, models and the gateway
 
-- `OPENAI_BASE_URL` selects the endpoint (default `https://api.openai.com/v1`; a bare host gets `/v1`). `OPENAI_RESPONSE_API=chat|responses` selects the answer API; **`chat` is the default** because it is the portable one.
+- `OPENAI_BASE_URL` selects the endpoint (default `https://ai.tejas.tacc.utexas.edu/v1`, the TACC Tejas endpoint; a bare host gets `/v1`; `api.openai.com` is also allowlisted). `OPENAI_RESPONSE_API=chat|responses` selects the answer API; **`chat` is the default** because it is the portable one.
 - Verified on 2026-11-06 against the TACC endpoint: `E5-Mistral-7B-Instruct` embeddings (4096 dimensions) and `gpt-oss-120b` on `/chat/completions` with strict `json_schema` (the schema is enforced: a contradicting prompt still returned the enum value). On that endpoint `/responses` accepted the request but **did not enforce** the schema, and `Qwen3-235B-A22B-Instruct-2507` did not reliably follow it, so use `gpt-oss-120b` with `chat`. E5-Mistral queries get its instruction prefix automatically; passages are embedded raw.
 - The TACC endpoint reportedly allows 100 calls/minute in total across all users. Run the gateway so one limiter covers every consumer: `scientific-dss gateway` (binds 127.0.0.1:8092). It holds `OPENAI_API_KEY`, queues callers to `DSS_LLM_RATE_PER_MINUTE` (default 40), applies an optional `DSS_LLM_MAX_CALLS` cap, pauses on upstream 429 and never resends. Point the app at it with `DSS_GATEWAY_URL=http://127.0.0.1:8092/v1` and a `DSS_GATEWAY_TOKEN` of 16+ characters (the gateway needs the same token). The Compose API service does not yet reach a host gateway; Compose uses the endpoint directly with the in-process 60-attempt budget.
 
@@ -42,7 +42,7 @@ The `backend` field chooses retrieval vectors; generation always uses OpenAI. `m
 
 ## Models, data and limits
 
-Defaults: `OPENAI_EMBEDDING_MODEL=text-embedding-3-small` and `OPENAI_RESPONSE_MODEL=gpt-4.1-mini`. Change these only on the server and confirm the chosen model supports the required API and strict structured output. The provider URL is fixed to `https://api.openai.com/v1/`, TLS verification stays enabled, environment proxies are ignored and redirects are not followed.
+Defaults (TACC Tejas): `OPENAI_EMBEDDING_MODEL=E5-Mistral-7B-Instruct` and `OPENAI_RESPONSE_MODEL=gpt-oss-120b`. Setting `OPENAI_API_KEY` is enough to turn model features on; `DSS_OPENAI_ENABLED=false` turns them off. Change the models only on the server and confirm the chosen model supports the required API and strict structured output. The endpoint is `OPENAI_BASE_URL` (default `https://ai.tejas.tacc.utexas.edu/v1`, host allowlisted), TLS verification stays enabled, environment proxies are ignored and redirects are not followed.
 
 OpenAI receives selected reviewed passage text, the question and answer instructions; embedding calls receive reviewed corpus passages and the question. The source fixture is synthetic. Before using real literature or sensitive data, establish appropriate licensing and sharing authority. Responses use `store=false`, which does **not** promise zero retention or replace applicable OpenAI data policies.
 

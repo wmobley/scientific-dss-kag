@@ -1,0 +1,303 @@
+{
+  "note": "Human decisions on dss-layer-answers-yanez-paragraphs.draft.json. The draft itself is never edited.",
+  "decisions": {
+    "y-011": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-017": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-018": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-019": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-040": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-045": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-048": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-057": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-058": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-065": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-069": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-071": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-073": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-077": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-080": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-085": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-087": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-089": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-091": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-092": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-093": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-096": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-097": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-099": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-104": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-107": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-108": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-112": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-113": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-116": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-121": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-123": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-125": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-126": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-128": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-131": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-140": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-152": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-153": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-154": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-156": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-162": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-165": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-167": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-170": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-171": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-172": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-173": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-174": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-177": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-223": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-005": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-006": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-015": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-052": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-18"
+    },
+    "y-054": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    },
+    "y-064": {
+      "decision": "hold",
+      "reviewer": "wmobley",
+      "date": "2026-11-19",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text"
+    }
+  }
+}

@@ -5,12 +5,12 @@ services:
     ports:
       - "127.0.0.1:${DSS_PORT:-8091}:8000"
     environment:
-      DSS_OPENAI_ENABLED: ${DSS_OPENAI_ENABLED:-false}
+      DSS_OPENAI_ENABLED: ${DSS_OPENAI_ENABLED:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       OPENAI_RESPONSE_API: ${OPENAI_RESPONSE_API:-chat}
-      OPENAI_RESPONSE_MODEL: ${OPENAI_RESPONSE_MODEL:-gpt-4.1-mini}
-      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+      OPENAI_RESPONSE_MODEL: ${OPENAI_RESPONSE_MODEL:-gpt-oss-120b}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-E5-Mistral-7B-Instruct}
     read_only: true
     tmpfs:
       - /tmp

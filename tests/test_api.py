@@ -25,7 +25,7 @@ def test_retrieval_modes(client,mode):
     assert response.json()['results']
 
 
-@pytest.mark.parametrize('payload',[{'query':''},{'query':'   '},{'query':'x','k':0},{'query':'x','k':21},{'query':'x','mode':'fake'},{'query':'x','context':['fake']},{'query':'x','url':'https://example.com'},{'query':'x','mode':'ontology'}])
+@pytest.mark.parametrize('payload',[{'query':''},{'query':'   '},{'query':'x','k':0},{'query':'x','k':129},{'query':'x','mode':'fake'},{'query':'x','context':['fake']},{'query':'x','url':'https://example.com'},{'query':'x','mode':'ontology'}])
 def test_invalid_inputs(client,payload):
     assert client.post('/retrieve',json=payload).status_code == 422
 

@@ -1,0 +1,2586 @@
+{
+ "note": "DRAFT (v2, held-papers mode) written by scripts/draft_questions_from_review.py: one question per citing sentence, written from the cited papers' titles and passages; model-drafted, awaits human review. Gold is source-level (expected_sources). The review is excluded from retrieval. No passage text is stored here.",
+ "review": "dk-yanez2025",
+ "drafting_model": "Qwen/Qwen3-32B",
+ "prompt_sha256": "520bf80a79ef7f7a",
+ "drafted": "2026-11-20T13:32:28Z",
+ "cases": [
+  {
+   "id": "y2-015-1",
+   "query": "What time period and focus did the survey on individual differences in data visualization cover?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-lco20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The survey covered research published between 1987 and 2020 and focused on the impact of individual differences, such as personality traits and cognitive abilities, on the use of data visualizations."
+  },
+  {
+   "id": "y2-040-1",
+   "query": "What is the historical challenge in user-adaptive visualizations related to capturing and analyzing user and environmental information?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-cns05"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The historical challenge has been the difficulty in capturing and analyzing information about the user and their environment. This is due to the complexity of gathering such data while also addressing privacy and protection concerns."
+  },
+  {
+   "id": "y2-040-2",
+   "query": "Can adaptive visualization systems offer more personalized interventions and recommendations?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ott20",
+    "dk-ref-xow20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Adaptive visualization systems can provide more customized interventions and recommendations by leveraging user data and interaction patterns. These systems use captured information to tailor experiences based on individual differences and cognitive traits."
+  },
+  {
+   "id": "y2-041-1",
+   "query": "What types of user interactions with a visualization system can be used to infer user behavior or intent?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16",
+    "dk-ref-clrt20",
+    "dk-ref-oczc15",
+    "dk-ref-oyc15",
+    "dk-ref-vh16"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "User interactions such as mouse movements, clicks, keyboard input, and menu selections can be used to infer user behavior or intent. These interactions provide data that can be analyzed to understand how users engage with visualizations and what tasks they are performing."
+  },
+  {
+   "id": "y2-043-1",
+   "query": "What does the highlighted path in the visualization represent according to the cited work?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-clrt20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The highlighted path in the visualization represents the user's current line of enquiry. This is based on the idea that interaction data can be used to track and understand the user's focus and progression through the visualization."
+  },
+  {
+   "id": "y2-043-2",
+   "query": "Can user preferences for visualization alternatives be used to predict their preferences for future tasks?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-gra06",
+    "dk-ref-ml12"
+   ],
+   "capability": "applicability",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, user preferences for visualization alternatives can be used to predict their preferences for future tasks. This is supported by systems that adapt based on user interactions and selections, allowing for predictions about future actions and system decisions."
+  },
+  {
+   "id": "y2-043-3",
+   "query": "Can interaction data be used to predict user characteristics such as knowledge, learning, task performance, or emotions in fields like interactive interfaces and cognitive tutors?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ca95",
+    "dk-ref-cmn80",
+    "dk-ref-kc12"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, interaction data has been used to predict various user characteristics in related fields. Studies have shown that it can be used to model knowledge, learning, task performance, and even emotions through user input and behavior analysis."
+  },
+  {
+   "id": "y2-044-1",
+   "query": "What limitations are associated with using interaction data in noninteractive visualization systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-clrt20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Interaction data is not available in noninteractive visualization systems and cannot capture the user's perceptual processes. This is because interaction data relies on user input during visualization processing, which is absent in noninteractive systems."
+  },
+  {
+   "id": "y2-044-2",
+   "query": "What types of biometric data have been captured in visualization research?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ch09",
+    "dk-ref-pbc18",
+    "dk-ref-pyo13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Visualization research has captured biometric data such as heart rate, respiratory rate, skin conductance, facial expressions, and brain sensing data like fNIRS and EEG. These data types are used to understand user physiological and cognitive responses to visual interfaces."
+  },
+  {
+   "id": "y2-046-1",
+   "query": "Can biometric data be collected without requiring explicit user input?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-slh21"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, biometric data can be collected continuously without any explicit input from the user. This is supported by research showing that systems can use data like eye gaze without requiring additional interaction from the user."
+  },
+  {
+   "id": "y2-049-1",
+   "query": "What is a common method used in emotion recognition within the field of HCI for gathering user input?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ckc08"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "A common method used in emotion recognition in HCI is facial recognition. This approach is frequently used as a form of input to detect and interpret user emotions."
+  },
+  {
+   "id": "y2-050-1",
+   "query": "Can fNIRS be used to measure the impact of visual design on the brain?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-pyo13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, fNIRS can be used to measure the impact of visual design on the brain. The study demonstrated that fNIRS is an effective method to model brain activity that is derived exclusively from visual design, such as in the comparison of bar graphs and pie charts."
+  },
+  {
+   "id": "y2-051-1",
+   "query": "What physiological and eye-tracking measures were used to assess users' emotional states in visual analytics tasks?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-pbc18"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "A galvanic skin response device and an eye tracker were used to measure arousal and valence. The GSR device recorded skin conductance, while the eye tracker captured gaze location and pupil diameter."
+  },
+  {
+   "id": "y2-053-1",
+   "query": "How does a system personalize weather-related visualizations for users?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ml12"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The system personalizes weather-related visualizations by leveraging users' location, season, and time of day. This approach ensures that only the most relevant weather data is displayed, improving the user's ability to analyze and interpret the information."
+  },
+  {
+   "id": "y2-053-2",
+   "query": "How can visualizations adapt to different device screen sizes?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-dgdlm15"
+   ],
+   "capability": "applicability",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Visualizations can adapt to different device screen sizes by using techniques that maintain the significance of visual elements while resizing. This includes approaches like network visualization retargeting, which preserves salient topological information without excessive deformation."
+  },
+  {
+   "id": "y2-053-3",
+   "query": "What is a framework that resizes visualizations while maintaining the significance of regions by adapting to screen size?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-wllm13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "ViSizer is a framework that resizes visualizations while maintaining the significance of regions by adapting the design to the screen size. It achieves this by distributing deformation to less important areas and preserving the overall pattern of the original visualization."
+  },
+  {
+   "id": "y2-054-1",
+   "query": "What impact do multi-scale navigation techniques have on the benefits of using large displays for user interaction?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-jh13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Multi-scale navigation techniques like zooming and focus+context can counteract the benefits of larger displays. This is because these techniques may increase visual search time and reduce performance improvements typically associated with larger screens."
+  },
+  {
+   "id": "y2-054-2",
+   "query": "Do wearing glasses or contact lenses have a significant effect on the visualization experience?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-arg20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Studies have shown that wearing glasses or contact lenses does not significantly affect the visualization experience. This conclusion is based on findings that neither factor had a significant impact on participants' experiences during visualization tasks."
+  },
+  {
+   "id": "y2-059-1",
+   "query": "How did Mouine and Lapalme predict a user's preferences and needs?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ml12"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Mouine and Lapalme predicted a user's preferences and needs by clustering users with similar interaction histories and using the visualizations of those similar users to set visualization variables for the current user."
+  },
+  {
+   "id": "y2-060-1",
+   "query": "What are some challenges associated with using biometric sensors for data collection?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-clrt20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Biometric sensors can be expensive and hard to obtain, and they require precise calibration to provide useful data. These limitations make their use in certain applications, such as visual analytics sessions, logistically challenging."
+  },
+  {
+   "id": "y2-064-1",
+   "query": "What types of specific information can be directly obtained from users to support user-adaptive visualization systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16",
+    "dk-ref-gkg18",
+    "dk-ref-mzjs18",
+    "dk-ref-scc13",
+    "dk-ref-scc14",
+    "dk-ref-vhw87"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "User-adaptive visualization systems can directly obtain specific information such as demographics, explicit analysis goals, personal visual preferences, and confusion from users. These inputs are used to build a user representation that drives visualization adaptation."
+  },
+  {
+   "id": "y2-069-1",
+   "query": "What is the most common type of custom-made questionnaire used in information visualization?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-slc20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The most common custom-made questionnaires in information visualization ask users to rate their preferences on visual characteristics using a Likert scale."
+  },
+  {
+   "id": "y2-069-2",
+   "query": "What method was used to measure users' expertise level with simple and complex bar graphs?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-cch14a"
+   ],
+   "capability": "citation_tracing",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "A pre-study questionnaire was used to ask participants about their self-reported experience with simple and complex bar graphs. This involved questions such as how often they look at these types of graphs."
+  },
+  {
+   "id": "y2-070-1",
+   "query": "Can individual user differences, such as cognitive abilities, predict the effectiveness of different data visualization techniques?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-cm08"
+   ],
+   "capability": "requirement_translation",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Research has shown that cognitive abilities like perceptual speed can predict which data visualization technique is most effective for a given user. This suggests that tailoring visualization selection based on individual differences can improve user performance."
+  },
+  {
+   "id": "y2-072-1",
+   "query": "Can machine learning models be trained to infer user cognitive abilities using eye gaze data?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-scc13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, machine learning models can be trained to infer user cognitive abilities using eye gaze data. Studies have shown that different cognitive abilities affect user performance and visualization preferences, and eye gaze measures can be used to dynamically identify these abilities."
+  },
+  {
+   "id": "y2-075-1",
+   "query": "What type of models were used to predict learning curves based on eye-tracking data and long-term user characteristics?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ltcc15"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Stepwise linear regression models were used to predict learning curves, incorporating eye-tracking data and long-term user characteristics like locus of control as input features."
+  },
+  {
+   "id": "y2-076-1",
+   "query": "Is it sufficient to represent user characteristics in user models using categorical representations, such as binary groupings?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-clrt20",
+    "dk-ref-scc13",
+    "dk-ref-scc14"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, the papers show that splitting users into binary groups based on cognitive ability test scores results in significant differences between groups, and that such categorical representations can be used effectively in user models. This approach is also commonly used in related research to compare user behavior in visualization tasks."
+  },
+  {
+   "id": "y2-079-1",
+   "query": "Which classifier has been shown to be the most effective in predicting user emotional and cognitive states from physiological and interaction data during visualization tasks?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-lcc16b",
+    "dk-ref-pbc18"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Random forest has been shown to be the most effective classifier in predicting user emotional and cognitive states, such as confusion, frustration, and learning curves, from physiological and interaction data during visualization tasks. This was demonstrated across multiple studies using different visualizations and data sources like eye-tracking and skin conductance."
+  },
+  {
+   "id": "y2-079-2",
+   "query": "Can a random forest model predict visual working memory and perceptual speed using eye-tracking and interaction data during visualization tasks?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-clrt20"
+   ],
+   "capability": "citation_tracing",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, a random forest model can predict visual working memory from eye-gaze data and perceptual speed from a combination of interaction and eye-tracking data during visualization tasks involving deviation charts and maps."
+  },
+  {
+   "id": "y2-082-1",
+   "query": "How has clustering been used to model user visualization preferences based on their interactions with a visualization system?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ml12"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Clustering has been used to group users based on the similarity of their interaction patterns with visualizations. New users are then assigned to a cluster and their preferences are inferred from the preferences of users in the same group."
+  },
+  {
+   "id": "y2-084-1",
+   "query": "What techniques have been used to infer user research interests from their publications?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-gsc23"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "User interest models have been inferred from research publications using unsupervised keyphrase extraction methods. These methods, such as SIFRank with a pre-trained model like SqueezeBERT, extract weighted keyphrases to represent users' research interests."
+  },
+  {
+   "id": "y2-084-2",
+   "query": "How have NLP methods been used to construct task models based on user input?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-abh15"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "NLP methods have been used to analyze explicit user mentions of important text fragments, calculate keyword scores, and build task models that represent immediate user goals. These task models are updated in real-time as users modify their saved text fragments."
+  },
+  {
+   "id": "y2-084-3",
+   "query": "What method is used to infer users' Big Five personality traits from their tweets?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-gmhz13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Users' Big Five personality traits are inferred from their tweets using the Linguistic Inquiry and Word Count (LIWC) text analysis tool. The system calculates personality scores by combining LIWC category scores with Yarkoni’s correlation coefficients."
+  },
+  {
+   "id": "y2-089-1",
+   "query": "What is one key advantage of cognitive modelling approaches in adaptive systems compared to data-driven approaches?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bka18"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Cognitive modelling approaches are highly interpretable, making it easier to show users the rationale behind the system's predictions. This helps address the lack of comprehensibility in user-adaptive interaction."
+  },
+  {
+   "id": "y2-090-1",
+   "query": "What is a user representation in the context of a system?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-dg94"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "A user representation refers to the set of user characteristics that a system maintains about a particular user. These characteristics can include both long-term traits and short-term states that influence how the user interacts with the system."
+  },
+  {
+   "id": "y2-090-2",
+   "query": "What is the term commonly used to describe user characteristics in the context of system interaction?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-vhw87"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "User characteristics in the context of system interaction are commonly referred to as individual differences. These include both stable traits and more transient states that affect how users interact with systems."
+  },
+  {
+   "id": "y2-092-1",
+   "query": "How is locus of control typically categorized in visualization research?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-cosm20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Locus of control is typically categorized into external (low) or internal (high) classes, with occasional inclusion of an intermediate (medium) class in visualization research."
+  },
+  {
+   "id": "y2-094-1",
+   "query": "What relationship was found between locus of control and the use of hierarchical visualizations?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-oyc15"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "A strong correlation was found between locus of control and analysis strategies when using hierarchical visualizations. Users with an external locus of control were more efficient in exploration tasks, especially when the visualization provided guided or restricted exploration."
+  },
+  {
+   "id": "y2-094-2",
+   "query": "How does locus of control affect user performance with complex and unfamiliar visualizations?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-slc20"
+   ],
+   "capability": "applicability",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Users with a high locus of control perform better with complex and less familiar visualizations, while users with a low locus of control do not. This is because high locus of control users are more capable of handling complicated and unusual visualizations."
+  },
+  {
+   "id": "y2-098-1",
+   "query": "Can user characteristics like need for cognition predict the effectiveness of different visualizations for individuals?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-cm08"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, user characteristics such as need for cognition can predict the effectiveness of different visualizations. The study found that users with a higher need for cognition tend to perform better with certain visualizations, and systems can use this information to provide tailored support."
+  },
+  {
+   "id": "y2-100-1",
+   "query": "Which personality traits are associated with better interface manipulation and target identification abilities?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-gf10"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Users who are highly neurotic or extraverted tend to be more adept at manipulating interfaces and identifying targets. This is supported by findings that these personality factors predict interaction outcomes and a sense of control over tasks."
+  },
+  {
+   "id": "y2-102-1",
+   "query": "What did the study find regarding the relationship between perceptual speed and performance on a specific visualization task?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-cm08"
+   ],
+   "capability": "applicability",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The study found that users with high perceptual speed performed better on a task involving comparing overall changes in variables when using the colored boxes visualization, while users with low perceptual speed performed better with the radar graph. This suggests that visualization effectiveness depends on the user's perceptual speed for certain tasks."
+  },
+  {
+   "id": "y2-102-2",
+   "query": "Can perceptual speed be predicted using eye tracking and user interactions during visualization tasks?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-clrt20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, perceptual speed can be predicted using both eye tracking and user interaction data during visualization tasks. The combination of these data sources provides the most accurate prediction, likely due to the number of visual comparisons the user makes."
+  },
+  {
+   "id": "y2-102-3",
+   "query": "What does visual working memory measure?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ott20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Visual working memory measures the ability to remember the configuration, location, and orientation of an object. It is a cognitive ability that has been studied in relation to how people interact with and understand visualizations."
+  },
+  {
+   "id": "y2-102-4",
+   "query": "What accuracy was achieved in predicting visual working memory using eye-gaze data?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-scc13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "A study achieved 58.92% accuracy in predicting visual working memory using eye-gaze data. This accuracy was observed after 40% of the data had been analyzed."
+  },
+  {
+   "id": "y2-103-1",
+   "query": "What is the relationship between visual working memory and the time to first fixation in users?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-scc13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Users with high visual working memory tend to have lower times to first fixation, indicating they scan different visual areas more quickly. This was observed through analysis of eye gaze data in a study on cognitive ability inference."
+  },
+  {
+   "id": "y2-103-2",
+   "query": "Which data source is more accurate for predicting visual working memory: eye-gaze data, interaction data, or a combination of both?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-clrt20"
+   ],
+   "capability": "citation_tracing",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Eye-gaze data alone is more accurate than interaction data or a combination of both in predicting visual working memory. This conclusion is based on findings that show eye-tracking data becomes more predictive later in the task and outperforms interaction data for this specific cognitive ability."
+  },
+  {
+   "id": "y2-105-1",
+   "query": "Do user characteristics interact with visualization types to affect performance on different task types?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-slc20"
+   ],
+   "capability": "applicability",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "User characteristics such as verbal working memory and locus of control interact with visualization types to influence performance on domain and synoptic tasks, but not on elementary tasks. These interactions affect both accuracy and completion time."
+  },
+  {
+   "id": "y2-109-1",
+   "query": "Which cognitive abilities have been found to influence how users engage with visualizations and comprehend complex data?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-clrt17",
+    "dk-ref-clrt20",
+    "dk-ref-cm08",
+    "dk-ref-lc19",
+    "dk-ref-ltc21",
+    "dk-ref-mdf12",
+    "dk-ref-rmb11",
+    "dk-ref-sfn20",
+    "dk-ref-slc20",
+    "dk-ref-sza18",
+    "dk-ref-tcc18"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Cognitive abilities such as spatial memory, visual disembedding, visual scanning, reading proficiency, verbal IQ, cognitive style, color difference perception, numeracy ability, computational literacy, and musical sophistication have been found to influence how users engage with visualizations and comprehend complex data."
+  },
+  {
+   "id": "y2-110-1",
+   "query": "What visualizations were used in a study to investigate how user characteristics affect gaze behavior?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-tcsc13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "A study used bar graphs and radar graphs to examine how user characteristics influence gaze behavior. The research aimed to understand the relationship between user traits and attention patterns when interacting with different visualizations."
+  },
+  {
+   "id": "y2-115-1",
+   "query": "What method can be used to tailor documents for color-blind viewers?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-jh06"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Documents can be tailored for color-blind viewers using optimization methods that recolor images to preserve color differences for both normal and color vision deficient viewers. These methods often involve selecting representative colors, computing target color distances, solving an optimization problem, and interpolating mapped colors across the document."
+  },
+  {
+   "id": "y2-115-2",
+   "query": "How does the algorithm described in the cited study allow users to interact with color correction for color-deficient viewers?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-jh07"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The algorithm allows users to interact with a single variable to compute various color adaptations. This interaction is done through a slider that lets users adjust the color correction in real time based on the image's color composition and the type of color vision deficiency being corrected."
+  },
+  {
+   "id": "y2-117-1",
+   "query": "What is cognitive load and how is it related to memory demand?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-heh09"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Cognitive load refers to the amount of cognitive resources required to perform a task and is sometimes referred to as memory demand. It reflects the mental effort needed to accommodate the task's demands."
+  },
+  {
+   "id": "y2-117-2",
+   "query": "What did a study using fNIRS find about the cognitive difficulty of interpreting bar charts versus pie charts?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-pyo13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "A study using fNIRS found that the cognitive difficulty of interpreting bar charts and pie charts varied by individual. About half of the participants showed higher brain activity when interpreting bar charts, while the other half showed the opposite pattern."
+  },
+  {
+   "id": "y2-119-1",
+   "query": "How can visualizations be adapted to different device screen sizes while maintaining the significance of the displayed information?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-dgdlm15"
+   ],
+   "capability": "applicability",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Visualizations can be adapted to different screen sizes by using content-aware retargeting techniques that adjust the display without losing important visual information or causing distortion. These methods ensure that the visual content remains meaningful and usable across a range of devices with varying resolutions and aspect ratios."
+  },
+  {
+   "id": "y2-119-2",
+   "query": "What is a framework that resizes visualizations while maintaining the significance of regions by adapting to screen size?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-wllm13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "ViSizer is a framework that resizes visualizations while maintaining the significance of regions by adapting the design to the screen size. It achieves this by distributing deformation to white space and preserving local nonempty regions."
+  },
+  {
+   "id": "y2-123-1",
+   "query": "How do users express their intent and preferences when working with visualizations?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Users express their intent by selecting their goals with the data, the tasks they want to perform, and the desired properties of the visualizations. This helps guide the system in providing appropriate visualization options."
+  },
+  {
+   "id": "y2-123-2",
+   "query": "Which cognitive states have been studied in the context of user interactions with visualizations, according to the cited research?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-aagp23",
+    "dk-ref-pbc18",
+    "dk-ref-wlmb14"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Frustration, confidence, and attention have been studied in the context of user interactions with visualizations. These cognitive states are relevant for understanding user behavior and improving adaptive visualization systems."
+  },
+  {
+   "id": "y2-123-3",
+   "query": "What are analysis goals in the context of visualization?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bm13"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Analysis goals in visualization refer to the specific tasks or objectives a user aims to accomplish, such as exploring data or identifying patterns. These goals help determine the appropriate interventions for the user's needs."
+  },
+  {
+   "id": "y2-123-4",
+   "query": "How did Lallé et al. determine the analysis goal of a user in their study?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ltc21"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Lallé et al. determined the analysis goal by observing the user's fixation on specific sentences in a text. This method was used to infer the user's intent and objectives during the interaction with the visualization."
+  },
+  {
+   "id": "y2-124-1",
+   "query": "What is the focus of the VizAssist system in the context of visual data mining?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The VizAssist system focuses on guiding users to find visualizations that are relevant to their specific visualization tasks by using explicit objectives. It helps users cope with the complexity of selecting the right visualizations through a structured approach."
+  },
+  {
+   "id": "y2-129-1",
+   "query": "What method was used in a data-driven approach to determine the intervention based on user preference?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "An interactive genetic algorithm was used to determine the intervention based on user preference. This approach is part of a data-driven method for visual data mining."
+  },
+  {
+   "id": "y2-129-2",
+   "query": "What is the process for combining visualization components using composition rules?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-si94"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Visualization components are combined using specific composition rules such as superimposition or union. The composition module applies these rules in a defined order to generate a composite visualization."
+  },
+  {
+   "id": "y2-130-1",
+   "query": "What are composition rules in the context of visualization techniques?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-si94"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Composition rules are a set of conditions used to combine different pairs of visualization techniques to display multiple data variables simultaneously. These rules test compatibility, visibility, and distinguishability to ensure effective composite visualizations."
+  },
+  {
+   "id": "y2-132-1",
+   "query": "Have genetic algorithms been used to drive adaptation decisions in user-adaptive visualizations?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, BGV16 experimented with using genetic algorithms to drive adaptation decisions in user-adaptive visualizations. This approach builds on prior work where genetic algorithms were used to generate suitable visualizations in non-user-adaptive contexts."
+  },
+  {
+   "id": "y2-132-2",
+   "query": "Have genetic algorithms been used to generate visualizations in contexts that do not involve adapting to user preferences?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bp05",
+    "dk-ref-cbl12"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, genetic algorithms have been used to generate visualizations in non-user-adaptive contexts. These algorithms were applied to tasks like dimension selection and visualization generation without relying on user adaptation."
+  },
+  {
+   "id": "y2-133-1",
+   "query": "What method does VizAssist use to incorporate user preferences into the evaluation of visualizations?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16"
+   ],
+   "capability": "citation_tracing",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "VizAssist uses an interactive genetic algorithm where the fitness criteria include the user's preference over visualization properties. This allows the algorithm to evaluate and generate new populations of visualizations based on user feedback."
+  },
+  {
+   "id": "y2-140-1",
+   "query": "What is an example of a direct modification to a visualization that provides support to the user?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ltc21"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "An example of a direct modification is dynamically highlighting bars in a bar chart based on eye-gaze data over corresponding text. This method aims to guide the user's attention to relevant data points in real-time."
+  },
+  {
+   "id": "y2-143-1",
+   "query": "What is the Domino visualization technique used for?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ggl14"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The Domino visualization technique is used for presenting relevant data subsets and their relationships to the user's analysis goals. It provides tools for extracting, comparing, and manipulating subsets across multiple datasets."
+  },
+  {
+   "id": "y2-145-1",
+   "query": "What method was used to develop a user-adaptive visualization system that provides visual recommendations as directed interventions?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ssv18"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "A user-adaptive visualization system was developed using a recommendation model that leverages eye-gaze and time-series features to predict user interests. This system provides visual recommendations as directed interventions to assist users in their analysis tasks."
+  },
+  {
+   "id": "y2-147-1",
+   "query": "How can user interaction history be used to improve data prefetching in interactive visualizations?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bcs16"
+   ],
+   "capability": "requirement_translation",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "User interaction history can be used to train a Markov model that predicts future data requests, allowing the system to prefetch data tiles that the user is likely to access next. This approach improves the responsiveness of the visualization by anticipating the user's needs based on their past behavior."
+  },
+  {
+   "id": "y2-147-2",
+   "query": "How did a study use users' fixations to improve the interaction with a visualization's legend?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-gkg18"
+   ],
+   "capability": "citation_tracing",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The study used users' fixations to adapt the legend's content and placement. By highlighting relevant legend elements based on recent fixations and adjusting the legend's position, the study aimed to reduce the time users spent searching for information in the legend."
+  },
+  {
+   "id": "y2-148-1",
+   "query": "What is a characteristic of dynamic back-end adaptations in visualization systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ott20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Dynamic back-end adaptations occur in the background to support the user without changing the current display. These adaptations include tasks like pre-fetching or precomputation to enhance system responsiveness."
+  },
+  {
+   "id": "y2-149-1",
+   "query": "How do adaptive interventions in magazine-style narrative visualizations guide user attention to relevant data elements?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-blic21"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Adaptive interventions use gaze tracking to dynamically highlight relevant bars in the visualization when the user is reading a corresponding reference sentence in the text. This helps direct attention to the appropriate data at the most relevant moment."
+  },
+  {
+   "id": "y2-150-1",
+   "query": "What type of interventions were implemented in a study examining the relationships between visualization personalization, user representation, and eye-gaze behavior?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-blic21"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The study implemented interventions that dynamically highlighted relevant data points in visualizations based on the user's eye-gaze behavior while reading text. These interventions were designed to guide attention to specific parts of the visualization as users read descriptions of them."
+  },
+  {
+   "id": "y2-151-1",
+   "query": "What technique was used to reduce latency by pre-emptively fetching data during user exploration of datasets?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bcs16"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "A middleware layer was inserted between the backend and the visualization system to pre-fetch data based on the user's current analysis and past interactions. This approach significantly reduced latency by predicting and fetching relevant data tiles ahead of user demand."
+  },
+  {
+   "id": "y2-157-1",
+   "query": "What is an example of a user-adaptive visualization system that recommends alternate visualizations based on user analysis goals?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-gwl10"
+   ],
+   "capability": "citation_tracing",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "An example of a user-adaptive visualization system is one that infers a user's analysis goals to recommend alternate visualizations. It uses patterns in the user's temporal interaction data to suggest more appropriate visualization alternatives."
+  },
+  {
+   "id": "y2-157-2",
+   "query": "What is an example of a user-adaptive visualization system that recommends alternate visualizations based on user interactions?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ssv18"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Silva et al. developed a system that recommends alternate visualizations by analyzing user interactions and inferring their analysis goals. This system uses patterns in temporal data to suggest more appropriate visualization alternatives."
+  },
+  {
+   "id": "y2-161-1",
+   "query": "Did the authors conduct a user study comparing their system with a manual interface?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Yes, the authors conducted a user study comparing their system VizAssist with a manual interface. They tested user performance and preferences between the two methods."
+  },
+  {
+   "id": "y2-163-1",
+   "query": "What is the impact of using Voyager 2 on the number of unique data field sets users are exposed to and interact with compared to other tools?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-wqm17"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Using Voyager 2 significantly increases the number of unique data field sets users are exposed to and interact with. On average, users were exposed to 102 unique field sets in Voyager 2, compared to a baseline of 23 in PoleStar, and interacted with 41 unique field sets, compared to a baseline of 17."
+  },
+  {
+   "id": "y2-166-1",
+   "query": "What method was used to measure the effect of interventions on user performance in the VizAssist study?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16"
+   ],
+   "capability": "citation_tracing",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The study used mixed effect models to analyze differences in user performance between the assistant and the manual interface. This method was applied to evaluate continuous variables such as the quality or time of task completion."
+  },
+  {
+   "id": "y2-171-1",
+   "query": "What are common methods used in empirical user studies of user-adaptive visualizations to assess user experience and cognitive states?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-blic21",
+    "dk-ref-ltc21",
+    "dk-ref-tcc19"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Post hoc questionnaires are frequently used to capture user insights and cognitive states such as cognitive load and frustration in user-adaptive visualization studies. These methods help evaluate how users interact with and respond to adaptive visualizations."
+  },
+  {
+   "id": "y2-171-2",
+   "query": "How did the system implemented by the authors intervene in the user's analysis process?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ssv18"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The system intervened by directing users to other recommended time series based on their analysis. This was part of a user-adaptive visualization approach that aimed to support users during their data exploration tasks."
+  },
+  {
+   "id": "y2-172-1",
+   "query": "What method was used to gather data on how users interact with adaptive visualizations in controlled settings?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-abh15",
+    "dk-ref-arg20",
+    "dk-ref-boh13",
+    "dk-ref-gsc23",
+    "dk-ref-lqs23",
+    "dk-ref-sc20"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Real-world experiments were conducted with human participants to gather data on their interactions with visualizations, often in controlled lab settings."
+  },
+  {
+   "id": "y2-172-2",
+   "query": "What method was used in some studies to gather data on how users interact with adaptive visualizations from diverse user populations?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-bwh23",
+    "dk-ref-gglby16"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Some studies used crowdsourced methods to gather data on how users interact with adaptive visualizations, involving diverse user populations rather than controlled lab settings."
+  },
+  {
+   "id": "y2-173-1",
+   "query": "What is a key characteristic of case studies in the context of user-adaptive visualization systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-mzjs18",
+    "dk-ref-zff22"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Case studies provide in-depth examinations of specific instances of user-adaptive visualization systems, offering detailed insights into their performance, impact, and characteristics in real-world contexts."
+  },
+  {
+   "id": "y2-173-2",
+   "query": "What types of user interactions or scenarios are described in the use cases related to user-adaptive visualization systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-ggl14",
+    "dk-ref-speb18"
+   ],
+   "capability": "applicability",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "The use cases describe scenarios where users interact with systems to achieve specific goals, including demonstrating desired network models and analyzing data through various visual techniques. These scenarios involve detailed user actions and expected outcomes."
+  },
+  {
+   "id": "y2-174-1",
+   "query": "What method is used to simulate user interactions for evaluating adaptive visualization systems?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-kcgk16"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "Algorithms are used to simulate user interactions, such as responding to prompts or selecting targets in visualizations, to evaluate how the system reacts. This method is used to assess the system's behavior without real user input."
+  },
+  {
+   "id": "y2-236-1",
+   "query": "What is the mechanism used by MOCCA to recommend visual preferences based on cultural similarity?",
+   "context": [
+    "Evidence"
+   ],
+   "expected_sources": [
+    "dk-ref-rmb11"
+   ],
+   "capability": "factual",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "rubric": "MOCCA uses a recommendation mechanism where users can manually change their interface in a preference editor. It assumes that people with similar cultural backgrounds often share similar preferences and uses the choices of all registered users to improve predictions and recommendations over time."
+  }
+ ],
+ "provenance": {
+  "y2-015-1": {
+   "passage": "ev-dk-yanez2025-015",
+   "cited_held": [
+    "dk-ref-lco20"
+   ],
+   "grounded": true,
+   "latency_s": 8.9,
+   "mode": "held-papers"
+  },
+  "y2-040-1": {
+   "passage": "ev-dk-yanez2025-040",
+   "cited_held": [
+    "dk-ref-cns05"
+   ],
+   "grounded": true,
+   "latency_s": 9.4,
+   "mode": "held-papers"
+  },
+  "y2-040-2": {
+   "passage": "ev-dk-yanez2025-040",
+   "cited_held": [
+    "dk-ref-ott20",
+    "dk-ref-xow20"
+   ],
+   "grounded": true,
+   "latency_s": 8.0,
+   "mode": "held-papers"
+  },
+  "y2-041-1": {
+   "passage": "ev-dk-yanez2025-041",
+   "cited_held": [
+    "dk-ref-bgv16",
+    "dk-ref-clrt20",
+    "dk-ref-oczc15",
+    "dk-ref-oyc15",
+    "dk-ref-vh16"
+   ],
+   "grounded": true,
+   "latency_s": 10.4,
+   "mode": "held-papers"
+  },
+  "y2-043-1": {
+   "passage": "ev-dk-yanez2025-043",
+   "cited_held": [
+    "dk-ref-clrt20"
+   ],
+   "grounded": true,
+   "latency_s": 8.7,
+   "mode": "held-papers"
+  },
+  "y2-043-2": {
+   "passage": "ev-dk-yanez2025-043",
+   "cited_held": [
+    "dk-ref-gra06",
+    "dk-ref-ml12"
+   ],
+   "grounded": true,
+   "latency_s": 9.0,
+   "mode": "held-papers"
+  },
+  "y2-043-3": {
+   "passage": "ev-dk-yanez2025-043",
+   "cited_held": [
+    "dk-ref-ca95",
+    "dk-ref-cmn80",
+    "dk-ref-kc12"
+   ],
+   "grounded": true,
+   "latency_s": 10.6,
+   "mode": "held-papers"
+  },
+  "y2-044-1": {
+   "passage": "ev-dk-yanez2025-044",
+   "cited_held": [
+    "dk-ref-clrt20"
+   ],
+   "grounded": true,
+   "latency_s": 8.7,
+   "mode": "held-papers"
+  },
+  "y2-044-2": {
+   "passage": "ev-dk-yanez2025-044",
+   "cited_held": [
+    "dk-ref-ch09",
+    "dk-ref-pbc18",
+    "dk-ref-pyo13"
+   ],
+   "grounded": true,
+   "latency_s": 9.5,
+   "mode": "held-papers"
+  },
+  "y2-046-1": {
+   "passage": "ev-dk-yanez2025-046",
+   "cited_held": [
+    "dk-ref-slh21"
+   ],
+   "grounded": true,
+   "latency_s": 8.1,
+   "mode": "held-papers"
+  },
+  "y2-049-1": {
+   "passage": "ev-dk-yanez2025-049",
+   "cited_held": [
+    "dk-ref-ckc08"
+   ],
+   "grounded": true,
+   "latency_s": 7.9,
+   "mode": "held-papers"
+  },
+  "y2-050-1": {
+   "passage": "ev-dk-yanez2025-050",
+   "cited_held": [
+    "dk-ref-pyo13"
+   ],
+   "grounded": true,
+   "latency_s": 10.0,
+   "mode": "held-papers"
+  },
+  "y2-051-1": {
+   "passage": "ev-dk-yanez2025-051",
+   "cited_held": [
+    "dk-ref-pbc18"
+   ],
+   "grounded": true,
+   "latency_s": 9.0,
+   "mode": "held-papers"
+  },
+  "y2-053-1": {
+   "passage": "ev-dk-yanez2025-053",
+   "cited_held": [
+    "dk-ref-ml12"
+   ],
+   "grounded": true,
+   "latency_s": 8.8,
+   "mode": "held-papers"
+  },
+  "y2-053-2": {
+   "passage": "ev-dk-yanez2025-053",
+   "cited_held": [
+    "dk-ref-dgdlm15"
+   ],
+   "grounded": true,
+   "latency_s": 8.6,
+   "mode": "held-papers"
+  },
+  "y2-053-3": {
+   "passage": "ev-dk-yanez2025-053",
+   "cited_held": [
+    "dk-ref-wllm13"
+   ],
+   "grounded": true,
+   "latency_s": 9.6,
+   "mode": "held-papers"
+  },
+  "y2-054-1": {
+   "passage": "ev-dk-yanez2025-054",
+   "cited_held": [
+    "dk-ref-jh13"
+   ],
+   "grounded": true,
+   "latency_s": 8.9,
+   "mode": "held-papers"
+  },
+  "y2-054-2": {
+   "passage": "ev-dk-yanez2025-054",
+   "cited_held": [
+    "dk-ref-arg20"
+   ],
+   "grounded": true,
+   "latency_s": 8.4,
+   "mode": "held-papers"
+  },
+  "y2-059-1": {
+   "passage": "ev-dk-yanez2025-059",
+   "cited_held": [
+    "dk-ref-ml12"
+   ],
+   "grounded": true,
+   "latency_s": 8.5,
+   "mode": "held-papers"
+  },
+  "y2-060-1": {
+   "passage": "ev-dk-yanez2025-060",
+   "cited_held": [
+    "dk-ref-clrt20"
+   ],
+   "grounded": true,
+   "latency_s": 8.5,
+   "mode": "held-papers"
+  },
+  "y2-064-1": {
+   "passage": "ev-dk-yanez2025-064",
+   "cited_held": [
+    "dk-ref-bgv16",
+    "dk-ref-gkg18",
+    "dk-ref-mzjs18",
+    "dk-ref-scc13",
+    "dk-ref-scc14",
+    "dk-ref-vhw87"
+   ],
+   "grounded": true,
+   "latency_s": 9.3,
+   "mode": "held-papers"
+  },
+  "y2-069-1": {
+   "passage": "ev-dk-yanez2025-069",
+   "cited_held": [
+    "dk-ref-slc20"
+   ],
+   "grounded": true,
+   "latency_s": 7.1,
+   "mode": "held-papers"
+  },
+  "y2-069-2": {
+   "passage": "ev-dk-yanez2025-069",
+   "cited_held": [
+    "dk-ref-cch14a"
+   ],
+   "grounded": true,
+   "latency_s": 8.5,
+   "mode": "held-papers"
+  },
+  "y2-070-1": {
+   "passage": "ev-dk-yanez2025-070",
+   "cited_held": [
+    "dk-ref-cm08"
+   ],
+   "grounded": true,
+   "latency_s": 9.0,
+   "mode": "held-papers"
+  },
+  "y2-072-1": {
+   "passage": "ev-dk-yanez2025-072",
+   "cited_held": [
+    "dk-ref-scc13"
+   ],
+   "grounded": true,
+   "latency_s": 9.1,
+   "mode": "held-papers"
+  },
+  "y2-075-1": {
+   "passage": "ev-dk-yanez2025-075",
+   "cited_held": [
+    "dk-ref-ltcc15"
+   ],
+   "grounded": true,
+   "latency_s": 8.1,
+   "mode": "held-papers"
+  },
+  "y2-076-1": {
+   "passage": "ev-dk-yanez2025-076",
+   "cited_held": [
+    "dk-ref-clrt20",
+    "dk-ref-scc13",
+    "dk-ref-scc14"
+   ],
+   "grounded": true,
+   "latency_s": 10.8,
+   "mode": "held-papers"
+  },
+  "y2-079-1": {
+   "passage": "ev-dk-yanez2025-079",
+   "cited_held": [
+    "dk-ref-lcc16b",
+    "dk-ref-pbc18"
+   ],
+   "grounded": true,
+   "latency_s": 11.6,
+   "mode": "held-papers"
+  },
+  "y2-079-2": {
+   "passage": "ev-dk-yanez2025-079",
+   "cited_held": [
+    "dk-ref-clrt20"
+   ],
+   "grounded": true,
+   "latency_s": 9.3,
+   "mode": "held-papers"
+  },
+  "y2-082-1": {
+   "passage": "ev-dk-yanez2025-082",
+   "cited_held": [
+    "dk-ref-ml12"
+   ],
+   "grounded": true,
+   "latency_s": 9.1,
+   "mode": "held-papers"
+  },
+  "y2-084-1": {
+   "passage": "ev-dk-yanez2025-084",
+   "cited_held": [
+    "dk-ref-gsc23"
+   ],
+   "grounded": true,
+   "latency_s": 9.2,
+   "mode": "held-papers"
+  },
+  "y2-084-2": {
+   "passage": "ev-dk-yanez2025-084",
+   "cited_held": [
+    "dk-ref-abh15"
+   ],
+   "grounded": true,
+   "latency_s": 9.1,
+   "mode": "held-papers"
+  },
+  "y2-084-3": {
+   "passage": "ev-dk-yanez2025-084",
+   "cited_held": [
+    "dk-ref-gmhz13"
+   ],
+   "grounded": true,
+   "latency_s": 9.1,
+   "mode": "held-papers"
+  },
+  "y2-089-1": {
+   "passage": "ev-dk-yanez2025-089",
+   "cited_held": [
+    "dk-ref-bka18"
+   ],
+   "grounded": true,
+   "latency_s": 8.6,
+   "mode": "held-papers"
+  },
+  "y2-090-1": {
+   "passage": "ev-dk-yanez2025-090",
+   "cited_held": [
+    "dk-ref-dg94"
+   ],
+   "grounded": true,
+   "latency_s": 8.3,
+   "mode": "held-papers"
+  },
+  "y2-090-2": {
+   "passage": "ev-dk-yanez2025-090",
+   "cited_held": [
+    "dk-ref-vhw87"
+   ],
+   "grounded": true,
+   "latency_s": 8.0,
+   "mode": "held-papers"
+  },
+  "y2-092-1": {
+   "passage": "ev-dk-yanez2025-092",
+   "cited_held": [
+    "dk-ref-cosm20"
+   ],
+   "grounded": true,
+   "latency_s": 7.4,
+   "mode": "held-papers"
+  },
+  "y2-094-1": {
+   "passage": "ev-dk-yanez2025-094",
+   "cited_held": [
+    "dk-ref-oyc15"
+   ],
+   "grounded": true,
+   "latency_s": 8.8,
+   "mode": "held-papers"
+  },
+  "y2-094-2": {
+   "passage": "ev-dk-yanez2025-094",
+   "cited_held": [
+    "dk-ref-slc20"
+   ],
+   "grounded": true,
+   "latency_s": 9.2,
+   "mode": "held-papers"
+  },
+  "y2-098-1": {
+   "passage": "ev-dk-yanez2025-098",
+   "cited_held": [
+    "dk-ref-cm08"
+   ],
+   "grounded": true,
+   "latency_s": 9.5,
+   "mode": "held-papers"
+  },
+  "y2-100-1": {
+   "passage": "ev-dk-yanez2025-100",
+   "cited_held": [
+    "dk-ref-gf10"
+   ],
+   "grounded": true,
+   "latency_s": 8.6,
+   "mode": "held-papers"
+  },
+  "y2-102-1": {
+   "passage": "ev-dk-yanez2025-102",
+   "cited_held": [
+    "dk-ref-cm08"
+   ],
+   "grounded": true,
+   "latency_s": 10.8,
+   "mode": "held-papers"
+  },
+  "y2-102-2": {
+   "passage": "ev-dk-yanez2025-102",
+   "cited_held": [
+    "dk-ref-clrt20"
+   ],
+   "grounded": true,
+   "latency_s": 9.1,
+   "mode": "held-papers"
+  },
+  "y2-102-3": {
+   "passage": "ev-dk-yanez2025-102",
+   "cited_held": [
+    "dk-ref-ott20"
+   ],
+   "grounded": true,
+   "latency_s": 7.8,
+   "mode": "held-papers"
+  },
+  "y2-102-4": {
+   "passage": "ev-dk-yanez2025-102",
+   "cited_held": [
+    "dk-ref-scc13"
+   ],
+   "grounded": true,
+   "latency_s": 8.4,
+   "mode": "held-papers"
+  },
+  "y2-103-1": {
+   "passage": "ev-dk-yanez2025-103",
+   "cited_held": [
+    "dk-ref-scc13"
+   ],
+   "grounded": true,
+   "latency_s": 8.8,
+   "mode": "held-papers"
+  },
+  "y2-103-2": {
+   "passage": "ev-dk-yanez2025-103",
+   "cited_held": [
+    "dk-ref-clrt20"
+   ],
+   "grounded": true,
+   "latency_s": 10.8,
+   "mode": "held-papers"
+  },
+  "y2-105-1": {
+   "passage": "ev-dk-yanez2025-105",
+   "cited_held": [
+    "dk-ref-slc20"
+   ],
+   "grounded": true,
+   "latency_s": 8.6,
+   "mode": "held-papers"
+  },
+  "y2-109-1": {
+   "passage": "ev-dk-yanez2025-109",
+   "cited_held": [
+    "dk-ref-clrt17",
+    "dk-ref-clrt20",
+    "dk-ref-cm08",
+    "dk-ref-lc19",
+    "dk-ref-ltc21",
+    "dk-ref-mdf12",
+    "dk-ref-rmb11",
+    "dk-ref-sfn20",
+    "dk-ref-slc20",
+    "dk-ref-sza18",
+    "dk-ref-tcc18"
+   ],
+   "grounded": true,
+   "latency_s": 11.3,
+   "mode": "held-papers"
+  },
+  "y2-110-1": {
+   "passage": "ev-dk-yanez2025-110",
+   "cited_held": [
+    "dk-ref-tcsc13"
+   ],
+   "grounded": true,
+   "latency_s": 8.4,
+   "mode": "held-papers"
+  },
+  "y2-115-1": {
+   "passage": "ev-dk-yanez2025-115",
+   "cited_held": [
+    "dk-ref-jh06"
+   ],
+   "grounded": true,
+   "latency_s": 9.7,
+   "mode": "held-papers"
+  },
+  "y2-115-2": {
+   "passage": "ev-dk-yanez2025-115",
+   "cited_held": [
+    "dk-ref-jh07"
+   ],
+   "grounded": true,
+   "latency_s": 10.1,
+   "mode": "held-papers"
+  },
+  "y2-117-1": {
+   "passage": "ev-dk-yanez2025-117",
+   "cited_held": [
+    "dk-ref-heh09"
+   ],
+   "grounded": true,
+   "latency_s": 8.0,
+   "mode": "held-papers"
+  },
+  "y2-117-2": {
+   "passage": "ev-dk-yanez2025-117",
+   "cited_held": [
+    "dk-ref-pyo13"
+   ],
+   "grounded": true,
+   "latency_s": 9.6,
+   "mode": "held-papers"
+  },
+  "y2-119-1": {
+   "passage": "ev-dk-yanez2025-119",
+   "cited_held": [
+    "dk-ref-dgdlm15"
+   ],
+   "grounded": true,
+   "latency_s": 10.2,
+   "mode": "held-papers"
+  },
+  "y2-119-2": {
+   "passage": "ev-dk-yanez2025-119",
+   "cited_held": [
+    "dk-ref-wllm13"
+   ],
+   "grounded": true,
+   "latency_s": 9.2,
+   "mode": "held-papers"
+  },
+  "y2-123-1": {
+   "passage": "ev-dk-yanez2025-123",
+   "cited_held": [
+    "dk-ref-bgv16"
+   ],
+   "grounded": true,
+   "latency_s": 8.5,
+   "mode": "held-papers"
+  },
+  "y2-123-2": {
+   "passage": "ev-dk-yanez2025-123",
+   "cited_held": [
+    "dk-ref-aagp23",
+    "dk-ref-pbc18",
+    "dk-ref-wlmb14"
+   ],
+   "grounded": true,
+   "latency_s": 9.0,
+   "mode": "held-papers"
+  },
+  "y2-123-3": {
+   "passage": "ev-dk-yanez2025-123",
+   "cited_held": [
+    "dk-ref-bm13"
+   ],
+   "grounded": true,
+   "latency_s": 7.8,
+   "mode": "held-papers"
+  },
+  "y2-123-4": {
+   "passage": "ev-dk-yanez2025-123",
+   "cited_held": [
+    "dk-ref-ltc21"
+   ],
+   "grounded": true,
+   "latency_s": 9.1,
+   "mode": "held-papers"
+  },
+  "y2-124-1": {
+   "passage": "ev-dk-yanez2025-124",
+   "cited_held": [
+    "dk-ref-bgv16"
+   ],
+   "grounded": true,
+   "latency_s": 9.4,
+   "mode": "held-papers"
+  },
+  "y2-129-1": {
+   "passage": "ev-dk-yanez2025-129",
+   "cited_held": [
+    "dk-ref-bgv16"
+   ],
+   "grounded": true,
+   "latency_s": 7.7,
+   "mode": "held-papers"
+  },
+  "y2-129-2": {
+   "passage": "ev-dk-yanez2025-129",
+   "cited_held": [
+    "dk-ref-si94"
+   ],
+   "grounded": true,
+   "latency_s": 7.4,
+   "mode": "held-papers"
+  },
+  "y2-130-1": {
+   "passage": "ev-dk-yanez2025-130",
+   "cited_held": [
+    "dk-ref-si94"
+   ],
+   "grounded": true,
+   "latency_s": 8.0,
+   "mode": "held-papers"
+  },
+  "y2-132-1": {
+   "passage": "ev-dk-yanez2025-132",
+   "cited_held": [
+    "dk-ref-bgv16"
+   ],
+   "grounded": true,
+   "latency_s": 9.0,
+   "mode": "held-papers"
+  },
+  "y2-132-2": {
+   "passage": "ev-dk-yanez2025-132",
+   "cited_held": [
+    "dk-ref-bp05",
+    "dk-ref-cbl12"
+   ],
+   "grounded": true,
+   "latency_s": 8.6,
+   "mode": "held-papers"
+  },
+  "y2-133-1": {
+   "passage": "ev-dk-yanez2025-133",
+   "cited_held": [
+    "dk-ref-bgv16"
+   ],
+   "grounded": true,
+   "latency_s": 9.0,
+   "mode": "held-papers"
+  },
+  "y2-140-1": {
+   "passage": "ev-dk-yanez2025-140",
+   "cited_held": [
+    "dk-ref-ltc21"
+   ],
+   "grounded": true,
+   "latency_s": 8.9,
+   "mode": "held-papers"
+  },
+  "y2-143-1": {
+   "passage": "ev-dk-yanez2025-143",
+   "cited_held": [
+    "dk-ref-ggl14"
+   ],
+   "grounded": true,
+   "latency_s": 7.5,
+   "mode": "held-papers"
+  },
+  "y2-145-1": {
+   "passage": "ev-dk-yanez2025-145",
+   "cited_held": [
+    "dk-ref-ssv18"
+   ],
+   "grounded": true,
+   "latency_s": 9.2,
+   "mode": "held-papers"
+  },
+  "y2-147-1": {
+   "passage": "ev-dk-yanez2025-147",
+   "cited_held": [
+    "dk-ref-bcs16"
+   ],
+   "grounded": true,
+   "latency_s": 10.1,
+   "mode": "held-papers"
+  },
+  "y2-147-2": {
+   "passage": "ev-dk-yanez2025-147",
+   "cited_held": [
+    "dk-ref-gkg18"
+   ],
+   "grounded": true,
+   "latency_s": 9.8,
+   "mode": "held-papers"
+  },
+  "y2-148-1": {
+   "passage": "ev-dk-yanez2025-148",
+   "cited_held": [
+    "dk-ref-ott20"
+   ],
+   "grounded": true,
+   "latency_s": 7.9,
+   "mode": "held-papers"
+  },
+  "y2-149-1": {
+   "passage": "ev-dk-yanez2025-149",
+   "cited_held": [
+    "dk-ref-blic21"
+   ],
+   "grounded": true,
+   "latency_s": 8.9,
+   "mode": "held-papers"
+  },
+  "y2-150-1": {
+   "passage": "ev-dk-yanez2025-150",
+   "cited_held": [
+    "dk-ref-blic21"
+   ],
+   "grounded": true,
+   "latency_s": 10.1,
+   "mode": "held-papers"
+  },
+  "y2-151-1": {
+   "passage": "ev-dk-yanez2025-151",
+   "cited_held": [
+    "dk-ref-bcs16"
+   ],
+   "grounded": true,
+   "latency_s": 9.4,
+   "mode": "held-papers"
+  },
+  "y2-157-1": {
+   "passage": "ev-dk-yanez2025-157",
+   "cited_held": [
+    "dk-ref-gwl10"
+   ],
+   "grounded": true,
+   "latency_s": 9.4,
+   "mode": "held-papers"
+  },
+  "y2-157-2": {
+   "passage": "ev-dk-yanez2025-157",
+   "cited_held": [
+    "dk-ref-ssv18"
+   ],
+   "grounded": true,
+   "latency_s": 8.8,
+   "mode": "held-papers"
+  },
+  "y2-161-1": {
+   "passage": "ev-dk-yanez2025-161",
+   "cited_held": [
+    "dk-ref-bgv16"
+   ],
+   "grounded": true,
+   "latency_s": 7.6,
+   "mode": "held-papers"
+  },
+  "y2-163-1": {
+   "passage": "ev-dk-yanez2025-163",
+   "cited_held": [
+    "dk-ref-wqm17"
+   ],
+   "grounded": true,
+   "latency_s": 12.8,
+   "mode": "held-papers"
+  },
+  "y2-166-1": {
+   "passage": "ev-dk-yanez2025-166",
+   "cited_held": [
+    "dk-ref-bgv16"
+   ],
+   "grounded": true,
+   "latency_s": 8.9,
+   "mode": "held-papers"
+  },
+  "y2-171-1": {
+   "passage": "ev-dk-yanez2025-171",
+   "cited_held": [
+    "dk-ref-blic21",
+    "dk-ref-ltc21",
+    "dk-ref-tcc19"
+   ],
+   "grounded": true,
+   "latency_s": 9.9,
+   "mode": "held-papers"
+  },
+  "y2-171-2": {
+   "passage": "ev-dk-yanez2025-171",
+   "cited_held": [
+    "dk-ref-ssv18"
+   ],
+   "grounded": true,
+   "latency_s": 8.4,
+   "mode": "held-papers"
+  },
+  "y2-172-1": {
+   "passage": "ev-dk-yanez2025-172",
+   "cited_held": [
+    "dk-ref-abh15",
+    "dk-ref-arg20",
+    "dk-ref-boh13",
+    "dk-ref-gsc23",
+    "dk-ref-lqs23",
+    "dk-ref-sc20"
+   ],
+   "grounded": true,
+   "latency_s": 7.7,
+   "mode": "held-papers"
+  },
+  "y2-172-2": {
+   "passage": "ev-dk-yanez2025-172",
+   "cited_held": [
+    "dk-ref-bwh23",
+    "dk-ref-gglby16"
+   ],
+   "grounded": true,
+   "latency_s": 8.3,
+   "mode": "held-papers"
+  },
+  "y2-173-1": {
+   "passage": "ev-dk-yanez2025-173",
+   "cited_held": [
+    "dk-ref-mzjs18",
+    "dk-ref-zff22"
+   ],
+   "grounded": true,
+   "latency_s": 8.1,
+   "mode": "held-papers"
+  },
+  "y2-173-2": {
+   "passage": "ev-dk-yanez2025-173",
+   "cited_held": [
+    "dk-ref-ggl14",
+    "dk-ref-speb18"
+   ],
+   "grounded": false,
+   "latency_s": 9.1,
+   "mode": "held-papers"
+  },
+  "y2-174-1": {
+   "passage": "ev-dk-yanez2025-174",
+   "cited_held": [
+    "dk-ref-kcgk16"
+   ],
+   "grounded": true,
+   "latency_s": 8.7,
+   "mode": "held-papers"
+  },
+  "y2-236-1": {
+   "passage": "ev-dk-yanez2025-236",
+   "cited_held": [
+    "dk-ref-rmb11"
+   ],
+   "grounded": true,
+   "latency_s": 9.2,
+   "mode": "held-papers"
+  }
+ },
+ "failures": []
+}

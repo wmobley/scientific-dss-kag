@@ -1,0 +1,45 @@
+{
+  "note": "Human decisions on edss-layer-answers-walling-sentences.draft.json. The draft itself is never edited.",
+  "decisions": {
+    "w2-006-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "w2-020-1": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "w2-020-2": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "w2-039-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "w2-041-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "w2-055-1": {
+      "decision": "reject",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "w2-082-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    },
+    "w2-085-1": {
+      "decision": "accept",
+      "reviewer": "wmobley",
+      "date": "2026-11-20"
+    }
+  }
+}

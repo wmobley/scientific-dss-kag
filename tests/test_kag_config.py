@@ -60,7 +60,7 @@ def test_builder_uses_csv_columns_and_low_concurrency():
     assert pipeline["scanner"] == {"type": "csv_scanner"}
     assert pipeline["chain"]["reader"] == {"type": "dict_reader", "id_col": "idx", "name_col": "title", "content_col": "text"}
     assert (pipeline["num_chains"], pipeline["num_threads_per_chain"]) == (1, 1)
-    assert render()["project"]["namespace"] == "GwSubsidence" and render()["project"]["language"] == "en"
+    assert render()["project"]["namespace"] == "GwSubsidence" and render()["project"]["language"] == "en" and render()["project"]["biz_scene"] == "dss"
 
 
 @pytest.mark.parametrize("bad", [

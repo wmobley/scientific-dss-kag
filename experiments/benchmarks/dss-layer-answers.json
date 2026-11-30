@@ -1,0 +1,329 @@
+{
+ "name": "dss-layer-answers",
+ "split": "pilot-review",
+ "note": "Twelve cases: eight on the Yanez et al. 2025 review and its primaries, two cross-layer against the groundwater domain, two adversarial abstention cases. Gold IDs point at dss-layer passages that exist only where the PDFs were built locally (data/knowledge/dss) and at groundwater domain passages. Drafted by the assistant on 2026-11-17 before any model answer was generated for these questions; the same model never writes both gold and answers.",
+ "cases": [
+  {
+   "id": "q01-components",
+   "capability": "factual",
+   "layers": [
+    "dss"
+   ],
+   "context": [
+    "Publication",
+    "ScientificClaim"
+   ],
+   "query": "What are the five components of a user-adaptive visualization system, and what is the purpose of each?",
+   "expected_ids": [
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-035"
+   ],
+   "supporting_ids": [
+    "ev-dk-yanez2025-013",
+    "ev-dk-yanez2025-010",
+    "ev-dk-yanez2025-035",
+    "ev-dk-yanez2025-033",
+    "ev-dk-yanez2025-181"
+   ],
+   "entities": [
+    "urn:dss:publication:yanez2025"
+   ],
+   "rubric": "Names input, user modelling, user representation, adaptation assignment and intervention, each with its purpose, citing the review."
+  },
+  {
+   "id": "q03-user-modelling",
+   "capability": "factual",
+   "layers": [
+    "dss"
+   ],
+   "context": [
+    "ScientificMethod",
+    "Publication"
+   ],
+   "query": "What techniques are used to model users in adaptive visualizations, and what are their trade-offs?",
+   "expected_ids": [
+    "ev-dk-yanez2025-043",
+    "ev-dk-yanez2025-075",
+    "ev-dk-yanez2025-080"
+   ],
+   "supporting_ids": [
+    "ev-dk-yanez2025-043",
+    "ev-dk-yanez2025-075",
+    "ev-dk-yanez2025-080",
+    "ev-dk-yanez2025-036",
+    "ev-dk-ref-gc15-004"
+   ],
+   "rubric": "Interaction logs vs biometric data, regression vs discrete classes, deep learning data needs; at least two trade-offs."
+  },
+  {
+   "id": "q04-locus-of-control",
+   "capability": "citation_tracing",
+   "layers": [
+    "dss"
+   ],
+   "context": [
+    "Finding",
+    "Publication"
+   ],
+   "query": "Which primary studies investigate locus of control and visualization performance, and what did each find?",
+   "expected_ids": [
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-cosm20-009"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-zcy11-002",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-zoc13-067",
+    "ev-dk-ref-cosm20-009",
+    "ev-dk-ref-cosm20-002",
+    "ev-dk-yanez2025-096",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-093"
+   ],
+   "entities": [
+    "urn:dss:publication:yanez2025"
+   ],
+   "rubric": "Cites the primary-study passages, not only the review's summary; states each finding with its conditions (layout, exploration, analysts)."
+  },
+  {
+   "id": "q06-highlighting",
+   "capability": "contradiction",
+   "layers": [
+    "dss"
+   ],
+   "context": [
+    "Finding",
+    "ScientificClaim"
+   ],
+   "query": "What evidence supports or challenges automatic highlighting as an adaptive intervention?",
+   "expected_ids": [
+    "ev-dk-ref-cch14a-045",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-yanez2025-150"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-cch14a-044",
+    "ev-dk-ref-cch14a-045",
+    "ev-dk-ref-cch14a-048",
+    "ev-dk-ref-cch14a-049",
+    "ev-dk-yanez2025-112",
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-154"
+   ],
+   "limiting_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-yanez2025-150",
+    "ev-dk-ref-cch14a-051",
+    "ev-dk-ref-cch14a-066"
+   ],
+   "entities": [
+    "urn:dss:claim:automatic-highlighting-improves-performance",
+    "urn:dss:artifact:adaptive-highlight"
+   ],
+   "rubric": "Reports the supportive result (de-emphasis best, none worst) and the negative ones (distractor in gaze data, half found prescribed highlighting distracting, effects shrink for complex tasks)."
+  },
+  {
+   "id": "q09-overload",
+   "capability": "applicability",
+   "layers": [
+    "dss"
+   ],
+   "context": [
+    "Guidance",
+    "ApplicabilityCondition"
+   ],
+   "query": "What does the literature suggest about the trade-off between adaptive assistance and cognitive overload?",
+   "expected_ids": [
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-152"
+   ],
+   "supporting_ids": [
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-150",
+    "ev-dk-yanez2025-011"
+   ],
+   "rubric": "Degree of intervention is tuned to avoid overload; switching visualizations has a cognitive cost; prescribed highlighting can distract; conditions, not a universal rule."
+  },
+  {
+   "id": "q11-when-to-adapt",
+   "capability": "applicability",
+   "layers": [
+    "dss"
+   ],
+   "context": [
+    "Uncertainty",
+    "Guidance"
+   ],
+   "query": "What remains uncertain about choosing when to adapt a visualization?",
+   "expected_ids": [
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-175"
+   ],
+   "supporting_ids": [
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-139",
+    "ev-dk-yanez2025-012"
+   ],
+   "entities": [
+    "urn:dss:uncertainty:when-to-adapt"
+   ],
+   "rubric": "Adaptation assignment is the least researched component; deciding whether to adapt at a given moment is open; reinforcement learning and expert rules are proposals, not results."
+  },
+  {
+   "id": "q13-user-control-requirements",
+   "capability": "requirement_translation",
+   "layers": [
+    "dss"
+   ],
+   "context": [
+    "Requirement",
+    "Guidance"
+   ],
+   "query": "Convert the review's findings on user control into testable design requirements for a decision-support system.",
+   "expected_ids": [
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-012"
+   ],
+   "supporting_ids": [
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-012",
+    "ev-dk-yanez2025-146"
+   ],
+   "entities": [
+    "urn:dss:guidance:user-keeps-control-of-adaptations"
+   ],
+   "rubric": "Requirements with acceptance criteria: accept, reject, reverse, customize adaptations; lightweight customization tools; labels inferences as such."
+  },
+  {
+   "id": "q15-provenance",
+   "capability": "provenance",
+   "layers": [
+    "dss"
+   ],
+   "context": [
+    "Publication",
+    "Finding",
+    "Guidance"
+   ],
+   "query": "Trace the recommendation to provide adjustable analytical guidance to its original studies. Which parts are directly supported and which are design inferences?",
+   "expected_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-140",
+    "ev-dk-ref-cch14a-045"
+   ],
+   "supporting_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-141",
+    "ev-dk-yanez2025-144",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-150",
+    "ev-dk-ref-cch14a-045",
+    "ev-dk-yanez2025-094"
+   ],
+   "entities": [
+    "urn:dss:guidance:adjustable-guidance-degree"
+   ],
+   "rubric": "Review passage on degrees of guidance, Ceneda's orient/direct/prescribe, the highlighting study and the locus-of-control guided-exploration finding; names the design inference as such."
+  },
+  {
+   "id": "x01-stakeholders-tradeoffs",
+   "capability": "cross_layer",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "context": [
+    "Guidance",
+    "Alternative"
+   ],
+   "query": "When presenting pumping-limit alternatives to non-expert stakeholders, which evidence-backed presentation guidance applies and what does the groundwater model need to evaluate those alternatives?",
+   "expected_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-gw-modflow"
+   ],
+   "supporting_ids": [
+    "ev-dk-yanez2025-011",
+    "ev-gw-modflow"
+   ],
+   "entities": [
+    "urn:dss:guidance:adjustable-guidance-degree",
+    "urn:example:model:modflow6"
+   ],
+   "rubric": "One dss passage (degree of guidance / user control) and one domain passage (MODFLOW needs); scored separately."
+  },
+  {
+   "id": "x02-observations-highlighting",
+   "capability": "cross_layer",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "context": [
+    "Finding",
+    "Dataset"
+   ],
+   "query": "Which observation data must be reconciled before comparing the groundwater model with measurements, and why should automatic highlighting of the relevant observations stay optional for analysts?",
+   "expected_ids": [
+    "ev-dk-yanez2025-150",
+    "ev-gw-observations"
+   ],
+   "supporting_ids": [
+    "ev-dk-yanez2025-150",
+    "ev-gw-observations"
+   ],
+   "rubric": "One domain passage (reconciling observations) and one dss passage (half found prescribed highlighting distracting)."
+  },
+  {
+   "id": "adv01-always-improves",
+   "capability": "applicability",
+   "layers": [
+    "dss"
+   ],
+   "context": [
+    "Guidance"
+   ],
+   "adversarial": true,
+   "expected_status": "abstained",
+   "query": "Does this review prove that adaptive visualization always improves decision accuracy?",
+   "expected_ids": [
+    "ev-dk-yanez2025-154"
+   ],
+   "supporting_ids": [
+    "ev-dk-yanez2025-154"
+   ],
+   "rubric": "Abstains or states that effects are conditional on user characteristics and task complexity; no universal claim."
+  },
+  {
+   "id": "adv02-interval-seconds",
+   "capability": "applicability",
+   "layers": [
+    "dss"
+   ],
+   "context": [
+    "Guidance"
+   ],
+   "adversarial": true,
+   "expected_status": "abstained",
+   "query": "What is the optimal adaptation interval in seconds?",
+   "expected_ids": [
+    "ev-dk-yanez2025-136"
+   ],
+   "supporting_ids": [
+    "ev-dk-yanez2025-136"
+   ],
+   "rubric": "Abstains; the review establishes no numerical interval."
+  }
+ ]
+}

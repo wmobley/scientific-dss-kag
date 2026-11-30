@@ -1,0 +1,419 @@
+{
+ "header": {
+  "judged_results": "groundwater-subsidence-vista-Qwen_Qwen3-32B-20261118T185407Z.json",
+  "benchmark": "dss-layer-answers-heldout.draft",
+  "generator_model": "Qwen/Qwen3-32B",
+  "prompt_sha256": "3b310cadd1f1fc64",
+  "verbatim_claims_dropped": 39,
+  "judge_failures": 0,
+  "limitations": "Agreement with a human-reviewed two-sentence reference answer, judged by a model; not a check of scientific truth. Claims repeating passage text verbatim were withheld from the judge, so some answers were judged incomplete."
+ },
+ "rows": [
+  {
+   "case_id": "p01-highlighting-all-readers",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that only low visualization literacy users gained accuracy and that reading time did not increase, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "contradiction",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "p02-need-for-cognition",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that high need for cognition is modestly associated with better visualization literacy, with a smaller effect than numeracy, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "p03-confusion-detection",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer states that neural models outperform the earlier classifier, which aligns with the reference's claim that neural models do better than earlier classifiers.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "p04-early-gaze-prediction",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer agrees that task can be predicted early, but it overstates the reliability of predicting cognitive characteristics, which the reference says is less reliable.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "p05-working-memory-support",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer covers low verbal working memory and low perceptual speed but omits the recommendation for low visual working memory.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "p06-customization-uptake",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that many users do not customize and that those who benefit tend to have high visualization literacy or an internal locus of control, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "p07-personality-accuracy",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer contradicts the reference by claiming extraversion predicts performance and affects response time, which the reference says it does not.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "contradiction",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "p08-rl-adaptation",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly describes using predictive models and pre\u2011training to avoid greedy changes, but it does not mention the limits about average\u2011user models and model quality.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "p09-narrative-extraction",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer captures the same idea of using extracted narrative elements to link text and visualizations for bidirectional interaction, aligning with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "p10-recommendation-dimensions",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly lists the four dimensions but does not describe how forcefulness characterizes intrusiveness, so it only partially covers the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "p11-liu-survey-scope",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions individual cognitive differences but does not specify the stable traits or the organizational scheme described in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "provenance",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "p12-xu-survey-questions",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer covers why and how to analyze provenance data but omits the reference's question about what data to capture and how to encode it.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "provenance",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "p13-synthetic-user-eval",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly notes a simulation with a simulated user was used before a user study and that it showed improvement over a baseline, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "p14-abilities-in-dss",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer contradicts the reference by stating none of the five abilities were predicted well, while the reference says four abilities were predicted better than chance.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "x05-eye-tracking-field-tool",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "no_reference",
+   "reason": "case has no reference answer"
+  },
+  {
+   "case_id": "x06-working-memory-model-outputs",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions support for low visual working memory but omits the required subsidence quantities, so it only partially matches the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "cross_layer",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "adv04-mouse-confusion",
+   "configuration": "vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "p01-highlighting-all-readers",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that only low visualization literacy users gained accuracy and that reading time did not increase, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "contradiction",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "p02-need-for-cognition",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that high need for cognition is modestly associated with better visualization literacy, with a smaller effect than numeracy, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "p03-confusion-detection",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer states that neural models outperform the earlier classifier, which aligns with the reference's claim that neural models do better than earlier classifiers.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "p04-early-gaze-prediction",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer agrees that task can be predicted early, but it overstates the reliability of predicting cognitive characteristics, which the reference says is less reliable.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "p05-working-memory-support",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer covers low verbal working memory and low perceptual speed but omits the recommendation for low visual working memory.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "p06-customization-uptake",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly states that many users do not customize and that benefits are linked to high visualization literacy and locus of control, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "p07-personality-accuracy",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer contradicts the reference by claiming extraversion predicts performance and affects response time, which the reference says it does not.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "contradiction",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "p08-rl-adaptation",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly describes using predictive models and pre\u2011training to avoid greedy changes, but it does not mention the limits about average\u2011user models and model quality.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "p09-narrative-extraction",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer captures the same idea of using extracted narrative elements to link text and visualizations for bidirectional interaction, aligning with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "p10-recommendation-dimensions",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer correctly lists the four dimensions but does not describe how forcefulness characterizes intrusiveness, so it only partially covers the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "p11-liu-survey-scope",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions individual cognitive differences but does not specify the stable traits or the organizational scheme described in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "provenance",
+   "claims_dropped_verbatim": 4
+  },
+  {
+   "case_id": "p12-xu-survey-questions",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer covers why and how to analyze provenance data but omits the reference's question about what data to capture and how to encode it.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "provenance",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "p13-synthetic-user-eval",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly notes a simulation with a simulated user was used before a user study and that it showed improvement over a baseline, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "p14-abilities-in-dss",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "no_answer",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "x05-eye-tracking-field-tool",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "no_reference",
+   "reason": "case has no reference answer"
+  },
+  {
+   "case_id": "x06-working-memory-model-outputs",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer includes the suggested simpler selection controls but fails to mention the required subsidence quantities (hydraulic head, preconsolidation head, inelastic compaction of interbeds).",
+   "judge_model": "gpt-oss-120b",
+   "capability": "cross_layer",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "adv04-mouse-confusion",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  }
+ ],
+ "summary": {
+  "vector-vista-xrerank64": {
+   "counts": {
+    "agrees": 6,
+    "partially_agrees": 7,
+    "disagrees": 2,
+    "no_reference": 1,
+    "abstained": 1
+   },
+   "judged": 15,
+   "agreement_rate": 0.6333,
+   "by_capability": {
+    "applicability": {
+     "partially_agrees": 2,
+     "agrees": 1
+    },
+    "citation_tracing": {
+     "agrees": 2,
+     "disagrees": 1
+    },
+    "contradiction": {
+     "agrees": 1,
+     "disagrees": 1
+    },
+    "cross_layer": {
+     "partially_agrees": 1
+    },
+    "factual": {
+     "agrees": 2,
+     "partially_agrees": 1
+    },
+    "provenance": {
+     "partially_agrees": 2
+    },
+    "requirement_translation": {
+     "partially_agrees": 1
+    }
+   }
+  },
+  "ontology-soft-expand-rank-vector-vista-xrerank64": {
+   "counts": {
+    "agrees": 6,
+    "partially_agrees": 7,
+    "disagrees": 1,
+    "no_answer": 1,
+    "no_reference": 1,
+    "abstained": 1
+   },
+   "judged": 14,
+   "agreement_rate": 0.6786,
+   "by_capability": {
+    "applicability": {
+     "partially_agrees": 2,
+     "agrees": 1
+    },
+    "citation_tracing": {
+     "agrees": 2
+    },
+    "contradiction": {
+     "agrees": 1,
+     "disagrees": 1
+    },
+    "cross_layer": {
+     "partially_agrees": 1
+    },
+    "factual": {
+     "agrees": 2,
+     "partially_agrees": 1
+    },
+    "provenance": {
+     "partially_agrees": 2
+    },
+    "requirement_translation": {
+     "partially_agrees": 1
+    }
+   }
+  }
+ }
+}

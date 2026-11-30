@@ -1,0 +1,184 @@
+{
+  "note": "Synthetic teaching entities and edges for the groundwater-subsidence pilot. Models and variables, and the model-requires-variable edges, come from catalog.json. Drafted by the assistant, not expert-reviewed.",
+  "entities": [
+    {
+      "id": "urn:example:method:finite-difference-flow",
+      "class": "ScientificMethod",
+      "label": "finite-difference groundwater flow modeling",
+      "aliases": [
+        "groundwater flow modeling",
+        "groundwater flow simulation"
+      ]
+    },
+    {
+      "id": "urn:example:method:interbed-compaction-simulation",
+      "class": "ScientificMethod",
+      "label": "interbed compaction simulation",
+      "aliases": [
+        "compaction simulation",
+        "subsidence simulation"
+      ]
+    },
+    {
+      "id": "urn:example:need:model-inputs-and-calibration",
+      "class": "InformationNeed",
+      "label": "model inputs and calibration data",
+      "aliases": [
+        "calibration data",
+        "model inputs"
+      ]
+    },
+    {
+      "id": "urn:example:assumption:preconsolidation-head",
+      "class": "Assumption",
+      "label": "preconsolidation head threshold",
+      "aliases": [
+        "preconsolidation head"
+      ]
+    },
+    {
+      "id": "urn:example:uncertainty:permanence-of-compaction",
+      "class": "Uncertainty",
+      "label": "permanent versus elastic deformation",
+      "aliases": [
+        "elastic deformation"
+      ]
+    },
+    {
+      "id": "urn:example:uncertainty:aquifer-properties",
+      "class": "Uncertainty",
+      "label": "aquifer property uncertainty",
+      "aliases": [
+        "aquifer properties"
+      ]
+    },
+    {
+      "id": "urn:example:uncertainty:future-demand",
+      "class": "Uncertainty",
+      "label": "future pumping demand",
+      "aliases": [
+        "future demand"
+      ]
+    },
+    {
+      "id": "urn:example:dataset:head-observations",
+      "class": "Dataset",
+      "label": "monitoring well head observations",
+      "aliases": [
+        "monitoring wells",
+        "head observations"
+      ]
+    },
+    {
+      "id": "urn:example:dataset:subsidence-observations",
+      "class": "Dataset",
+      "label": "land surface displacement observations",
+      "aliases": [
+        "extensometers",
+        "GNSS",
+        "displacement observations"
+      ]
+    },
+    {
+      "id": "urn:example:validation:head-calibration",
+      "class": "ValidationActivity",
+      "label": "calibration against observed head",
+      "aliases": [
+        "calibration"
+      ]
+    },
+    {
+      "id": "urn:example:decision:pumping-limits",
+      "class": "DecisionProblem",
+      "label": "pumping limits decision",
+      "aliases": [
+        "pumping limits"
+      ]
+    },
+    {
+      "id": "urn:example:alternative:pumping-scenarios",
+      "class": "Alternative",
+      "label": "alternative pumping scenarios",
+      "aliases": [
+        "pumping scenarios"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "urn:example:decision:pumping-limits",
+      "relation": "needsInformation",
+      "to": "urn:example:need:model-inputs-and-calibration"
+    },
+    {
+      "from": "urn:example:need:model-inputs-and-calibration",
+      "relation": "addressedBy",
+      "to": "urn:example:method:finite-difference-flow"
+    },
+    {
+      "from": "urn:example:need:model-inputs-and-calibration",
+      "relation": "addressedBy",
+      "to": "urn:example:method:interbed-compaction-simulation"
+    },
+    {
+      "from": "urn:example:method:interbed-compaction-simulation",
+      "relation": "hasAssumption",
+      "to": "urn:example:assumption:preconsolidation-head"
+    },
+    {
+      "from": "urn:example:method:finite-difference-flow",
+      "relation": "implementedBy",
+      "to": "urn:example:model:modflow6"
+    },
+    {
+      "from": "urn:example:method:interbed-compaction-simulation",
+      "relation": "implementedBy",
+      "to": "urn:example:model:modflow6"
+    },
+    {
+      "from": "urn:example:model:modflow6",
+      "relation": "requiresDataset",
+      "to": "urn:example:dataset:head-observations"
+    },
+    {
+      "from": "urn:example:model:modflow6",
+      "relation": "evaluatedBy",
+      "to": "urn:example:validation:head-calibration"
+    },
+    {
+      "from": "urn:example:method:finite-difference-flow",
+      "relation": "implementedBy",
+      "to": "urn:example:model:modflow2005"
+    },
+    {
+      "from": "urn:example:method:interbed-compaction-simulation",
+      "relation": "implementedBy",
+      "to": "urn:example:model:modflow2005"
+    },
+    {
+      "from": "urn:example:model:modflow2005",
+      "relation": "requiresDataset",
+      "to": "urn:example:dataset:head-observations"
+    },
+    {
+      "from": "urn:example:model:modflow2005",
+      "relation": "evaluatedBy",
+      "to": "urn:example:validation:head-calibration"
+    },
+    {
+      "from": "urn:example:decision:pumping-limits",
+      "relation": "considers",
+      "to": "urn:example:alternative:pumping-scenarios"
+    },
+    {
+      "from": "urn:example:decision:pumping-limits",
+      "relation": "hasUncertainty",
+      "to": "urn:example:uncertainty:aquifer-properties"
+    },
+    {
+      "from": "urn:example:decision:pumping-limits",
+      "relation": "hasUncertainty",
+      "to": "urn:example:uncertainty:future-demand"
+    }
+  ]
+}

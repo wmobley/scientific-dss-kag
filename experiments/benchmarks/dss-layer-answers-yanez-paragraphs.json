@@ -1,0 +1,947 @@
+{
+  "note": "Accepted one by one from dss-layer-answers-yanez-paragraphs.draft.json in the review UI by wmobley; edits are applied.",
+  "review": "dk-yanez2025",
+  "held_out": [
+    {
+      "id": "y-015",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-040",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-054",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-064",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-069",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-089",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-092",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-123",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-140",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-171",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-172",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-173",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "y-174",
+      "reason": "held out 2026-11-19: the gold check (Qwen3-32B, 6 passages per paper) found no held passage of any gold paper that supports the review claim; the question may be unanswerable from the held text",
+      "reviewer": "wmobley",
+      "date": "2026-11-19"
+    }
+  ],
+  "cases": [
+    {
+      "id": "y-005",
+      "query": "What factors influence how users experience and perform with data visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-cctl15",
+        "dk-ref-cosm20"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "User experiences with data visualizations are shaped by their past experiences, personality traits, and cognitive abilities. These factors can affect their accuracy, speed, and attention during visual analysis tasks."
+    },
+    {
+      "id": "y-006",
+      "query": "What is the benefit of personalizing visualizations to user needs and preferences, and which research field focuses on this?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-cctl15"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Personalizing visualizations to user needs and preferences can be highly beneficial. The field of user-adaptive visualizations explores how to adapt visualizations based on user characteristics and preferences."
+    },
+    {
+      "id": "y-011",
+      "query": "What are the limitations of user-driven customization in visualization systems, and how can adaptive systems address these limitations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-lc19"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "User-driven customization in visualization systems is limited by the user's knowledge and understanding of visual encodings and their own cognitive patterns. Adaptive systems can take over the responsibility of making optimized choices, offering varying levels of guidance from recommendations to more direct interventions."
+    },
+    {
+      "id": "y-017",
+      "query": "What are the three main questions addressed when analyzing user interactions and visualization provenance data?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-xow20"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "The three main questions addressed are: the value of analyzing provenance data, the type of data that should be encoded, and the methods for analyzing the captured data. These questions help guide the use of provenance data in adaptive systems to understand user actions and infer user characteristics."
+    },
+    {
+      "id": "y-018",
+      "query": "What types of user characteristics can be derived from provenance data in user-adaptive systems?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-xow20"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Provenance data can be used to infer a range of user characteristics, including high-level traits like analysis goals and low-level cognitive traits such as visual literacy and cognitive abilities."
+    },
+    {
+      "id": "y-019",
+      "query": "What design dimensions and factors have been identified for content recommendations in visual analytics platforms?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-zwg23"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "A four-dimensional design space has been proposed, including directness, forcefulness, stability, and granularity. Additional factors such as the location of the recommendation display, temporal dynamics of content updates, and the level of detail in the content also influence how recommendations are presented and interacted with."
+    },
+    {
+      "id": "y-045",
+      "query": "What is the most prominent biometric user input used in information visualization research, and what additional data might it include besides eye-gaze information?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-ltc21",
+        "dk-ref-sc20"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "The most prominent biometric input in information visualization research is eye-tracking data. In addition to eye-gaze information, it may also include pupil and head distance data."
+    },
+    {
+      "id": "y-048",
+      "query": "What insights can eye-tracking data provide in the context of visual analysis tasks?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-ltc21"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Eye-tracking data can offer insights into user success and confusion during visual analysis. It helps understand how users process data and can inform user modeling through fixation and saccade patterns."
+    },
+    {
+      "id": "y-052",
+      "query": "What types of information can be obtained through user declarations in adaptive visualization systems?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-cch14a"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "User declarations can provide a range of information, including demographic details, personality traits, cognitive abilities, expertise, and prior experiences. They also allow users to explicitly state their goals and intentions when interacting with visualizations."
+    },
+    {
+      "id": "y-057",
+      "query": "What are the current limitations in the types of input sources used for adaptive systems in visualization, and what alternative has been suggested to expand this space?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-ltc21",
+        "dk-ref-ogw19",
+        "dk-ref-xow20"
+      ],
+      "capability": "applicability",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Current adaptive systems in visualization primarily rely on mouse, keyboard, and eye-tracking inputs, which limits the range of user behaviors that can be observed. Physiological sensing is proposed as a promising alternative to gain deeper insights into user actions and motivations."
+    },
+    {
+      "id": "y-058",
+      "query": "What is one way eye-tracking can be used to enhance understanding in real-time interfaces?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-ltc21"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Eye-tracking can provide information on fixation positions and cognitive load through pupillary dilation. It can also be used in real-time to highlight relevant visualization elements based on where the reader is looking."
+    },
+    {
+      "id": "y-065",
+      "query": "What is an example of a technique that involves users providing deliberate input of known characteristics for adaptation?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mzjs18"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "This technique involves users explicitly selecting variables they want to analyze or choosing specific text paragraphs to focus on. It is distinct from general interaction feedback as it relies on intentional user input for adaptation."
+    },
+    {
+      "id": "y-071",
+      "query": "What user characteristic is positively correlated with visual literacy according to a study using a visual aptitude and reasoning test?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-lky19"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "A study found that the need for cognition is positively correlated with visual literacy. This suggests that individuals who enjoy cognitive tasks tend to be better at interpreting data visualizations."
+    },
+    {
+      "id": "y-073",
+      "query": "What is the primary method used in implicit user modelling for user-adaptive visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-xow20"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Implicit user modelling typically uses machine learning models trained on labelled or unlabelled data to infer user characteristics from observed behaviors and interactions. These models aim to predict user traits based on input such as user activity, contextual information, or existing user data."
+    },
+    {
+      "id": "y-077",
+      "query": "Which machine learning algorithm was found to be most effective in predicting users' cognitive abilities from gaze data in visualization studies?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-gc15"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Logistic regression was found to be the most effective algorithm for predicting users' cognitive abilities, such as perceptual speed and visual working memory, based on their gaze data in visualization studies."
+    },
+    {
+      "id": "y-080",
+      "query": "What deep learning model was used to improve the classification of user confusion using eye-tracking data, and what techniques were used to overcome the data limitations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-sc20"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "A visuospatial–temporal network (VTNet) was used to improve the classification of user confusion by combining convolutional and recurrent networks to process raw gaze data. Data-augmentation techniques were applied to increase the size of the eye-tracking dataset, enabling the model to achieve better accuracy."
+    },
+    {
+      "id": "y-085",
+      "query": "What are some less commonly used machine learning techniques that have been explored for user modelling in user-adaptive visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-clrt17",
+        "dk-ref-gglby16",
+        "dk-ref-sc20"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Neural networks, probabilistic generative models, Markov chains, and recommendation algorithms have been used less frequently for user modelling in user-adaptive visualizations. These methods offer new perspectives and potential for improving personalization in visualization systems."
+    },
+    {
+      "id": "y-087",
+      "query": "Under what conditions might it be more appropriate to use explicit user input versus data-driven approaches to infer user characteristics for visualization design?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-gc15"
+      ],
+      "capability": "applicability",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "When user characteristics are stable and self-assessable, explicit input methods like one-to-one mapping or standardized tests can be effective. However, in scenarios where users cannot or should not provide upfront information, such as in walk-up-and-use systems, data-driven approaches using implicit data may be more suitable."
+    },
+    {
+      "id": "y-091",
+      "query": "What personality traits have been studied in the context of user-adaptive visualizations and how do they affect visual analysis?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-cosm20",
+        "dk-ref-zcy11",
+        "dk-ref-zoc13"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Personality traits such as locus of control and need for cognition are commonly studied in user-adaptive visualizations. Additionally, traits from the Five-Factor Model, including extraversion, neuroticism, openness, conscientiousness, and agreeableness, have been shown to influence visual analysis."
+    },
+    {
+      "id": "y-093",
+      "query": "How does locus of control affect user performance and interaction with visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-zcy11",
+        "dk-ref-zoc13"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Locus of control influences user performance in data exploration tasks and affects how users interact with different visualization styles. These effects have been observed across multiple studies in the field."
+    },
+    {
+      "id": "y-096",
+      "query": "How does a user's locus of control affect their performance with different types of hierarchical visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-zcy11"
+      ],
+      "capability": "applicability",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Users with an external locus of control perform equally well with implicit and explicit layouts, while those with an internal locus of control perform better with implicit and familiar layouts. This suggests that external locus of control users may adapt more easily to external representations, while internal locus of control users benefit from more familiar visual structures."
+    },
+    {
+      "id": "y-097",
+      "query": "What does the need for cognition describe in terms of user behavior?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-ltc21"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "The need for cognition describes a user's tendency to engage in cognitively demanding tasks. It is typically categorized as either low, where users prefer tasks requiring less mental effort, or high, where users enjoy solving problems that involve effortful thinking and learning."
+    },
+    {
+      "id": "y-099",
+      "query": "Which user characteristics have been found to be correlated with performance in visualization tasks, and what are their effects?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-lky19",
+        "dk-ref-zoc13"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "User characteristics such as need for cognition and visual literacy are positively correlated. Additionally, personality traits like Neuroticism and Extraversion from the Five Factor Model predict task efficiency and accuracy in visualization tasks."
+    },
+    {
+      "id": "y-104",
+      "query": "What impact does a user's visual working memory have on their ability to interact with visualization systems?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-cctl15",
+        "dk-ref-mzjs18"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Users with low visual working memory have difficulty understanding certain interactive elements in visualization systems, such as radio buttons and drop-down menus. This suggests that visual working memory plays a role in how effectively users can process and interact with visual tasks."
+    },
+    {
+      "id": "y-107",
+      "query": "How does verbal working memory affect the processing of textual elements in bar graph visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-tc14"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Users with low verbal working memory take longer to process textual elements in bar graphs compared to those with high working memory. Improving their ability to handle textual information during visual tasks could help them."
+    },
+    {
+      "id": "y-108",
+      "query": "What is the relationship between spatial ability and the preference for verbal descriptions in visualization comprehension?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-bwh23",
+        "dk-ref-moc21"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "There is a correlation between spatial ability and a preference for verbal descriptions, with individuals having higher spatial ability tending to rate verbal descriptions lower than those with lower spatial ability. This suggests a potential dichotomy between spatial and verbal thinking."
+    },
+    {
+      "id": "y-112",
+      "query": "How does visual literacy affect the effectiveness of user-adaptive interventions in understanding visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-brbf14",
+        "dk-ref-ltc21",
+        "dk-ref-po23"
+      ],
+      "capability": "applicability",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Visual literacy influences how well users benefit from adaptive interventions, with low visual literacy users showing greater improvement in task accuracy when provided with such interventions. These interventions help level the playing field by supporting users who struggle more with visual information."
+    },
+    {
+      "id": "y-113",
+      "query": "What is the significance of studying cognitive bias in the context of user-adaptive visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-gglby16"
+      ],
+      "capability": "applicability",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Studying cognitive bias in user-adaptive visualizations is important because it can help reduce negative outcomes by identifying and mitigating biases during decision-making tasks. This can provide valuable insights for improving future visualization systems."
+    },
+    {
+      "id": "y-116",
+      "query": "What personality traits have been found to correlate with user preferences for specific types of data visualization idioms?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-arg20"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Personality traits such as neuroticism, openness, and agreeableness have been found to correlate with user preferences for certain visualization idioms, like horizontal bar charts. These correlations suggest that understanding user personality traits could help infer their visualization preferences in adaptive systems."
+    },
+    {
+      "id": "y-121",
+      "query": "What methods have been used to predict user confusion in real time during interaction with visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-sc20"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Researchers have used eye-tracking data to predict user confusion in real time. A classifier was developed to achieve this, and later work improved the accuracy of these predictions."
+    },
+    {
+      "id": "y-125",
+      "query": "What is a potential approach to infer user characteristics when pre-existing data sources are not available?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mgo20",
+        "dk-ref-ogw19"
+      ],
+      "capability": "requirement_translation",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "A potential approach is to develop real-time modelling algorithms that infer user characteristics from their interaction data. For instance, analyzing click stream data can help detect user attributes in such scenarios."
+    },
+    {
+      "id": "y-126",
+      "query": "What types of task models have been proposed to help visualization researchers understand user interactions and intents?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-bo24",
+        "dk-ref-gmob22"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Task models range from categorizing low-level user interactions with interfaces to classifying higher-level user intents. Some models also aim to define tasks programmatically and explore relationships between different task models."
+    },
+    {
+      "id": "y-128",
+      "query": "What is the role of expert knowledge in adaptation assignment processes, and how can it be applied in systems that combine text and graphics?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-cas18",
+        "dk-ref-ltc21",
+        "dk-ref-mzjs18"
+      ],
+      "capability": "requirement_translation",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Expert knowledge provides the criteria for making adaptation decisions, particularly when based on prior research linking user characteristics to visualization choices. It can be used to design systems that highlight specific parts of graphs in narratives that combine text and graphics."
+    },
+    {
+      "id": "y-131",
+      "query": "How can data-driven algorithms be used to inform the adaptation assignment process?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mzjs18"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Data-driven algorithms can use classification techniques to predict interventions by analyzing user representations and data properties. An example is using support vector machines to extract narrative elements from text and convert them into visualizations for the user."
+    },
+    {
+      "id": "y-152",
+      "query": "What factors should be considered when choosing between within-visualization and between-visualization interventions to highlight data relevance?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-cch14a"
+      ],
+      "capability": "applicability",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "When choosing between within-visualization and between-visualization interventions, factors such as the cognitive cost of switching between visualizations and the appropriateness of the visualization for the data and task should be considered. Additionally, the type of user representation and the transient nature of cognitive load or analysis goals influence the choice, with within-visualization adaptations often being preferable for lower cognitive cost."
+    },
+    {
+      "id": "y-153",
+      "query": "What are examples of within and between visualization interventions used in data visualization?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-cch14a"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Within visualization interventions include techniques like bolding, de-emphasizing, reference lines, and connected arrows. Between visualizations interventions involve showing previous user interactions alongside the current context to guide the user."
+    },
+    {
+      "id": "y-154",
+      "query": "How do user characteristics influence the effectiveness of visual prompts in task performance?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-zcy11"
+      ],
+      "capability": "applicability",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "User characteristics affect how well visual prompts improve task performance, with effectiveness depending on factors like the user's locus of control. For instance, users with an internal locus of control may perform worse with certain visualization styles compared to those with an external locus of control."
+    },
+    {
+      "id": "y-156",
+      "query": "What approach has been proposed to enable the automatic generation of personalized visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-krd22"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Researchers have proposed modeling visualization design knowledge as a collection of constraints, with a method to learn weights for soft constraints from experimental data. This approach forms the basis for automatically generating personalized visualizations that can cater to a wider range of users."
+    },
+    {
+      "id": "y-162",
+      "query": "What are the two main aspects of system feedback that researchers assess, and what specific elements are considered under each?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-kcgk16",
+        "dk-ref-mdf12",
+        "dk-ref-mzjs18",
+        "dk-ref-plw23",
+        "dk-ref-vbcc18",
+        "dk-ref-zbns21"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Researchers assess system feedback by looking at visualization preference and ease-of-use. Additionally, they evaluate the relevance and quality of interventions to determine if recommendations meet users' needs."
+    },
+    {
+      "id": "y-165",
+      "query": "What types of quantitative metrics are used to evaluate user-adaptive visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-ltc21"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Quantitative metrics used include user-centric measures like accuracy, completion time, and eye-tracking data, as well as provenance-based and cognitive load metrics. These metrics help assess user performance, system effectiveness, and the efficiency of adaptive interventions."
+    },
+    {
+      "id": "y-167",
+      "query": "What are some objective measures used to evaluate user performance and visual behavior in adaptive visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-bwh23",
+        "dk-ref-lc19"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "User performance is evaluated using measures like accuracy, completion time, decision time, and search performance. Eye-tracking metrics such as fixation count, visual comparison, and scan path analysis are used to understand visual behavior."
+    },
+    {
+      "id": "y-170",
+      "query": "What aspects of adaptation decision-making models and user modelling techniques are commonly evaluated in research?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-cagm22",
+        "dk-ref-lc19"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Researchers commonly evaluate the time performance and accuracy of adaptation decision-making models, as well as the accuracy of user modelling techniques. These evaluations are part of broader efforts to assess the effectiveness of adaptive interventions."
+    },
+    {
+      "id": "y-177",
+      "query": "Why might system-driven adaptation be preferred over user-driven customization in user-adaptive interaction?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-lc19"
+      ],
+      "capability": "factual",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "Research in HCI indicates that users may not always want or know how to customize their experience, which supports the use of system-driven adaptation. This approach should involve a collaborative dialogue between the system and the user, ensuring the user retains ultimate control while receiving support as needed."
+    },
+    {
+      "id": "y-223",
+      "query": "What is an example of a study that explored adaptive interventions based on user gaze in the context of narrative visualizations?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-ltc21"
+      ],
+      "capability": "citation_tracing",
+      "layers": [
+        "dss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-yanez2025"
+      ],
+      "rubric": "A study investigated how gaze-driven adaptive interventions can be used in magazine-style narrative visualizations to improve user experience. The research focused on adapting the content based on where users looked while interacting with the visualizations."
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+ "header": {
+  "judged_results": "groundwater-subsidence-vista-Qwen_Qwen3-32B-20261118T195543Z.json",
+  "benchmark": "edss-layer-answers-walling-paragraphs",
+  "generator_model": "Qwen/Qwen3-32B",
+  "prompt_sha256": "3b310cadd1f1fc64",
+  "verbatim_claims_dropped": 22,
+  "judge_failures": 0,
+  "limitations": "Agreement with a human-reviewed two-sentence reference answer, judged by a model; not a check of scientific truth. Claims repeating passage text verbatim were withheld from the judge, so some answers were judged incomplete."
+ },
+ "rows": [
+  {
+   "case_id": "w-003",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies the multi\u2011factor complexity of decision\u2011making and recommends decision support systems, aligning with the reference answer.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-004",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer captures the general purpose of DSS in supporting decision-making but omits the reference's emphasis on subjective preferences and structuring contested problems, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-005",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer provides overlapping and additional examples of domains where EDSSs are applied without contradicting the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-008",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer lists general adoption challenges but does not address the specific reason that decision-makers stop using EDSS when they understand the process or disagree with its conclusions, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-009",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer matches the reference on the challenges but lists different success factors, only partially aligning with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-010",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-014",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer notes literature scarcity like the reference but omits stakeholder identification and adds unrelated challenges, so it only partially aligns.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 2
+  },
+  {
+   "case_id": "w-015",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer only touches on uncertainty analysis and model integration, missing several key steps like understanding the decision type, selecting a method, model simplicity, and handling variable results.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-016",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer covers transparency and user-friendly design but omits the reference's points about providing relevant queries/results and setting appropriate system restrictiveness, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-022",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer affirms stakeholder involvement as a critical predictor of success in the pre-implementation phase, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-023",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer acknowledges the significance of stakeholder identification and mentions challenges, but it does not address the specific challenge of determining the appropriate number and scope of stakeholders highlighted in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-030",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer includes stakeholder involvement as a factor, matching part of the reference, but omits the model and data credibility aspect, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-031",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer includes early stakeholder involvement and openness about system weaknesses, matching the reference's key strategies.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-033",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions stakeholders but omits the specific roles of champions and project architects highlighted in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "w-034",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer discusses communication improvements like role clarification and rich media, but omits the reference's emphasis on stakeholder feedback and quantifiable measures, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-037",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer describes collaborative early-stage stakeholder involvement in model creation, consistent with the reference and adds no contradictory information.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-039",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions general limitations and biases in expert elicitation but does not specifically address the interviewer bias of individual elicitation or the dominance and groupthink issues of group settings described in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-042",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions user needs and objectives influencing design but does not address the type of decision as a factor, so it only partially aligns with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-047",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions only a subset of methods (e.g., multi-attribute utility theory) and omits key approaches like LCA, CBA, and knowledge\u2011based systems, so it only partially aligns with the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "w-048",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer lists several challenges but does not mention the reference's suggested solutions of integrating machine learning or multi-criteria decision-making, so it only partially agrees.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-051",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies MADM and MODM as the two categories and accurately describes MADM as ranking alternatives and MODM as focusing on optimization.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 3
+  },
+  {
+   "case_id": "w-052",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly identifies AHP as the most commonly used method and lists MAUT, PROMETHEE, ELECTRE, and TOPSIS as frequently used alternatives, matching the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-055",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer proposes investigating method similarities and cites source exclusion, which does not match the reference recommendation to use multiple MCDM methods and its time\u2011consumption limitation.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "applicability",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-059",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer provides a different key reason (simplifying activities for adoption) and a different developer focus (process and incentives) than the reference, which emphasizes improving user understanding and using the least complex methods.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-060",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer covers similar sources of uncertainty but uses a different taxonomy for types, so it only partially matches the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-061",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions identifying uncertainties but adds extra steps and omits the explicit propagation and output determination steps described in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-062",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The answer includes stakeholder involvement but recommends expert elicitation instead of the reference's scenario analysis, so it only partially matches.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-064",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer discusses general uncertainty evaluation methods but does not mention the worst-case or scenario analysis approach emphasized in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 1
+  },
+  {
+   "case_id": "w-067",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer correctly attributes higher weighting of environmental and social criteria to moral/ethical considerations, matching the reference explanation.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-069",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "partially_agrees",
+   "reason": "The system answer mentions general procedural and behavioral biases and suggests improving hierarchies and weight elicitation, but does not specify the asymmetry bias, understatement of economic criteria, or the lack of equalizing bias from the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "citation_tracing",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-076",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "agrees",
+   "reason": "The system answer supports the reference claim that interpretability is needed because explanations can be insufficient, emphasizing clear causal links and trust in high-stakes decisions.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "requirement_translation",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-082",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "abstained",
+   "reason": "",
+   "claims_dropped_verbatim": 0
+  },
+  {
+   "case_id": "w-085",
+   "configuration": "ontology-soft-expand-rank-vector-vista-xrerank64",
+   "repetition": 1,
+   "verdict": "disagrees",
+   "reason": "The system answer lists different limitations and never mentions the lack of clearly defined evaluation criteria cited in the reference.",
+   "judge_model": "gpt-oss-120b",
+   "capability": "factual",
+   "claims_dropped_verbatim": 0
+  }
+ ],
+ "summary": {
+  "ontology-soft-expand-rank-vector-vista-xrerank64": {
+   "counts": {
+    "agrees": 9,
+    "partially_agrees": 19,
+    "abstained": 2,
+    "disagrees": 3
+   },
+   "judged": 31,
+   "agreement_rate": 0.5968,
+   "by_capability": {
+    "applicability": {
+     "disagrees": 1
+    },
+    "citation_tracing": {
+     "partially_agrees": 2
+    },
+    "factual": {
+     "agrees": 7,
+     "partially_agrees": 14,
+     "disagrees": 2
+    },
+    "requirement_translation": {
+     "partially_agrees": 3,
+     "agrees": 2
+    }
+   }
+  }
+ }
+}

@@ -71,6 +71,8 @@ ScientificClaim(ScientificClaim): EntityType
     properties:
         description(Description): Text
             index: TextAndVector
+    relations:
+        justifies(justifies): Guidance
 
 ScientificVariable(ScientificVariable): EntityType
     properties:
@@ -93,3 +95,46 @@ DecisionPathway(DecisionPathway): EntityType
             index: TextAndVector
     relations:
         formulates(formulates): DecisionProblem
+
+Publication(Publication): EntityType
+    properties:
+        description(Description): Text
+            index: TextAndVector
+    relations:
+        cites(cites): Publication
+        reports(reports): Finding
+
+Finding(Finding): EntityType
+    properties:
+        description(Description): Text
+            index: TextAndVector
+    relations:
+        findingSupports(findingSupports): ScientificClaim
+        contradicts(contradicts): ScientificClaim
+
+Guidance(Guidance): EntityType
+    properties:
+        description(Description): Text
+            index: TextAndVector
+    relations:
+        appliesUnder(appliesUnder): ApplicabilityCondition
+        derivesRequirement(derivesRequirement): Requirement
+        guidesArtifact(guidesArtifact): Artifact
+        guidesMethod(guidesMethod): ScientificMethod
+        guidesModel(guidesModel): ComputationalModel
+        guidesDataset(guidesDataset): Dataset
+
+ApplicabilityCondition(ApplicabilityCondition): EntityType
+    properties:
+        description(Description): Text
+            index: TextAndVector
+
+Requirement(Requirement): EntityType
+    properties:
+        description(Description): Text
+            index: TextAndVector
+
+Artifact(Artifact): EntityType
+    properties:
+        description(Description): Text
+            index: TextAndVector

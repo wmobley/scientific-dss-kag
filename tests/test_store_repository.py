@@ -1,0 +1,167 @@
+"""Service store and database-backed domains: project scoping, layer visibility, the domain cache, and the migration check
+that a domain loaded from the store retrieves exactly what the file-backed domain does."""
+import os
+import pytest
+
+from scientific_dss_kag import domain as domain_mod
+from scientific_dss_kag.models import RetrievalRequest
+from scientific_dss_kag.repository import DomainCache, StoreRepository, import_file_domain, import_file_layer
+from scientific_dss_kag.retrieval import Retriever
+from scientific_dss_kag.store import MemoryStore, NotFound, StoreError
+
+
+@pytest.fixture
+def store():
+    s = MemoryStore()
+    s.create_project("team-a", "Team A", "alice")
+    s.create_project("team-b", "Team B", "bob")
+    return s
+
+
+def test_project_creator_is_admin_and_members_are_scoped(store):
+    assert store.role("team-a", "alice") == "admin"
+    assert store.role("team-b", "alice") is None
+    store.set_member("team-a", "carol", "reviewer", "alice")
+    assert store.memberships("carol") == {"team-a": "reviewer"}
+    with pytest.raises(StoreError):
+        store.set_member("team-a", "dave", "owner", "alice")
+    with pytest.raises(StoreError):
+        store.remove_member("team-a", "alice", "alice")  # the last admin stays
+
+
+def test_ids_are_validated(store):
+    for bad in ("../etc", "Team", "", "a" * 61, None):
+        with pytest.raises(StoreError):
+            store.create_project(bad, "x", "alice")
+    with pytest.raises(StoreError):
+        store.create_project("team-c", "x", "bad user name")
+
+
+def test_domain_reads_require_the_owning_project(store):
+    store.create_domain("team-a", "gw", "Groundwater", "alice")
+    store.put_document("team-a", "gw", "domain.json", {"name": "gw"})
+    assert store.domain_project("gw") == "team-a"
+    assert store.domain("team-b", "gw") is None
+    with pytest.raises(NotFound):
+        store.document("team-b", "gw", "domain.json")
+    with pytest.raises(NotFound):
+        store.put_document("team-b", "gw", "domain.json", {})
+    with pytest.raises(StoreError):
+        store.put_document("team-a", "gw", "secrets.json", {})
+
+
+def test_corpus_writes_bump_the_version(store):
+    store.create_domain("team-a", "gw", "Groundwater", "alice")
+    store.put_document("team-a", "gw", "corpus.json", {"sources": [], "evidence": []})
+    store.put_document("team-a", "gw", "corpus.json", {"sources": [], "evidence": []})
+    assert store.domain("team-a", "gw")["corpus_version"] == 2
+
+
+def test_project_layers_are_invisible_to_other_projects(store):
+    store.create_layer("shared-one")
+    store.create_layer("private-one", "team-a")
+    assert store.layer_names("team-a") == ["private-one", "shared-one"]
+    assert store.layer_names("team-b") == ["shared-one"]
+    store.put_layer_document("private-one", "layer.json", {"name": "private-one"})
+    assert StoreRepository(store, "team-b").layer_document("private-one", "layer.json") is None
+
+
+def test_layer_with_local_text_cannot_be_shared(store, tmp_path, monkeypatch):
+    # A user-local part (copyrighted text under DSS_DATA_DIR) forces a project-scoped import.
+    layer = tmp_path / "data" / "knowledge" / "dss"
+    layer.mkdir(parents=True)
+    (layer / "layer.json").write_text('{"name": "dss"}')
+    (layer / "corpus.json").write_text('{"sources": [], "evidence": []}')
+    monkeypatch.setenv("DSS_DATA_DIR", str(tmp_path / "data"))
+    with pytest.raises(ValueError):
+        import_file_layer(store, "dss")
+    assert import_file_layer(store, "dss", project_id="team-a") == "dss"
+
+
+def test_service_mode_needs_an_explicit_domain(store):
+    with domain_mod.use_repository(StoreRepository(store, "team-a")):
+        with pytest.raises(ValueError):
+            domain_mod.domain_name(None)
+        assert domain_mod.available_domains() == []
+
+
+@pytest.fixture
+def imported(store):
+    for name in domain_mod.builtin_layers():
+        import_file_layer(store, name)  # built-in parts only (DSS_DATA_DIR is isolated): redistributable, so shared
+    import_file_domain(store, "team-a", "vector-borne-disease", domain_id="vbd")
+    return store
+
+
+@pytest.mark.parametrize("query,mode", [("mosquito habitat suitability under climate change", "hybrid"),
+                                        ("which datasets record dengue cases", "lexical")])
+def test_database_domain_retrieves_exactly_like_the_file_domain(imported, query, mode):
+    request = RetrievalRequest(query=query, mode=mode, k=5)
+    from_files = Retriever(domain="vector-borne-disease").retrieve(request)
+    from_store = DomainCache(imported).get("team-a", "vbd")
+    with domain_mod.use_repository(StoreRepository(imported, "team-a")):
+        result = from_store.retrieve(request)
+    assert from_store.corpus_hash == Retriever(domain="vector-borne-disease").corpus_hash
+    assert [r["evidence"]["id"] for r in result["results"]] == [r["evidence"]["id"] for r in from_files["results"]]
+    assert [round(r["score"], 9) for r in result["results"]] == [round(r["score"], 9) for r in from_files["results"]]
+
+
+def test_domain_cache_reuses_and_rebuilds(imported):
+    built = []
+    cache = DomainCache(imported, size=2, factory=lambda domain: built.append(domain) or object())
+    first = cache.get("team-a", "vbd")
+    assert cache.get("team-a", "vbd") is first and built == ["vbd"]
+    imported.put_document("team-a", "vbd", "corpus.json", imported.document("team-a", "vbd", "corpus.json"))
+    assert cache.get("team-a", "vbd") is not first and built == ["vbd", "vbd"]
+    with pytest.raises(NotFound):
+        cache.get("team-b", "vbd")
+
+
+def test_jobs_audit_usage_and_tokens(store):
+    store.create_domain("team-a", "gw", "Groundwater", "alice")
+    job = store.create_job("team-a", "gw", "process", {"steps": ["extract"]}, "alice")
+    assert store.job("team-b", job["id"]) is None
+    claimed = store.claim_job()
+    assert claimed["id"] == job["id"] and claimed["state"] == "running" and store.claim_job() is None
+    store.update_job(job["id"], state="done", progress={"extract": 3})
+    assert store.job("team-a", job["id"])["progress"] == {"extract": 3}
+    assert any(a["action"] == "job.create" for a in store.audit_rows)
+    assert store.add_usage("alice", "team-a", "tejas") == 1 and store.add_usage("alice", "team-a", "tejas", 2) == 3
+    assert store.usage(username="alice") == 3 and store.usage(username="bob") == 0
+    store.put_user_token("alice", b"ciphertext")
+    assert store.user_token("alice") == b"ciphertext"
+    store.delete_user_token("alice")
+    assert store.user_token("alice") is None
+
+
+def test_two_reviewer_records(store):
+    store.create_domain("team-a", "gw", "Groundwater", "alice")
+    store.put_question("team-a", "gw", "q-1", "sentences", "drafted", {"query": "q?"})
+    store.record_review("team-a", "gw", "q-1", "alice", "accept")
+    store.record_review("team-a", "gw", "q-1", "carol", "edit", edited_case={"query": "q2?"})
+    assert {r["reviewer"]: r["decision"] for r in store.question_reviews("team-a", "gw")} == {"alice": "accept", "carol": "edit"}
+    with pytest.raises(StoreError):
+        store.record_review("team-a", "gw", "q-1", "carol", "edit")
+    with pytest.raises(NotFound):
+        store.record_review("team-b", "gw", "q-1", "bob", "accept")
+
+
+@pytest.mark.skipif(not os.environ.get("DSS_TEST_DB_PASSWORD"), reason="set DSS_TEST_DB_PASSWORD to run against a local PostgreSQL with pgvector")
+def test_postgres_store_round_trip(monkeypatch):
+    from scientific_dss_kag.store import DatabaseSettings, PostgresStore
+    pg = PostgresStore(DatabaseSettings(password=os.environ["DSS_TEST_DB_PASSWORD"], port=int(os.environ.get("DSS_TEST_DB_PORT", "5439"))))
+    pg.migrate()
+    import secrets
+    project = "t-" + secrets.token_hex(4)
+    pg.create_project(project, "Test", "alice")
+    pg.create_domain(project, project + "-d", "D", "alice")
+    pg.put_document(project, project + "-d", "domain.json", {"name": "x", "layers": []})
+    assert pg.document(project, project + "-d", "domain.json") == {"name": "x", "layers": []}
+    assert pg.domain(project, project + "-d")["corpus_version"] == 0
+    other = "t-" + secrets.token_hex(4)
+    pg.create_project(other, "Other", "bob")
+    with pytest.raises(NotFound):
+        pg.document(other, project + "-d", "domain.json")
+    job = pg.create_job(project, project + "-d", "process", {}, "alice")
+    assert pg.job(other, job["id"]) is None
+    assert pg.add_usage("alice", project, "tejas") == 1

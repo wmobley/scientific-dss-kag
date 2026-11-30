@@ -1,0 +1,5900 @@
+{
+ "header": {
+  "version": "0.1.0",
+  "domain": "groundwater-subsidence",
+  "corpus_hash": "124c012069039939902f315a381e0953a20320bc1eeb9ba46cb8d5c5a121f9a5",
+  "layer_hashes": {
+   "dss": "bf68f6e622cc4cf755e30deaffc0ba2627dd66729419090adae287f754732a1f"
+  },
+  "layer_source_hashes": {
+   "dk-yanez2025": "becc88c8c144eedb1c5a70228bf4e760f824a1444ac8ce400ea9f699df484d62",
+   "dk-ref-aagp23": "32ddce2c2422891335feaf5741161f621b8755c9c9eea3adebefb2ffced85178",
+   "dk-ref-arg20": "18658b45c9358ea6bc68a1537ebf2151f1fd1be63ea45eaa09f313270bab6fa2",
+   "dk-ref-bka18": "1bb5a9835101ceba676e6e6f2a307f48d30b40498e166aa109b110386edbcb0e",
+   "dk-ref-bo24": "c66e7481840c659344c423174cf52de517cecaadb9f981a27822156d31192438",
+   "dk-ref-brbf14": "3a0485883c41c7ef17bb8263935125090e2fdbca1784653d8d41d1ca31a05c94",
+   "dk-ref-bwh23": "08d375dc9ba9520d678fa29bb5737eea926ef39d01f7c46aa24c18e95e3ba764",
+   "dk-ref-cagm22": "87d82e351f32c53f47f7af6c8a7fde45b4f612be9653ab15b4cec987f48e7c75",
+   "dk-ref-cas18": "f79dd25dfacf05bcfbcab2e329cf0041a10a58fe7cfc9ecdae553f338aa402d0",
+   "dk-ref-cctl15": "5a15949e7c67e21e5f68fd9ed8fa9110e679112802010fc7a33588ce250eb38b",
+   "dk-ref-clrt17": "0abe7dd881e7fae150f47211e8d6ebf69f494ad6e8232d157c09c8e89aaf218d",
+   "dk-ref-gc15": "e0feb718abb8b43607bc1b75e27c7cd70a931cb288d13653be27e38b120f45d4",
+   "dk-ref-gglby16": "720e9c38a54fc844d7bf0f6f6c1f300d0007b74611f0ecdcbe7643d5fd5b9923",
+   "dk-ref-gmob22": "a940a74cea04cf59f216da4783beabe7b128b3d95a736ed7527bb01c4dbedf4f",
+   "dk-ref-kcgk16": "9269a9824a593dc4a2d4a3107418582c7d0cab31002000f0c5172d3f80e5dc85",
+   "dk-ref-krd22": "aef6e2e2e91c7bcc3a836604ef2599b5536f59ad6f74e12452bc3bb9c507db85",
+   "dk-ref-lc19": "2634b32483a87d21d21b14e4d3f246f41246f73fd826e9939bc7583dc8c5cc0f",
+   "dk-ref-lco20": "03e4fbc661fd273fbf8808b819e482cbd8f5205b0bdae4404557d668a89fff31",
+   "dk-ref-lky19": "1ba3971ecd00d906c71e854a760c138635b2a838e724278c6a5c06d15bcfcf0d",
+   "dk-ref-ltc21": "108800b7a81a811c6ef0c84f162d9f4f3491e6c9393191349c137520384f36e4",
+   "dk-ref-mdf12": "6b9d37473d63b10cafae2dcffe16720982cd3e95c8cc32560811b8dcc282540f",
+   "dk-ref-mgo20": "c68ab540c88e62809129935d417ce3a347f4a5c6881e1d465c0edc330d456a50",
+   "dk-ref-mhn22": "b6ddb765a6255ec955979e936ecc713ea3c21b129d504a93772ad279ae3ec062",
+   "dk-ref-moc21": "197e26dac6603572043cbc8e107c5a12f2965e24cea67a7c55ee1a09e0bd0ac0",
+   "dk-ref-mzjs18": "15a8f0d0014e8dd49e7cb7af967b266489c2a5f300e14ea5df23c73bdea460c4",
+   "dk-ref-ogw19": "9f31628c84aecaa0c6c4b05efbdafdf4ab870369999fb01112d01908c69427e2",
+   "dk-ref-plw23": "90641d0a2bbfd9003aebbb9d252f59eafc3a3142c835ee832e1b7d1429c3c4be",
+   "dk-ref-po23": "21ed47ceff6218a359ebf70ea123004209fcf2649957e019818ae9a80a8af852",
+   "dk-ref-sc20": "790c2769bc8bfbbd3c16b740465084c3d9765053c9b6a1d768af15c855c95474",
+   "dk-ref-tblo21": "4ac395bf6db76e55e5958822525af19a31c5c9cfb07268ba72f0acdc2234e7ba",
+   "dk-ref-vbcc18": "ffb26385f136e832fabfefc3882129bac5bccc77a8441a715586f15cd8a6f82e",
+   "dk-ref-wwz22": "a877a939393392fd6643d562220be3253d01a897b3a8ca1fb8f9bce936f00f74",
+   "dk-ref-xow20": "79fd007fa4d7f82f9631609518bcc6101929f2512ae5479c5c5dadc6b8d5a88c",
+   "dk-ref-zbns21": "6d7c690d0bc73d0c4f7e69a88e623f4a6959f1eb17ad747f2a411d57ea9383be",
+   "dk-ref-zwad21": "239318a47346b2eb8e6138a23f4a8a4ea9ccfb426758a0d872fde023cf7dc795",
+   "dk-ref-zwg23": "fd7280ab67deceed9091996af89f9ccd50e634a6c4b227f492235ed469373731",
+   "dk-ref-cch14a": "409b6726353964a81fb8a204117010cb6bd7896b8fc318dd01be8e465e61f93d",
+   "dk-ref-tc14": "edcdd55202a1bd0305fe236ed1de3932cea2b4e5e002c1a215b512892c726805",
+   "dk-ref-zcy11": "86c37f9f5fcb030c12dc91177de4c4522353132bfab86269007c86b45ee31562",
+   "dk-ref-zoc13": "e2925045a97585c1475b1959e71ba0f2492a1e3a9fcfff536416342cfc6ebc9d",
+   "dk-ref-cosm20": "bbc23179a9da5341813071d618e21447d8450d72954e6a8a42193ac01de52b8c",
+   "dk-ref-abh15": "d3e1fc45964f2493877aaeb1a878be537fae3801006893f53b3fd35ea28b2e65",
+   "dk-ref-ahm16": "71eca06173ece9604e81eb18a4dbcd56481ba7cce813574012e90e33f017cf86",
+   "dk-ref-bcs16": "fe55ce77b0c4a5c08e25e6e25da15cecb72e087bd24663bd757ba33e2292cdd7",
+   "dk-ref-bgv16": "57c00b3ee9575e2cae80177a69e03672da57a111589839ca5d06b15ff83af4dc",
+   "dk-ref-blic21": "5962836af29049ae01140d1654daaea955020dd2c6b721b4429defc374c0296e",
+   "dk-ref-bm13": "75ccac0c50ed2a952d5d08e46f096d359416a28dbf2bc0711904f0233d9deedd",
+   "dk-ref-boh13": "3a1d78a37b5de71df8b73ab9880add5db2f959b8c27ef401d99acdd86b07c5c6",
+   "dk-ref-bp05": "b18c59a9f3e986a93950c43f2402e3706d02758e56531c864edd1429c63e1dc9",
+   "dk-ref-ca95": "50bc7f7b59922fa8122edcfebd623a9af09eaabad8def06bb40e5fd13b36aa56",
+   "dk-ref-cbl12": "d43306123b20b5021e977db54b847d2643f817e997c55657c8cf2ae11c49309c",
+   "dk-ref-ch09": "9e0b26642c32086b16f3d09df92cc38d4bea96925862a9da9b807e44f9a3210b",
+   "dk-ref-ckc08": "f64e23aff01bd2006b57a9375493125c3a02bd6faf30f19d9420477ef2b225db",
+   "dk-ref-clrt20": "876c5df49cc0d996214b3f4dc9e6208b232eefa2aba64bbbc91be8ecb5010733",
+   "dk-ref-cm08": "e03002ab95597165f2b6739a7646b227b722a3f7cce9f09cd96a82cd284c11e6",
+   "dk-ref-cmn80": "3d5354db3f96909a2711231669b0cfea9cdfc8efbfc70ff430c3145d40758fee",
+   "dk-ref-cns05": "413028b8ededa80524643cc86faa5fce395d9697627e0ec304a6d3f950dd76ce",
+   "dk-ref-dg94": "5baf202e3ffcf980d50c73e8e51bbeaf7d76d069f1bff3d69300b483901c1758",
+   "dk-ref-dgdlm15": "833d21483cf75c36f45e421cc39810522139f519359882e99912379801ccf7a8",
+   "dk-ref-dkzh20": "97aedd1c0ce80be9d35c2489f8414258429b169c252ad2e6ea36b57bb21510f3",
+   "dk-ref-dsk14": "b15a62285dd0dc1ad77d71a95b04162bcf9a48be71ab079655f17f55ca409765",
+   "dk-ref-fs22": "e4f42b085ce34e0afdb8aa545889f72a6920879365b7ee8625f63d4142ef1fed",
+   "dk-ref-gf10": "b0448fe0f1bcff80b78d9d36ef2c3a897f4d19ee5904aedbae0d8c89a7589f9d",
+   "dk-ref-ggl14": "9460c4ddc639f1711c91779ee20e7a0a2354da6a8d726f11e76eab32d23c9dbb",
+   "dk-ref-gkg18": "904f955b12c890427600963ee57ae8e31d046ec0f40ac5c12d1a9dc0db8d847b",
+   "dk-ref-gmhz13": "c760dfaff02140234d45579e2f4a329a0e151c862d9c9e681844fd7060b8e344",
+   "dk-ref-gsc23": "d93ed88f4f00114d59738cc1abba959692435ac43389cbe2431e75c30f5a1a3a",
+   "dk-ref-gw09": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dk-ref-gwl10": "c2919e4ee56e61a5d8b2210f5bf6dacfce68f5e9df4827d6a7a68d88101f4265",
+   "dk-ref-gz09": "e3b0a9bb8fda2b331dd56738382c9614b7a5bb23d16f643cb7454a35642e2553",
+   "dk-ref-gra06": "9a587d4c76c1bdfbeb85e8ad9dde556e9eacc62b15d8ed5f7d691ed09e917e57",
+   "dk-ref-heh09": "02866b32f63b2b102181c98831be8c600026d6b29e16952ff2d3eb3e9dab6280",
+   "dk-ref-hor99": "023677f1af8ef1aef69c1be1d097aefb58dea6aa53570f3714226d507812b66d",
+   "dk-ref-jh06": "430b0c8f613d74bf1613b2914dd58ae24023216b82ab2c832f3f3736957f4a92",
+   "dk-ref-jh07": "6de2177bbcd43bc5a09d92c53ca38be2f39e84b59d8cdc6093f3e977bc88a565",
+   "dk-ref-jh13": "800f5b91d0744a493423d691f7f74527277f92e36ee8db43677674bb93be2e7c",
+   "dk-ref-kc12": "2cceaaa60cf8b9697d329f2c930ddd538527854df2c5bffec3aac634b3e23089",
+   "dk-ref-lcc16b": "0169afc2f7fd7b53e473db87c6b924668e825918c531ff3df666518bca0df6d3",
+   "dk-ref-lcc17": "5934ea3a55f57fdea3995916868fb4d728c2ee8dd1ad3820b7e465955c7d0747",
+   "dk-ref-lct19": "d05542293dcbfffa4b25731501c84adae103454be2edca21740e163b85e95180",
+   "dk-ref-lkh16": "1f88d623fcf25fe5ec8269dcdbdd312dfff35112e25e5aa847b7d445f7b6bcfc",
+   "dk-ref-lkk17": "92b24a7108d9142dad593ca971038cdd59189534f9ab9d74f52b833690958771",
+   "dk-ref-lqs23": "afb192a69c291aee6bf8586fcd02c3c7d8e9f4f80f73f1f26d3f183e32995144",
+   "dk-ref-ltcc15": "d380d7e4c51e42d7fc2f3a5ed736e249f61e6dcc1205cba0aa45f8d3d0e2a191",
+   "dk-ref-ltm17": "799fa06bffc1d51cc91c06a0e00d2ce0a64460ab8c6f1e329d67e01e75e3221b",
+   "dk-ref-ml12": "a0de1d965d45930cb4df30ab8714fb8be1eb4dfc6b392dacb3da6448d0a12cc3",
+   "dk-ref-mwn19": "bf45049ad30a2be84e97cb6b7c3bfa5c022c66df220a44f6e0a5f06160f0e224",
+   "dk-ref-oczc15": "f980d7d7091fef457241980279beb7e9ba4c6f1ed596bc29df4b6126d40678fd",
+   "dk-ref-okcp19": "00b7e4a6e4fb41791c688b04e53e94ee8b86732d31421579f125a2d19ffb6f20",
+   "dk-ref-oph16": "9c81ea6bd89ab31b6462c72a967614d8c2a83bab85ceebbf7d8bb07287dd23a0",
+   "dk-ref-oyc15": "c117cb56fade63e998e7405682b5fd8bc2134008585e2bda16b5bca7a525dd9f",
+   "dk-ref-ott20": "df4493d08ec7ceb48bbaeb463aeaf5b32eee12f27efac31980403b390fb60cd1",
+   "dk-ref-pbc18": "0aea5a0d0543b0f216b3f92230b7f7627628462b0391f12b3dcd226433cb3721",
+   "dk-ref-pyh12": "b474dfb041501729d1ef9f41edfc56c2cccedf816e5c1f7a7bf14859627581fc",
+   "dk-ref-pyo13": "32dac56b0e3df40ea2788f6c4b30ed1d7f30356b173f1ab9bba0034135de6ed2",
+   "dk-ref-raw16": "6451357297e8a6df923ae113c0ca0550a740df03e28486ce7da55667d8d45f29",
+   "dk-ref-rmb11": "4a9b06aa889675f8b28b6e89b4eeee03d83912fa95dada52efe42cb086217334",
+   "dk-ref-ray09": "088821863f7d65f0c2921468a16a4506396cb5c983b660e015b64b4a9685646c",
+   "dk-ref-scc13": "f58453acc998d303b6ab3549838961a5374ca5a801cab404254653401aedabdd",
+   "dk-ref-scc14": "c6ee8996e8e906dc345bd7d6929b4dc3acab7a9a8e58bf14ae144195e6d8e9b9",
+   "dk-ref-sfn20": "85665b8ecb84476eb9564c5ffa5efdcfd28bed51777a5d8a95cfdf7d3c1d6633",
+   "dk-ref-si94": "e167b1b9279523c256fc260765e5e8ffb2e486962d1e6bb35a781052d516f549",
+   "dk-ref-slc20": "38290121e051d02a37948f51f565676b640f529874a7158be468fa82487be0d3",
+   "dk-ref-slh21": "703e09446462ee4509d6c927fbd594c24eeb51e881258dbc8657768dae16d4e3",
+   "dk-ref-speb18": "92e832ff769491f9d85d3feef30c8f2d37baedf88c3913c45147673976e07fd1",
+   "dk-ref-ssv18": "ba45453f8dddba0e58115490abb89f786b1e2bed8c381a7c8a1eed797db61483",
+   "dk-ref-sza18": "a3312055662cd1222bd24a050ca0f16555825f8fbadbb5249c1c3be0b2ea337a",
+   "dk-ref-tcc18": "4eecf1b220ec98d6f9044e9085e1e37172246af4003554e330599402c1320e13",
+   "dk-ref-tcc19": "14a37c3ee024147c5942dc33a237ed422f25bac8648219ea570a3c363bf71f74",
+   "dk-ref-tcsc13": "ca87ca80048ab5ec63b1a66a60a43b74a5e85f53672cf1970b6cf1295030a461",
+   "dk-ref-vh16": "2eb0b2cf5df91e39b922bf6e9ffd78cc1b4a18e59077871acaf88a1d62d0ea0e",
+   "dk-ref-vhw87": "af2e092b654bb725697aaeffc9b3d11cffe0bf6e701f10acf7e6c2e67e4eab0e",
+   "dk-ref-wbfe17": "44a7be6aa42b1cf49fefdb48389bb390b93584f922756eb9e30f9acb8e3ad798",
+   "dk-ref-wllm13": "11e7e015e9bf35478d99f4db630691a5379f7f0274b8db624856f89529602c50",
+   "dk-ref-wlmb14": "26634306683a5afb9be328a75120505df4918f0edfddee5935ae077c19a26695",
+   "dk-ref-wqm17": "8daecd9e780e709629f9f85e1336c73d16b024d9f0a6a85cb9f145aa4228cd37",
+   "dk-ref-yaksj07": "6f844d20d309c79a707807b648dfe9e818255c1c86b2ba0347f0fd30bcdbe3c2",
+   "dk-ref-zff22": "69e14f99ca7fd661ef0e567581a17c6a99a827176bcf7cb107216b4fd2b11983"
+  },
+  "benchmark_hash": "833455f3391bcf83ad5214b86ae23f1c0c1d90de252d2790d0416636824c9e9f",
+  "ontology_version": "0.2.0",
+  "benchmark": "dss-layer-answers-yanez-paragraphs.draft",
+  "generator": "none (retrieval only)",
+  "model": null,
+  "k": 8,
+  "repetitions": 1,
+  "configurations": [
+   "vector-vista",
+   "ontology-soft-expand-rank-vector-vista",
+   "vector-vista-route3-rerank32"
+  ],
+  "cases": 57,
+  "total_calls": 171,
+  "limitations": "Retrieval metrics only: supporting-gold recall at k and in the top 3; no answer was generated. Pipeline and generator check on a small corpus with offline trigram retrieval; not an ontology-effectiveness result. Gold IDs are authored; a failed answer is counted, not averaged in as zero. Too few cases to rank configurations."
+ },
+ "summary": {
+  "by_configuration": {
+   "vector-vista": {
+    "retrieval_recall": null,
+    "source_recall": 0.3918,
+    "top3_recall": null,
+    "strategy_calls": 0,
+    "strategy_parse_failures": 0,
+    "strategy_latency_s": null,
+    "cases": 57
+   },
+   "ontology-soft-expand-rank-vector-vista": {
+    "retrieval_recall": null,
+    "source_recall": 0.3158,
+    "top3_recall": null,
+    "strategy_calls": 0,
+    "strategy_parse_failures": 0,
+    "strategy_latency_s": null,
+    "cases": 57
+   },
+   "vector-vista-route3-rerank32": {
+    "retrieval_recall": null,
+    "source_recall": 0.2602,
+    "top3_recall": null,
+    "strategy_calls": 57,
+    "strategy_parse_failures": 55,
+    "strategy_latency_s": 0.5422,
+    "cases": 57
+   }
+  },
+  "by_capability": {
+   "applicability": {
+    "vector-vista": null,
+    "ontology-soft-expand-rank-vector-vista": null,
+    "vector-vista-route3-rerank32": null
+   },
+   "citation_tracing": {
+    "vector-vista": null,
+    "ontology-soft-expand-rank-vector-vista": null,
+    "vector-vista-route3-rerank32": null
+   },
+   "factual": {
+    "vector-vista": null,
+    "ontology-soft-expand-rank-vector-vista": null,
+    "vector-vista-route3-rerank32": null
+   },
+   "requirement_translation": {
+    "vector-vista": null,
+    "ontology-soft-expand-rank-vector-vista": null,
+    "vector-vista-route3-rerank32": null
+   }
+  }
+ },
+ "rows": [
+  {
+   "case_id": "y-005",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slc20-021",
+    "ev-dk-ref-slc20-007",
+    "ev-dk-ref-ltcc15-005",
+    "ev-dk-ref-cm08-033",
+    "ev-dk-ref-tcc18-011",
+    "ev-dk-ref-clrt20-017",
+    "ev-dk-ref-lcc17-001",
+    "ev-dk-ref-cm08-001"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-006",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slc20-007",
+    "ev-dk-ref-cch14a-003",
+    "ev-dk-ref-gc15-005",
+    "ev-dk-ref-slc20-018",
+    "ev-dk-ref-cm08-001",
+    "ev-dk-ref-lc19-033",
+    "ev-dk-ref-pyh12-013",
+    "ev-dk-ref-slc20-008"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-011",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lco20-108",
+    "ev-dk-ref-slh21-098",
+    "ev-dk-ref-dg94-010",
+    "ev-dk-ref-slh21-031",
+    "ev-dk-ref-scc13-012",
+    "ev-dk-ref-scc13-006",
+    "ev-dk-ref-lc19-006",
+    "ev-dk-ref-scc13-015"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-015",
+   "capability": "applicability",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lco20-008",
+    "ev-dk-ref-lco20-007",
+    "ev-dk-ref-lco20-014",
+    "ev-dk-ref-cm08-059",
+    "ev-dk-ref-lco20-001",
+    "ev-dk-ref-lco20-076",
+    "ev-dk-ref-oyc15-002",
+    "ev-dk-ref-ott20-007"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-017",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-xow20-002",
+    "ev-dk-ref-xow20-013",
+    "ev-dk-ref-mgo20-012",
+    "ev-dk-ref-xow20-078",
+    "ev-dk-ref-xow20-130",
+    "ev-dk-ref-xow20-009",
+    "ev-dk-ref-ogw19-017",
+    "ev-dk-ref-xow20-067"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-018",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-sfn20-008",
+    "ev-dk-ref-xow20-119",
+    "ev-dk-ref-xow20-007",
+    "ev-dk-ref-xow20-067",
+    "ev-dk-ref-xow20-029",
+    "ev-dk-ref-xow20-113",
+    "ev-dk-ref-xow20-055",
+    "ev-dk-ref-kcgk16-071"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-019",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zwg23-021",
+    "ev-dk-ref-zwg23-011",
+    "ev-dk-ref-zwg23-124",
+    "ev-dk-ref-zwg23-001",
+    "ev-dk-ref-zwg23-126",
+    "ev-dk-ref-zwg23-071",
+    "ev-dk-ref-zwg23-009",
+    "ev-dk-ref-zwg23-012"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-040",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-ott20-308",
+    "ev-dk-ref-ltcc15-080",
+    "ev-dk-ref-dg94-004",
+    "ev-dk-ref-scc13-006",
+    "ev-dk-ref-cctl15-040",
+    "ev-dk-ref-pyh12-034",
+    "ev-dk-ref-ott20-254",
+    "ev-dk-ref-scc13-102"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-045",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-sfn20-011",
+    "ev-dk-ref-scc13-080",
+    "ev-dk-ref-scc14-111",
+    "ev-dk-ref-tcsc13-015",
+    "ev-dk-ref-scc14-130",
+    "ev-dk-ref-cctl15-056",
+    "ev-dk-ref-lco20-154",
+    "ev-dk-ref-clrt20-016"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-048",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc14-001",
+    "ev-dk-ref-clrt20-114",
+    "ev-dk-ref-scc13-007",
+    "ev-dk-ref-scc14-009",
+    "ev-dk-ref-ltcc15-107",
+    "ev-dk-ref-lco20-093",
+    "ev-dk-ref-tc14-001",
+    "ev-dk-ref-lco20-155"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-052",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc14-131",
+    "ev-dk-ref-cch14a-003",
+    "ev-dk-ref-cch14a-001",
+    "ev-dk-ref-scc13-102",
+    "ev-dk-ref-cctl15-060",
+    "ev-dk-ref-cctl15-049",
+    "ev-dk-ref-lct19-019",
+    "ev-dk-ref-ltc21-093"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-054",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-ott20-169",
+    "ev-dk-ref-cm08-010",
+    "ev-dk-ref-moc21-052",
+    "ev-dk-ref-lqs23-011",
+    "ev-dk-ref-moc21-002",
+    "ev-dk-ref-moc21-006",
+    "ev-dk-ref-gc15-005",
+    "ev-dk-ref-slc20-069"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-057",
+   "capability": "applicability",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-dg94-010",
+    "ev-dk-ref-fs22-014",
+    "ev-dk-ref-lco20-108",
+    "ev-dk-ref-scc13-004",
+    "ev-dk-ref-scc14-070",
+    "ev-dk-ref-ott20-308",
+    "ev-dk-ref-scc13-006",
+    "ev-dk-ref-xow20-031"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.3333333333333333,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-058",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-ltcc15-109",
+    "ev-dk-ref-tc14-001",
+    "ev-dk-ref-scc14-020",
+    "ev-dk-ref-ltc21-005",
+    "ev-dk-ref-clrt20-114",
+    "ev-dk-ref-scc13-066",
+    "ev-dk-ref-scc14-133",
+    "ev-dk-ref-scc14-001"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-064",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc14-131",
+    "ev-dk-ref-scc13-102",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-cch14a-003",
+    "ev-dk-ref-ltc21-093",
+    "ev-dk-ref-ltc21-004",
+    "ev-dk-ref-cctl15-060",
+    "ev-dk-ref-ltc21-099"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-065",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-ott20-037",
+    "ev-dk-ref-lcc17-052",
+    "ev-dk-ref-tcsc13-077",
+    "ev-dk-ref-rmb11-011",
+    "ev-dk-ref-tcc18-010",
+    "ev-dk-ref-tblo21-007",
+    "ev-dk-ref-xow20-108",
+    "ev-dk-ref-lcc17-053"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-069",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lcc17-049",
+    "ev-dk-ref-slc20-007",
+    "ev-dk-ref-arg20-039",
+    "ev-dk-ref-lky19-093",
+    "ev-dk-ref-pyh12-002",
+    "ev-dk-ref-ltc21-093",
+    "ev-dk-ref-lc19-048",
+    "ev-dk-ref-tcsc13-006"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-071",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lky19-003",
+    "ev-dk-ref-po23-101",
+    "ev-dk-ref-lky19-072",
+    "ev-dk-ref-lky19-085",
+    "ev-dk-ref-lky19-027",
+    "ev-dk-ref-lky19-028",
+    "ev-dk-ref-tcc19-065",
+    "ev-dk-ref-lkk17-010"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-073",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-abh15-065",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-scc13-102",
+    "ev-dk-ref-lcc16b-003",
+    "ev-dk-ref-dg94-001",
+    "ev-dk-ref-dg94-004",
+    "ev-dk-ref-scc14-131"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-077",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc14-001",
+    "ev-dk-ref-clrt17-002",
+    "ev-dk-ref-scc13-074",
+    "ev-dk-ref-cctl15-014",
+    "ev-dk-ref-scc13-007",
+    "ev-dk-ref-clrt20-158",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-clrt20-015"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-080",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-sc20-001",
+    "ev-dk-ref-sc20-003",
+    "ev-dk-ref-sc20-051",
+    "ev-dk-ref-clrt17-047",
+    "ev-dk-ref-sc20-010",
+    "ev-dk-ref-clrt17-006",
+    "ev-dk-ref-gc15-046",
+    "ev-dk-ref-slh21-037"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-085",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-abh15-065",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-lcc16b-003",
+    "ev-dk-ref-clrt20-153",
+    "ev-dk-ref-zwg23-017",
+    "ev-dk-ref-mgo20-088",
+    "ev-dk-ref-dg94-001"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-087",
+   "capability": "applicability",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-ltcc15-099",
+    "ev-dk-ref-scc13-006",
+    "ev-dk-ref-lky19-093",
+    "ev-dk-ref-scc14-131",
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-scc13-102",
+    "ev-dk-ref-gc15-052",
+    "ev-dk-ref-lco20-007"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-089",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tblo21-010",
+    "ev-dk-ref-xow20-108",
+    "ev-dk-ref-tblo21-009",
+    "ev-dk-ref-tblo21-103",
+    "ev-dk-ref-scc13-010",
+    "ev-dk-ref-tblo21-022",
+    "ev-dk-ref-ott20-308",
+    "ev-dk-ref-tblo21-003"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-091",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tcsc13-076",
+    "ev-dk-ref-zoc13-095",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-cm08-033",
+    "ev-dk-ref-gc15-005",
+    "ev-dk-ref-ott20-007",
+    "ev-dk-ref-oczc15-003",
+    "ev-dk-ref-lco20-005"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.3333333333333333,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-092",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zcy11-066",
+    "ev-dk-ref-zoc13-069",
+    "ev-dk-ref-zoc13-028",
+    "ev-dk-ref-zoc13-091",
+    "ev-dk-ref-zcy11-009",
+    "ev-dk-ref-scc14-135",
+    "ev-dk-ref-zoc13-001",
+    "ev-dk-ref-cch14a-032"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-093",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-032",
+    "ev-dk-ref-zcy11-066",
+    "ev-dk-ref-zoc13-069",
+    "ev-dk-ref-zoc13-028",
+    "ev-dk-ref-zcy11-071",
+    "ev-dk-ref-zoc13-091",
+    "ev-dk-ref-zcy11-008",
+    "ev-dk-ref-zoc13-011"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-096",
+   "capability": "applicability",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zcy11-066",
+    "ev-dk-ref-zoc13-069",
+    "ev-dk-ref-cch14a-032",
+    "ev-dk-ref-zoc13-028",
+    "ev-dk-ref-zcy11-009",
+    "ev-dk-ref-slc20-058",
+    "ev-dk-ref-zcy11-027",
+    "ev-dk-ref-zcy11-003"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-097",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-oyc15-004",
+    "ev-dk-ref-lco20-050",
+    "ev-dk-ref-slc20-075",
+    "ev-dk-ref-lco20-053",
+    "ev-dk-ref-cch14a-030",
+    "ev-dk-ref-zoc13-015",
+    "ev-dk-ref-lco20-054",
+    "ev-dk-ref-gglby16-008"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-099",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tcc18-011",
+    "ev-dk-ref-lc19-022",
+    "ev-dk-ref-tcsc13-018",
+    "ev-dk-ref-scc13-020",
+    "ev-dk-ref-tcsc13-011",
+    "ev-dk-ref-pyh12-015",
+    "ev-dk-ref-ltcc15-019",
+    "ev-dk-ref-clrt20-017"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-104",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slc20-077",
+    "ev-dk-ref-pyh12-015",
+    "ev-dk-ref-tcsc13-002",
+    "ev-dk-ref-slc20-071",
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-clrt20-017",
+    "ev-dk-ref-ltcc15-074",
+    "ev-dk-ref-lky19-020"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-107",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lco20-078",
+    "ev-dk-ref-lco20-072",
+    "ev-dk-ref-lco20-083",
+    "ev-dk-ref-lky19-020",
+    "ev-dk-ref-scc14-032",
+    "ev-dk-ref-lco20-130",
+    "ev-dk-ref-tcc19-054",
+    "ev-dk-ref-tcsc13-065"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-108",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-ott20-075",
+    "ev-dk-ref-ott20-080",
+    "ev-dk-ref-oph16-029",
+    "ev-dk-ref-oph16-026",
+    "ev-dk-ref-lky19-094",
+    "ev-dk-ref-vhw87-036",
+    "ev-dk-ref-lco20-061",
+    "ev-dk-ref-lct19-029"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-112",
+   "capability": "applicability",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-blic21-136",
+    "ev-dk-ref-blic21-131",
+    "ev-dk-ref-tcc18-004",
+    "ev-dk-ref-blic21-001",
+    "ev-dk-ref-cctl15-041",
+    "ev-dk-ref-blic21-129",
+    "ev-dk-ref-blic21-002",
+    "ev-dk-ref-blic21-011"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-113",
+   "capability": "applicability",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-pyh12-029",
+    "ev-dk-ref-pyh12-032",
+    "ev-dk-ref-wbfe17-016",
+    "ev-dk-ref-cm08-008",
+    "ev-dk-ref-scc13-001",
+    "ev-dk-ref-gc15-009"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-116",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-arg20-003",
+    "ev-dk-ref-arg20-031",
+    "ev-dk-ref-zoc13-095",
+    "ev-dk-ref-arg20-039",
+    "ev-dk-ref-arg20-006",
+    "ev-dk-ref-tcc18-011",
+    "ev-dk-ref-ott20-091",
+    "ev-dk-ref-arg20-001"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-121",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lct19-024",
+    "ev-dk-ref-cas18-140",
+    "ev-dk-ref-sc20-002",
+    "ev-dk-ref-cagm22-111",
+    "ev-dk-ref-clrt20-158",
+    "ev-dk-ref-cm08-059",
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-oyc15-004"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-123",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-oczc15-065",
+    "ev-dk-ref-pyh12-042",
+    "ev-dk-ref-ott20-067",
+    "ev-dk-ref-pyh12-030",
+    "ev-dk-ref-ott20-068",
+    "ev-dk-ref-pyh12-025",
+    "ev-dk-ref-pyh12-026",
+    "ev-dk-ref-ott20-064"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-125",
+   "capability": "requirement_translation",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-clrt17-029",
+    "ev-dk-ref-tcc18-027",
+    "ev-dk-ref-boh13-067",
+    "ev-dk-ref-lcc17-021",
+    "ev-dk-ref-aagp23-016",
+    "ev-dk-ref-cas18-098",
+    "ev-dk-ref-mgo20-009",
+    "ev-dk-ref-scc14-111"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.5,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-126",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-raw16-034",
+    "ev-dk-ref-raw16-075",
+    "ev-dk-ref-cas18-137",
+    "ev-dk-ref-bm13-001",
+    "ev-dk-ref-raw16-003",
+    "ev-dk-ref-mwn19-101",
+    "ev-dk-ref-lqs23-100",
+    "ev-dk-ref-bm13-022"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-128",
+   "capability": "requirement_translation",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-dg94-009",
+    "ev-dk-ref-xow20-108",
+    "ev-dk-ref-lcc16b-121",
+    "ev-dk-ref-scc14-007",
+    "ev-dk-ref-tcsc13-078",
+    "ev-dk-ref-cm08-008",
+    "ev-dk-ref-gf10-061",
+    "ev-dk-ref-slh21-023"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-131",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-aagp23-025",
+    "ev-dk-ref-tblo21-040",
+    "ev-dk-ref-aagp23-013",
+    "ev-dk-ref-aagp23-074",
+    "ev-dk-ref-tblo21-046",
+    "ev-dk-ref-aagp23-062",
+    "ev-dk-ref-tblo21-007",
+    "ev-dk-ref-ott20-037"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-140",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-006",
+    "ev-dk-ref-scc13-004",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-cctl15-040",
+    "ev-dk-ref-cctl15-041",
+    "ev-dk-ref-cch14a-001",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-scc14-011"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-152",
+   "capability": "applicability",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-019",
+    "ev-dk-ref-cch14a-010",
+    "ev-dk-ref-tc14-014",
+    "ev-dk-ref-cch14a-064",
+    "ev-dk-ref-cch14a-060",
+    "ev-dk-ref-cch14a-009",
+    "ev-dk-ref-cch14a-020",
+    "ev-dk-ref-gc15-017"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-153",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-ltc21-051",
+    "ev-dk-ref-bgv16-028",
+    "ev-dk-ref-cch14a-019",
+    "ev-dk-ref-clrt20-021",
+    "ev-dk-ref-cch14a-064",
+    "ev-dk-ref-cctl15-041",
+    "ev-dk-ref-aagp23-029",
+    "ev-dk-ref-ott20-004"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-154",
+   "capability": "applicability",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cctl15-021",
+    "ev-dk-ref-cctl15-018",
+    "ev-dk-ref-oczc15-006",
+    "ev-dk-ref-ott20-271",
+    "ev-dk-ref-tcc18-004",
+    "ev-dk-ref-cch14a-063",
+    "ev-dk-ref-cm08-059",
+    "ev-dk-ref-ltcc15-019"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-156",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-ott20-002",
+    "ev-dk-ref-cagm22-098",
+    "ev-dk-ref-plw23-020",
+    "ev-dk-ref-speb18-019",
+    "ev-dk-ref-dsk14-039",
+    "ev-dk-ref-wwz22-117",
+    "ev-dk-ref-ott20-003",
+    "ev-dk-ref-lco20-137"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-162",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-kcgk16-066",
+    "ev-dk-ref-gkg18-055",
+    "ev-dk-ref-bka18-058",
+    "ev-dk-ref-pbc18-013",
+    "ev-dk-ref-aagp23-048",
+    "ev-dk-ref-gsc23-045",
+    "ev-dk-ref-pyh12-034",
+    "ev-dk-ref-cas18-103"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.16666666666666666,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-165",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-ott20-002",
+    "ev-dk-ref-ltc21-099",
+    "ev-dk-ref-scc14-005",
+    "ev-dk-ref-gc15-043",
+    "ev-dk-ref-cch14a-003",
+    "ev-dk-ref-scc14-025"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-167",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc14-005",
+    "ev-dk-ref-lct19-016",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-scc13-002",
+    "ev-dk-ref-scc13-025",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-gc15-043"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-170",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tblo21-023",
+    "ev-dk-ref-tblo21-040",
+    "ev-dk-ref-kcgk16-010",
+    "ev-dk-ref-tblo21-003",
+    "ev-dk-ref-tblo21-079",
+    "ev-dk-ref-aagp23-036",
+    "ev-dk-ref-aagp23-076",
+    "ev-dk-ref-aagp23-013"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-171",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lct19-016",
+    "ev-dk-ref-raw16-047",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-lco20-154",
+    "ev-dk-ref-scc14-130",
+    "ev-dk-ref-ltc21-004",
+    "ev-dk-ref-dg94-004"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-172",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lcc16b-031",
+    "ev-dk-ref-cctl15-016",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-scc14-025",
+    "ev-dk-ref-scc13-025",
+    "ev-dk-ref-lct19-016",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-lct19-005"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-173",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-scc13-006",
+    "ev-dk-ref-scc14-005",
+    "ev-dk-ref-lcc16b-031",
+    "ev-dk-ref-slh21-030",
+    "ev-dk-ref-cch14a-003",
+    "ev-dk-ref-tcc18-005",
+    "ev-dk-ref-slh21-031"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-174",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-scc13-006",
+    "ev-dk-ref-lct19-016",
+    "ev-dk-ref-lct19-005",
+    "ev-dk-ref-cctl15-040",
+    "ev-dk-ref-scc14-005",
+    "ev-dk-ref-lcc16b-003",
+    "ev-dk-ref-gc15-009"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-177",
+   "capability": "factual",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-004",
+    "ev-dk-ref-aagp23-076",
+    "ev-dk-ref-tblo21-007",
+    "ev-dk-ref-lc19-009",
+    "ev-dk-ref-lc19-010",
+    "ev-dk-ref-tblo21-040",
+    "ev-dk-ref-tblo21-013",
+    "ev-dk-ref-tblo21-103"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-223",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-blic21-131",
+    "ev-dk-ref-cch14a-071",
+    "ev-dk-ref-ltc21-001",
+    "ev-dk-ref-blic21-014",
+    "ev-dk-ref-blic21-134",
+    "ev-dk-ref-blic21-012",
+    "ev-dk-ref-blic21-001",
+    "ev-dk-ref-lct19-001"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-005",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-slc20-021",
+    "ev-dk-ref-slc20-007",
+    "ev-dk-ref-cch14a-046",
+    "ev-dk-ref-ltcc15-005",
+    "ev-dk-ref-cch14a-066"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-006",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-slc20-007",
+    "ev-dk-ref-cch14a-003",
+    "ev-dk-ref-cch14a-046",
+    "ev-dk-ref-gc15-005",
+    "ev-dk-ref-cch14a-066"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-011",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-lco20-108",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-slh21-098",
+    "ev-dk-ref-dg94-010",
+    "ev-dk-ref-slh21-031"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-015",
+   "capability": "applicability",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cosm20-002",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-zcy11-009",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-044"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-017",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-xow20-002",
+    "ev-dk-ref-xow20-013",
+    "ev-dk-ref-mgo20-012",
+    "ev-dk-ref-cch14a-046",
+    "ev-dk-ref-xow20-078"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-018",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-observations",
+    "ev-dk-ref-sfn20-008",
+    "ev-dk-ref-xow20-119",
+    "ev-dk-ref-xow20-007",
+    "ev-dk-ref-xow20-067",
+    "ev-dk-ref-xow20-029",
+    "ev-dk-ref-xow20-113",
+    "ev-dk-ref-xow20-055"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-019",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-cch14a-044",
+    "ev-dk-ref-cch14a-045",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-046",
+    "ev-dk-ref-cch14a-047",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-048"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-040",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-ott20-308",
+    "ev-dk-ref-ltcc15-080",
+    "ev-dk-ref-dg94-004",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-scc13-006"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-045",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-sfn20-011",
+    "ev-dk-ref-scc13-080"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-048",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-scc14-001",
+    "ev-dk-ref-clrt20-114",
+    "ev-dk-ref-scc13-007",
+    "ev-gw-observations",
+    "ev-dk-ref-scc14-009"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-052",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-scc14-131",
+    "ev-dk-ref-cch14a-003",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-cch14a-001",
+    "ev-dk-ref-scc13-102"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-054",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-ott20-169",
+    "ev-dk-ref-cm08-010",
+    "ev-dk-ref-cch14a-046",
+    "ev-dk-ref-moc21-052",
+    "ev-dk-ref-cch14a-066"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-057",
+   "capability": "applicability",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-dg94-010",
+    "ev-dk-ref-fs22-014",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-lco20-108",
+    "ev-dk-ref-scc13-004"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-058",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-ltcc15-109",
+    "ev-dk-ref-tc14-001",
+    "ev-dk-ref-scc14-020",
+    "ev-gw-modflow",
+    "ev-dk-ref-ltc21-005"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-064",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-scc14-131",
+    "ev-dk-ref-scc13-102"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-065",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-ott20-037",
+    "ev-dk-ref-lcc17-052",
+    "ev-dk-ref-tcsc13-077",
+    "ev-gw-modflow",
+    "ev-dk-ref-rmb11-011"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-069",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-lcc17-049",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-slc20-007"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-071",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lky19-003",
+    "ev-dk-ref-po23-101",
+    "ev-dk-ref-lky19-072",
+    "ev-dk-ref-lky19-085",
+    "ev-dk-ref-lky19-027",
+    "ev-dk-ref-lky19-028",
+    "ev-dk-ref-tcc19-065",
+    "ev-dk-ref-lkk17-010"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-073",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-abh15-065",
+    "ev-dk-ref-gc15-009"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-077",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cosm20-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-scc14-001",
+    "ev-dk-ref-clrt17-002"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-080",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-gc15-002",
+    "ev-gw-observations",
+    "ev-dk-ref-sc20-001",
+    "ev-gw-decision",
+    "ev-dk-ref-sc20-003",
+    "ev-gw-modflow"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-085",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-abh15-065"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-087",
+   "capability": "applicability",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-ltcc15-099",
+    "ev-dk-ref-scc13-006",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-lky19-093",
+    "ev-dk-ref-scc14-131"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-089",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-tblo21-010",
+    "ev-dk-ref-xow20-108",
+    "ev-dk-ref-tblo21-009",
+    "ev-gw-modflow",
+    "ev-dk-ref-tblo21-103"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-091",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tcsc13-076",
+    "ev-dk-ref-zoc13-095"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.3333333333333333,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-092",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-zcy11-002",
+    "ev-dk-ref-cosm20-009",
+    "ev-dk-ref-zoc13-067",
+    "ev-dk-ref-cosm20-002",
+    "ev-dk-ref-zcy11-009",
+    "ev-dk-ref-zoc13-001"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-093",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-zcy11-002",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-cosm20-009",
+    "ev-dk-ref-cosm20-002",
+    "ev-dk-ref-zoc13-067",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-ref-zcy11-010"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-096",
+   "capability": "applicability",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-zcy11-002",
+    "ev-dk-ref-zoc13-002",
+    "ev-dk-ref-cosm20-002",
+    "ev-dk-ref-cosm20-009",
+    "ev-dk-ref-zoc13-067",
+    "ev-dk-ref-zcy11-009",
+    "ev-dk-ref-zoc13-011"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-097",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-modflow",
+    "ev-dk-ref-oyc15-004",
+    "ev-dk-ref-lco20-050",
+    "ev-dk-ref-slc20-075",
+    "ev-dk-ref-lco20-053",
+    "ev-dk-ref-cch14a-030",
+    "ev-dk-ref-zoc13-015",
+    "ev-dk-ref-lco20-054"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-099",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-cosm20-002",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-zcy11-002",
+    "ev-dk-ref-zoc13-001",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-tc14-006"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.5,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-104",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-046",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-slc20-077",
+    "ev-dk-ref-pyh12-015",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-tcsc13-002"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-107",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-046",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-051",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-044",
+    "ev-dk-ref-lco20-078",
+    "ev-dk-ref-cch14a-047",
+    "ev-dk-ref-lco20-072"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-108",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-046",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-ott20-075",
+    "ev-dk-ref-cch14a-047",
+    "ev-dk-ref-ott20-080",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-oph16-029",
+    "ev-dk-ref-cch14a-051"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-112",
+   "capability": "applicability",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-blic21-136",
+    "ev-dk-ref-blic21-131",
+    "ev-dk-ref-tcc18-004",
+    "ev-dk-ref-cch14a-051"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-113",
+   "capability": "applicability",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-pyh12-029",
+    "ev-dk-ref-pyh12-032",
+    "ev-dk-ref-wbfe17-016",
+    "ev-dk-ref-cm08-008",
+    "ev-dk-ref-scc13-001",
+    "ev-dk-ref-gc15-009"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-116",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cosm20-002",
+    "ev-dk-ref-zoc13-001",
+    "ev-dk-ref-zcy11-002",
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-zcy11-009",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-zoc13-010"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-121",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-lct19-024",
+    "ev-dk-ref-cas18-140"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-123",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-oczc15-065",
+    "ev-dk-ref-pyh12-042",
+    "ev-dk-ref-ott20-067",
+    "ev-dk-ref-pyh12-030",
+    "ev-dk-ref-ott20-068",
+    "ev-dk-ref-pyh12-025",
+    "ev-dk-ref-pyh12-026",
+    "ev-dk-ref-ott20-064"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-125",
+   "capability": "requirement_translation",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-clrt17-029",
+    "ev-dk-ref-tcc18-027",
+    "ev-dk-ref-boh13-067",
+    "ev-gw-modflow",
+    "ev-dk-ref-lcc17-021"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-126",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-raw16-034",
+    "ev-dk-ref-raw16-075",
+    "ev-dk-ref-cch14a-049",
+    "ev-dk-ref-cas18-137",
+    "ev-dk-ref-cch14a-066"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-128",
+   "capability": "requirement_translation",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-dg94-009",
+    "ev-dk-ref-xow20-108",
+    "ev-dk-ref-lcc16b-121",
+    "ev-dk-ref-scc14-007",
+    "ev-dk-ref-tcsc13-078",
+    "ev-dk-ref-cm08-008",
+    "ev-dk-ref-gf10-061",
+    "ev-dk-ref-slh21-023"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-131",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-gw-observations",
+    "ev-dk-ref-aagp23-025",
+    "ev-dk-ref-tblo21-040",
+    "ev-dk-ref-aagp23-013",
+    "ev-dk-ref-aagp23-074",
+    "ev-dk-ref-tblo21-046",
+    "ev-dk-ref-aagp23-062",
+    "ev-dk-ref-tblo21-007"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-140",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-cch14a-006",
+    "ev-dk-ref-scc13-004",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-cch14a-051"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-152",
+   "capability": "applicability",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-051",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-cch14a-019",
+    "ev-dk-ref-cch14a-010",
+    "ev-dk-ref-tc14-014"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-153",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-ltc21-051",
+    "ev-dk-ref-bgv16-028",
+    "ev-dk-ref-cch14a-051",
+    "ev-dk-ref-cch14a-019",
+    "ev-dk-ref-cch14a-066"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-154",
+   "capability": "applicability",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-046",
+    "ev-dk-ref-cch14a-044",
+    "ev-dk-ref-cch14a-045",
+    "ev-dk-ref-cch14a-047"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-156",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-ott20-002",
+    "ev-dk-ref-cagm22-098",
+    "ev-dk-ref-tc14-002"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-162",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-kcgk16-066",
+    "ev-dk-ref-gkg18-055",
+    "ev-dk-ref-bka18-058",
+    "ev-dk-ref-pbc18-013",
+    "ev-dk-ref-aagp23-048",
+    "ev-dk-ref-gsc23-045",
+    "ev-dk-ref-pyh12-034",
+    "ev-dk-ref-cas18-103"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.16666666666666666,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-165",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-ott20-002",
+    "ev-dk-ref-ltc21-099"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-167",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-scc14-005",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-lct19-016",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-cch14a-046"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-170",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-tblo21-023",
+    "ev-dk-ref-tblo21-040",
+    "ev-dk-ref-kcgk16-010",
+    "ev-gw-decision",
+    "ev-dk-ref-tblo21-003"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-171",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-lct19-016",
+    "ev-dk-ref-raw16-047"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-172",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-lcc16b-031",
+    "ev-dk-ref-cctl15-016"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-173",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-scc13-006",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-scc14-005",
+    "ev-dk-ref-lcc16b-031"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-174",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-002",
+    "ev-dk-ref-tc14-006",
+    "ev-dk-ref-tc14-002",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-cch14a-066",
+    "ev-dk-ref-scc13-006",
+    "ev-dk-ref-lct19-016",
+    "ev-dk-ref-lct19-005"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-177",
+   "capability": "factual",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-004",
+    "ev-dk-ref-aagp23-076",
+    "ev-dk-ref-tblo21-007",
+    "ev-dk-ref-lc19-009",
+    "ev-dk-ref-lc19-010",
+    "ev-dk-ref-tblo21-040",
+    "ev-dk-ref-tblo21-013",
+    "ev-dk-ref-tblo21-103"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-223",
+   "capability": "citation_tracing",
+   "configuration": "ontology-soft-expand-rank-vector-vista",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-003",
+    "ev-dk-ref-blic21-131",
+    "ev-dk-ref-cch14a-071",
+    "ev-dk-ref-ltc21-001",
+    "ev-dk-ref-blic21-014",
+    "ev-dk-ref-blic21-134"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": null,
+   "strategy_calls": 0,
+   "strategy_parse_failure": null,
+   "strategy_latency_s": null,
+   "strategy_detail": null,
+   "routing_kept": null,
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-005",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-clrt20-017",
+    "ev-dk-ref-ltcc15-005",
+    "ev-dk-ref-cm08-033",
+    "ev-dk-ref-clrt20-006",
+    "ev-dk-ref-cm08-029",
+    "ev-dk-ref-cm08-050",
+    "ev-dk-ref-ltcc15-019",
+    "ev-dk-ref-clrt20-019"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": false,
+   "strategy_latency_s": 12.324,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 8
+   },
+   "routing_kept": [
+    "dk-ref-ltcc15",
+    "dk-ref-cm08",
+    "dk-ref-clrt20"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-006",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-005",
+    "ev-dk-ref-cm08-001",
+    "ev-dk-ref-cm08-007",
+    "ev-dk-ref-cm08-032",
+    "ev-dk-ref-pyh12-002",
+    "ev-dk-ref-gc15-050",
+    "ev-dk-ref-cm08-069",
+    "ev-dk-ref-cm08-003"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": false,
+   "strategy_latency_s": 12.221,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 8
+   },
+   "routing_kept": [
+    "dk-ref-gc15",
+    "dk-ref-pyh12",
+    "dk-ref-cm08"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-011",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lco20-108",
+    "ev-dk-ref-slh21-098",
+    "ev-dk-ref-slh21-031",
+    "ev-dk-ref-slh21-030",
+    "ev-dk-ref-ltc21-004",
+    "ev-dk-ref-ltc21-092",
+    "ev-dk-ref-slh21-015",
+    "ev-dk-ref-slh21-008"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 5.213,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-slh21",
+    "dk-ref-ltc21",
+    "dk-ref-lco20"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-015",
+   "capability": "applicability",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lco20-008",
+    "ev-dk-ref-lco20-007",
+    "ev-dk-ref-lco20-014",
+    "ev-dk-ref-cm08-059",
+    "ev-dk-ref-lco20-001",
+    "ev-dk-ref-lco20-076",
+    "ev-dk-ref-lco20-112",
+    "ev-dk-ref-lco20-012"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.024,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-lco20",
+    "dk-ref-cm08",
+    "dk-ref-gc15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-017",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-xow20-002",
+    "ev-dk-ref-xow20-013",
+    "ev-dk-ref-xow20-078",
+    "ev-dk-ref-xow20-130",
+    "ev-dk-ref-xow20-009",
+    "ev-dk-ref-xow20-067",
+    "ev-dk-ref-xow20-001",
+    "ev-dk-ref-xow20-105"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.017,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-xow20",
+    "dk-ref-lqs23",
+    "dk-ref-bgv16"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-018",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-xow20-119",
+    "ev-dk-ref-xow20-007",
+    "ev-dk-ref-xow20-067",
+    "ev-dk-ref-xow20-029",
+    "ev-dk-ref-xow20-113",
+    "ev-dk-ref-xow20-055",
+    "ev-dk-ref-scc14-131",
+    "ev-dk-ref-cctl15-060"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.055,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-xow20",
+    "dk-ref-scc14",
+    "dk-ref-cctl15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-019",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zwg23-021",
+    "ev-dk-ref-zwg23-011",
+    "ev-dk-ref-zwg23-124",
+    "ev-dk-ref-zwg23-001",
+    "ev-dk-ref-zwg23-126",
+    "ev-dk-ref-zwg23-071",
+    "ev-dk-ref-zwg23-009",
+    "ev-dk-ref-zwg23-012"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.024,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-zwg23",
+    "dk-ref-lqs23",
+    "dk-ref-ott20"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-040",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc14-070",
+    "ev-dk-ref-cch14a-003",
+    "ev-dk-ref-scc14-131",
+    "ev-dk-ref-scc14-049",
+    "ev-dk-ref-scc14-005",
+    "ev-dk-ref-cch14a-001",
+    "ev-dk-ref-slh21-015",
+    "ev-dk-ref-slh21-008"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-scc14",
+    "dk-ref-slh21",
+    "dk-ref-cch14a"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-045",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc13-080",
+    "ev-dk-ref-scc14-111",
+    "ev-dk-ref-scc14-130",
+    "ev-dk-ref-scc13-001",
+    "ev-dk-ref-scc14-132",
+    "ev-dk-ref-scc13-017",
+    "ev-dk-ref-scc14-009",
+    "ev-dk-ref-scc14-020"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-scc14",
+    "dk-ref-slh21",
+    "dk-ref-scc13"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-048",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc14-001",
+    "ev-dk-ref-clrt20-114",
+    "ev-dk-ref-scc14-009",
+    "ev-dk-ref-lco20-093",
+    "ev-dk-ref-lco20-155",
+    "ev-dk-ref-clrt20-160",
+    "ev-dk-ref-lco20-095",
+    "ev-dk-ref-scc14-003"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.012,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-clrt20",
+    "dk-ref-scc14",
+    "dk-ref-lco20"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-052",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc14-131",
+    "ev-dk-ref-cctl15-060",
+    "ev-dk-ref-cctl15-049",
+    "ev-dk-ref-slh21-030",
+    "ev-dk-ref-slh21-031",
+    "ev-dk-ref-scc14-070",
+    "ev-dk-ref-cctl15-001",
+    "ev-dk-ref-scc14-130"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.012,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-scc14",
+    "dk-ref-slh21",
+    "dk-ref-cctl15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-054",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cm08-010",
+    "ev-dk-ref-gc15-005",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-cm08-033",
+    "ev-dk-ref-cm08-059",
+    "ev-dk-ref-cm08-001",
+    "ev-dk-ref-oph16-024",
+    "ev-dk-ref-cm08-032"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-cm08",
+    "dk-ref-oph16",
+    "dk-ref-gc15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-057",
+   "capability": "applicability",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slh21-031",
+    "ev-dk-ref-ltc21-092",
+    "ev-dk-ref-slh21-030",
+    "ev-dk-ref-slh21-098",
+    "ev-dk-ref-ltc21-004",
+    "ev-dk-ref-ltc21-005",
+    "ev-dk-ref-slh21-015",
+    "ev-dk-ref-slh21-016"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.3333333333333333,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.017,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-ltc21",
+    "dk-ref-slh21",
+    "dk-ref-zwg23"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-058",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc14-020",
+    "ev-dk-ref-clrt20-114",
+    "ev-dk-ref-scc14-133",
+    "ev-dk-ref-scc14-001",
+    "ev-dk-ref-scc14-115",
+    "ev-dk-ref-clrt20-160",
+    "ev-dk-ref-clrt20-166",
+    "ev-dk-ref-fs22-036"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.012,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-clrt20",
+    "dk-ref-fs22",
+    "dk-ref-scc14"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-064",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-ltc21-093",
+    "ev-dk-ref-ltc21-004",
+    "ev-dk-ref-ltc21-099",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-gc15-052",
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-gc15-051",
+    "ev-dk-ref-gc15-056"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.02,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-gc15",
+    "dk-ref-ltc21",
+    "dk-ref-slh21"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-065",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tcc18-010",
+    "ev-dk-ref-lcc16b-033",
+    "ev-dk-ref-lcc16b-024",
+    "ev-dk-ref-lcc16b-121",
+    "ev-dk-ref-tcc18-005",
+    "ev-dk-ref-ltm17-059",
+    "ev-dk-ref-lcc16b-127",
+    "ev-dk-ref-lcc16b-143"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.015,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-tcc18",
+    "dk-ref-ltm17",
+    "dk-ref-lcc16b"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-069",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lc19-048",
+    "ev-dk-ref-ml12-022",
+    "ev-dk-ref-tcc18-011",
+    "ev-dk-ref-ml12-018",
+    "ev-dk-ref-tcc18-006",
+    "ev-dk-ref-lc19-011",
+    "ev-dk-ref-lc19-022",
+    "ev-dk-ref-ml12-042"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.016,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-ml12",
+    "dk-ref-tcc18",
+    "dk-ref-lc19"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-071",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lky19-003",
+    "ev-dk-ref-lky19-072",
+    "ev-dk-ref-lky19-085",
+    "ev-dk-ref-lky19-027",
+    "ev-dk-ref-lky19-028",
+    "ev-dk-ref-lkk17-010",
+    "ev-dk-ref-lky19-009",
+    "ev-dk-ref-lky19-006"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.016,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-lkk17",
+    "dk-ref-lky19",
+    "dk-ref-cm08"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-073",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-lcc16b-003",
+    "ev-dk-ref-slh21-015",
+    "ev-dk-ref-lcc16b-007",
+    "ev-dk-ref-gc15-051",
+    "ev-dk-ref-gc15-043",
+    "ev-dk-ref-gc15-052",
+    "ev-dk-ref-lcc16b-001"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.016,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-gc15",
+    "dk-ref-slh21",
+    "dk-ref-lcc16b"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-077",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc14-001",
+    "ev-dk-ref-clrt20-158",
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-clrt20-015",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-clrt20-145",
+    "ev-dk-ref-scc14-009",
+    "ev-dk-ref-clrt20-157"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.015,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-gc15",
+    "dk-ref-clrt20",
+    "dk-ref-scc14"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-080",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slh21-037",
+    "ev-dk-ref-clrt20-094",
+    "ev-dk-ref-clrt20-145",
+    "ev-dk-ref-clrt20-090",
+    "ev-dk-ref-clrt20-078",
+    "ev-dk-ref-clrt20-013",
+    "ev-dk-ref-clrt20-164",
+    "ev-dk-ref-slh21-017"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.236,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-clrt20",
+    "dk-ref-slh21",
+    "dk-ref-lcc16b"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-085",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cm08-059",
+    "ev-dk-ref-ltc21-093",
+    "ev-dk-ref-ltcc15-081",
+    "ev-dk-ref-ltcc15-094",
+    "ev-dk-ref-ltcc15-009",
+    "ev-dk-ref-ltcc15-085",
+    "ev-dk-ref-ltcc15-004",
+    "ev-dk-ref-ltc21-099"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.012,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-cm08",
+    "dk-ref-ltc21",
+    "dk-ref-ltcc15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-087",
+   "capability": "applicability",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-tcc18-001",
+    "ev-dk-ref-cctl15-006",
+    "ev-dk-ref-cctl15-060",
+    "ev-dk-ref-tcc18-005",
+    "ev-dk-ref-tcc18-004",
+    "ev-dk-ref-cctl15-062",
+    "ev-dk-ref-cctl15-052"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.016,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-cctl15",
+    "dk-ref-slh21",
+    "dk-ref-tcc18"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-089",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc13-010",
+    "ev-dk-ref-ltcc15-080",
+    "ev-dk-ref-scc14-070",
+    "ev-dk-ref-scc13-075",
+    "ev-dk-ref-ltcc15-074",
+    "ev-dk-ref-scc14-129",
+    "ev-dk-ref-scc13-066",
+    "ev-dk-ref-scc14-110"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-scc13",
+    "dk-ref-scc14",
+    "dk-ref-ltcc15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-091",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-cm08-033",
+    "ev-dk-ref-gc15-005",
+    "ev-dk-ref-lco20-005",
+    "ev-dk-ref-cm08-032",
+    "ev-dk-ref-lco20-076",
+    "ev-dk-ref-cm08-059",
+    "ev-dk-ref-gc15-052"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.017,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-cm08",
+    "dk-ref-lco20",
+    "dk-ref-gc15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-092",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zcy11-066",
+    "ev-dk-ref-zcy11-009",
+    "ev-dk-ref-scc14-135",
+    "ev-dk-ref-zcy11-064",
+    "ev-dk-ref-lco20-043",
+    "ev-dk-ref-zcy11-071",
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-zcy11-008"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.021,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-lco20",
+    "dk-ref-zcy11",
+    "dk-ref-scc14"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-093",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zcy11-066",
+    "ev-dk-ref-zoc13-069",
+    "ev-dk-ref-zoc13-028",
+    "ev-dk-ref-zcy11-071",
+    "ev-dk-ref-zoc13-091",
+    "ev-dk-ref-zcy11-008",
+    "ev-dk-ref-zoc13-011",
+    "ev-dk-ref-zcy11-006"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.023,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-zcy11",
+    "dk-ref-zoc13",
+    "dk-ref-oyc15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-096",
+   "capability": "applicability",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-zcy11-066",
+    "ev-dk-ref-zoc13-069",
+    "ev-dk-ref-zoc13-028",
+    "ev-dk-ref-zcy11-009",
+    "ev-dk-ref-zcy11-027",
+    "ev-dk-ref-zcy11-003",
+    "ev-dk-ref-zcy11-008",
+    "ev-dk-ref-zoc13-011"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.012,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-zcy11",
+    "dk-ref-zoc13",
+    "dk-ref-oyc15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-097",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-030",
+    "ev-dk-ref-lky19-057",
+    "ev-dk-ref-lky19-025",
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-cch14a-012",
+    "ev-dk-ref-lky19-066",
+    "ev-dk-ref-cch14a-078",
+    "ev-dk-ref-lky19-074"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.016,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-cch14a",
+    "dk-ref-slh21",
+    "dk-ref-lky19"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-099",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tcc18-011",
+    "ev-dk-ref-ltcc15-019",
+    "ev-dk-ref-clrt20-017",
+    "ev-dk-ref-tcc18-017",
+    "ev-dk-ref-ltcc15-005",
+    "ev-dk-ref-clrt20-006",
+    "ev-dk-ref-ltcc15-099",
+    "ev-dk-ref-ltcc15-107"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-tcc18",
+    "dk-ref-ltcc15",
+    "dk-ref-clrt20"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-104",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tcsc13-002",
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-ltcc15-074",
+    "ev-dk-ref-ltcc15-092",
+    "ev-dk-ref-tcsc13-085",
+    "ev-dk-ref-tcsc13-011",
+    "ev-dk-ref-ltcc15-005",
+    "ev-dk-ref-tcsc13-003"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.016,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-slh21",
+    "dk-ref-tcsc13",
+    "dk-ref-ltcc15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-107",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lco20-078",
+    "ev-dk-ref-lco20-072",
+    "ev-dk-ref-lco20-083",
+    "ev-dk-ref-lco20-130",
+    "ev-dk-ref-tcc19-054",
+    "ev-dk-ref-tcsc13-065",
+    "ev-dk-ref-lco20-017",
+    "ev-dk-ref-tcsc13-075"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.012,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-tcc19",
+    "dk-ref-tcsc13",
+    "dk-ref-lco20"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-108",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lky19-094",
+    "ev-dk-ref-vhw87-036",
+    "ev-dk-ref-cm08-003",
+    "ev-dk-ref-lky19-020",
+    "ev-dk-ref-lky19-019",
+    "ev-dk-ref-vhw87-029",
+    "ev-dk-ref-cm08-022",
+    "ev-dk-ref-cm08-012"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.021,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-cm08",
+    "dk-ref-vhw87",
+    "dk-ref-lky19"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-112",
+   "capability": "applicability",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-blic21-136",
+    "ev-dk-ref-blic21-131",
+    "ev-dk-ref-blic21-001",
+    "ev-dk-ref-blic21-129",
+    "ev-dk-ref-blic21-002",
+    "ev-dk-ref-blic21-011",
+    "ev-dk-ref-blic21-033",
+    "ev-dk-ref-ltc21-002"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.3333333333333333,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.058,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-gc15",
+    "dk-ref-blic21",
+    "dk-ref-ltc21"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-113",
+   "capability": "applicability",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-cm08-008",
+    "ev-dk-ref-lco20-154",
+    "ev-dk-ref-lco20-132",
+    "ev-dk-ref-cm08-002",
+    "ev-dk-ref-cm08-007",
+    "ev-dk-ref-slh21-007",
+    "ev-dk-ref-cm08-033"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.015,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-slh21",
+    "dk-ref-lco20",
+    "dk-ref-cm08"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-116",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-arg20-003",
+    "ev-dk-ref-arg20-031",
+    "ev-dk-ref-arg20-039",
+    "ev-dk-ref-arg20-006",
+    "ev-dk-ref-arg20-001",
+    "ev-dk-ref-arg20-032",
+    "ev-dk-ref-cm08-033",
+    "ev-dk-ref-cm08-032"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.012,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-ltc21",
+    "dk-ref-cm08",
+    "dk-ref-arg20"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-121",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-sc20-002",
+    "ev-dk-ref-clrt20-158",
+    "ev-dk-ref-lcc16b-002",
+    "ev-dk-ref-clrt20-057",
+    "ev-dk-ref-clrt20-015",
+    "ev-dk-ref-sc20-001",
+    "ev-dk-ref-clrt20-024",
+    "ev-dk-ref-lcc16b-014"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-sc20",
+    "dk-ref-clrt20",
+    "dk-ref-lcc16b"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-123",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-pyh12-042",
+    "ev-dk-ref-pyh12-030",
+    "ev-dk-ref-pyh12-025",
+    "ev-dk-ref-pyh12-026",
+    "ev-dk-ref-cm08-070",
+    "ev-dk-ref-pyh12-041",
+    "ev-dk-ref-pyh12-032",
+    "ev-dk-ref-pyh12-038"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-cm08",
+    "dk-ref-lky19",
+    "dk-ref-pyh12"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-125",
+   "capability": "requirement_translation",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-boh13-067",
+    "ev-dk-ref-lcc16b-033",
+    "ev-dk-ref-speb18-019",
+    "ev-dk-ref-lcc16b-100",
+    "ev-dk-ref-lcc16b-101",
+    "ev-dk-ref-lcc16b-084",
+    "ev-dk-ref-lcc16b-079",
+    "ev-dk-ref-boh13-055"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.021,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-speb18",
+    "dk-ref-boh13",
+    "dk-ref-lcc16b"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-126",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-raw16-034",
+    "ev-dk-ref-raw16-075",
+    "ev-dk-ref-raw16-003",
+    "ev-dk-ref-mgo20-088",
+    "ev-dk-ref-raw16-002",
+    "ev-dk-ref-mgo20-002",
+    "ev-dk-ref-cctl15-057",
+    "ev-dk-ref-raw16-007"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-cctl15",
+    "dk-ref-raw16",
+    "dk-ref-mgo20"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-128",
+   "capability": "requirement_translation",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-xow20-108",
+    "ev-dk-ref-cm08-008",
+    "ev-dk-ref-cns05-014",
+    "ev-dk-ref-xow20-031",
+    "ev-dk-ref-cns05-007",
+    "ev-dk-ref-cm08-070",
+    "ev-dk-ref-cns05-003",
+    "ev-dk-ref-cns05-002"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.014,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-cm08",
+    "dk-ref-xow20",
+    "dk-ref-cns05"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-131",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-bgv16-060",
+    "ev-dk-ref-ltcc15-073",
+    "ev-dk-ref-ltcc15-080",
+    "ev-dk-ref-bgv16-058",
+    "ev-dk-ref-ltm17-044",
+    "ev-dk-ref-ltm17-059",
+    "ev-dk-ref-bgv16-059",
+    "ev-dk-ref-ltm17-066"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.013,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-ltcc15",
+    "dk-ref-bgv16",
+    "dk-ref-ltm17"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-140",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tcc18-013",
+    "ev-dk-ref-blic21-136",
+    "ev-dk-ref-blic21-016",
+    "ev-dk-ref-tcc18-004",
+    "ev-dk-ref-ltc21-004",
+    "ev-dk-ref-ltc21-092",
+    "ev-dk-ref-blic21-119",
+    "ev-dk-ref-blic21-131"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.012,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-blic21",
+    "dk-ref-ltc21",
+    "dk-ref-tcc18"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-152",
+   "capability": "applicability",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lky19-079",
+    "ev-dk-ref-blic21-070",
+    "ev-dk-ref-okcp19-019",
+    "ev-dk-ref-blic21-016",
+    "ev-dk-ref-lky19-096",
+    "ev-dk-ref-okcp19-026",
+    "ev-dk-ref-blic21-002",
+    "ev-dk-ref-okcp19-030"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-blic21",
+    "dk-ref-lky19",
+    "dk-ref-okcp19"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-153",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-ltc21-051",
+    "ev-dk-ref-bgv16-028",
+    "ev-dk-ref-bgv16-048",
+    "ev-dk-ref-bgv16-002",
+    "ev-dk-ref-tcc19-058",
+    "ev-dk-ref-bgv16-075",
+    "ev-dk-ref-ltc21-030",
+    "ev-dk-ref-bgv16-001"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.022,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-ltc21",
+    "dk-ref-bgv16",
+    "dk-ref-tcc19"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-154",
+   "capability": "applicability",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cctl15-021",
+    "ev-dk-ref-cctl15-018",
+    "ev-dk-ref-tcc18-004",
+    "ev-dk-ref-cm08-059",
+    "ev-dk-ref-cctl15-024",
+    "ev-dk-ref-tcc18-011",
+    "ev-dk-ref-cctl15-031",
+    "ev-dk-ref-cctl15-041"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.012,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-cctl15",
+    "dk-ref-cm08",
+    "dk-ref-tcc18"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-156",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slc20-004",
+    "ev-dk-ref-slc20-071",
+    "ev-dk-ref-slc20-008",
+    "ev-dk-ref-mzjs18-040",
+    "ev-dk-ref-ltc21-051",
+    "ev-dk-ref-slc20-079",
+    "ev-dk-ref-slc20-018",
+    "ev-dk-ref-slc20-012"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-mzjs18",
+    "dk-ref-ltc21",
+    "dk-ref-slc20"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-162",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-kcgk16-066",
+    "ev-dk-ref-bka18-058",
+    "ev-dk-ref-aagp23-048",
+    "ev-dk-ref-aagp23-046",
+    "ev-dk-ref-bka18-054",
+    "ev-dk-ref-bka18-031",
+    "ev-dk-ref-aagp23-056",
+    "ev-dk-ref-kcgk16-062"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.16666666666666666,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.013,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-bka18",
+    "dk-ref-aagp23",
+    "dk-ref-kcgk16"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-165",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-ltc21-099",
+    "ev-dk-ref-gc15-043",
+    "ev-dk-ref-slh21-015",
+    "ev-dk-ref-ltc21-093",
+    "ev-dk-ref-slh21-021",
+    "ev-dk-ref-slh21-008",
+    "ev-dk-ref-ltc21-004"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-slh21",
+    "dk-ref-ltc21",
+    "dk-ref-gc15"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-167",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-gc15-043",
+    "ev-dk-ref-cch14a-003",
+    "ev-dk-ref-bgv16-057",
+    "ev-dk-ref-gc15-002",
+    "ev-dk-ref-cch14a-011",
+    "ev-dk-ref-cch14a-071",
+    "ev-dk-ref-cch14a-002"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.012,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-gc15",
+    "dk-ref-cch14a",
+    "dk-ref-bgv16"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-170",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-tblo21-023",
+    "ev-dk-ref-tblo21-040",
+    "ev-dk-ref-tblo21-003",
+    "ev-dk-ref-tblo21-079",
+    "ev-dk-ref-aagp23-036",
+    "ev-dk-ref-aagp23-076",
+    "ev-dk-ref-aagp23-013",
+    "ev-dk-ref-tblo21-004"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.013,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-gc15",
+    "dk-ref-tblo21",
+    "dk-ref-aagp23"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-171",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lct19-016",
+    "ev-dk-ref-ltc21-004",
+    "ev-dk-ref-lcc16b-031",
+    "ev-dk-ref-lct19-005",
+    "ev-dk-ref-ltc21-099",
+    "ev-dk-ref-lcc16b-034",
+    "ev-dk-ref-ltc21-092",
+    "ev-dk-ref-lct19-019"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.075,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-lct19",
+    "dk-ref-lcc16b",
+    "dk-ref-ltc21"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-172",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-lcc16b-031",
+    "ev-dk-ref-ltc21-004",
+    "ev-dk-ref-lcc16b-034",
+    "ev-dk-ref-slh21-021",
+    "ev-dk-ref-slh21-015",
+    "ev-dk-ref-ltc21-092",
+    "ev-dk-ref-slh21-031",
+    "ev-dk-ref-slh21-008"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.016,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-lcc16b",
+    "dk-ref-slh21",
+    "dk-ref-ltc21"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-173",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-slh21-030",
+    "ev-dk-ref-cch14a-003",
+    "ev-dk-ref-tcc18-005",
+    "ev-dk-ref-slh21-031",
+    "ev-dk-ref-tcc18-013",
+    "ev-dk-ref-cch14a-001",
+    "ev-dk-ref-slh21-098",
+    "ev-dk-ref-slh21-008"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.013,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-slh21",
+    "dk-ref-tcc18",
+    "dk-ref-cch14a"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-174",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-scc13-006",
+    "ev-dk-ref-gc15-009",
+    "ev-dk-ref-scc13-002",
+    "ev-dk-ref-scc13-004",
+    "ev-dk-ref-ltcc15-080",
+    "ev-dk-ref-scc13-001",
+    "ev-dk-ref-ltcc15-074",
+    "ev-dk-ref-gc15-043"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-gc15",
+    "dk-ref-ltcc15",
+    "dk-ref-scc13"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-177",
+   "capability": "factual",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-aagp23-076",
+    "ev-dk-ref-gra06-039",
+    "ev-dk-ref-ltc21-095",
+    "ev-dk-ref-gra06-021",
+    "ev-dk-ref-aagp23-048",
+    "ev-dk-ref-aagp23-067",
+    "ev-dk-ref-gra06-055",
+    "ev-dk-ref-aagp23-002"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 0.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-aagp23",
+    "dk-ref-gra06",
+    "dk-ref-ltc21"
+   ],
+   "neighbors_added": []
+  },
+  {
+   "case_id": "y-223",
+   "capability": "citation_tracing",
+   "configuration": "vector-vista-route3-rerank32",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "retrieved_ids": [
+    "ev-dk-ref-cch14a-071",
+    "ev-dk-ref-ltc21-001",
+    "ev-dk-ref-lct19-001",
+    "ev-dk-ref-ltc21-086",
+    "ev-dk-ref-lct19-016",
+    "ev-dk-ref-ltc21-092",
+    "ev-dk-ref-ltc21-015",
+    "ev-dk-ref-ltc21-007"
+   ],
+   "retrieval_recall": null,
+   "source_recall": 1.0,
+   "top3_recall": null,
+   "dss_recall": null,
+   "domain_recall": null,
+   "strategy": "rerank",
+   "strategy_calls": 1,
+   "strategy_parse_failure": true,
+   "strategy_latency_s": 0.011,
+   "strategy_detail": {
+    "candidates": 32,
+    "reranked": 0
+   },
+   "routing_kept": [
+    "dk-ref-ltc21",
+    "dk-ref-lct19",
+    "dk-ref-cch14a"
+   ],
+   "neighbors_added": []
+  }
+ ]
+}

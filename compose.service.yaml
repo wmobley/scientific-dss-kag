@@ -1,0 +1,132 @@
+# Domain evidence service, whole stack on one machine (docs/design/2026-11-22-domain-evidence-service.md).
+#   cp .env.service.example .env.service   # fill in the placeholders; the file is git-ignored
+#   docker compose -f compose.service.yaml --env-file .env.service up --build
+# Only the query service is published, on loopback. The database and search-models pod have no host port and sit on an
+# internal-only network; the query service and worker also join `egress` to reach Tejas and Tapis.
+name: scientific-dss-service
+
+x-service-env: &service-env
+  DSS_SERVICE_MODE: "1"
+  DSS_DB_HOST: db
+  DSS_DB_PORT: "5432"
+  DSS_DB_NAME: ${DSS_DB_NAME:-dss_service}
+  DSS_DB_SSLMODE: ${DSS_DB_SSLMODE:-prefer}
+  DSS_SEARCH_MODELS: ${DSS_SEARCH_MODELS:-remote}
+  DSS_SEARCH_MODELS_URL: ${DSS_SEARCH_MODELS_URL:-http://search-models:8000}
+  DSS_SEARCH_MODELS_SECRET: ${DSS_SEARCH_MODELS_SECRET:?set DSS_SEARCH_MODELS_SECRET in .env.service}
+  DSS_TAPIS_BASE_URL: ${DSS_TAPIS_BASE_URL:-https://portals.tapis.io}
+  DSS_UPLOAD_DIR: /data/uploads
+  DSS_TOKEN_KEY: ${DSS_TOKEN_KEY:?set DSS_TOKEN_KEY in .env.service}
+  DSS_ALLOW_JOB_SUBMISSION: ${DSS_ALLOW_JOB_SUBMISSION:-0}
+  OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  DSS_GATEWAY_URL: ${DSS_GATEWAY_URL:-}
+  DSS_GATEWAY_TOKEN: ${DSS_GATEWAY_TOKEN:-}
+  DSS_LLM_RATE_PER_MINUTE: ${DSS_LLM_RATE_PER_MINUTE:-40}
+  DSS_LLM_MAX_CALLS: ${DSS_LLM_MAX_CALLS:-}
+
+x-hardening: &hardening
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+
+services:
+  db:
+    image: pgvector/pgvector:pg16@sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f
+    # No `ports:` on purpose. To inspect it from the host, use: docker compose exec db psql -U $DSS_DB_OWNER
+    environment:
+      POSTGRES_USER: ${DSS_DB_OWNER:-dss_owner}
+      POSTGRES_DB: ${DSS_DB_NAME:-dss_service}
+      POSTGRES_PASSWORD: ${DSS_DB_OWNER_PASSWORD:?set DSS_DB_OWNER_PASSWORD in .env.service}
+      DSS_DB_API_PASSWORD: ${DSS_DB_API_PASSWORD:?set DSS_DB_API_PASSWORD in .env.service}
+      DSS_DB_WORKER_PASSWORD: ${DSS_DB_WORKER_PASSWORD:?set DSS_DB_WORKER_PASSWORD in .env.service}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./deploy/db-init:/docker-entrypoint-initdb.d:ro
+    networks: [backend]
+    mem_limit: 1g
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  migrate:
+    build: {context: ., dockerfile: Dockerfile.service}
+    image: scientific-dss-kag-service:local
+    command: ["python", "/deploy/db-grants/apply.py"]
+    environment:
+      DSS_DB_HOST: db
+      DSS_DB_PORT: "5432"
+      DSS_DB_NAME: ${DSS_DB_NAME:-dss_service}
+      DSS_DB_USER: ${DSS_DB_OWNER:-dss_owner}
+      DSS_DB_PASSWORD: ${DSS_DB_OWNER_PASSWORD:?set DSS_DB_OWNER_PASSWORD in .env.service}
+      DSS_DB_SSLMODE: ${DSS_DB_SSLMODE:-prefer}
+    volumes:
+      - ./deploy/db-grants:/deploy/db-grants:ro
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [backend]
+    restart: "no"
+    mem_limit: 512m
+    read_only: true
+    tmpfs: [/tmp]
+    <<: *hardening
+
+  search-models:
+    build: {context: ., dockerfile: Dockerfile.search-models}
+    image: scientific-dss-kag-search-models:local
+    environment:
+      DSS_SEARCH_MODELS_SECRET: ${DSS_SEARCH_MODELS_SECRET:?set DSS_SEARCH_MODELS_SECRET in .env.service}
+    networks: [backend]   # internal only: no host port, no egress; models are built into the image
+    mem_limit: 6g
+    <<: *hardening
+
+  api:
+    image: scientific-dss-kag-service:local
+    build: {context: ., dockerfile: Dockerfile.service}
+    command: ["uvicorn", "scientific_dss_kag.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:${DSS_PORT:-8091}:8000"
+    environment:
+      <<: *service-env
+      DSS_DB_USER: dss_api
+      DSS_DB_PASSWORD: ${DSS_DB_API_PASSWORD:?set DSS_DB_API_PASSWORD in .env.service}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      search-models: {condition: service_started}
+    networks: [backend, egress]
+    mem_limit: 1g
+    read_only: true
+    tmpfs: [/tmp]
+    <<: *hardening
+
+  worker:
+    image: scientific-dss-kag-service:local
+    command: ["python", "-m", "scientific_dss_kag.worker"]
+    environment:
+      <<: *service-env
+      DSS_DB_USER: dss_worker
+      DSS_DB_PASSWORD: ${DSS_DB_WORKER_PASSWORD:?set DSS_DB_WORKER_PASSWORD in .env.service}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [backend, egress]
+    healthcheck:
+      disable: true   # the image healthcheck probes the web port, which the worker does not serve
+    mem_limit: 2g
+    read_only: true
+    tmpfs: [/tmp]
+    <<: *hardening
+
+networks:
+  backend:
+    internal: true    # no route out, nothing published
+  egress: {}          # outbound only, for Tejas and Tapis
+
+volumes:
+  db-data:
+  uploads:

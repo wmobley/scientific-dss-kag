@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from scientific_dss_kag.api import create_app
 from scientific_dss_kag.kag_adapter import KagAdapter, KagSettings, KagUnavailable
-from scientific_dss_kag.kag_citations import CitationError, answer_tags, normalize, resolve_citations
+from scientific_dss_kag.kag_citations import CitationError, answer_tags, claim_citations, normalize, resolve_citations
 from scientific_dss_kag.models import RetrievalRequest
 from scientific_dss_kag.retrieval import Retriever
 from scientific_dss_kag.settings import OpenAISettings
@@ -92,7 +92,7 @@ def test_answer_tags_are_reported_but_not_trusted():
 def test_retrieve_returns_resolved_results_and_honest_attribution(tmp_path, retriever):
     out = adapter(tmp_path).retrieve(REQUEST, retriever)
     assert out["mode"] == "kag" and [r["evidence"]["id"] for r in out["results"]] == ["ev-gw-drawdown", "ev-gw-decision", "ev-gw-modflow"]  # k=3
-    assert out["answer_reference_tags"] == ["chunk:0_0"] and "not independently verified" in out["attribution"]
+    assert out["answer_reference_tags"] == ["chunk:0_0"] and "unverified" in out["attribution"] and out["answer_claims"] is None
     assert out["results"][0]["source"]["id"] == "gw-drawdown" and out["corpus_hash"] == retriever.corpus_hash
 
 
@@ -196,3 +196,50 @@ def test_relative_settings_become_absolute_paths_without_following_the_venv_syml
     KagAdapter(relative)._run_subprocess("q", tmp_path / "out.json")
     assert seen["args"][0] == str(tmp_path / "venv/bin/python") and Path(seen["args"][0]).is_symlink()  # the venv path, not the base interpreter
     assert seen["args"][1] == str(tmp_path / "q.py") and seen["cwd"] == tmp_path / "project"
+
+
+def chunks_from_trace():
+    """The mapping scripts/kag_query.py reads from KAG's reporter: chunk:0_M is the M-th reference, document_id its chunk ID."""
+    return [{"id": f"chunk:0_{i}", "document_id": r["chunk_id"], "content": r["content"]} for i, r in enumerate(TRACE["reference"])]
+
+
+def test_claims_are_attributed_per_tag_through_the_verified_mapping(retriever):
+    answer = ('Pumping lowers head <reference id="chunk:0_0"></reference>. Compaction below the preconsolidation head is '
+              'permanent <reference id="chunk:0_0"></reference><reference id="chunk:0_1"></reference>. Done.')
+    claims, rest = claim_citations(answer, chunks_from_trace(), evidence(retriever), retriever.sources)
+    assert claims == [{"text": "Pumping lowers head", "evidence_ids": ["ev-gw-drawdown"]},
+                      {"text": ". Compaction below the preconsolidation head is permanent", "evidence_ids": ["ev-gw-drawdown", "ev-gw-modflow"]}] \
+        and rest == ". Done."
+    assert claim_citations("No citations here.", chunks_from_trace(), evidence(retriever), retriever.sources) == ([], "No citations here.")
+
+
+@pytest.mark.parametrize("answer, chunks, why", [
+    ('x <reference id="chunk:0_99"></reference>', None, "tag mapping"),
+    ('x <reference id="chunk:0_99"></reference>', "use-trace", "not in its reference list"),
+])
+def test_a_tag_outside_the_verified_mapping_rejects_the_answer(retriever, answer, chunks, why):
+    with pytest.raises(CitationError, match=why):
+        claim_citations(answer, chunks_from_trace() if chunks else None, evidence(retriever), retriever.sources)
+
+
+@pytest.mark.parametrize("edit, why", [
+    (lambda c: c[0].update(document_id="ev-invented"), "not reviewed evidence"),
+    (lambda c: c[0].update(content="altered passage"), "differs from our evidence"),
+    (lambda c: c[1].update(id=c[0]["id"]), "repeats a tag"),
+    (lambda c: c.append("x"), "malformed"),
+])
+def test_a_bad_tag_mapping_rejects_the_whole_result(retriever, edit, why):
+    chunks = chunks_from_trace()
+    edit(chunks)
+    with pytest.raises(CitationError, match=why):
+        claim_citations("x", chunks, evidence(retriever), retriever.sources)
+
+
+def test_retrieve_reports_claim_attribution_when_a_mapping_is_present(tmp_path, retriever):
+    result = dict(TRACE, answer='Head falls <reference id="chunk:0_0"></reference>.', answer_chunks=chunks_from_trace())
+    out = adapter(tmp_path, result=result).retrieve(REQUEST, retriever)
+    assert out["answer_claims"] == [{"text": "Head falls", "evidence_ids": ["ev-gw-drawdown"]}] and out["answer_uncited_text"] == "."
+    assert "not proof" in out["attribution"]
+    with pytest.raises(KagUnavailable) as info:
+        adapter(tmp_path, result=dict(result, answer_chunks=[{"id": "chunk:0_0", "document_id": "ev-invented", "content": "x"}])).retrieve(REQUEST, retriever)
+    assert info.value.code == "kag_invalid_result"

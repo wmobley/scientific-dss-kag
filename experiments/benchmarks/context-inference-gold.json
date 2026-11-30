@@ -1,0 +1,178 @@
+{
+ "status": "reviewed",
+ "drafted_by": "assistant, 2026-11-10",
+ "note": "Drafted by the assistant on 2026-11-10 from the question wording alone, before any classifier was scored. Reviewed the same day by Will Mobley: q08, q16, q17, q18 and q19 were extended with the classes he confirmed, q01, q04 and q20 were kept as drafted, and the questions he did not comment on were accepted as drafted. It measures class inference only, not retrieval quality. All questions are about groundwater, and 20 questions can expose a weak classifier but cannot rank two good ones.",
+ "cases": [
+  {
+   "id": "q01",
+   "query": "What observation data do I need to calibrate a groundwater flow model?",
+   "expected": [
+    "ComputationalModel",
+    "Dataset",
+    "InformationNeed",
+    "ValidationActivity"
+   ]
+  },
+  {
+   "id": "q02",
+   "query": "How uncertain are the aquifer property estimates?",
+   "expected": [
+    "ScientificVariable",
+    "Uncertainty"
+   ]
+  },
+  {
+   "id": "q03",
+   "query": "Which pumping scenarios should we compare for the pumping limits decision?",
+   "expected": [
+    "Alternative",
+    "DecisionProblem"
+   ]
+  },
+  {
+   "id": "q04",
+   "query": "What assumptions does the subsidence simulation make?",
+   "expected": [
+    "Assumption",
+    "ComputationalModel",
+    "ScientificMethod"
+   ]
+  },
+  {
+   "id": "q05",
+   "query": "Who is affected if pumping is restricted?",
+   "expected": [
+    "DecisionProblem",
+    "Stakeholder"
+   ]
+  },
+  {
+   "id": "q06",
+   "query": "What is the objective of the groundwater management study?",
+   "expected": [
+    "DecisionProblem",
+    "Objective"
+   ]
+  },
+  {
+   "id": "q07",
+   "query": "Which variables does MODFLOW 6 require?",
+   "expected": [
+    "ComputationalModel",
+    "ScientificVariable"
+   ]
+  },
+  {
+   "id": "q08",
+   "query": "How was the land surface displacement measured?",
+   "expected": [
+    "Dataset",
+    "ScientificMethod",
+    "ScientificVariable"
+   ]
+  },
+  {
+   "id": "q09",
+   "query": "Is there evidence that reducing pumping reverses subsidence?",
+   "expected": [
+    "Evidence",
+    "ScientificClaim"
+   ]
+  },
+  {
+   "id": "q10",
+   "query": "How can we validate simulated against observed subsidence?",
+   "expected": [
+    "ComputationalModel",
+    "Dataset",
+    "ValidationActivity"
+   ]
+  },
+  {
+   "id": "q11",
+   "query": "What information is missing before we can decide on pumping limits?",
+   "expected": [
+    "DecisionProblem",
+    "InformationNeed"
+   ]
+  },
+  {
+   "id": "q12",
+   "query": "Which method addresses the need for subsidence projections?",
+   "expected": [
+    "InformationNeed",
+    "ScientificMethod"
+   ]
+  },
+  {
+   "id": "q13",
+   "query": "What does the claim that head recovery restores deformation rest on?",
+   "expected": [
+    "Evidence",
+    "ScientificClaim"
+   ]
+  },
+  {
+   "id": "q14",
+   "query": "What is the decision pathway from objectives to alternatives?",
+   "expected": [
+    "Alternative",
+    "DecisionPathway",
+    "Objective"
+   ]
+  },
+  {
+   "id": "q15",
+   "query": "Which datasets feed the calibration?",
+   "expected": [
+    "Dataset",
+    "ValidationActivity"
+   ]
+  },
+  {
+   "id": "q16",
+   "query": "What limits how far we can trust a simulated projection?",
+   "expected": [
+    "ComputationalModel",
+    "Uncertainty",
+    "ValidationActivity"
+   ]
+  },
+  {
+   "id": "q17",
+   "query": "What hydraulic conductivity values are used?",
+   "expected": [
+    "Dataset",
+    "ScientificVariable"
+   ]
+  },
+  {
+   "id": "q18",
+   "query": "Compare MODFLOW 2005 and MODFLOW 6 for compaction.",
+   "expected": [
+    "Alternative",
+    "ComputationalModel",
+    "ScientificMethod"
+   ]
+  },
+  {
+   "id": "q19",
+   "query": "Who should review the model results?",
+   "expected": [
+    "ComputationalModel",
+    "Stakeholder",
+    "ValidationActivity"
+   ]
+  },
+  {
+   "id": "q20",
+   "query": "What data gaps remain for the aquifer?",
+   "expected": [
+    "Dataset",
+    "InformationNeed"
+   ]
+  }
+ ],
+ "reviewer": "Will Mobley",
+ "reviewed_on": "2026-11-10"
+}

@@ -1,0 +1,595 @@
+{
+ "_note": "Per-passage concept tags and keep decisions, keyed by evidence ID. Passages listed with concepts are promoted to reviewed when the layer is built with --tags and --reviewer; everything else stays candidate. Drafted by the assistant on 2026-11-17 from a reading of the passages; the reviewer named at build time is the person who promotes them.",
+ "ev-dk-yanez2025-010": {
+  "concepts": [
+   "Evidence",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "five components of a user-adaptive visualization"
+ },
+ "ev-dk-yanez2025-013": {
+  "concepts": [
+   "Evidence",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "five components of a user-adaptive visualization"
+ },
+ "ev-dk-yanez2025-033": {
+  "concepts": [
+   "Evidence",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "five components of a user-adaptive visualization"
+ },
+ "ev-dk-yanez2025-035": {
+  "concepts": [
+   "Evidence",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "five components of a user-adaptive visualization"
+ },
+ "ev-dk-yanez2025-181": {
+  "concepts": [
+   "Evidence",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "five components of a user-adaptive visualization"
+ },
+ "ev-dk-yanez2025-036": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificMethod"
+  ],
+  "keep": true,
+  "note": "user modelling techniques and trade-offs"
+ },
+ "ev-dk-yanez2025-043": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificMethod"
+  ],
+  "keep": true,
+  "note": "user modelling techniques and trade-offs"
+ },
+ "ev-dk-yanez2025-075": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificMethod"
+  ],
+  "keep": true,
+  "note": "user modelling techniques and trade-offs"
+ },
+ "ev-dk-yanez2025-080": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificMethod"
+  ],
+  "keep": true,
+  "note": "user modelling techniques and trade-offs"
+ },
+ "ev-dk-yanez2025-011": {
+  "concepts": [
+   "Evidence",
+   "Guidance",
+   "Publication",
+   "Requirement",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "degree of guidance; mixed-initiative; user control"
+ },
+ "ev-dk-yanez2025-012": {
+  "concepts": [
+   "Evidence",
+   "Guidance",
+   "Publication",
+   "Requirement",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "when to adapt vs let the user take control; users do not customize"
+ },
+ "ev-dk-yanez2025-177": {
+  "concepts": [
+   "Evidence",
+   "Guidance",
+   "Publication",
+   "Requirement",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "when to adapt vs let the user take control; users do not customize"
+ },
+ "ev-dk-yanez2025-140": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Guidance",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "orienting / directing / prescribing"
+ },
+ "ev-dk-yanez2025-141": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Guidance",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "orienting / directing / prescribing"
+ },
+ "ev-dk-yanez2025-144": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Guidance",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "orienting / directing / prescribing"
+ },
+ "ev-dk-yanez2025-149": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Guidance",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "orienting / directing / prescribing"
+ },
+ "ev-dk-yanez2025-146": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Guidance",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "Voyager: accept or reject suggestions"
+ },
+ "ev-dk-yanez2025-150": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "prescribed highlighting: useful but half found it distracting"
+ },
+ "ev-dk-yanez2025-152": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Guidance",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "highlighting types; effect depends on user characteristics and task complexity; cognitive cost of switching views"
+ },
+ "ev-dk-yanez2025-153": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Guidance",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "highlighting types; effect depends on user characteristics and task complexity; cognitive cost of switching views"
+ },
+ "ev-dk-yanez2025-154": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Guidance",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "highlighting types; effect depends on user characteristics and task complexity; cognitive cost of switching views"
+ },
+ "ev-dk-yanez2025-112": {
+  "concepts": [
+   "ApplicabilityCondition",
+   "Evidence",
+   "Finding",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "low visual literacy users benefit most from highlights"
+ },
+ "ev-dk-yanez2025-113": {
+  "concepts": [
+   "ApplicabilityCondition",
+   "Evidence",
+   "Finding",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "low visual literacy users benefit most from highlights"
+ },
+ "ev-dk-yanez2025-091": {
+  "concepts": [
+   "ApplicabilityCondition",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "locus of control findings across studies"
+ },
+ "ev-dk-yanez2025-092": {
+  "concepts": [
+   "ApplicabilityCondition",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "locus of control findings across studies"
+ },
+ "ev-dk-yanez2025-093": {
+  "concepts": [
+   "ApplicabilityCondition",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "locus of control findings across studies"
+ },
+ "ev-dk-yanez2025-094": {
+  "concepts": [
+   "ApplicabilityCondition",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "locus of control findings across studies"
+ },
+ "ev-dk-yanez2025-096": {
+  "concepts": [
+   "ApplicabilityCondition",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "locus of control findings across studies"
+ },
+ "ev-dk-yanez2025-136": {
+  "concepts": [
+   "Evidence",
+   "Guidance",
+   "Publication",
+   "Uncertainty"
+  ],
+  "keep": true,
+  "note": "adaptation assignment least researched; when to adapt is open"
+ },
+ "ev-dk-yanez2025-139": {
+  "concepts": [
+   "Evidence",
+   "Guidance",
+   "Publication",
+   "Uncertainty"
+  ],
+  "keep": true,
+  "note": "adaptation assignment least researched; when to adapt is open"
+ },
+ "ev-dk-yanez2025-175": {
+  "concepts": [
+   "Evidence",
+   "Guidance",
+   "Publication",
+   "Uncertainty"
+  ],
+  "keep": true,
+  "note": "adaptation assignment least researched; when to adapt is open"
+ },
+ "ev-dk-yanez2025-165": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Guidance",
+   "Publication",
+   "ScientificClaim",
+   "ValidationActivity"
+  ],
+  "keep": true,
+  "note": "quantitative evaluation metrics incl. cognitive load"
+ },
+ "ev-dk-ref-cch14a-002": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Carenini 2014 highlighting study results"
+ },
+ "ev-dk-ref-cch14a-045": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Carenini 2014 highlighting study results"
+ },
+ "ev-dk-ref-cch14a-049": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Carenini 2014 highlighting study results"
+ },
+ "ev-dk-ref-cch14a-051": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Carenini 2014 highlighting study results"
+ },
+ "ev-dk-ref-cch14a-066": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Carenini 2014 highlighting study results"
+ },
+ "ev-dk-ref-tc14-002": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "Toker & Conati 2014: least effective intervention is a distractor in gaze data"
+ },
+ "ev-dk-ref-tc14-006": {
+  "concepts": [
+   "Artifact",
+   "Evidence",
+   "Finding",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "Toker & Conati 2014: least effective intervention is a distractor in gaze data"
+ },
+ "ev-dk-ref-zcy11-002": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Ziemkiewicz 2011 locus of control and layout"
+ },
+ "ev-dk-ref-zcy11-003": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Ziemkiewicz 2011 locus of control and layout"
+ },
+ "ev-dk-ref-zcy11-009": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "Ziemkiewicz 2011 locus of control and layout"
+ },
+ "ev-dk-ref-zcy11-010": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "Ziemkiewicz 2011 locus of control and layout"
+ },
+ "ev-dk-ref-zoc13-001": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "Ziemkiewicz 2013 locus of control and layout"
+ },
+ "ev-dk-ref-zoc13-002": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Ziemkiewicz 2013 locus of control and layout"
+ },
+ "ev-dk-ref-zoc13-010": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "Ziemkiewicz 2013 locus of control and layout"
+ },
+ "ev-dk-ref-zoc13-011": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "Ziemkiewicz 2013 locus of control and layout"
+ },
+ "ev-dk-ref-zoc13-067": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Ziemkiewicz 2013 locus of control and layout"
+ },
+ "ev-dk-ref-cosm20-002": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Crouser 2020 analysts: internal LOC higher interaction volume"
+ },
+ "ev-dk-ref-cosm20-009": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Crouser 2020 analysts: internal LOC higher interaction volume"
+ },
+ "ev-dk-ref-cosm20-010": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication"
+  ],
+  "keep": true,
+  "note": "Crouser 2020 analysts: internal LOC higher interaction volume"
+ },
+ "ev-dk-ref-gc15-002": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificMethod"
+  ],
+  "keep": true,
+  "note": "Gingerich & Conati 2015 gaze-based prediction of task and performance"
+ },
+ "ev-dk-ref-gc15-003": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificMethod"
+  ],
+  "keep": true,
+  "note": "Gingerich & Conati 2015 gaze-based prediction of task and performance"
+ },
+ "ev-dk-ref-gc15-004": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificMethod"
+  ],
+  "keep": true,
+  "note": "Gingerich & Conati 2015 gaze-based prediction of task and performance"
+ },
+ "ev-dk-ref-cch14a-044": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Carenini 2014 results (main and interaction effects of highlighting interventions)"
+ },
+ "ev-dk-ref-cch14a-046": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Carenini 2014 results (main and interaction effects of highlighting interventions)"
+ },
+ "ev-dk-ref-cch14a-047": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Carenini 2014 results (main and interaction effects of highlighting interventions)"
+ },
+ "ev-dk-ref-cch14a-048": {
+  "concepts": [
+   "Evidence",
+   "Finding",
+   "Publication",
+   "ScientificClaim"
+  ],
+  "keep": true,
+  "note": "Carenini 2014 results (main and interaction effects of highlighting interventions)"
+ }
+}

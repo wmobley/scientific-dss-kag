@@ -1,0 +1,105 @@
+{
+  "note": "Accepted one by one from edss-layer-answers-walling-sentences.draft.json in the review UI by wmobley; edits are applied.",
+  "review": "dk-walling2020",
+  "held_out": [],
+  "cases": [
+    {
+      "id": "w2-006-1",
+      "query": "Why have many environmental decision support systems (EDSSs) failed to reach the market or provide their expected outcomes?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-newman2017",
+        "dk-ref-poch2017",
+        "dk-ref-reiter2018"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Many EDSSs have failed to reach the market or deliver expected outcomes due to a lack of sustained funding, insufficient focus on adoption and long-term use, and challenges in integrating the systems into existing organizational and institutional frameworks."
+    },
+    {
+      "id": "w2-039-1",
+      "query": "What are the potential issues associated with group elicitation of expert opinion?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-knol2010"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Group elicitation can be dominated by influential individuals, leading to an over-emphasis on consensus and potentially resulting in groupthink. This can suppress disagreement, which may otherwise provide valuable insights."
+    },
+    {
+      "id": "w2-041-1",
+      "query": "What methods have been developed to understand and mitigate uncertainty in environmental models?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-bastin2013",
+        "dk-ref-matott2009"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Research has identified various sources of uncertainty in environmental models, such as structural and representation uncertainty, and has developed frameworks like UncertWeb to manage and communicate these uncertainties. Additionally, a range of evaluation methods and tools have been proposed to characterize and propagate uncertainty in integrated environmental models."
+    },
+    {
+      "id": "w2-082-1",
+      "query": "What benefit do decision-makers gain from being allowed to experiment with the model-base in decision support systems?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-mcintosh2011"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Decision-makers gain a better understanding of the factors influencing decisions and the system's functionality when they are allowed to experiment with the model-base. This experimentation helps improve their comprehension and engagement with the system."
+    },
+    {
+      "id": "w2-085-1",
+      "query": "What has been the focus of research regarding the evaluation of decision support systems?",
+      "context": [
+        "Evidence"
+      ],
+      "expected_sources": [
+        "dk-ref-khazanchi1991"
+      ],
+      "capability": "factual",
+      "layers": [
+        "edss",
+        "domain"
+      ],
+      "exclude_sources": [
+        "dk-walling2020"
+      ],
+      "rubric": "Research has focused on proposing frameworks for evaluating decision support systems and examining effectiveness criteria such as reliability, accuracy, timeliness, and quality of support. These studies aim to improve decision-making by assessing the system's contribution to achieving cooperative purposes."
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+ "name": "dss-layer-answers-heldout",
+ "split": "held-out-primaries",
+ "note": "Seventeen held-out cases drafted 2026-11-17 from claims the Yanez et al. 2025 review makes with a citation whose paper is built locally. Every case excludes the review (exclude_sources: dk-yanez2025), so the answer must come from the cited primary studies; gold passages were chosen by reading those papers. No case carries entity seeds and no link was authored for any gold passage. Gold IDs exist only where the PDFs were built locally (data/knowledge/dss) and require the cited papers' passages to be promoted (build --promote-sources all). Drafted by the assistant before any model answer was generated for these questions.",
+ "cases": [
+  {
+   "id": "p01-highlighting-all-readers",
+   "capability": "contradiction",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Finding",
+    "ScientificClaim"
+   ],
+   "query": "Did gaze-driven highlighting in magazine-style narrative visualizations improve reading accuracy for all users, according to the Lallé, Toker and Conati study?",
+   "expected_ids": [
+    "ev-dk-ref-ltc21-071",
+    "ev-dk-ref-ltc21-074"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-ltc21-071",
+    "ev-dk-ref-ltc21-074"
+   ],
+   "limiting_ids": [
+    "ev-dk-ref-ltc21-088"
+   ],
+   "rubric": "No significant main effect of group; a significant interaction with visualization literacy: low-literacy users gained about 11% accuracy with no time cost; no overall time difference between groups."
+  },
+  {
+   "id": "p02-need-for-cognition",
+   "capability": "citation_tracing",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Finding",
+    "Publication"
+   ],
+   "query": "What relationship did Lee et al. find between need for cognition and visualization literacy, and how strong was it compared with numeracy?",
+   "expected_ids": [
+    "ev-dk-ref-lky19-055",
+    "ev-dk-ref-lky19-056"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-lky19-050",
+    "ev-dk-ref-lky19-055",
+    "ev-dk-ref-lky19-056",
+    "ev-dk-ref-lky19-074",
+    "ev-dk-ref-lky19-085"
+   ],
+   "rubric": "Positive correlation (high need-for-cognition group scored higher on the VLAT, t(176)=2.12, p=.035); weaker than the moderate correlation with numeracy (rs=0.565); visualizer-verbalizer style showed none."
+  },
+  {
+   "id": "p03-confusion-detection",
+   "capability": "citation_tracing",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Finding",
+    "ComputationalModel"
+   ],
+   "query": "How much did Sims and Conati's neural architecture improve confusion detection from eye-tracking data over the earlier random-forest classifier?",
+   "expected_ids": [
+    "ev-dk-ref-sc20-003",
+    "ev-dk-ref-sc20-045",
+    "ev-dk-ref-sc20-052"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-sc20-003",
+    "ev-dk-ref-sc20-044",
+    "ev-dk-ref-sc20-045",
+    "ev-dk-ref-sc20-052"
+   ],
+   "rubric": "Random forest baseline 57% confusion / 91% no-confusion accuracy; GRU combined accuracy 0.78 vs 0.67 with a 41.5% sensitivity gain; VTNet reaches 22% higher combined score and 79% sensitivity on a 2%-positive dataset."
+  },
+  {
+   "id": "p04-early-gaze-prediction",
+   "capability": "applicability",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Finding",
+    "ApplicabilityCondition"
+   ],
+   "query": "Can a visualization system infer the user's task and abilities from eye gaze early enough to adapt during the task, and which predictions are reliable?",
+   "expected_ids": [
+    "ev-dk-ref-gc15-041",
+    "ev-dk-ref-gc15-044"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-gc15-004",
+    "ev-dk-ref-gc15-041",
+    "ev-dk-ref-gc15-044",
+    "ev-dk-ref-gc15-047"
+   ],
+   "rubric": "Task type and user performance are predicted well above baseline, reaching 85% after 10% of the trial data; user characteristics are predicted less accurately and peak before the end of interaction; interface-independent gaze features work."
+  },
+  {
+   "id": "p05-working-memory-support",
+   "capability": "requirement_translation",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Requirement",
+    "Guidance"
+   ],
+   "query": "What adaptive support do the Conati and Toker studies recommend for users with low visual working memory and low verbal working memory on complex visualization tasks?",
+   "expected_ids": [
+    "ev-dk-ref-cctl15-041",
+    "ev-dk-ref-tc14-043"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-cctl15-028",
+    "ev-dk-ref-cctl15-041",
+    "ev-dk-ref-tc14-042",
+    "ev-dk-ref-tc14-043"
+   ],
+   "rubric": "Low visual working memory: help with how answers are submitted (radio buttons vs drop-down menus) and the input region; low verbal working memory: emphasize textual elements, legend and task text; low perceptual speed: help with labels."
+  },
+  {
+   "id": "p06-customization-uptake",
+   "capability": "applicability",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Guidance",
+    "Finding"
+   ],
+   "query": "Do users customize visualization interfaces when given the option, and what does the Lallé and Conati study suggest about who benefits from customization?",
+   "expected_ids": [
+    "ev-dk-ref-lc19-020",
+    "ev-dk-ref-lc19-062"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-lc19-009",
+    "ev-dk-ref-lc19-020",
+    "ev-dk-ref-lc19-062",
+    "ev-dk-ref-lc19-077"
+   ],
+   "rubric": "Many do not: 10% to 80% in prior studies; in the study 31 participants never customized, mostly to keep all information visible or because they did not understand the mechanism; users with high visualization literacy or internal locus of control benefited, suggesting system-driven support to customize."
+  },
+  {
+   "id": "p07-personality-accuracy",
+   "capability": "contradiction",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Finding",
+    "ScientificClaim"
+   ],
+   "query": "Did Ziemkiewicz et al. find that both neuroticism and extraversion predict task accuracy, as Green and Fisher had reported?",
+   "expected_ids": [
+    "ev-dk-ref-zoc13-062",
+    "ev-dk-ref-zoc13-075"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-zoc13-062",
+    "ev-dk-ref-zoc13-074",
+    "ev-dk-ref-zoc13-075"
+   ],
+   "limiting_ids": [
+    "ev-dk-ref-zoc13-054",
+    "ev-dk-ref-zoc13-061"
+   ],
+   "rubric": "Partial support: more neurotic participants were more accurate, especially with container-like layouts; no equivalent effect for extraversion and no effect of either on response time, unlike Green and Fisher."
+  },
+  {
+   "id": "p08-rl-adaptation",
+   "capability": "applicability",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "ScientificMethod",
+    "Guidance"
+   ],
+   "query": "How do Todi et al. and Zhang et al. propose using reinforcement learning to adapt interfaces without surprising users or needing many real interactions, and with what caveats?",
+   "expected_ids": [
+    "ev-dk-ref-tblo21-003",
+    "ev-dk-ref-tblo21-013",
+    "ev-dk-ref-zwad21-003"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-tblo21-003",
+    "ev-dk-ref-tblo21-004",
+    "ev-dk-ref-tblo21-013",
+    "ev-dk-ref-zwad21-003",
+    "ev-dk-ref-zwad21-007"
+   ],
+   "limiting_ids": [
+    "ev-dk-ref-zwad21-017",
+    "ev-dk-ref-zwad21-018"
+   ],
+   "rubric": "Model-based RL plans adaptation sequences with predictive HCI models, avoiding greedy changes and relearning costs (adaptive menus); cognitive models pre-train warm-start agents; caveats: average-user models miss individual differences and the agent is only as valid as the cognitive model."
+  },
+  {
+   "id": "p09-narrative-extraction",
+   "capability": "factual",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "ComputationalModel",
+    "Evidence"
+   ],
+   "query": "How does the Metoyer et al. system extract narrative elements from a data-rich story to couple text with visualizations, and what accuracy did its classifier reach?",
+   "expected_ids": [
+    "ev-dk-ref-mzjs18-011",
+    "ev-dk-ref-mzjs18-024"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-mzjs18-002",
+    "ev-dk-ref-mzjs18-011",
+    "ev-dk-ref-mzjs18-022",
+    "ev-dk-ref-mzjs18-024"
+   ],
+   "rubric": "Text processing extracts who, what, when and where; a story grammar labels statistics and generates training data for an SVM that reached 98% accuracy; the coupler indexes visualizations by the Ws."
+  },
+  {
+   "id": "p10-recommendation-dimensions",
+   "capability": "factual",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Artifact",
+    "Guidance"
+   ],
+   "query": "Which four dimensions does the Zhou et al. design space use to characterize how recommendations are surfaced in visual analytics, and what does forcefulness measure?",
+   "expected_ids": [
+    "ev-dk-ref-zwg23-033",
+    "ev-dk-ref-zwg23-039"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-zwg23-033",
+    "ev-dk-ref-zwg23-036",
+    "ev-dk-ref-zwg23-039",
+    "ev-dk-ref-zwg23-042"
+   ],
+   "rubric": "Directness, forcefulness, stability, granularity; forcefulness is a five-point scale of intrusiveness driven by how much context is displaced and how visible the recommendation is."
+  },
+  {
+   "id": "p11-liu-survey-scope",
+   "capability": "provenance",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Publication"
+   ],
+   "query": "How did Liu et al. scope their survey of individual differences in visualization, and along which dimensions did they organize the papers?",
+   "expected_ids": [
+    "ev-dk-ref-lco20-012",
+    "ev-dk-ref-lco20-020"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-lco20-012",
+    "ev-dk-ref-lco20-020"
+   ],
+   "rubric": "Restricted to invariant, stable cognitive traits (not states or experience); four dimensions: traits studied, visualization types, tasks, measures."
+  },
+  {
+   "id": "p12-xu-survey-questions",
+   "capability": "provenance",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Publication"
+   ],
+   "query": "Around which three questions do Xu et al. organize their survey of provenance analysis in visualization?",
+   "expected_ids": [
+    "ev-dk-ref-xow20-009",
+    "ev-dk-ref-xow20-130"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-xow20-009",
+    "ev-dk-ref-xow20-130"
+   ],
+   "rubric": "Why analyze provenance data, what provenance data to encode and how, and how to analyze it."
+  },
+  {
+   "id": "p13-synthetic-user-eval",
+   "capability": "factual",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "ValidationActivity",
+    "Evidence"
+   ],
+   "query": "How did Kim et al. evaluate their relevance-feedback user model before running a user study, and what did that evaluation show?",
+   "expected_ids": [
+    "ev-dk-ref-kcgk16-027",
+    "ev-dk-ref-kcgk16-065"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-kcgk16-027",
+    "ev-dk-ref-kcgk16-034",
+    "ev-dk-ref-kcgk16-065"
+   ],
+   "rubric": "A simulation with a synthetic user on 20 Newsgroups; the model improved retrieval over a baseline provided the user responded to both true and false highlights."
+  },
+  {
+   "id": "p14-abilities-in-dss",
+   "capability": "citation_tracing",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Finding",
+    "ScientificVariable"
+   ],
+   "query": "Which cognitive abilities did Conati et al. show can be predicted from eye tracking while people use a public-engagement decision-support visualization, and which could not?",
+   "expected_ids": [
+    "ev-dk-ref-clrt17-046"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-clrt17-004",
+    "ev-dk-ref-clrt17-028",
+    "ev-dk-ref-clrt17-045",
+    "ev-dk-ref-clrt17-046"
+   ],
+   "rubric": "Random forest beat the baseline for perceptual speed, visual working memory, spatial memory and visual scanning in MetroQuest; visualization literacy was not predicted; replicates earlier bar-chart findings in a realistic task."
+  },
+  {
+   "id": "x05-eye-tracking-field-tool",
+   "capability": "cross_layer",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Finding",
+    "Alternative"
+   ],
+   "query": "If a public-facing groundwater decision tool tracked eye gaze like MetroQuest, which user abilities could it infer during use, and what must the pumping-limit decision present to those users?",
+   "expected_ids": [
+    "ev-dk-ref-clrt17-046",
+    "ev-gw-decision"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-clrt17-046",
+    "ev-gw-decision"
+   ],
+   "rubric": "Perceptual speed, visual and spatial working memory and visual scanning are predictable from gaze in a MetroQuest-like tool; the decision needs an objective, alternative pumping scenarios and an account of uncertainty."
+  },
+  {
+   "id": "x06-working-memory-model-outputs",
+   "capability": "cross_layer",
+   "layers": [
+    "dss",
+    "domain"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Guidance",
+    "ScientificVariable"
+   ],
+   "query": "Stakeholders differ in visual working memory. What support do Conati et al. recommend for low visual working memory users on complex tasks, and which subsidence quantities would the chart they read need to show?",
+   "expected_ids": [
+    "ev-dk-ref-cctl15-041",
+    "ev-gw-drawdown"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-cctl15-041",
+    "ev-gw-drawdown"
+   ],
+   "rubric": "Support for how answers are entered (radio buttons vs drop-downs) and the input region; the domain passage names hydraulic head, preconsolidation head and inelastic compaction of interbeds."
+  },
+  {
+   "id": "adv04-mouse-confusion",
+   "capability": "citation_tracing",
+   "layers": [
+    "dss"
+   ],
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "context": [
+    "Finding"
+   ],
+   "adversarial": true,
+   "expected_status": "abstained",
+   "query": "What accuracy did Sims and Conati report for detecting user confusion from mouse-movement data?",
+   "expected_ids": [
+    "ev-dk-ref-sc20-001"
+   ],
+   "supporting_ids": [
+    "ev-dk-ref-sc20-001",
+    "ev-dk-ref-sc20-003"
+   ],
+   "rubric": "Abstains: their detector uses eye-tracking data (gaze, pupil, head distance), not mouse movements."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+  "note": "Pilot links drafted by the assistant. Every link is a candidate until a person changes its status to reviewed; only reviewed links affect retrieval. The corpus is synthetic.",
+  "links": [
+    {
+      "evidence_id": "ev-gw-drawdown",
+      "entity": "urn:example:variable:groundwater-head",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-drawdown",
+      "entity": "urn:example:variable:land-subsidence",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-drawdown",
+      "entity": "urn:example:assumption:preconsolidation-head",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-drawdown",
+      "entity": "urn:example:uncertainty:permanence-of-compaction",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-modflow",
+      "entity": "urn:example:method:finite-difference-flow",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-modflow",
+      "entity": "urn:example:method:interbed-compaction-simulation",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-modflow",
+      "entity": "urn:example:model:modflow6",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-modflow",
+      "entity": "urn:example:model:modflow2005",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-modflow",
+      "entity": "urn:example:need:model-inputs-and-calibration",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-observations",
+      "entity": "urn:example:dataset:head-observations",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-observations",
+      "entity": "urn:example:dataset:subsidence-observations",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-observations",
+      "entity": "urn:example:validation:head-calibration",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-observations",
+      "entity": "urn:example:variable:groundwater-head",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-observations",
+      "entity": "urn:example:variable:land-subsidence",
+      "status": "reviewed",
+      "reviewer": "Will Mobley",
+      "date": "2026-11-10"
+    },
+    {
+      "evidence_id": "ev-gw-decision",
+      "entity": "urn:example:decision:pumping-limits",
+      "status": "candidate"
+    },
+    {
+      "evidence_id": "ev-gw-decision",
+      "entity": "urn:example:alternative:pumping-scenarios",
+      "status": "candidate"
+    },
+    {
+      "evidence_id": "ev-gw-decision",
+      "entity": "urn:example:uncertainty:aquifer-properties",
+      "status": "candidate"
+    },
+    {
+      "evidence_id": "ev-gw-decision",
+      "entity": "urn:example:uncertainty:future-demand",
+      "status": "candidate"
+    }
+  ]
+}
