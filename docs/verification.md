@@ -1328,3 +1328,23 @@ Pods `dsskagdb` (MINT `postgres-pgvector:sha-1d23b2c`), `dsskagsearch` and `dssk
 | plain question, first after search pod start | answered, 53.8 s (models loading) |
 | in-depth question | answered, 33.5 s (target 30 s; mostly Tejas judging) |
 | plain question, warm | answered, 4.4 s |
+
+
+## 2026-11-30: the `dss-viz` domain live (DSS presentation and visualization)
+
+Layer `dss` (Yanez review and its cited papers: 10,048 passages, 117 papers) imported into project `gw-team` only (not
+shared; user approved storing processed paper text). Domain `dss-viz` created through `POST /domains` with layers `["dss"]`;
+its passage vectors seeded from the Vista cache (10,048 of 10,048) and uploaded to `dsskagvectors` (229 MB, 11.6 s). Images
+`sha-00e5e33`. One question each, not a benchmark run.
+
+| question | mode | result |
+|---|---|---|
+| How should a decision support system display uncertainty to stakeholders? | plain, first after start | answered, 47.7 s, 4 claims, 8 papers cited |
+| the same | in depth | answered, 112.8 s, 5 claims, 18 citations from 10 papers |
+| What makes stakeholders trust a decision support tool? | plain | answered, 21.0 s, 5 claims, 8 papers |
+| vbd: How does climate affect mosquito habitat suitability? | plain | answered, 5.7 s, 4 citations |
+
+Found: a domain whose `domain.json` declares no `layers` loads every layer visible to its project, so importing `dss` into
+`gw-team` silently attached it to `vbd` (10,053 passages, refused as not prepared). Fixed for `vbd` by declaring `layers: []`.
+Before this fix, an unprepared domain embedded its whole corpus inside the question and jammed the search-models pod for all
+domains; it is now refused at once (`index_not_ready`).

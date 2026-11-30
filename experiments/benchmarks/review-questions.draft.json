@@ -1,0 +1,1001 @@
+{
+ "note": "Research questions taken from the gold review papers' own structure (2026-11-30, draft for review). One question per section of the review: Yanez 2025's five adaptation components plus evaluation and open challenges; Walling & Vaneeckhaute 2020's 13 challenges (its Table 1). Plain language, no author names. `start` is the review passage where the section begins; a section runs to the next section's start or to `end`. scripts/build_review_questions.py fills in passage ranges, gold papers and the linked paragraph and sentence questions, and writes this file. Generated; edit the spec, not this file.",
+ "status": "draft: research questions not yet reviewed by two people",
+ "reviews": {
+  "yanez": {
+   "source_id": "dk-yanez2025",
+   "layer": "dss",
+   "questions": 7,
+   "table_rows_found": null
+  },
+  "walling": {
+   "source_id": "dk-walling2020",
+   "layer": "edss",
+   "questions": 13,
+   "table_rows_found": 13
+  }
+ },
+ "questions": [
+  {
+   "id": "rq-y1",
+   "review": "yanez",
+   "section": "5 Input",
+   "query": "What kinds of information about a user can an adaptive visualization system collect, and what are the strengths and limits of each kind?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-039",
+    "ev-dk-yanez2025-040",
+    "ev-dk-yanez2025-041",
+    "ev-dk-yanez2025-042",
+    "ev-dk-yanez2025-043",
+    "ev-dk-yanez2025-044",
+    "ev-dk-yanez2025-045",
+    "ev-dk-yanez2025-046",
+    "ev-dk-yanez2025-047",
+    "ev-dk-yanez2025-048",
+    "ev-dk-yanez2025-049",
+    "ev-dk-yanez2025-050",
+    "ev-dk-yanez2025-051",
+    "ev-dk-yanez2025-052",
+    "ev-dk-yanez2025-053",
+    "ev-dk-yanez2025-054",
+    "ev-dk-yanez2025-055",
+    "ev-dk-yanez2025-056",
+    "ev-dk-yanez2025-057",
+    "ev-dk-yanez2025-058",
+    "ev-dk-yanez2025-059",
+    "ev-dk-yanez2025-060",
+    "ev-dk-yanez2025-061",
+    "ev-dk-yanez2025-062",
+    "ev-dk-yanez2025-063"
+   ],
+   "expected_sources": [
+    "dk-ref-arg20",
+    "dk-ref-bcs16",
+    "dk-ref-bgv16",
+    "dk-ref-blic21",
+    "dk-ref-ca95",
+    "dk-ref-cch14a",
+    "dk-ref-ch09",
+    "dk-ref-ckc08",
+    "dk-ref-clrt20",
+    "dk-ref-cmn80",
+    "dk-ref-cns05",
+    "dk-ref-dgdlm15",
+    "dk-ref-gkg18",
+    "dk-ref-gra06",
+    "dk-ref-gw09",
+    "dk-ref-jh13",
+    "dk-ref-kc12",
+    "dk-ref-lcc17",
+    "dk-ref-lco20",
+    "dk-ref-ltc21",
+    "dk-ref-ltcc15",
+    "dk-ref-ml12",
+    "dk-ref-mzjs18",
+    "dk-ref-oczc15",
+    "dk-ref-ogw19",
+    "dk-ref-okcp19",
+    "dk-ref-ott20",
+    "dk-ref-oyc15",
+    "dk-ref-pbc18",
+    "dk-ref-pyh12",
+    "dk-ref-pyo13",
+    "dk-ref-ray09",
+    "dk-ref-sc20",
+    "dk-ref-scc13",
+    "dk-ref-scc14",
+    "dk-ref-slh21",
+    "dk-ref-ssv18",
+    "dk-ref-tcc19",
+    "dk-ref-tcsc13",
+    "dk-ref-vh16",
+    "dk-ref-wllm13",
+    "dk-ref-xow20"
+   ],
+   "cited_not_ingested": 15,
+   "linked_questions": {
+    "paragraph": [
+     "y-045",
+     "y-048",
+     "y-052",
+     "y-057",
+     "y-058"
+    ],
+    "sentence": [
+     "y2-040-1",
+     "y2-040-2",
+     "y2-041-1",
+     "y2-043-2",
+     "y2-043-3",
+     "y2-044-1",
+     "y2-044-2",
+     "y2-046-1",
+     "y2-049-1",
+     "y2-050-1",
+     "y2-051-1",
+     "y2-053-1",
+     "y2-053-2",
+     "y2-053-3",
+     "y2-054-1",
+     "y2-054-2",
+     "y2-059-1",
+     "y2-060-1"
+    ]
+   }
+  },
+  {
+   "id": "rq-y2",
+   "review": "yanez",
+   "section": "6 User modelling",
+   "query": "How do adaptive visualization systems turn the data they collect about a user into a model of that user?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-064",
+    "ev-dk-yanez2025-065",
+    "ev-dk-yanez2025-066",
+    "ev-dk-yanez2025-067",
+    "ev-dk-yanez2025-068",
+    "ev-dk-yanez2025-069",
+    "ev-dk-yanez2025-070",
+    "ev-dk-yanez2025-071",
+    "ev-dk-yanez2025-072",
+    "ev-dk-yanez2025-073",
+    "ev-dk-yanez2025-074",
+    "ev-dk-yanez2025-075",
+    "ev-dk-yanez2025-076",
+    "ev-dk-yanez2025-077",
+    "ev-dk-yanez2025-078",
+    "ev-dk-yanez2025-079",
+    "ev-dk-yanez2025-080",
+    "ev-dk-yanez2025-081",
+    "ev-dk-yanez2025-082",
+    "ev-dk-yanez2025-083",
+    "ev-dk-yanez2025-084",
+    "ev-dk-yanez2025-085",
+    "ev-dk-yanez2025-086",
+    "ev-dk-yanez2025-087",
+    "ev-dk-yanez2025-088",
+    "ev-dk-yanez2025-089"
+   ],
+   "expected_sources": [
+    "dk-ref-abh15",
+    "dk-ref-bgv16",
+    "dk-ref-bka18",
+    "dk-ref-cch14a",
+    "dk-ref-clrt17",
+    "dk-ref-clrt20",
+    "dk-ref-cm08",
+    "dk-ref-gc15",
+    "dk-ref-gglby16",
+    "dk-ref-gkg18",
+    "dk-ref-gmhz13",
+    "dk-ref-gsc23",
+    "dk-ref-lcc16b",
+    "dk-ref-lkk17",
+    "dk-ref-lky19",
+    "dk-ref-ltcc15",
+    "dk-ref-ml12",
+    "dk-ref-mzjs18",
+    "dk-ref-pbc18",
+    "dk-ref-sc20",
+    "dk-ref-scc13",
+    "dk-ref-scc14",
+    "dk-ref-slc20",
+    "dk-ref-slh21",
+    "dk-ref-vhw87",
+    "dk-ref-wbfe17",
+    "dk-ref-xow20",
+    "dk-ref-zff22"
+   ],
+   "cited_not_ingested": 13,
+   "linked_questions": {
+    "paragraph": [
+     "y-065",
+     "y-071",
+     "y-073",
+     "y-077",
+     "y-080",
+     "y-085",
+     "y-087"
+    ],
+    "sentence": [
+     "y2-064-1",
+     "y2-069-1",
+     "y2-069-2",
+     "y2-070-1",
+     "y2-072-1",
+     "y2-075-1",
+     "y2-076-1",
+     "y2-079-1",
+     "y2-079-2",
+     "y2-082-1",
+     "y2-084-1",
+     "y2-084-2",
+     "y2-084-3",
+     "y2-089-1"
+    ]
+   }
+  },
+  {
+   "id": "rq-y3",
+   "review": "yanez",
+   "section": "7 User representation",
+   "query": "Which user characteristics, long-term and short-term, have adaptive visualizations adapted to, and how do those characteristics affect how people use visualizations?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-090",
+    "ev-dk-yanez2025-091",
+    "ev-dk-yanez2025-092",
+    "ev-dk-yanez2025-093",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-095",
+    "ev-dk-yanez2025-096",
+    "ev-dk-yanez2025-097",
+    "ev-dk-yanez2025-098",
+    "ev-dk-yanez2025-099",
+    "ev-dk-yanez2025-100",
+    "ev-dk-yanez2025-101",
+    "ev-dk-yanez2025-102",
+    "ev-dk-yanez2025-103",
+    "ev-dk-yanez2025-104",
+    "ev-dk-yanez2025-105",
+    "ev-dk-yanez2025-106",
+    "ev-dk-yanez2025-107",
+    "ev-dk-yanez2025-108",
+    "ev-dk-yanez2025-109",
+    "ev-dk-yanez2025-110",
+    "ev-dk-yanez2025-111",
+    "ev-dk-yanez2025-112",
+    "ev-dk-yanez2025-113",
+    "ev-dk-yanez2025-114",
+    "ev-dk-yanez2025-115",
+    "ev-dk-yanez2025-116",
+    "ev-dk-yanez2025-117",
+    "ev-dk-yanez2025-118",
+    "ev-dk-yanez2025-119",
+    "ev-dk-yanez2025-120",
+    "ev-dk-yanez2025-121",
+    "ev-dk-yanez2025-122",
+    "ev-dk-yanez2025-123",
+    "ev-dk-yanez2025-124",
+    "ev-dk-yanez2025-125",
+    "ev-dk-yanez2025-126"
+   ],
+   "expected_sources": [
+    "dk-ref-aagp23",
+    "dk-ref-arg20",
+    "dk-ref-bcs16",
+    "dk-ref-bgv16",
+    "dk-ref-blic21",
+    "dk-ref-bm13",
+    "dk-ref-bo24",
+    "dk-ref-brbf14",
+    "dk-ref-bwh23",
+    "dk-ref-cctl15",
+    "dk-ref-clrt17",
+    "dk-ref-clrt20",
+    "dk-ref-cm08",
+    "dk-ref-cosm20",
+    "dk-ref-dg94",
+    "dk-ref-dgdlm15",
+    "dk-ref-gf10",
+    "dk-ref-gglby16",
+    "dk-ref-gmob22",
+    "dk-ref-gz09",
+    "dk-ref-heh09",
+    "dk-ref-jh06",
+    "dk-ref-jh07",
+    "dk-ref-lc19",
+    "dk-ref-lct19",
+    "dk-ref-lkh16",
+    "dk-ref-lkk17",
+    "dk-ref-lky19",
+    "dk-ref-ltc21",
+    "dk-ref-ltcc15",
+    "dk-ref-ltm17",
+    "dk-ref-mdf12",
+    "dk-ref-mgo20",
+    "dk-ref-moc21",
+    "dk-ref-mzjs18",
+    "dk-ref-ogw19",
+    "dk-ref-oph16",
+    "dk-ref-ott20",
+    "dk-ref-oyc15",
+    "dk-ref-pbc18",
+    "dk-ref-po23",
+    "dk-ref-pyo13",
+    "dk-ref-raw16",
+    "dk-ref-rmb11",
+    "dk-ref-sc20",
+    "dk-ref-scc13",
+    "dk-ref-sfn20",
+    "dk-ref-slc20",
+    "dk-ref-sza18",
+    "dk-ref-tc14",
+    "dk-ref-tcc18",
+    "dk-ref-tcsc13",
+    "dk-ref-vhw87",
+    "dk-ref-wbfe17",
+    "dk-ref-wllm13",
+    "dk-ref-wlmb14",
+    "dk-ref-yaksj07",
+    "dk-ref-zcy11",
+    "dk-ref-zoc13"
+   ],
+   "cited_not_ingested": 18,
+   "linked_questions": {
+    "paragraph": [
+     "y-091",
+     "y-093",
+     "y-096",
+     "y-097",
+     "y-099",
+     "y-104",
+     "y-107",
+     "y-108",
+     "y-112",
+     "y-113",
+     "y-116",
+     "y-121",
+     "y-125",
+     "y-126"
+    ],
+    "sentence": [
+     "y2-090-1",
+     "y2-090-2",
+     "y2-092-1",
+     "y2-094-1",
+     "y2-094-2",
+     "y2-098-1",
+     "y2-100-1",
+     "y2-102-1",
+     "y2-102-2",
+     "y2-102-3",
+     "y2-102-4",
+     "y2-103-1",
+     "y2-103-2",
+     "y2-105-1",
+     "y2-109-1",
+     "y2-110-1",
+     "y2-115-1",
+     "y2-115-2",
+     "y2-117-1",
+     "y2-117-2",
+     "y2-119-1",
+     "y2-119-2",
+     "y2-123-1",
+     "y2-123-2",
+     "y2-123-3",
+     "y2-123-4"
+    ]
+   }
+  },
+  {
+   "id": "rq-y4",
+   "review": "yanez",
+   "section": "8 Adaptation assignment",
+   "query": "How do adaptive visualization systems decide which adaptation to apply for a particular user?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-127",
+    "ev-dk-yanez2025-128",
+    "ev-dk-yanez2025-129",
+    "ev-dk-yanez2025-130",
+    "ev-dk-yanez2025-131",
+    "ev-dk-yanez2025-132",
+    "ev-dk-yanez2025-133",
+    "ev-dk-yanez2025-134",
+    "ev-dk-yanez2025-135",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-137",
+    "ev-dk-yanez2025-138",
+    "ev-dk-yanez2025-139"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16",
+    "dk-ref-bp05",
+    "dk-ref-cas18",
+    "dk-ref-cbl12",
+    "dk-ref-ltc21",
+    "dk-ref-mzjs18",
+    "dk-ref-si94",
+    "dk-ref-tblo21",
+    "dk-ref-zwad21"
+   ],
+   "cited_not_ingested": 5,
+   "linked_questions": {
+    "paragraph": [
+     "y-128",
+     "y-131"
+    ],
+    "sentence": [
+     "y2-129-1",
+     "y2-129-2",
+     "y2-130-1",
+     "y2-132-2",
+     "y2-133-1"
+    ]
+   }
+  },
+  {
+   "id": "rq-y5",
+   "review": "yanez",
+   "section": "9 Intervention",
+   "query": "In what ways, and how strongly, can a visualization system adapt or intervene to help a user?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-141",
+    "ev-dk-yanez2025-142",
+    "ev-dk-yanez2025-143",
+    "ev-dk-yanez2025-144",
+    "ev-dk-yanez2025-145",
+    "ev-dk-yanez2025-146",
+    "ev-dk-yanez2025-147",
+    "ev-dk-yanez2025-148",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-150",
+    "ev-dk-yanez2025-151",
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-153",
+    "ev-dk-yanez2025-154",
+    "ev-dk-yanez2025-155",
+    "ev-dk-yanez2025-156"
+   ],
+   "expected_sources": [
+    "dk-ref-bcs16",
+    "dk-ref-blic21",
+    "dk-ref-cch14a",
+    "dk-ref-dsk14",
+    "dk-ref-ggl14",
+    "dk-ref-gkg18",
+    "dk-ref-gw09",
+    "dk-ref-krd22",
+    "dk-ref-ltc21",
+    "dk-ref-mwn19",
+    "dk-ref-ott20",
+    "dk-ref-pbc18",
+    "dk-ref-ssv18",
+    "dk-ref-zcy11"
+   ],
+   "cited_not_ingested": 6,
+   "linked_questions": {
+    "paragraph": [
+     "y-152",
+     "y-153",
+     "y-154",
+     "y-156"
+    ],
+    "sentence": [
+     "y2-140-1",
+     "y2-143-1",
+     "y2-145-1",
+     "y2-147-1",
+     "y2-147-2",
+     "y2-148-1",
+     "y2-149-1",
+     "y2-150-1",
+     "y2-151-1"
+    ]
+   }
+  },
+  {
+   "id": "rq-y6",
+   "review": "yanez",
+   "section": "10 Evaluation",
+   "query": "How are user-adaptive visualization systems evaluated, and which metrics and study methods are used?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-157",
+    "ev-dk-yanez2025-158",
+    "ev-dk-yanez2025-159",
+    "ev-dk-yanez2025-160",
+    "ev-dk-yanez2025-161",
+    "ev-dk-yanez2025-162",
+    "ev-dk-yanez2025-163",
+    "ev-dk-yanez2025-164",
+    "ev-dk-yanez2025-165",
+    "ev-dk-yanez2025-166",
+    "ev-dk-yanez2025-167",
+    "ev-dk-yanez2025-168",
+    "ev-dk-yanez2025-169",
+    "ev-dk-yanez2025-170",
+    "ev-dk-yanez2025-171",
+    "ev-dk-yanez2025-172",
+    "ev-dk-yanez2025-173",
+    "ev-dk-yanez2025-174"
+   ],
+   "expected_sources": [
+    "dk-ref-aagp23",
+    "dk-ref-abh15",
+    "dk-ref-ahm16",
+    "dk-ref-arg20",
+    "dk-ref-bgv16",
+    "dk-ref-blic21",
+    "dk-ref-boh13",
+    "dk-ref-bwh23",
+    "dk-ref-cagm22",
+    "dk-ref-dkzh20",
+    "dk-ref-fs22",
+    "dk-ref-ggl14",
+    "dk-ref-gglby16",
+    "dk-ref-gkg18",
+    "dk-ref-gsc23",
+    "dk-ref-gwl10",
+    "dk-ref-kcgk16",
+    "dk-ref-lc19",
+    "dk-ref-lqs23",
+    "dk-ref-ltc21",
+    "dk-ref-mdf12",
+    "dk-ref-mzjs18",
+    "dk-ref-oyc15",
+    "dk-ref-plw23",
+    "dk-ref-pyo13",
+    "dk-ref-sc20",
+    "dk-ref-sfn20",
+    "dk-ref-slh21",
+    "dk-ref-speb18",
+    "dk-ref-ssv18",
+    "dk-ref-sza18",
+    "dk-ref-tcc19",
+    "dk-ref-vbcc18",
+    "dk-ref-vh16",
+    "dk-ref-wllm13",
+    "dk-ref-wqm17",
+    "dk-ref-wwz22",
+    "dk-ref-zbns21",
+    "dk-ref-zff22"
+   ],
+   "cited_not_ingested": 16,
+   "linked_questions": {
+    "paragraph": [
+     "y-162",
+     "y-165",
+     "y-167",
+     "y-170"
+    ],
+    "sentence": [
+     "y2-157-1",
+     "y2-161-1",
+     "y2-166-1",
+     "y2-171-1",
+     "y2-171-2",
+     "y2-172-1",
+     "y2-172-2",
+     "y2-173-1",
+     "y2-173-2",
+     "y2-174-1"
+    ]
+   }
+  },
+  {
+   "id": "rq-y7",
+   "review": "yanez",
+   "section": "11 Challenges and future research",
+   "query": "What are the main open challenges and research directions for user-adaptive visualizations?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-176",
+    "ev-dk-yanez2025-177",
+    "ev-dk-yanez2025-178",
+    "ev-dk-yanez2025-179",
+    "ev-dk-yanez2025-180"
+   ],
+   "expected_sources": [
+    "dk-ref-lc19"
+   ],
+   "cited_not_ingested": 1,
+   "linked_questions": {
+    "paragraph": [
+     "y-177"
+    ],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w01",
+   "review": "walling",
+   "section": "4.1.1 Identifying stakeholders",
+   "query": "How should the developers of an environmental decision support system identify who its stakeholders are?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-020",
+    "ev-dk-walling2020-021",
+    "ev-dk-walling2020-022",
+    "ev-dk-walling2020-023"
+   ],
+   "expected_sources": [
+    "dk-ref-abelein2015",
+    "dk-ref-arnott2005",
+    "dk-ref-arnott2014",
+    "dk-ref-jepsen2009",
+    "dk-ref-leventon2016",
+    "dk-ref-mcintosh2011",
+    "dk-ref-sharp1999"
+   ],
+   "cited_not_ingested": 18,
+   "linked_questions": {
+    "paragraph": [
+     "w-022",
+     "w-023"
+    ],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w02",
+   "review": "walling",
+   "section": "4.1.2 Prioritizing stakeholder influence and participation",
+   "query": "How should stakeholder influence and participation be prioritized when developing an environmental decision support system?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-024",
+    "ev-dk-walling2020-025",
+    "ev-dk-walling2020-026",
+    "ev-dk-walling2020-027",
+    "ev-dk-walling2020-028"
+   ],
+   "expected_sources": [
+    "dk-ref-abelein2015",
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_ingested": 14,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w03",
+   "review": "walling",
+   "section": "4.1.3 Establishing a strong relationship between developers and stakeholders",
+   "query": "How can developers build a strong working relationship with the stakeholders of a decision support system?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-029",
+    "ev-dk-walling2020-030",
+    "ev-dk-walling2020-031",
+    "ev-dk-walling2020-032",
+    "ev-dk-walling2020-033"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2011",
+    "dk-ref-saundersnewton2001"
+   ],
+   "cited_not_ingested": 8,
+   "linked_questions": {
+    "paragraph": [
+     "w-030",
+     "w-031",
+     "w-033"
+    ],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w04",
+   "review": "walling",
+   "section": "4.1.4 Eliciting the problem situation",
+   "query": "How should developers draw out and understand the problem situation from stakeholders before building a decision support system?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-034",
+    "ev-dk-walling2020-035",
+    "ev-dk-walling2020-036",
+    "ev-dk-walling2020-037",
+    "ev-dk-walling2020-038",
+    "ev-dk-walling2020-039"
+   ],
+   "expected_sources": [
+    "dk-ref-knol2010",
+    "dk-ref-mcintosh2005"
+   ],
+   "cited_not_ingested": 7,
+   "linked_questions": {
+    "paragraph": [
+     "w-034",
+     "w-037"
+    ],
+    "sentence": [
+     "w2-039-1"
+    ]
+   }
+  },
+  {
+   "id": "rq-w05",
+   "review": "walling",
+   "section": "4.2.1 Understanding the type of decision to be supported",
+   "query": "Why does the type of decision being supported matter for the design of a decision support system, and what types of decisions are there?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-040",
+    "ev-dk-walling2020-041",
+    "ev-dk-walling2020-042",
+    "ev-dk-walling2020-043"
+   ],
+   "expected_sources": [
+    "dk-ref-bastin2013",
+    "dk-ref-matott2009",
+    "dk-ref-mcintosh2005",
+    "dk-ref-pidd1997"
+   ],
+   "cited_not_ingested": 19,
+   "linked_questions": {
+    "paragraph": [
+     "w-042"
+    ],
+    "sentence": [
+     "w2-041-1"
+    ]
+   }
+  },
+  {
+   "id": "rq-w06",
+   "review": "walling",
+   "section": "4.2.2 Selecting a decision support method",
+   "query": "How should a decision support method be chosen for an environmental decision support system?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-045",
+    "ev-dk-walling2020-046",
+    "ev-dk-walling2020-047",
+    "ev-dk-walling2020-048",
+    "ev-dk-walling2020-049",
+    "ev-dk-walling2020-050",
+    "ev-dk-walling2020-051",
+    "ev-dk-walling2020-052",
+    "ev-dk-walling2020-053",
+    "ev-dk-walling2020-054",
+    "ev-dk-walling2020-055"
+   ],
+   "expected_sources": [
+    "dk-ref-barbier1990",
+    "dk-ref-cegan2017",
+    "dk-ref-deb2014",
+    "dk-ref-garridobaserba2016",
+    "dk-ref-goulart2017",
+    "dk-ref-guarini2018",
+    "dk-ref-horng2017",
+    "dk-ref-kabir2014",
+    "dk-ref-karimi2011",
+    "dk-ref-latawiec2017",
+    "dk-ref-licitra2017",
+    "dk-ref-lohri2013",
+    "dk-ref-mardani2015",
+    "dk-ref-mcintosh2005",
+    "dk-ref-san2017",
+    "dk-ref-turner2016",
+    "dk-ref-zavadskas2014"
+   ],
+   "cited_not_ingested": 55,
+   "linked_questions": {
+    "paragraph": [
+     "w-047",
+     "w-048",
+     "w-051",
+     "w-052"
+    ],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w07",
+   "review": "walling",
+   "section": "4.2.3 Determining the simplicity of the models",
+   "query": "How simple or complex should the models inside an environmental decision support system be?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-056",
+    "ev-dk-walling2020-057",
+    "ev-dk-walling2020-058"
+   ],
+   "expected_sources": [],
+   "cited_not_ingested": 3,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w08",
+   "review": "walling",
+   "section": "4.2.4 Dealing with uncertainty",
+   "query": "How can an environmental decision support system deal with uncertainty in its models and results?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-059",
+    "ev-dk-walling2020-060",
+    "ev-dk-walling2020-061",
+    "ev-dk-walling2020-062",
+    "ev-dk-walling2020-063"
+   ],
+   "expected_sources": [
+    "dk-ref-guillaume2012",
+    "dk-ref-matott2009",
+    "dk-ref-mcintosh2011",
+    "dk-ref-refsgaard2007",
+    "dk-ref-uusitalo2015",
+    "dk-ref-walker2003",
+    "dk-ref-yan2003"
+   ],
+   "cited_not_ingested": 14,
+   "linked_questions": {
+    "paragraph": [
+     "w-059",
+     "w-060",
+     "w-061"
+    ],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w09",
+   "review": "walling",
+   "section": "4.2.5 Dealing with variable results",
+   "query": "What should a decision support system do when different methods or models give different results?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-064",
+    "ev-dk-walling2020-065",
+    "ev-dk-walling2020-066",
+    "ev-dk-walling2020-067",
+    "ev-dk-walling2020-068",
+    "ev-dk-walling2020-069"
+   ],
+   "expected_sources": [
+    "dk-ref-marttunen2018"
+   ],
+   "cited_not_ingested": 13,
+   "linked_questions": {
+    "paragraph": [
+     "w-064",
+     "w-067",
+     "w-069"
+    ],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w10",
+   "review": "walling",
+   "section": "4.3.1 Providing pertinent queries and results",
+   "query": "How can a decision support system make sure the questions it lets users ask, and the results it returns, are relevant to them?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-070",
+    "ev-dk-walling2020-071",
+    "ev-dk-walling2020-072",
+    "ev-dk-walling2020-073"
+   ],
+   "expected_sources": [],
+   "cited_not_ingested": 6,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w11",
+   "review": "walling",
+   "section": "4.3.2 Communicating how the results have been achieved and their limitations",
+   "query": "How should a decision support system explain how its results were reached and what their limitations are?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-074",
+    "ev-dk-walling2020-075",
+    "ev-dk-walling2020-076"
+   ],
+   "expected_sources": [
+    "dk-ref-licitra2017"
+   ],
+   "cited_not_ingested": 3,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w12",
+   "review": "walling",
+   "section": "4.3.3 Producing a user-friendly system",
+   "query": "What makes an environmental decision support system user-friendly?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-077",
+    "ev-dk-walling2020-078",
+    "ev-dk-walling2020-079"
+   ],
+   "expected_sources": [],
+   "cited_not_ingested": 2,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   }
+  },
+  {
+   "id": "rq-w13",
+   "review": "walling",
+   "section": "4.3.4 Determining appropriate system restrictiveness",
+   "query": "How restrictive should a decision support system be in guiding or limiting what its users can do?",
+   "layer": "edss",
+   "exclude_sources": [
+    "dk-walling2020"
+   ],
+   "review_passages": [
+    "ev-dk-walling2020-080",
+    "ev-dk-walling2020-081",
+    "ev-dk-walling2020-082"
+   ],
+   "expected_sources": [
+    "dk-ref-mcintosh2005",
+    "dk-ref-mcintosh2011"
+   ],
+   "cited_not_ingested": 7,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": [
+     "w2-082-1"
+    ]
+   }
+  }
+ ]
+}
