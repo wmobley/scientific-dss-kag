@@ -6,6 +6,7 @@ domain's project server-side and checks membership (404 for non-members). Model 
 search models (Vista job, search-models pod or in-process) and the answer model (Tejas) are injected. Usage caps are checked
 before any model call and fail closed. Logs never contain question, passage, answer or token text.
 """
+import contextlib
 import hashlib
 import logging
 import os
@@ -88,11 +89,27 @@ def models_from_env():
                          embedder_for=domain_embedder_factory(search))
 
 
+def vector_cache_root():
+    """DSS_DATA_DIR/vectors/domains: one folder per domain holds its passage and query vectors (ids, hashes, numbers)."""
+    return Path(os.environ.get("DSS_DATA_DIR", "") or "data") / "vectors" / "domains"
+
+
+def ensure_vector_dir(domain_id):
+    """Create a domain's vector-cache folder as the service's own user, so seeded vectors can be uploaded into it (the
+    Tapis volume upload cannot create folders) and the service can still write its query vectors there."""
+    if not ID_PATTERN.fullmatch(domain_id or ""):
+        raise ValueError("invalid domain id")
+    try:
+        (vector_cache_root() / domain_id).mkdir(parents=True, exist_ok=True)
+    except OSError as exc:  # a read-only or missing data volume must not stop the service
+        log.warning("vector folder for a domain not created: %s", type(exc).__name__)
+
+
 def domain_embedder_factory(search):
     """VistaEmbeddings over any client with embed() and settings.embedding_model, with one vector cache per domain (ids, hashes
     and numbers only) under DSS_DATA_DIR/vectors/domains/<domain id>, so no project's vectors are read for another's search."""
     from .inference import VistaEmbeddings
-    base = Path(os.environ.get("DSS_DATA_DIR", "") or "data") / "vectors" / "domains"
+    base = vector_cache_root()
     cache, lock = {}, threading.Lock()
 
     def embedder_for(domain_id):
@@ -175,7 +192,18 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
                 raise HTTPException(503, {"code": "models_unavailable", "message": "The search and answer models are not configured."}) from None
         return holder["models"]
 
-    app = FastAPI(title="Scientific DSS domain evidence service", version=__version__, docs_url=None, redoc_url=None)
+    @contextlib.asynccontextmanager
+    async def lifespan(app):
+        try:
+            domain_ids = store.domain_ids()
+        except Exception as exc:  # the database may still be starting; folders are also made when a domain is created
+            log.warning("vector folders not prepared: %s", type(exc).__name__)
+            domain_ids = []
+        for domain_id in domain_ids:
+            ensure_vector_dir(domain_id)
+        yield
+
+    app = FastAPI(title="Scientific DSS domain evidence service", version=__version__, docs_url=None, redoc_url=None, lifespan=lifespan)
 
     @app.middleware("http")
     async def guard(request, call_next):
@@ -305,6 +333,7 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
             if not store.layer_visible(layer, body.project_id):
                 raise HTTPException(422, {"code": "invalid_layer", "message": "A layer is not available to this project."})
         record = store.create_domain(body.project_id, body.id, body.title, user.username)
+        ensure_vector_dir(body.id)
         store.put_document(body.project_id, body.id, "domain.json", {"name": body.id, "title": body.title, "layers": body.layers})
         for filename, empty in (("corpus.json", {"synthetic": False, "sources": [], "evidence": []}), ("catalog.json", {"models": [], "variables": []}),
                                 ("pathway.json", {}), ("crosswalk.json", {"entries": []})):

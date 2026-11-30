@@ -207,6 +207,21 @@ def test_sign_in_config_and_callback_page_are_public(env, monkeypatch):
     assert page.status_code == 200 and 'id="signin-tacc"' in page.text  # the page reads the token from the fragment itself
 
 
+def test_vector_folders_exist_for_every_domain_and_new_ones(tmp_path, monkeypatch):
+    monkeypatch.setenv("DSS_DATA_DIR", str(tmp_path))
+    store = MemoryStore()
+    store.create_project("team-a", "Team A", "alice")
+    import_file_domain(store, "team-a", "vector-borne-disease", domain_id="vbd")
+    app = create_service_app(store=store, authenticator=HeaderAuth(), models=ServiceModels(answer_chat=FakeChat(), embedder=FakeEmbedder(),
+                             rerank=fake_rerank, answer_model="fake"), upload_dir=tmp_path / "uploads")
+    with TestClient(app) as client:   # entering runs the startup step
+        assert (tmp_path / "vectors" / "domains" / "vbd").is_dir()
+        created = client.post("/domains", json={"project_id": "team-a", "id": "viz", "title": "Viz", "layers": []}, headers=as_("alice"))
+        assert created.status_code == 201, created.text
+    assert (tmp_path / "vectors" / "domains" / "viz").is_dir()
+    assert store.domain_ids() == ["vbd", "viz"]
+
+
 def test_logos_are_served_and_nothing_else_from_that_path(env):
     client, _, _ = env
     for name in ("tacc-white.png", "utaustin-white.png"):
