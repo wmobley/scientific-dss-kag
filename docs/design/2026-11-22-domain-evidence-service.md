@@ -399,6 +399,7 @@ Verdicts: architect "proceed with changes", skeptic "revise", security "revise".
 5. UT Libraries' terms for storing processed text and sharing it within a project.
 6. Does Tejas need a dedicated allocation, or do gateway caps suffice for expected use?
 7. A new repository for the web interface (DSO frontends are separate repositories) or a directory here?
+   **Answered 2026-11-30:** a separate repository under the `wmobley` account (see Decisions).
 8. Who are the two reviewers in a small team, and is the project admin the tie-breaker? Who may upload the base review and
    publish a benchmark?
 9. If Tejas answering scores clearly below the Vista-measured numbers in phase 0, is answering on Vista for in-depth questions
@@ -415,6 +416,7 @@ Verdicts: architect "proceed with changes", skeptic "revise", security "revise".
   "never from request input" rule (proposed; awaiting approval).
 - 2026-11-22: questions are embedded by the small embedder in a processor-only pod, not by E5-Mistral on Tejas, because E5-Mistral
   measured 0.29 against 0.45 (proposed after design review; awaiting approval).
+- 2026-11-30: repositories stay on the user's personal `wmobley` GitHub account. The service stays in `wmobley/scientific-dss-kag`; the web interface gets its own repository there, matching the separate-repo pattern of other DSO frontends. Moving to the `In-For-Disaster-Analytics` organization was considered and not chosen (user).
 - Rejected: an Abaco actor for the re-scorer, answering on Vista in production, files instead of a database, one shared corpus
   (reasons under Alternatives considered).
 - Recommendation, not yet a decision: the extended search as the in-depth mode. It is confirmed only once phase 0 re-measures it
