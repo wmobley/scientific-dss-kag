@@ -50,7 +50,7 @@ PGVECTOR_TEMPLATE = "postgres:16postgis3.5"
 SECRET_NAME = re.compile(r"(PASSWORD|SECRET|TOKEN|KEY)", re.IGNORECASE)
 SERVICE_ENV_KEYS = [
     "DSS_DB_NAME", "DSS_SEARCH_MODELS", "DSS_TOKEN_KEY", "DSS_ALLOW_JOB_SUBMISSION", "OPENAI_BASE_URL", "OPENAI_API_KEY",
-    "DSS_GATEWAY_URL", "DSS_GATEWAY_TOKEN", "DSS_LLM_RATE_PER_MINUTE", "DSS_LLM_MAX_CALLS", "DSS_PROJECT_CREATORS",
+    "DSS_GATEWAY_URL", "DSS_GATEWAY_TOKEN", "DSS_LLM_RATE_PER_MINUTE", "DSS_LLM_MAX_CALLS", "DSS_PROJECT_CREATORS", "DSS_OAUTH_CLIENT_ID",
 ]
 REQUIRED_SECRETS = {
     "db": ["DSS_DB_OWNER_PASSWORD", "DSS_DB_API_PASSWORD", "DSS_DB_WORKER_PASSWORD"],
@@ -135,11 +135,9 @@ def build_specs(owner: str, tag: str, base_url: str, env: dict[str, str]) -> dic
             "pod_id": POD_IDS["api"],
             "image": service_image,
             "description": "Domain evidence service query API (FastAPI)",
-            # Tapis's pod login: any portals user signs in through TACC; Tapis forwards the user's token to the service, which
-            # verifies it and grants access from project membership. /health stays open for checks.
-            "networking": {"default": {"protocol": "http", "port": 8000, "tapis_auth": True, "tapis_auth_allowed_users": ["*"],
-                                       "tapis_auth_response_headers": {"X-Tapis-Token": "<<token>>"},
-                                       "tapis_auth_return_path": "/", "tapis_auth_excluded_paths": ["/health"]}},
+            # Sign-in is done by the web page itself with the dsskag-prod Tapis OAuth client, as MINT's DYNAMO UI does; no
+            # Tapis pod login in front (2026-11-30: tried, replaced).
+            "networking": {"default": {"protocol": "http", "port": 8000}},
             "environment_variables": {**shared, "DSS_DB_USER": "dss_api", "DSS_DB_PASSWORD": env.get("DSS_DB_API_PASSWORD", "")},
             "volume_mounts": uploads,
             # Each domain's vector cache is held in memory: a ~15,500-passage domain loads above 1 GB and settles near

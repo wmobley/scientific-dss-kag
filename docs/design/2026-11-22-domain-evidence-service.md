@@ -437,12 +437,12 @@ Verdicts: architect "proceed with changes", skeptic "revise", security "revise".
   reach the database on port 443 through the Tapis tunnel. Only the synthetic `vbd` domain is loaded: loading the groundwater
   layers (paper text) waits for UT Libraries' terms, the hard gate from the team review. In-depth answered in 33.5 s against
   the 30 s target.
-- 2026-11-30, sign-in (user): Tapis Pods' built-in login (`tapis_auth`) in front of the query service, open to any
-  `portals` user; permissions come from the service's own project membership (projects act as groups of named users,
-  managed by project admins), not from the pod's user list or Tapis roles. Users in no project see "No access yet".
-  Rejected: the pod's `tapis_auth_allowed_users` list (every change needs a pod update), Tapis Security Kernel roles (still
-  unverified, open question 1), and the service's own OAuth client (more code and a client secret for no gain). Added: a
-  cross-site write check, because the browser now holds a session cookie.
+- 2026-11-30, sign-in (user): the page signs in with its own Tapis OAuth client `dsskag-prod` (implicit grant, token in
+  `sessionStorage`, sent as Bearer), following MINT's DYNAMO UI, the DSO pattern. Permissions come from the service's own
+  project membership (projects act as groups of named users, managed by project admins). Users in no project see "No
+  access yet". Tried first and replaced the same day: Tapis Pods' built-in login (`tapis_auth`), which did not pass a
+  usable token to the service and is not how other DSO services sign in. Rejected: the pod's user list (every change needs
+  a pod update) and Tapis Security Kernel roles (unverified, open question 1). A cross-site write check stays in place.
 - 2026-11-30, styling (user): the interface follows MINT's DYNAMO interface (`mintproject/monorepo` `ui-react`): its colour
   tokens, the dark `#222` header and footer, and the TACC and UT Austin marks. Plain CSS (no React or npm install approved).
 - Rejected: an Abaco actor for the re-scorer, answering on Vista in production, files instead of a database, one shared corpus

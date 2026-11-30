@@ -13,7 +13,7 @@ from scientific_dss_kag.repository import import_file_domain, import_file_layer
 from scientific_dss_kag.service_api import Limits, ServiceModels, create_service_app
 from scientific_dss_kag.store import MemoryStore
 
-PUBLIC_PATHS = {"/health", "/", "/service.js", "/service.css", "/logos/{name}", "/openapi.json"}
+PUBLIC_PATHS = {"/health", "/", "/service.js", "/service.css", "/logos/{name}", "/oauth2/callback", "/auth-config", "/openapi.json"}
 
 
 class HeaderAuth:
@@ -194,6 +194,17 @@ def test_cross_site_writes_are_refused_and_same_site_ones_pass(env):
     assert same.status_code == 200
     assert client.post("/projects/team-a/members", json={"username": "zoe", "role": "member"}, headers=as_("alice")).status_code == 200  # scripts
     assert client.get("/domains", headers={**as_("alice"), "origin": "https://evil.example"}).status_code == 200  # reads are not writes
+
+
+def test_sign_in_config_and_callback_page_are_public(env, monkeypatch):
+    client, _, _ = env
+    config = client.get("/auth-config").json()
+    assert config == {"client_id": "dsskag-prod", "authorize_url": "https://portals.tapis.io/v3/oauth2/authorize",
+                      "logout_url": "https://portals.tapis.io/v3/oauth2/logout"}
+    monkeypatch.setenv("DSS_OAUTH_CLIENT_ID", "dsskag-dev")
+    assert client.get("/auth-config").json()["client_id"] == "dsskag-dev"
+    page = client.get("/oauth2/callback")
+    assert page.status_code == 200 and 'id="signin-tacc"' in page.text  # the page reads the token from the fragment itself
 
 
 def test_logos_are_served_and_nothing_else_from_that_path(env):

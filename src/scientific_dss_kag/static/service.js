@@ -1,9 +1,13 @@
 // Domain evidence service interface. No external scripts. All server text is inserted with textContent, never as HTML.
-// Sign-in: on Tapis Pods, Tapis's pod login sits in front of this page; the browser holds its session cookie and Tapis
-// forwards the user's token to the service, so the page only asks /me who is signed in. Locally (no pod login) a token or
-// a development user can be given under "Local development"; it lives only in the `auth` variable (never stored).
+// Sign-in follows MINT's DYNAMO UI: "Sign in with TACC" sends the browser to Tapis's authorize page with this service's
+// OAuth client (response_type=token); Tapis returns to /oauth2/callback with the access token in the URL fragment; the
+// page checks the random `state` it stored, keeps the token in sessionStorage (this tab only, gone when it closes) and
+// sends it as `Authorization: Bearer`. The service verifies every token with Tapis. Sign Out clears it and ends the Tapis
+// session. "Local development" (a pasted token or a dev user) is kept in memory only.
 "use strict";
-let auth = null;          // {header: name, value}: local development only
+let auth = null;          // {header: name, value, local: bool}
+const TOKEN_KEY = "dss.tapisToken", STATE_KEY = "dss.oauthState";
+let authConfig = null;    // {client_id, authorize_url, logout_url} from /auth-config
 let me = null;
 let domains = [];
 let current = null;       // selected domain record
@@ -34,13 +38,63 @@ async function api(path, options = {}) {
   return data;
 }
 
+// ---- sign-in (Tapis OAuth2, implicit grant) ----
+function storage() { try { return window.sessionStorage; } catch (_) { return null; } }
+function randomState() { const a = new Uint8Array(16); crypto.getRandomValues(a); return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join(""); }
+
+async function loadAuthConfig() {
+  if (!authConfig) authConfig = await fetch("/auth-config", { credentials: "same-origin" }).then((r) => r.json());
+  return authConfig;
+}
+
+async function signInWithTacc(ev) {
+  if (ev) ev.preventDefault();
+  const config = await loadAuthConfig();
+  const state = randomState();
+  const store = storage(); if (store) store.setItem(STATE_KEY, state);
+  const params = new URLSearchParams({ client_id: config.client_id, response_type: "token", redirect_uri: `${location.origin}/oauth2/callback`, state });
+  location.href = `${config.authorize_url}?${params}`;
+}
+
+function readCallback() {
+  // Tapis puts the token in the fragment; fall back to the query string, as MINT does.
+  const hash = new URLSearchParams(location.hash.replace(/^#/, "")), query = new URLSearchParams(location.search);
+  const get = (k) => hash.get(k) || query.get(k);
+  const token = get("access_token"), state = get("state"), error = get("error");
+  const store = storage(); const expected = store && store.getItem(STATE_KEY);
+  if (store) store.removeItem(STATE_KEY);
+  history.replaceState(null, "", "/");  // the token never stays in the address bar or history
+  if (error) return `Sign-in was not completed (${error}).`;
+  if (!token) return "Sign-in returned no token; please try again.";
+  if (!expected || state !== expected) return "Sign-in could not be verified (state mismatch); please try again.";
+  if (store) store.setItem(TOKEN_KEY, token);
+  return null;
+}
+
+function signOut(ev) {
+  ev.preventDefault();
+  const store = storage(); if (store) store.removeItem(TOKEN_KEY);
+  auth = null; me = null;
+  loadAuthConfig().then((c) => { location.href = c.logout_url; }, () => { location.href = "/"; });
+}
+
 async function start() {
+  let callbackError = null;
+  if (location.pathname === "/oauth2/callback") callbackError = readCallback();
+  if (!auth || !auth.local) {
+    const store = storage(); const token = store && store.getItem(TOKEN_KEY);
+    auth = token ? { header: "authorization", value: "Bearer " + token, local: false } : null;
+  }
   try {
+    if (!auth) throw Object.assign(new Error("not signed in"), { status: 401 });
     me = await api("/me");
   } catch (e) {
     me = null;
+    if (e.status === 401 && auth && !auth.local) { const store = storage(); if (store) store.removeItem(TOKEN_KEY); auth = null; }  // expired or revoked
     $("signin").hidden = false; $("app").hidden = true; $("no-access").hidden = true;
-    if (e.status !== 401) clear($("who"), el("span", { class: "error" }, e.message));
+    clear($("who"));
+    const message = callbackError || (e.status !== 401 ? e.message : "");
+    clear($("signin-error"), message ? el("span", { class: "error" }, message) : "");
     return;
   }
   showUser();
@@ -58,11 +112,11 @@ function showUser() {
   clear($("who"), me.username);
   $("avatar").textContent = (me.username || "?").slice(0, 1);
   $("avatar").hidden = false;
-  $("signout").hidden = Boolean(auth);  // a local-development sign-in has no Tapis session to end
+  $("signout").hidden = Boolean(auth && auth.local);  // a local-development sign-in has no Tapis session to end
 }
 
 async function signIn(header, value) {  // local development only
-  auth = { header, value };
+  auth = { header, value, local: true };
   $("token").value = ""; $("dev-user").value = "";
   await start();
   if (!me) { auth = null; clear($("who"), el("span", { class: "error" }, "That sign-in was not accepted.")); }
@@ -242,6 +296,8 @@ async function removeMember(username) {
 }
 
 $("member-form").addEventListener("submit", addMember);
+$("signin-tacc").addEventListener("click", signInWithTacc);
+$("signout").addEventListener("click", signOut);
 $("signin-form").addEventListener("submit", (ev) => { ev.preventDefault(); const t = $("token").value.trim(); if (t) signIn("authorization", "Bearer " + t); });
 $("dev-form").addEventListener("submit", (ev) => { ev.preventDefault(); const u = $("dev-user").value.trim(); if (u) signIn("x-dev-user", u); });
 $("ask-form").addEventListener("submit", ask);

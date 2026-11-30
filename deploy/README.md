@@ -62,16 +62,21 @@ domain waits for UT Libraries' terms, because its layers hold paper text). Learn
 - **A 502 from `POST /v3/pods`** can still create the pod (seen with the 5 GB search-models image); check before retrying.
 - **First question after a search-models start** takes about a minute while the models load.
 
-## Sign-in on the pod (2026-11-30)
+## Sign-in (2026-11-30)
 
-`dsskagapi` has Tapis's pod login switched on (`tapis_auth` in its networking entry): anyone with a TACC account on
-`portals` signs in through TACC, and Tapis forwards the user's token to the service as `X-Tapis-Token`, which the service
-verifies with Tapis. `/health` is excluded. What a user can see comes from project membership: a signed-in user who is in no
-project gets a "No access yet" page; project admins add people by TACC username in the Members tab (or
-`POST /projects/{id}/members`). `DSS_PROJECT_CREATORS` (comma-separated usernames) says who may create projects.
-Because the browser now carries a session cookie, the service refuses state-changing requests a browser sends from another
-site (`Origin` / `Sec-Fetch-Site`). Scripts that call the API with a Bearer token are expected to be stopped by the pod
-login; give them an excluded path if that is needed. Sign Out goes to `https://portals.tapis.io/v3/oauth2/logout`.
+The web page signs people in the way MINT's DYNAMO UI does: "Sign in with TACC" sends the browser to
+`https://portals.tapis.io/v3/oauth2/authorize` with the Tapis OAuth client `dsskag-prod` (owner `wmobley`, callback
+`https://dsskagapi.pods.portals.tapis.io/oauth2/callback`, `response_type=token`). Tapis returns the access token in the URL
+fragment; the page checks its random `state`, keeps the token in `sessionStorage` and sends it as `Authorization: Bearer`.
+The service verifies every token with Tapis (userinfo) as before. Sign Out clears the token and opens
+`/v3/oauth2/logout`. `DSS_OAUTH_CLIENT_ID` overrides the client (e.g. a localhost client for development).
+
+Access comes from project membership: a signed-in user in no project gets a "No access yet" page; project admins add people
+by TACC username in the Members tab (or `POST /projects/{id}/members`). `DSS_PROJECT_CREATORS` (comma-separated usernames)
+says who may create projects. Scripts call the API with `Authorization: Bearer <portals token>`.
+
+Tried first and replaced: Tapis's pod login (`tapis_auth`). A fixed `tapis_auth_response_headers` value overwrote the
+forwarded token, and no other DSO service uses it to pass tokens to an app.
 
 ## Known gaps
 
