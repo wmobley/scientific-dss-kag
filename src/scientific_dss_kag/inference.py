@@ -288,6 +288,12 @@ class VistaEmbeddings:
             json.dump(payload, handle)
         os.replace(tmp, self.cache_path)
 
+    def missing_count(self, evidence):
+        """How many of `evidence` have no cached vector yet (what the next search would have to embed)."""
+        with self._lock:
+            self._load()
+            return sum(1 for e in evidence if self._key(e) not in self._vectors)
+
     def embed_missing(self, evidence):
         """Embed the passages not yet cached, EMBED_BATCH per call. Returns the usage records."""
         with self._lock:
