@@ -36,7 +36,7 @@ services:
   db:
     # The same image the db pod runs (MINT's PostgreSQL 16 + pgvector, already allowlisted on Tapis). It is built for
     # linux/amd64 only, so on an Arm Mac it runs under emulation.
-    image: ghcr.io/mintproject/postgres-pgvector@sha256:a6a5582eed4f598eafadfc063e4b3ca2c1eb5a9d33beaaeaea13e334cb90c3e1
+    image: ghcr.io/mintproject/postgres-pgvector:sha-1d23b2c
     platform: linux/amd64
     # No `ports:` on purpose. To inspect it from the host, use: docker compose exec db psql -U $DSS_DB_OWNER
     environment:

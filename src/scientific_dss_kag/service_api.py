@@ -14,6 +14,7 @@ import threading
 import time
 from dataclasses import dataclass, field
 from importlib.resources import files
+from urllib.parse import urlsplit
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Literal
@@ -178,6 +179,10 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
 
     @app.middleware("http")
     async def guard(request, call_next):
+        if _cross_site_write(request):
+            # Behind Tapis's pod login the browser carries a session cookie, so a page on another site could make it send
+            # a write. Browsers mark such requests (Origin, Sec-Fetch-Site); scripts that send neither are unaffected.
+            return JSONResponse({"detail": {"code": "cross_site", "message": "Cross-site requests are not accepted."}}, status_code=403)
         is_upload = request.method == "POST" and request.url.path.endswith("/uploads")
         limit = limits.upload_bytes if is_upload else MAX_JSON_BYTES
         length = request.headers.get("content-length")
@@ -227,10 +232,20 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
     def index_css():
         return Response(files("scientific_dss_kag").joinpath("static/service.css").read_text(), media_type="text/css")
 
+    @app.get("/logos/{name}", include_in_schema=False)
+    def logo(name: str):
+        if name not in LOGOS:
+            raise HTTPException(404, {"code": "not_found", "message": "Not found."})
+        return Response(files("scientific_dss_kag").joinpath(f"static/logos/{name}").read_bytes(), media_type="image/png")
+
     # ---- the signed-in user ----
     @app.get("/me")
     def me(user=Depends(current_user)):
-        return {"username": user.username, "projects": store.memberships(user.username), "can_create_projects": user.username in creators}
+        projects = store.memberships(user.username)
+        can_create = user.username in creators
+        # Anyone with a TACC account can sign in through Tapis; access to anything comes from project membership, which a
+        # project admin grants by username. Without it the interface shows "no access yet" instead of the app.
+        return {"username": user.username, "projects": projects, "can_create_projects": can_create, "has_access": bool(projects) or can_create}
 
     @app.get("/domains")
     def my_domains(user=Depends(current_user)):
@@ -486,6 +501,26 @@ def _stale(job):
         updated = updated.replace(tzinfo=datetime.timezone.utc)
     age = datetime.datetime.now(datetime.timezone.utc) - updated
     return age.total_seconds() > 60 * _int_env("DSS_JOB_STALE_MINUTES", 180)
+
+
+LOGOS = frozenset({"tacc-white.png", "utaustin-white.png"})  # TACC and UT Austin marks, as in MINT's DYNAMO interface
+SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+
+
+def _cross_site_write(request):
+    """True for a state-changing request a browser made from another site: Sec-Fetch-Site says cross-site, or the Origin
+    host differs from the Host the request was sent to."""
+    if request.method in SAFE_METHODS:
+        return False
+    if request.headers.get("sec-fetch-site", "") == "cross-site":
+        return True
+    origin = request.headers.get("origin")
+    if not origin:
+        return False
+    if origin == "null":
+        return True
+    host = request.headers.get("x-forwarded-host") or request.headers.get("host") or ""
+    return urlsplit(origin).netloc.lower() != host.split(",")[0].strip().lower()
 
 
 def _search(retriever, models, body):

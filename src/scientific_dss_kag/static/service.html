@@ -3,26 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Domain Evidence Service</title>
+<title>Domain Evidence</title>
 <link rel="stylesheet" href="/service.css">
 </head>
 <body>
-<header>
-  <h1>Domain evidence</h1>
-  <div id="who" class="muted">Not signed in</div>
+<header class="chrome chrome-header">
+  <span class="chrome-title">Domain Evidence</span>
+  <div class="branding" aria-label="TACC and The University of Texas at Austin">
+    <a href="https://tacc.utexas.edu/" target="_blank" rel="noreferrer" aria-label="TACC (opens in new window)"><img src="/logos/tacc-white.png" alt="TACC"></a>
+    <span class="branding-rule" aria-hidden="true"></span>
+    <a href="https://www.utexas.edu/" target="_blank" rel="noreferrer" aria-label="UT Austin (opens in new window)"><img src="/logos/utaustin-white.png" alt="The University of Texas at Austin"></a>
+  </div>
+  <div class="chrome-user">
+    <span id="avatar" class="avatar" hidden></span>
+    <span id="who"></span>
+    <a id="signout" class="chrome-button" href="https://portals.tapis.io/v3/oauth2/logout" hidden>Sign Out</a>
+  </div>
 </header>
 
-<section id="signin" class="card">
+<div class="page">
+<section id="signin" class="card" hidden>
   <h2>Sign in</h2>
-  <p class="muted">Paste a Tapis access token from the <code>portals</code> tenant. It is kept only in this page's memory and sent
-  only to this service.</p>
-  <form id="signin-form">
-    <input id="token" type="password" autocomplete="off" placeholder="Tapis access token" aria-label="Tapis access token">
-    <button type="submit">Sign in</button>
-  </form>
+  <p class="muted">This service signs you in with your TACC account through Tapis.</p>
+  <p><a class="button" href="/">Sign in with TACC</a></p>
   <details><summary>Local development</summary>
+    <p class="muted">Only for running the service without Tapis's pod login in front of it.</p>
+    <form id="signin-form">
+      <input id="token" type="password" autocomplete="off" placeholder="Tapis access token (portals)" aria-label="Tapis access token">
+      <button type="submit">Use token</button>
+    </form>
     <form id="dev-form"><input id="dev-user" placeholder="username (DSS_AUTH_MODE=dev, loopback only)" aria-label="Development user"><button type="submit">Use</button></form>
   </details>
+</section>
+
+<section id="no-access" class="card" hidden>
+  <h2>No access yet</h2>
+  <p>You are signed in as <strong id="no-access-user"></strong>, but you are not a member of any project.</p>
+  <p class="muted">Ask a project admin to add your TACC username to their project. Once they do, reload this page.</p>
 </section>
 
 <main id="app" hidden>
@@ -30,6 +47,7 @@
     <button data-tab="ask" class="active">Ask</button>
     <button data-tab="review">Review questions</button>
     <button data-tab="build">Build domain</button>
+    <button data-tab="members" id="members-tab" hidden>Members</button>
   </nav>
 
   <section id="domains" class="card">
@@ -73,7 +91,29 @@
     <div id="jobs"></div>
     <div id="publish-result"></div>
   </section>
+
+  <section id="tab-members" class="card tab" hidden>
+    <h2>Members <span id="members-project" class="muted"></span></h2>
+    <p class="muted">Members ask questions of published domains; reviewers also review questions and see work in progress;
+    admins also manage members and build domains. Add people by their TACC username.</p>
+    <form id="member-form">
+      <input id="member-username" placeholder="TACC username" aria-label="TACC username" autocomplete="off">
+      <select id="member-role" aria-label="Role">
+        <option value="member">member</option>
+        <option value="reviewer">reviewer</option>
+        <option value="admin">admin</option>
+      </select>
+      <button type="submit">Add or change</button>
+    </form>
+    <div id="member-list"></div>
+  </section>
 </main>
+</div>
+
+<footer class="chrome chrome-footer">
+  <span>Scientific DSS · domain evidence service</span>
+  <span>Powered by <a href="https://portals.tapis.io/" target="_blank" rel="noreferrer">Tapis</a></span>
+</footer>
 <script src="/service.js"></script>
 </body>
 </html>

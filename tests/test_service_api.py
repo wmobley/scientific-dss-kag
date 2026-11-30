@@ -13,7 +13,7 @@ from scientific_dss_kag.repository import import_file_domain, import_file_layer
 from scientific_dss_kag.service_api import Limits, ServiceModels, create_service_app
 from scientific_dss_kag.store import MemoryStore
 
-PUBLIC_PATHS = {"/health", "/", "/service.js", "/service.css", "/openapi.json"}
+PUBLIC_PATHS = {"/health", "/", "/service.js", "/service.css", "/logos/{name}", "/openapi.json"}
 
 
 class HeaderAuth:
@@ -173,6 +173,36 @@ def test_a_failed_search_gives_back_the_unspent_reservation(env, tmp_path):
     assert store.usage(username="alice") == 0  # plain: nothing was spent
     assert client.post("/domains/vbd/ask", json={"query": "mosquito habitat", "mode": "in_depth"}, headers=as_("alice")).status_code == 503
     assert store.usage(username="alice") == 1  # in-depth: the judging call may have been spent
+
+
+def test_me_says_whether_the_user_has_access(env):
+    client, store, _ = env
+    assert client.get("/me", headers=as_("alice")).json()["has_access"] is True     # admin of team-a
+    assert client.get("/me", headers=as_("nobody")).json() == {"username": "nobody", "projects": {}, "can_create_projects": False, "has_access": False}
+    store.set_member("team-b", "nobody", "member", "bob")
+    assert client.get("/me", headers=as_("nobody")).json()["has_access"] is True
+
+
+def test_cross_site_writes_are_refused_and_same_site_ones_pass(env):
+    client, store, _ = env
+    body = {"username": "zed", "role": "member"}
+    for headers in ({"origin": "https://evil.example"}, {"sec-fetch-site": "cross-site"}, {"origin": "null"}):
+        response = client.post("/projects/team-a/members", json=body, headers={**as_("alice"), **headers})
+        assert response.status_code == 403 and response.json()["detail"]["code"] == "cross_site"
+    assert store.role("team-a", "zed") is None
+    same = client.post("/projects/team-a/members", json=body, headers={**as_("alice"), "origin": "http://testserver", "sec-fetch-site": "same-origin"})
+    assert same.status_code == 200
+    assert client.post("/projects/team-a/members", json={"username": "zoe", "role": "member"}, headers=as_("alice")).status_code == 200  # scripts
+    assert client.get("/domains", headers={**as_("alice"), "origin": "https://evil.example"}).status_code == 200  # reads are not writes
+
+
+def test_logos_are_served_and_nothing_else_from_that_path(env):
+    client, _, _ = env
+    for name in ("tacc-white.png", "utaustin-white.png"):
+        response = client.get(f"/logos/{name}")
+        assert response.status_code == 200 and response.headers["content-type"] == "image/png" and response.content[:8] == b"\x89PNG\r\n\x1a\n"
+    assert client.get("/logos/service.js").status_code == 404
+    assert client.get("/logos/..%2Fservice.html").status_code == 404
 
 
 def test_uploads_check_type_size_quota_and_duplicates(env, tmp_path):
