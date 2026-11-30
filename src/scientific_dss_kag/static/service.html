@@ -7,114 +7,182 @@
 <link rel="stylesheet" href="/service.css">
 </head>
 <body>
+<!-- Layout follows MINT's DYNAMO UI (mintproject/monorepo ui-react: AppShell, Header, Sidebar, Footer). -->
+<div class="shell">
 <header class="chrome chrome-header">
-  <span class="chrome-title">Domain Evidence</span>
+  <div class="chrome-left">
+    <button id="sidebar-toggle" class="icon-button" type="button" aria-label="Collapse sidebar" aria-controls="sidebar" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <span class="chrome-title">Domain Evidence</span>
+  </div>
   <div class="branding" aria-label="TACC and The University of Texas at Austin">
     <a href="https://tacc.utexas.edu/" target="_blank" rel="noreferrer" aria-label="TACC (opens in new window)"><img src="/logos/tacc-white.png" alt="TACC"></a>
     <span class="branding-rule" aria-hidden="true"></span>
     <a href="https://www.utexas.edu/" target="_blank" rel="noreferrer" aria-label="UT Austin (opens in new window)"><img src="/logos/utaustin-white.png" alt="The University of Texas at Austin"></a>
   </div>
   <div class="chrome-user">
-    <span id="avatar" class="avatar" hidden></span>
-    <span id="who"></span>
+    <span id="avatar" class="avatar" aria-hidden="true" hidden></span>
+    <span id="who" class="who"></span>
     <a id="signout" class="chrome-button" href="/" hidden>Sign Out</a>
+    <a id="signin-chrome" class="chrome-button" href="/" hidden>Sign In</a>
   </div>
 </header>
 
-<div class="page">
-<section id="signin" class="card" hidden>
-  <h2>Sign in</h2>
-  <p class="muted">This service signs you in with your TACC account through Tapis.</p>
-  <p><a id="signin-tacc" class="button" href="/">Sign in with TACC</a></p>
-  <p id="signin-error"></p>
-  <details><summary>Local development</summary>
-    <p class="muted">Only for running the service locally without the TACC sign-in.</p>
-    <form id="signin-form">
-      <input id="token" type="password" autocomplete="off" placeholder="Tapis access token (portals)" aria-label="Tapis access token">
-      <button type="submit">Use token</button>
-    </form>
-    <form id="dev-form"><input id="dev-user" placeholder="username (DSS_AUTH_MODE=dev, loopback only)" aria-label="Development user"><button type="submit">Use</button></form>
-  </details>
-</section>
-
-<section id="no-access" class="card" hidden>
-  <h2>No access yet</h2>
-  <p>You are signed in as <strong id="no-access-user"></strong>, but you are not a member of any project.</p>
-  <p class="muted">Ask a project admin to add your TACC username to their project. Once they do, reload this page.</p>
-</section>
-
-<main id="app" hidden>
-  <nav>
-    <button data-tab="ask" class="active">Ask</button>
-    <button data-tab="review">Review questions</button>
-    <button data-tab="build">Build domain</button>
-    <button data-tab="members" id="members-tab" hidden>Members</button>
-  </nav>
-
-  <section id="domains" class="card">
-    <h2>Your domains</h2>
-    <div id="domain-list" class="muted">Loading…</div>
-  </section>
-
-  <section id="tab-ask" class="card tab">
-    <h2>Ask <span id="ask-domain" class="muted"></span></h2>
-    <form id="ask-form">
-      <textarea id="query" rows="3" maxlength="2000" placeholder="Ask a question about this domain's literature"></textarea>
-      <div class="row">
-        <label><input type="radio" name="mode" value="plain" checked> Plain</label>
-        <label><input type="radio" name="mode" value="in_depth"> In depth <span class="tag">experimental</span></label>
-        <button type="submit">Ask</button>
+<div class="body-row">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation" hidden>
+    <nav>
+      <p class="nav-caption">Domains</p>
+      <div id="domain-nav" class="nav-group"><p class="nav-empty">Loading…</p></div>
+      <div class="separator"></div>
+      <p class="nav-caption">Work</p>
+      <div class="nav-group">
+        <button class="nav-item active" data-tab="ask" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span>Ask</span>
+        </button>
+        <button class="nav-item" data-tab="review" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+          <span>Review questions</span>
+        </button>
+        <button class="nav-item" data-tab="build" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Build domain</span>
+        </button>
+        <button class="nav-item" data-tab="members" id="members-tab" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Members</span>
+        </button>
       </div>
-    </form>
-    <div id="answer"></div>
-  </section>
+    </nav>
+  </aside>
 
-  <section id="tab-review" class="card tab" hidden>
-    <h2>Review questions <span id="review-domain" class="muted"></span></h2>
-    <p class="muted">A question enters the benchmark only when two reviewers both accept it. Your decisions are independent of
-    the other reviewer's.</p>
-    <div id="review-summary"></div>
-    <div id="review-list"></div>
-  </section>
+  <main class="main">
+    <section id="signin" class="centered" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Sign in</h2>
+          <p class="card-description">This service signs you in with your TACC account through Tapis.</p>
+        </div>
+        <div class="card-content">
+          <a id="signin-tacc" class="btn btn-primary" href="/">Sign in with TACC</a>
+          <div id="signin-error"></div>
+          <details><summary>Local development</summary>
+            <p class="muted">Only for running the service locally without the TACC sign-in.</p>
+            <form id="signin-form" class="form-row">
+              <input id="token" class="input" type="password" autocomplete="off" placeholder="Tapis access token (portals)" aria-label="Tapis access token">
+              <button class="btn btn-outline" type="submit">Use token</button>
+            </form>
+            <form id="dev-form" class="form-row">
+              <input id="dev-user" class="input" placeholder="username (DSS_AUTH_MODE=dev, loopback only)" aria-label="Development user">
+              <button class="btn btn-outline" type="submit">Use</button>
+            </form>
+          </details>
+        </div>
+      </div>
+    </section>
 
-  <section id="tab-build" class="card tab" hidden>
-    <h2>Build domain <span id="build-domain" class="muted"></span></h2>
-    <h3>Upload papers</h3>
-    <form id="upload-form"><input id="pdf" type="file" accept="application/pdf" multiple aria-label="PDF files"><button type="submit">Upload</button></form>
-    <div id="uploads"></div>
-    <h3>Pipeline</h3>
-    <div class="row">
-      <button data-job="process">Process papers</button>
-      <button data-job="check">Check drafted questions</button>
-      <button data-job="benchmark">Run benchmark</button>
-      <button id="publish">Publish</button>
+    <section id="no-access" class="centered" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">No access yet</h2>
+          <p class="card-description">You are signed in as <strong id="no-access-user"></strong>, but you are not a member of any project.</p>
+        </div>
+        <div class="card-content"><p class="muted">Ask a project admin to add your TACC username to their project. Once they do, reload this page.</p></div>
+      </div>
+    </section>
+
+    <div id="app" class="stack" hidden>
+      <div class="page-header">
+        <h1 id="page-title">Your domains</h1>
+        <p id="page-subtitle" class="muted"></p>
+      </div>
+      <div id="no-domains" class="card" hidden>
+        <div class="card-content card-content-only muted">No domains yet. A project admin creates one; members see it once it is published.</div>
+      </div>
+
+      <section id="tab-ask" class="tab stack">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Ask a question</h2>
+            <p class="card-description">Answers cite passages from this domain's papers. Click a citation to read the passage.</p></div>
+          <div class="card-content">
+            <form id="ask-form" class="stack-sm">
+              <textarea id="query" class="input textarea" rows="3" maxlength="2000" placeholder="Ask a question about this domain's literature"></textarea>
+              <div class="row">
+                <label class="radio"><input type="radio" name="mode" value="plain" checked> Plain</label>
+                <label class="radio"><input type="radio" name="mode" value="in_depth"> In depth <span class="badge badge-secondary">experimental</span></label>
+                <button class="btn btn-primary" type="submit">Ask</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div id="answer"></div>
+      </section>
+
+      <section id="tab-review" class="tab stack" hidden>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Review questions</h2>
+            <p class="card-description">A question enters the benchmark only when two reviewers both accept it. Your decisions are independent of the other reviewer's.</p></div>
+          <div class="card-content"><div id="review-summary"></div><div id="review-list"></div></div>
+        </div>
+      </section>
+
+      <section id="tab-build" class="tab stack" hidden>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Upload papers</h2>
+            <p class="card-description">PDFs of the review paper and the papers it cites.</p></div>
+          <div class="card-content">
+            <form id="upload-form" class="form-row">
+              <input id="pdf" class="input" type="file" accept="application/pdf" multiple aria-label="PDF files">
+              <button class="btn btn-primary" type="submit">Upload</button>
+            </form>
+            <div id="uploads"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Pipeline</h2>
+            <p class="card-description">Process the papers, check the drafted questions, benchmark, then publish to members.</p></div>
+          <div class="card-content">
+            <div class="row">
+              <button class="btn btn-outline" data-job="process" type="button">Process papers</button>
+              <button class="btn btn-outline" data-job="check" type="button">Check drafted questions</button>
+              <button class="btn btn-outline" data-job="benchmark" type="button">Run benchmark</button>
+              <button class="btn btn-primary" id="publish" type="button">Publish</button>
+            </div>
+            <div id="publish-result"></div>
+            <div id="jobs"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-members" class="tab stack" hidden>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Members <span id="members-project" class="muted"></span></h2>
+            <p class="card-description">Members ask questions of published domains; reviewers also review questions and see work in
+            progress; admins also manage members and build domains. Add people by their TACC username.</p></div>
+          <div class="card-content">
+            <form id="member-form" class="form-row">
+              <input id="member-username" class="input" placeholder="TACC username" aria-label="TACC username" autocomplete="off">
+              <select id="member-role" class="input select" aria-label="Role">
+                <option value="member">member</option>
+                <option value="reviewer">reviewer</option>
+                <option value="admin">admin</option>
+              </select>
+              <button class="btn btn-primary" type="submit">Add or change</button>
+            </form>
+            <div id="member-list"></div>
+          </div>
+        </div>
+      </section>
     </div>
-    <div id="jobs"></div>
-    <div id="publish-result"></div>
-  </section>
-
-  <section id="tab-members" class="card tab" hidden>
-    <h2>Members <span id="members-project" class="muted"></span></h2>
-    <p class="muted">Members ask questions of published domains; reviewers also review questions and see work in progress;
-    admins also manage members and build domains. Add people by their TACC username.</p>
-    <form id="member-form">
-      <input id="member-username" placeholder="TACC username" aria-label="TACC username" autocomplete="off">
-      <select id="member-role" aria-label="Role">
-        <option value="member">member</option>
-        <option value="reviewer">reviewer</option>
-        <option value="admin">admin</option>
-      </select>
-      <button type="submit">Add or change</button>
-    </form>
-    <div id="member-list"></div>
-  </section>
-</main>
+  </main>
 </div>
 
 <footer class="chrome chrome-footer">
   <span>Scientific DSS · domain evidence service</span>
   <span>Powered by <a href="https://portals.tapis.io/" target="_blank" rel="noreferrer">Tapis</a></span>
 </footer>
+</div>
 <script src="/service.js"></script>
 </body>
 </html>

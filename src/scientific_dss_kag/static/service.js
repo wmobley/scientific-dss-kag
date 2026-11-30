@@ -78,6 +78,13 @@ function signOut(ev) {
   loadAuthConfig().then((c) => { location.href = c.logout_url; }, () => { location.href = "/"; });
 }
 
+// ---- page state: sign-in card, "no access yet", or the app (MINT's AppShell with the sidebar) ----
+function showView(view) {
+  $("signin").hidden = view !== "signin"; $("no-access").hidden = view !== "no-access"; $("app").hidden = view !== "app";
+  $("sidebar").hidden = view !== "app"; $("sidebar-toggle").hidden = view !== "app";
+  $("signin-chrome").hidden = view !== "signin";
+}
+
 async function start() {
   let callbackError = null;
   if (location.pathname === "/oauth2/callback") callbackError = readCallback();
@@ -91,26 +98,26 @@ async function start() {
   } catch (e) {
     me = null;
     if (e.status === 401 && auth && !auth.local) { const store = storage(); if (store) store.removeItem(TOKEN_KEY); auth = null; }  // expired or revoked
-    $("signin").hidden = false; $("app").hidden = true; $("no-access").hidden = true;
-    clear($("who"));
+    showView("signin");
+    clear($("who")); $("avatar").hidden = true; $("signout").hidden = true;
     const message = callbackError || (e.status !== 401 ? e.message : "");
-    clear($("signin-error"), message ? el("span", { class: "error" }, message) : "");
+    clear($("signin-error"), message ? el("div", { class: "alert" }, message) : "");
     return;
   }
   showUser();
   if (!me.has_access) {
     $("no-access-user").textContent = me.username;
-    $("no-access").hidden = false; $("app").hidden = true; $("signin").hidden = true;
+    showView("no-access");
     return;
   }
-  $("signin").hidden = true; $("no-access").hidden = true; $("app").hidden = false;
+  showView("app");
   $("members-tab").hidden = !Object.values(me.projects || {}).includes("admin");
   await loadDomains();
 }
 
 function showUser() {
   clear($("who"), me.username);
-  $("avatar").textContent = (me.username || "?").slice(0, 1);
+  $("avatar").textContent = (me.username || "??").slice(0, 2).toUpperCase();
   $("avatar").hidden = false;
   $("signout").hidden = Boolean(auth && auth.local);  // a local-development sign-in has no Tapis session to end
 }
@@ -119,49 +126,69 @@ async function signIn(header, value) {  // local development only
   auth = { header, value, local: true };
   $("token").value = ""; $("dev-user").value = "";
   await start();
-  if (!me) { auth = null; clear($("who"), el("span", { class: "error" }, "That sign-in was not accepted.")); }
+  if (!me) { auth = null; clear($("signin-error"), el("div", { class: "alert" }, "That sign-in was not accepted.")); }
 }
+
+// ---- domains (sidebar) ----
+const DOMAIN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>';
 
 async function loadDomains() {
   const data = await api("/domains");
   domains = data.domains;
-  const list = $("domain-list");
-  if (!domains.length) { clear(list, el("p", { class: "muted" }, "No domains yet. A project admin creates one; members see it once it is published.")); return; }
-  clear(list, ...domains.map((d) => {
-    const card = d.scorecard;
-    const sets = card ? Object.entries(card.sets).map(([name, s]) => `${name}: ${fmt(s.agreement_no_answer_as_zero)} agreement over ${s.questions} questions`).join(" · ") : "not benchmarked yet";
-    const cov = card && card.coverage ? ` · ${card.coverage.ingested} of ${card.coverage.cited} cited papers` : "";
-    const node = el("div", { class: "domain" + (current && current.id === d.id ? " selected" : ""), tabindex: "0", onclick: () => select(d) },
-      el("strong", {}, d.title), " ", el("span", { class: "muted" }, `(${d.id}, ${d.status}, your role: ${d.role})`), el("div", { class: "muted" }, sets + cov));
-    node.addEventListener("keydown", (ev) => { if (ev.key === "Enter") select(d); });
-    return node;
+  const nav = $("domain-nav");
+  $("no-domains").hidden = domains.length > 0;
+  for (const s of document.querySelectorAll(".tab")) if (!domains.length) s.hidden = true;
+  if (!domains.length) {
+    clear(nav, el("p", { class: "nav-empty" }, "None yet"));
+    $("page-title").textContent = "Your domains"; clear($("page-subtitle")); return;
+  }
+  clear(nav, ...domains.map((d) => {
+    const item = el("button", { class: "nav-item", type: "button", "data-domain": d.id, title: d.title, onclick: () => select(d) });
+    item.insertAdjacentHTML("afterbegin", DOMAIN_ICON);  // a fixed icon string, never server text
+    item.append(el("span", {}, d.title));
+    return item;
   }));
-  if (!current && domains.length) select(domains[0]);
+  const keep = current && domains.find((d) => d.id === current.id);
+  select(keep || domains[0]);
 }
 
 function fmt(x) { return x == null ? "–" : Number(x).toFixed(2); }
 
 function select(d) {
   current = d;
-  for (const id of ["ask-domain", "review-domain", "build-domain"]) $(id).textContent = `— ${d.title}`;
+  for (const node of document.querySelectorAll("[data-domain]")) node.classList.toggle("active", node.dataset.domain === d.id);
+  $("page-title").textContent = d.title;
+  const card = d.scorecard;
+  const score = card ? Object.entries(card.sets).map(([name, s]) => `${name}: ${fmt(s.agreement_no_answer_as_zero)} agreement over ${s.questions} questions`).join(" · ") : "not benchmarked yet";
+  const cov = card && card.coverage ? ` · ${card.coverage.ingested} of ${card.coverage.cited} cited papers` : "";
+  clear($("page-subtitle"), el("span", { class: "badge " + (d.status === "published" ? "badge-default" : "badge-secondary") }, d.status),
+    el("span", { class: "badge badge-outline" }, `your role: ${d.role}`), el("span", {}, `project ${d.project_id} · ${score}${cov}`));
   $("members-project").textContent = `— project ${d.project_id}`;
-  for (const node of document.querySelectorAll(".domain")) node.classList.toggle("selected", node.textContent.includes(`(${d.id},`));
-  clear($("answer")); refreshTab();
+  clear($("answer")); showTab(activeTab());
 }
 
+// ---- work tabs (sidebar) ----
 function showTab(name) {
-  for (const b of document.querySelectorAll("nav button")) b.classList.toggle("active", b.dataset.tab === name);
-  for (const s of document.querySelectorAll(".tab")) s.hidden = s.id !== `tab-${name}`;
+  for (const b of document.querySelectorAll("[data-tab]")) b.classList.toggle("active", b.dataset.tab === name);
+  for (const s of document.querySelectorAll(".tab")) s.hidden = !current || s.id !== `tab-${name}`;
   refreshTab();
 }
-function activeTab() { const b = document.querySelector("nav button.active"); return b ? b.dataset.tab : "ask"; }
+function activeTab() { const b = document.querySelector("[data-tab].active"); return b ? b.dataset.tab : "ask"; }
 function refreshTab() {
   if (!current) return;
   if (activeTab() === "review") loadReview().catch(showError("review-list"));
   if (activeTab() === "build") loadBuild().catch(showError("uploads"));
   if (activeTab() === "members") loadMembers().catch(showError("member-list"));
 }
-function showError(target) { return (e) => clear($(target), el("p", { class: "error" }, e.message)); }
+function showError(target) { return (e) => clear($(target), el("div", { class: "alert" }, e.message)); }
+
+function table(headers, rows) {
+  return el("div", { class: "table-wrap" }, el("table", {}, el("thead", {}, el("tr", {}, ...headers.map((h) => el("th", {}, h)))), el("tbody", {}, ...rows)));
+}
+function cardOf(title, description, ...content) {
+  return el("div", { class: "card" }, el("div", { class: "card-header" }, el("h2", { class: "card-title" }, title),
+    description ? el("p", { class: "card-description" }, description) : ""), el("div", { class: "card-content" }, ...content));
+}
 
 // ---- ask ----
 async function ask(ev) {
@@ -170,50 +197,54 @@ async function ask(ev) {
   const query = $("query").value.trim();
   if (query.length < 3) return;
   const mode = document.querySelector("input[name=mode]:checked").value;
-  clear($("answer"), el("p", { class: "muted" }, mode === "in_depth" ? "Searching in depth (this can take a minute)…" : "Searching…"));
+  clear($("answer"), cardOf("Answer", null, el("p", { class: "muted" }, mode === "in_depth" ? "Searching in depth (this can take a minute)…" : "Searching…")));
   try {
     const data = await api(`/domains/${current.id}/ask`, { json: { query, mode } });
     renderAnswer(data);
-  } catch (e) { clear($("answer"), el("p", { class: "error" }, e.message)); }
+  } catch (e) { clear($("answer"), el("div", { class: "alert" }, e.message)); }
 }
 
 function renderAnswer(data) {
-  const out = [];
+  const body = [];
   const a = data.answer || {};
   if (a.status === "answered") {
     for (const c of a.claims || []) {
-      out.push(el("div", { class: "claim" }, c.text, " ", ...(c.evidence_ids || []).map((id) => el("button", { class: "cite", onclick: (ev) => showPassage(ev.target, id) }, id))));
+      body.push(el("div", { class: "claim" }, c.text, ...(c.evidence_ids || []).map((id) => el("button", { class: "cite", type: "button", title: "Show passage", onclick: (ev) => showPassage(ev.currentTarget, id) }, id))));
     }
-    if ((a.gaps || []).length) out.push(el("p", { class: "muted" }, "Gaps: " + a.gaps.join("; ")));
+    if ((a.gaps || []).length) body.push(el("p", { class: "muted" }, "Gaps: " + a.gaps.join("; ")));
   } else {
-    out.push(el("p", { class: "muted" }, a.status === "abstained" ? "The evidence found does not support an answer." : `No answer (${(a.failure && a.failure.code) || a.status}).`));
+    body.push(el("p", { class: "muted" }, a.status === "abstained" ? "The evidence found does not support an answer." : `No answer (${(a.failure && a.failure.code) || a.status}).`));
   }
-  if (data.experimental) out.push(el("p", { class: "muted" }, "In-depth mode is experimental: its gain over plain search is not yet confirmed on this service."));
+  if (data.experimental) body.push(el("p", { class: "muted" }, "In-depth mode is experimental: its gain over plain search is not yet confirmed on this service."));
+  const out = [cardOf("Answer", `${(data.citations || []).length} passages cited · ${data.mode === "in_depth" ? "in depth" : "plain"} search`, ...body)];
   const card = data.scorecard;
   if (card) {
-    out.push(el("h3", {}, "How far this domain can be trusted"));
     const rows = Object.entries(card.sets).map(([name, s]) => el("tr", {}, el("td", {}, name), el("td", {}, String(s.questions)), el("td", {}, fmt(s.agreement_no_answer_as_zero)),
       el("td", {}, fmt(s.paper_recall)), el("td", {}, fmt(s.fact_passage_recall)), el("td", { class: "muted" }, s.ceiling || "")));
-    out.push(el("table", {}, el("tr", {}, ...["Question set", "Questions", "Agreement", "Right paper", "Right passage", "Known ceiling"].map((h) => el("th", {}, h))), ...rows));
-    if (card.coverage) out.push(el("p", { class: "muted" }, `${card.coverage.ingested} of ${card.coverage.cited} cited papers ingested.`));
+    out.push(cardOf("How far this domain can be trusted", card.coverage ? `${card.coverage.ingested} of ${card.coverage.cited} cited papers ingested.` : null,
+      table(["Question set", "Questions", "Agreement", "Right paper", "Right passage", "Known ceiling"], rows)));
   }
-  clear($("answer"), ...out);
+  clear($("answer"), el("div", { class: "stack" }, ...out));
 }
 
 async function showPassage(button, id) {
-  const next = button.parentElement.querySelector(`.passage[data-id="${CSS.escape(id)}"]`);
-  if (next) { next.remove(); return; }
+  const claim = button.closest(".claim");
+  const open = claim.querySelector(`.passage[data-id="${CSS.escape(id)}"]`);
+  if (open) { open.remove(); return; }
   try {
     const p = await api(`/domains/${current.id}/passages/${encodeURIComponent(id)}`);
-    button.parentElement.append(el("div", { class: "passage", "data-id": id }, el("strong", {}, p.title || p.source_id), "\n", p.passage));
-  } catch (e) { button.parentElement.append(el("div", { class: "passage error" }, e.message)); }
+    claim.append(el("div", { class: "passage", "data-id": id }, el("strong", {}, p.title || p.source_id), p.passage));
+  } catch (e) { claim.append(el("div", { class: "passage error", "data-id": id }, e.message)); }
 }
 
 // ---- review ----
 async function loadReview() {
   const data = await api(`/domains/${current.id}/questions`);
-  clear($("review-summary"), el("p", {}, `${data.accepted} accepted by two reviewers · ${data.pending.length} waiting · ${data.rejected.length} rejected · ${data.disagreements.length} disagreements`));
-  clear($("review-list"), ...data.questions.map((q) => {
+  clear($("review-summary"), el("div", { class: "row" },
+    el("span", { class: "badge badge-default" }, `${data.accepted} accepted`), el("span", { class: "badge badge-secondary" }, `${data.pending.length} waiting`),
+    el("span", { class: "badge badge-outline" }, `${data.rejected.length} rejected`), el("span", { class: "badge badge-outline" }, `${data.disagreements.length} disagreements`)));
+  if (!data.questions.length) { clear($("review-list"), el("p", { class: "empty" }, "No questions to review yet.")); return; }
+  clear($("review-list"), el("div", {}, ...data.questions.map((q) => {
     const decide = (decision) => async () => {
       let edited_case;
       if (decision === "edit") {
@@ -225,12 +256,14 @@ async function loadReview() {
       catch (e) { alert(e.message); }
     };
     const check = q.check ? el("div", { class: q.check.supported === false ? "error" : "muted" }, q.check.supported === false ? "Second model: no passage states this answer." : "Second model: supported.") : "";
-    return el("div", { class: "question" }, el("div", {}, el("strong", {}, q.id), ` [${q.question_set}, ${q.origin}] `, q.case.query || ""),
-      el("div", { class: "muted" }, "Reference: " + (q.case.rubric || "")), check,
+    return el("div", { class: "question" },
+      el("div", { class: "row" }, el("strong", {}, q.id), el("span", { class: "badge badge-secondary" }, q.question_set), el("span", { class: "badge badge-outline" }, q.origin)),
+      el("div", {}, q.case.query || ""), el("div", { class: "muted" }, "Reference: " + (q.case.rubric || "")), check,
       el("div", { class: "row" }, el("span", { class: "muted" }, `Your decision: ${q.my_decision || "none"}`),
-        el("button", { class: "secondary", onclick: decide("accept") }, "Accept"), el("button", { class: "secondary", onclick: decide("edit") }, "Edit"),
-        el("button", { class: "secondary", onclick: decide("reject") }, "Reject")));
-  }));
+        el("button", { class: "btn btn-outline btn-xs", type: "button", onclick: decide("accept") }, "Accept"),
+        el("button", { class: "btn btn-outline btn-xs", type: "button", onclick: decide("edit") }, "Edit"),
+        el("button", { class: "btn btn-destructive-outline btn-xs", type: "button", onclick: decide("reject") }, "Reject")));
+  })));
 }
 
 // ---- build ----
@@ -238,11 +271,10 @@ async function loadBuild() {
   const [ups, jobs] = await Promise.all([api(`/domains/${current.id}/uploads`), api(`/domains/${current.id}/jobs`).catch(() => ({ jobs: [] }))]);
   const cov = ups.coverage ? `${ups.coverage.ingested} of ${ups.coverage.cited} cited papers ingested` : "reference list not matched yet";
   clear($("uploads"), el("p", { class: "muted" }, `${ups.uploads.length} papers uploaded · ${cov}`),
-    el("table", {}, el("tr", {}, ...["File", "Pages", "Matched reference", "Extraction"].map((h) => el("th", {}, h))),
-      ...ups.uploads.map((u) => el("tr", {}, el("td", {}, u.filename), el("td", {}, u.pages == null ? "–" : String(u.pages)),
-        el("td", {}, u.reference_key || (u.match && u.match.key) || "–"), el("td", {}, u.extraction ? (u.extraction.ok === false ? "problem" : "ok") : "–")))));
-  clear($("jobs"), el("table", {}, el("tr", {}, ...["Job", "Kind", "State", "Step", "Error"].map((h) => el("th", {}, h))),
-    ...jobs.jobs.slice(-10).reverse().map((j) => el("tr", {}, el("td", {}, j.id), el("td", {}, j.kind), el("td", {}, j.state), el("td", {}, j.step || "–"), el("td", { class: "error" }, j.error || "")))));
+    ups.uploads.length ? table(["File", "Pages", "Matched reference", "Extraction"], ups.uploads.map((u) => el("tr", {}, el("td", {}, u.filename), el("td", {}, u.pages == null ? "–" : String(u.pages)),
+      el("td", {}, u.reference_key || (u.match && u.match.key) || "–"), el("td", {}, u.extraction ? (u.extraction.ok === false ? "problem" : "ok") : "–")))) : "");
+  clear($("jobs"), jobs.jobs.length ? table(["Job", "Kind", "State", "Step", "Error"], jobs.jobs.slice(-10).reverse().map((j) => el("tr", {}, el("td", {}, j.id), el("td", {}, j.kind),
+    el("td", {}, el("span", { class: "badge badge-secondary" }, j.state)), el("td", {}, j.step || "–"), el("td", { class: "error" }, j.error || "")))) : el("p", { class: "muted" }, "No jobs yet."));
 }
 
 async function upload(ev) {
@@ -259,8 +291,8 @@ async function startJob(kind) {
 }
 
 async function publish() {
-  try { await api(`/domains/${current.id}/publish`, { method: "POST" }); clear($("publish-result"), el("p", { class: "ok" }, "Published.")); await loadDomains(); }
-  catch (e) { clear($("publish-result"), el("p", { class: "error" }, e.message), ...(e.reasons || []).map((r) => el("p", { class: "muted" }, "• " + r))); }
+  try { await api(`/domains/${current.id}/publish`, { method: "POST" }); clear($("publish-result"), el("div", { class: "alert alert-ok" }, "Published.")); await loadDomains(); }
+  catch (e) { clear($("publish-result"), el("div", { class: "alert" }, e.message, ...(e.reasons || []).map((r) => el("div", {}, "• " + r)))); }
 }
 
 // ---- members (project admins) ----
@@ -273,10 +305,10 @@ async function loadMembers() {
   }
   $("member-form").hidden = false;
   const data = await api(`/projects/${encodeURIComponent(current.project_id)}/members`);
-  const rows = data.members.map((m) => el("tr", {}, el("td", {}, m.username), el("td", {}, m.role),
+  clear($("member-list"), table(["TACC username", "Role", ""], data.members.map((m) => el("tr", {}, el("td", {}, m.username),
+    el("td", {}, el("span", { class: "badge " + (m.role === "admin" ? "badge-default" : "badge-secondary") }, m.role)),
     el("td", {}, m.username === me.username ? el("span", { class: "muted" }, "you") :
-      el("button", { class: "danger", onclick: () => removeMember(m.username) }, "Remove"))));
-  clear($("member-list"), el("div", { class: "table-wrap" }, el("table", {}, el("tr", {}, ...["TACC username", "Role", ""].map((h) => el("th", {}, h))), ...rows)));
+      el("button", { class: "btn btn-destructive-outline", type: "button", onclick: () => removeMember(m.username) }, "Remove"))))));
 }
 
 async function addMember(ev) {
@@ -286,7 +318,7 @@ async function addMember(ev) {
   try {
     await api(`/projects/${encodeURIComponent(current.project_id)}/members`, { json: { username, role: $("member-role").value } });
     $("member-username").value = ""; await loadMembers();
-  } catch (e) { clear($("member-list"), el("p", { class: "error" }, e.message)); }
+  } catch (e) { clear($("member-list"), el("div", { class: "alert" }, e.message)); }
 }
 
 async function removeMember(username) {
@@ -295,14 +327,21 @@ async function removeMember(username) {
   catch (e) { alert(e.message); }
 }
 
+function toggleSidebar() {
+  const collapsed = document.querySelector(".shell").classList.toggle("collapsed");
+  $("sidebar-toggle").setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+}
+
 $("member-form").addEventListener("submit", addMember);
 $("signin-tacc").addEventListener("click", signInWithTacc);
+$("signin-chrome").addEventListener("click", signInWithTacc);
 $("signout").addEventListener("click", signOut);
+$("sidebar-toggle").addEventListener("click", toggleSidebar);
 $("signin-form").addEventListener("submit", (ev) => { ev.preventDefault(); const t = $("token").value.trim(); if (t) signIn("authorization", "Bearer " + t); });
 $("dev-form").addEventListener("submit", (ev) => { ev.preventDefault(); const u = $("dev-user").value.trim(); if (u) signIn("x-dev-user", u); });
 $("ask-form").addEventListener("submit", ask);
 $("upload-form").addEventListener("submit", upload);
 $("publish").addEventListener("click", publish);
-for (const b of document.querySelectorAll("nav button")) b.addEventListener("click", () => showTab(b.dataset.tab));
+for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => showTab(b.dataset.tab));
 for (const b of document.querySelectorAll("[data-job]")) b.addEventListener("click", () => startJob(b.dataset.job));
 start();
