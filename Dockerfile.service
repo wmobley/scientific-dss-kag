@@ -12,7 +12,7 @@ COPY knowledge ./knowledge
 COPY experiments/benchmarks ./experiments/benchmarks
 RUN pip install --no-cache-dir . \
     && useradd --uid 10001 --create-home researcher \
-    && mkdir -p /data/uploads && chown researcher /data/uploads
+    && mkdir -p /data/uploads /data/vectors && chown researcher /data/uploads /data/vectors
 USER researcher
 ENV DSS_SERVICE_MODE=1 DSS_UPLOAD_DIR=/data/uploads
 EXPOSE 8000

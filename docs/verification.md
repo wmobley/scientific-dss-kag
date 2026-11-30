@@ -1287,3 +1287,25 @@ better and 6 worse; in-depth against Vista in-depth run 2, 14 better and 10 wors
 Tejas, search on a processor with the small re-scorer) matches the Vista-measured numbers within run-to-run spread (plain 0.67
 against 0.65, in-depth 0.70 against 0.67 to 0.72), which passes the spec's phase 0 criterion (within 0.03), and in-depth still
 leads plain by about the same margin (+0.03 here). Plain needs no GPU at question time and answers in seconds.
+
+
+## 2026-11-30: the service stack end to end, locally (branch `deploy-prep`)
+
+`compose.service.yaml` on this laptop: database on MINT's `postgres-pgvector` image (migrations and grants applied), the
+search-models container (small embedder, small re-scorer), the query service with real Tapis sign-in on `portals`, answers
+from Tejas (`Qwen3-32B`). Project `gw-team` with domains `gw` (groundwater, dss and edss layers, 15,529 passages) and `vbd`;
+a second project `other-team` the signed-in user does not belong to.
+
+| check | result |
+|---|---|
+| no token / bad token on `/domains` | 401 / 401 |
+| signed-in user sees own project's domains | `gw`, `vbd` only |
+| non-member on another project's domain (5 GET routes and ask) | 404 on all |
+| question text or token in the query service logs | 0 lines |
+| plain question, `gw` (vectors seeded) | answered in 5.1 s, 3 claims, 8 citations |
+| in-depth question, `gw` (vectors seeded) | answered in 15.3 s, 5 claims, 23 citations (target: at most 30 s) |
+| first question on `gw` without seeded vectors | timed out after 10 min (whole corpus embedded on the processor) |
+| query service memory with `gw`'s vector cache | killed at 1 GB while loading; ~800 MB steady with a higher limit |
+
+Seeding: 15,528 of 15,529 passage vectors copied from the Vista cache `vista-Qwen-Qwen3-Embedding-0.6B.json` (same model the
+phase 0 test used for passages). One question each, not a benchmark run.

@@ -17,6 +17,7 @@ import json
 import math
 import os
 import re
+import threading
 from types import SimpleNamespace
 from typing import Protocol, runtime_checkable
 from urllib.parse import urlsplit
@@ -245,15 +246,20 @@ class LocalSearchModels(SearchModels):
         self.rerank_model = rerank_model or os.environ.get("DSS_SEARCH_MODELS_RERANK_MODEL") or LOCAL_RERANK_MODEL
         self._embedder = SentenceTransformer(self.embedding_model)
         self._cross = CrossEncoder(self.rerank_model, max_length=512)
+        # One model call at a time, as the search-models pod does with its semaphore: inside the query service, request
+        # threads share these models, and simultaneous PyTorch calls on the same processor cores stalled in testing.
+        self._lock = threading.Lock()
 
     def embed_texts(self, texts):
         _check_texts(texts)
-        rows = self._embedder.encode(list(texts), normalize_embeddings=True, convert_to_numpy=True)
+        with self._lock:
+            rows = self._embedder.encode(list(texts), normalize_embeddings=True, convert_to_numpy=True)
         return [[float(x) for x in row] for row in rows]
 
     def rerank(self, query, documents, top_n=None):
         _check_rerank_args(query, documents)
-        scores = self._cross.predict([(query, d) for d in documents])
+        with self._lock:
+            scores = self._cross.predict([(query, d) for d in documents])
         ranked = sorted(((i, float(s)) for i, s in enumerate(scores)), key=lambda x: (-x[1], x[0]))
         return ranked[:top_n] if top_n else ranked
 

@@ -10,6 +10,7 @@ import hashlib
 import logging
 import os
 import secrets
+import threading
 import time
 from dataclasses import dataclass, field
 from importlib.resources import files
@@ -91,14 +92,15 @@ def domain_embedder_factory(search):
     and numbers only) under DSS_DATA_DIR/vectors/domains/<domain id>, so no project's vectors are read for another's search."""
     from .inference import VistaEmbeddings
     base = Path(os.environ.get("DSS_DATA_DIR", "") or "data") / "vectors" / "domains"
-    cache = {}
+    cache, lock = {}, threading.Lock()
 
     def embedder_for(domain_id):
         if not ID_PATTERN.fullmatch(domain_id or ""):
             raise ValueError("invalid domain id")
-        if domain_id not in cache:
-            cache[domain_id] = VistaEmbeddings(search, cache_dir=base / domain_id)
-        return cache[domain_id]
+        with lock:  # one instance per domain, even when two requests ask for a new domain at once
+            if domain_id not in cache:
+                cache[domain_id] = VistaEmbeddings(search, cache_dir=base / domain_id)
+            return cache[domain_id]
     return embedder_for
 
 
@@ -434,22 +436,25 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
         if record["status"] != "published" and scope["role"] == "member":
             raise HTTPException(404, {"code": "not_found", "message": "No such domain."})
         calls = 2 if body.mode == "in_depth" else 1
-        if store.usage(username=user) + calls > limits.user_daily or store.usage(project_id=project_id) + calls > limits.project_daily:
-            raise HTTPException(429, {"code": "daily_limit", "message": "The daily question limit is reached; try again tomorrow."})
-        if body.mode == "in_depth" and store.usage(username=user, kind="in_depth") + calls > limits.in_depth_user_daily:
+        # Reserve before calling any model: the check and the record are one step, so simultaneous requests cannot
+        # all pass the same remaining allowance. Unspent calls are given back below if the search fails.
+        hit = store.reserve_usage(user, project_id, body.mode, calls, user_daily=limits.user_daily, project_daily=limits.project_daily,
+                                  kind_daily=limits.in_depth_user_daily if body.mode == "in_depth" else None)
+        if hit == "kind":
             raise HTTPException(429, {"code": "daily_limit", "message": "The daily in-depth limit is reached; use plain mode."})
+        if hit is not None:
+            raise HTTPException(429, {"code": "daily_limit", "message": "The daily question limit is reached; try again tomorrow."})
         models = get_models()
         with use_repository(StoreRepository(store, project_id)):
             retriever = cache.get(project_id, domain_id)
             try:
                 retrieval = _search(retriever, models, body)
             except Exception as exc:  # the search models or the in-depth judging call failed: nothing to charge for the answer
-                if body.mode == "in_depth":
-                    store.add_usage(user, project_id, body.mode, 1)  # the judging call may have been spent
+                spent = 1 if body.mode == "in_depth" else 0  # the in-depth judging call may have been spent
+                store.add_usage(user, project_id, body.mode, spent - calls)  # give back the rest of the reservation
                 log.warning("search failed: %s", type(exc).__name__)
                 raise HTTPException(503, {"code": "search_unavailable", "message": "The search models are not reachable; try again shortly."}) from None
             answer = _answer(models, body.query, retrieval)  # never raises: failures come back as status "failed"
-        store.add_usage(user, project_id, body.mode, calls)
         store.audit(project_id, user, "ask", {"domain": domain_id, "mode": body.mode, "status": answer.get("status"), "passages": len(retrieval.get("results", []))})
         card = None
         runs = store.benchmark_runs(project_id, domain_id)

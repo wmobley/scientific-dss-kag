@@ -16,6 +16,9 @@ x-service-env: &service-env
   DSS_SEARCH_MODELS_SECRET: ${DSS_SEARCH_MODELS_SECRET:?set DSS_SEARCH_MODELS_SECRET in .env.service}
   DSS_TAPIS_BASE_URL: ${DSS_TAPIS_BASE_URL:-https://portals.tapis.io}
   DSS_UPLOAD_DIR: /data/uploads
+  # Per-domain passage-vector caches live under DSS_DATA_DIR/vectors (a volume: the container file system is read-only).
+  # Seed a large domain with scripts/seed_domain_vectors.py; otherwise its first question embeds the whole corpus.
+  DSS_DATA_DIR: /data
   DSS_TOKEN_KEY: ${DSS_TOKEN_KEY:?set DSS_TOKEN_KEY in .env.service}
   DSS_ALLOW_JOB_SUBMISSION: ${DSS_ALLOW_JOB_SUBMISSION:-0}
   OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
@@ -31,7 +34,10 @@ x-hardening: &hardening
 
 services:
   db:
-    image: pgvector/pgvector:pg16@sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f
+    # The same image the db pod runs (MINT's PostgreSQL 16 + pgvector, already allowlisted on Tapis). It is built for
+    # linux/amd64 only, so on an Arm Mac it runs under emulation.
+    image: ghcr.io/mintproject/postgres-pgvector@sha256:a6a5582eed4f598eafadfc063e4b3ca2c1eb5a9d33beaaeaea13e334cb90c3e1
+    platform: linux/amd64
     # No `ports:` on purpose. To inspect it from the host, use: docker compose exec db psql -U $DSS_DB_OWNER
     environment:
       POSTGRES_USER: ${DSS_DB_OWNER:-dss_owner}
@@ -94,11 +100,12 @@ services:
       DSS_DB_PASSWORD: ${DSS_DB_API_PASSWORD:?set DSS_DB_API_PASSWORD in .env.service}
     volumes:
       - uploads:/data/uploads
+      - vectors:/data/vectors
     depends_on:
       migrate: {condition: service_completed_successfully}
       search-models: {condition: service_started}
     networks: [backend, egress]
-    mem_limit: 1g
+    mem_limit: 3g   # holds each domain's vector cache; a 15,500-passage domain loads above 1 GB
     read_only: true
     tmpfs: [/tmp]
     <<: *hardening
@@ -112,6 +119,7 @@ services:
       DSS_DB_PASSWORD: ${DSS_DB_WORKER_PASSWORD:?set DSS_DB_WORKER_PASSWORD in .env.service}
     volumes:
       - uploads:/data/uploads
+      - vectors:/data/vectors
     depends_on:
       migrate: {condition: service_completed_successfully}
     networks: [backend, egress]
@@ -130,3 +138,4 @@ networks:
 volumes:
   db-data:
   uploads:
+  vectors:

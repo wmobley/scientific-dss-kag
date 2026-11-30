@@ -80,7 +80,7 @@ def test_register_script_stops_when_an_image_is_not_allowlisted():
 
     def handler(request):
         seen.append((request.method, request.url.path))
-        return httpx.Response(200, json={"result": ["pgvector/pgvector"]})
+        return httpx.Response(200, json={"result": ["ghcr.io/mintproject/postgres-pgvector"]})
 
     lines = []
     code = script.main(["--owner", "someone", "--apply"], env={**SECRETS, "TAPIS_TOKEN": "tapis-jwt-xyz"},
@@ -93,7 +93,7 @@ def test_register_script_stops_when_an_image_is_not_allowlisted():
 
 def test_register_script_apply_creates_pods_when_allowlisted():
     script = load_script()
-    allowed = ["pgvector/pgvector", "ghcr.io/someone/scientific-dss-kag-service", "ghcr.io/someone/scientific-dss-kag-search-models"]
+    allowed = ["ghcr.io/mintproject/postgres-pgvector", "ghcr.io/someone/scientific-dss-kag-service", "ghcr.io/someone/scientific-dss-kag-search-models"]
     created = []
 
     def handler(request):
@@ -110,6 +110,23 @@ def test_register_script_apply_creates_pods_when_allowlisted():
     assert pods == ["dsskagdb", "dsskagsearch", "dsskagapi", "dsskagworker"]
     worker = next(body for _, path, body in created if body.get("pod_id") == "dsskagworker")
     assert worker["networking"] == {} and worker["command"] == ["python", "-m", "scientific_dss_kag.worker"]
+    db = next(body for _, path, body in created if body.get("pod_id") == "dsskagdb")
+    assert db["image"].startswith("ghcr.io/mintproject/postgres-pgvector@sha256:") and db["template"] == "postgres:16postgis3.5"
+    api = next(body for _, path, body in created if body.get("pod_id") == "dsskagapi")
+    assert api["volume_mounts"]["/data/vectors"]["source_id"] == "dsskagvectors" and api["environment_variables"]["DSS_DATA_DIR"] == "/data"
+    assert api["resources"]["mem_limit"] >= 3072  # a full domain's vector cache does not fit in 1 GB
+    volumes = [body["volume_id"] for _, path, body in created if path == "/v3/pods/volumes"]
+    assert volumes == ["dsskagdbdata", "dsskaguploads", "dsskagvectors"]
+
+
+def test_search_models_port_matches_image_compose_and_pod():
+    import re
+    dockerfile = (ROOT / "Dockerfile.search-models").read_text()
+    exposed = re.search(r"^EXPOSE (\d+)$", dockerfile, re.M).group(1)
+    assert f'"--port", "{exposed}"' in dockerfile
+    assert f"http://search-models:{exposed}" in (ROOT / "compose.service.yaml").read_text()
+    specs = load_script().build_specs("someone", "latest", "https://portals.tapis.io", dict(SECRETS))
+    assert str(specs["search"]["networking"]["default"]["port"]) == exposed
 
 
 def test_register_script_apply_requires_token_and_secrets():
@@ -127,3 +144,18 @@ def test_env_example_has_only_placeholders():
         if re.search(r"(PASSWORD|SECRET|TOKEN|KEY)", key) and value:
             assert value.startswith("replace-with-"), key
         assert not re.search(r"eyJ[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}", value), key
+
+
+def test_seed_domain_vectors_copies_only_the_domains_own_rows(tmp_path):
+    spec = importlib.util.spec_from_file_location("seed_domain_vectors", ROOT / "scripts" / "seed_domain_vectors.py")
+    seeder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(seeder)
+    source = tmp_path / "all.json"
+    source.write_text(json.dumps({"embedding_model": "Qwen/Qwen3-Embedding-0.6B", "dimension": 2, "rows": [
+        {"id": "a", "source_hash": "h1", "vector": [1.0, 0.0]},
+        {"id": "b", "source_hash": "h2", "vector": [0.0, 1.0]},     # another domain's passage
+        {"id": "c", "source_hash": "old", "vector": [1.0, 1.0]},    # same id, changed text: must be re-embedded
+    ]}))
+    model, written, target = seeder.seed(source, {("a", "h1"), ("c", "new")}, tmp_path / "vectors" / "domains" / "gw")
+    assert written == 1 and target.name == "vista-Qwen-Qwen3-Embedding-0.6B.json"
+    assert json.loads(target.read_text())["rows"] == [{"id": "a", "source_hash": "h1", "vector": [1.0, 0.0]}]

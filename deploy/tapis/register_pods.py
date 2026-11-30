@@ -38,8 +38,13 @@ POD_IDS = {"db": "dsskagdb", "search": "dsskagsearch", "api": "dsskagapi", "work
 ORDER = ["db", "search", "api", "worker"]   # dependencies first; rollback runs the reverse order
 VOLUME_ID = "dsskagdbdata"
 UPLOAD_VOLUME_ID = "dsskaguploads"
-# Pinned by digest; keep in step with compose.service.yaml.
-PGVECTOR_IMAGE = "pgvector/pgvector:pg16@sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f"
+VECTOR_VOLUME_ID = "dsskagvectors"   # per-domain passage-vector caches (DSS_DATA_DIR/vectors); seeded, see deploy/README.md
+# MINT's PostgreSQL 16 + PostGIS 3.5 + pgvector image, already on the portals Tapis Pods allowlist (MINT dev pod
+# mintdevpostgres). Pinned by digest, not `develop`: the digest is MINT's build tag sha-1d23b2c (linux/amd64 only).
+# Keep in step with compose.service.yaml. Source: modflow-suite/monorepo docker/postgres-pgvector/Dockerfile.
+PGVECTOR_IMAGE = "ghcr.io/mintproject/postgres-pgvector@sha256:a6a5582eed4f598eafadfc063e4b3ca2c1eb5a9d33beaaeaea13e334cb90c3e1"
+# The Tapis Pods template MINT registers this image with.
+PGVECTOR_TEMPLATE = "postgres:16postgis3.5"
 SECRET_NAME = re.compile(r"(PASSWORD|SECRET|TOKEN|KEY)", re.IGNORECASE)
 SERVICE_ENV_KEYS = [
     "DSS_DB_NAME", "DSS_SEARCH_MODELS", "DSS_TOKEN_KEY", "DSS_ALLOW_JOB_SUBMISSION", "OPENAI_BASE_URL", "OPENAI_API_KEY",
@@ -88,13 +93,16 @@ def build_specs(owner: str, tag: str, base_url: str, env: dict[str, str]) -> dic
         "DSS_SEARCH_MODELS_SECRET": env.get("DSS_SEARCH_MODELS_SECRET", ""),
         "DSS_TAPIS_BASE_URL": base_url.rstrip("/"),
         "DSS_UPLOAD_DIR": "/data/uploads",
+        "DSS_DATA_DIR": "/data",
     })
     shared.setdefault("DSS_ALLOW_JOB_SUBMISSION", "0")
-    uploads = {"/data/uploads": {"type": "tapisvolume", "source_id": UPLOAD_VOLUME_ID, "sub_path": ""}}
+    uploads = {"/data/uploads": {"type": "tapisvolume", "source_id": UPLOAD_VOLUME_ID, "sub_path": ""},
+               "/data/vectors": {"type": "tapisvolume", "source_id": VECTOR_VOLUME_ID, "sub_path": ""}}
     return {
         "db": {
             "pod_id": POD_IDS["db"],
             "image": PGVECTOR_IMAGE,
+            "template": PGVECTOR_TEMPLATE,
             "description": "Domain evidence service database (PostgreSQL 16 + pgvector)",
             # Tapis exposes a pod's port only through a networking entry; the postgres protocol is reached over TLS at
             # <pod_id>.pods.<domain>. Whether a pod can be made unreachable from outside is NOT confirmed (see README).
@@ -127,7 +135,9 @@ def build_specs(owner: str, tag: str, base_url: str, env: dict[str, str]) -> dic
             "networking": {"default": {"protocol": "http", "port": 8000}},
             "environment_variables": {**shared, "DSS_DB_USER": "dss_api", "DSS_DB_PASSWORD": env.get("DSS_DB_API_PASSWORD", "")},
             "volume_mounts": uploads,
-            "resources": {"cpu_request": 500, "cpu_limit": 2000, "mem_request": 512, "mem_limit": 1024},
+            # Each domain's vector cache is held in memory: a ~15,500-passage domain loads above 1 GB and settles near
+            # 800 MB (measured locally 2026-11-30), so 1 GB was killed for running out of memory.
+            "resources": {"cpu_request": 500, "cpu_limit": 2000, "mem_request": 1024, "mem_limit": 3072},
             "time_to_stop_default": -1,
         },
         "worker": {
@@ -214,11 +224,11 @@ def main(argv=None, env: dict[str, str] | None = None, transport: httpx.BaseTran
         out("DRY RUN: nothing is sent to Tapis. Secrets are redacted.")
         for pod in (reversed(selected) if args.delete else selected):
             if args.delete:
-                out(f"DELETE /v3/pods/{POD_IDS[pod]}   (volumes {VOLUME_ID}, {UPLOAD_VOLUME_ID} are kept)")
+                out(f"DELETE /v3/pods/{POD_IDS[pod]}   (volumes {VOLUME_ID}, {UPLOAD_VOLUME_ID}, {VECTOR_VOLUME_ID} are kept)")
             else:
                 out(f"--- {POD_IDS[pod]} ---\n" + json.dumps(redact(specs[pod]), indent=2))
         if not args.delete:
-            out(f"Volumes that --apply would ensure: {VOLUME_ID} (database), {UPLOAD_VOLUME_ID} (uploads)")
+            out(f"Volumes that --apply would ensure: {VOLUME_ID} (database), {UPLOAD_VOLUME_ID} (uploads), {VECTOR_VOLUME_ID} (vector caches)")
             out("Would first check these images against GET /v3/pods/images: " + ", ".join(sorted({image_repository(specs[s]['image']) for s in selected})))
         return 0
 
@@ -247,6 +257,7 @@ def main(argv=None, env: dict[str, str] | None = None, transport: httpx.BaseTran
         ensure_volume(client, VOLUME_ID, "Domain evidence service database", 20480, out)
     if "api" in selected or "worker" in selected:
         ensure_volume(client, UPLOAD_VOLUME_ID, "Domain evidence service uploaded papers", 10240, out)
+        ensure_volume(client, VECTOR_VOLUME_ID, "Domain evidence service passage-vector caches (ids, hashes, numbers)", 10240, out)
     for pod in selected:
         upsert_pod(client, specs[pod], out)
     out("Done. Run the migration next (see deploy/README.md).")

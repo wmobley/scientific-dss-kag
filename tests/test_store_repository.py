@@ -165,3 +165,55 @@ def test_postgres_store_round_trip(monkeypatch):
     job = pg.create_job(project, project + "-d", "process", {}, "alice")
     assert pg.job(other, job["id"]) is None
     assert pg.add_usage("alice", project, "tejas") == 1
+
+
+def test_reserve_usage_is_one_step_under_simultaneous_requests():
+    import threading
+    from scientific_dss_kag.store import MemoryStore
+    store = MemoryStore()
+    results, start = [], threading.Barrier(20)
+
+    def ask():
+        start.wait()
+        results.append(store.reserve_usage("alice", "team-a", "plain", 1, user_daily=5, project_daily=100))
+
+    threads = [threading.Thread(target=ask) for _ in range(20)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert results.count(None) == 5 and results.count("user") == 15
+    assert store.usage(username="alice") == 5  # refused requests record nothing
+
+
+def test_reserve_usage_names_the_limit_hit():
+    from scientific_dss_kag.store import MemoryStore
+    store = MemoryStore()
+    assert store.reserve_usage("alice", "p", "in_depth", 2, user_daily=10, project_daily=3, kind_daily=4) is None
+    assert store.reserve_usage("bob", "p", "plain", 2, user_daily=10, project_daily=3) == "project"
+    assert store.reserve_usage("alice", "q", "in_depth", 4, user_daily=10, project_daily=100, kind_daily=4) == "kind"
+    assert store.reserve_usage("alice", "q", "plain", 9, user_daily=10, project_daily=100) == "user"
+    assert store.usage(username="alice") == 2 and store.usage(username="bob") == 0
+
+
+@pytest.mark.skipif(not os.environ.get("DSS_TEST_DB_PASSWORD"), reason="set DSS_TEST_DB_PASSWORD to run against a local PostgreSQL with pgvector")
+def test_postgres_reserve_usage_under_simultaneous_requests():
+    import secrets
+    import threading
+    from scientific_dss_kag.store import DatabaseSettings, PostgresStore
+    pg = PostgresStore(DatabaseSettings(password=os.environ["DSS_TEST_DB_PASSWORD"], port=int(os.environ.get("DSS_TEST_DB_PORT", "5439"))))
+    pg.migrate()
+    project, user = "t-" + secrets.token_hex(4), "u" + secrets.token_hex(4)
+    pg.create_project(project, "Test", user)
+    results, start = [], threading.Barrier(12)
+
+    def ask():
+        start.wait()
+        results.append(pg.reserve_usage(user, project, "plain", 1, user_daily=4, project_daily=100))
+
+    threads = [threading.Thread(target=ask) for _ in range(12)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert results.count(None) == 4 and pg.usage(username=user) == 4
