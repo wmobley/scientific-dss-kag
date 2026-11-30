@@ -40,9 +40,11 @@ VOLUME_ID = "dsskagdbdata"
 UPLOAD_VOLUME_ID = "dsskaguploads"
 VECTOR_VOLUME_ID = "dsskagvectors"   # per-domain passage-vector caches (DSS_DATA_DIR/vectors); seeded, see deploy/README.md
 # MINT's PostgreSQL 16 + PostGIS 3.5 + pgvector image, already on the portals Tapis Pods allowlist (MINT dev pod
-# mintdevpostgres). Pinned by digest, not `develop`: the digest is MINT's build tag sha-1d23b2c (linux/amd64 only).
-# Keep in step with compose.service.yaml. Source: modflow-suite/monorepo docker/postgres-pgvector/Dockerfile.
-PGVECTOR_IMAGE = "ghcr.io/mintproject/postgres-pgvector@sha256:a6a5582eed4f598eafadfc063e4b3ca2c1eb5a9d33beaaeaea13e334cb90c3e1"
+# mintdevpostgres). Pinned to MINT's fixed build tag, not `develop`. Not by digest: Tapis matches the allowlist on the
+# text before the first ":" and refuses "repo@sha256:..." (2026-11-30). sha-1d23b2c is
+# sha256:a6a5582eed4f598eafadfc063e4b3ca2c1eb5a9d33beaaeaea13e334cb90c3e1 (linux/amd64 only). Keep in step with
+# compose.service.yaml. Source: modflow-suite/monorepo docker/postgres-pgvector/Dockerfile.
+PGVECTOR_IMAGE = "ghcr.io/mintproject/postgres-pgvector:sha-1d23b2c"
 # The Tapis Pods template MINT registers this image with.
 PGVECTOR_TEMPLATE = "postgres:16postgis3.5"
 SECRET_NAME = re.compile(r"(PASSWORD|SECRET|TOKEN|KEY)", re.IGNORECASE)
@@ -85,7 +87,8 @@ def build_specs(owner: str, tag: str, base_url: str, env: dict[str, str]) -> dic
     shared.update({
         "DSS_SERVICE_MODE": "1",
         "DSS_DB_HOST": f"{POD_IDS['db']}.pods.{domain}",
-        "DSS_DB_PORT": "5432",
+        # Pods reach a PostgreSQL pod through the Tapis TLS/SNI tunnel on 443 (as MINT's Hasura does), not 5432.
+        "DSS_DB_PORT": "443",
         "DSS_DB_NAME": db_name,
         "DSS_DB_SSLMODE": "require",
         "DSS_SEARCH_MODELS": env.get("DSS_SEARCH_MODELS", "remote"),
@@ -194,14 +197,32 @@ def ensure_volume(client: TapisClient, volume_id: str, description: str, size_li
     out(f"  [volume] {volume_id} creation requested")
 
 
+class TapisRequestError(RuntimeError):
+    """A Tapis call failed; the message is Tapis's own, with every secret value from the spec replaced by ***."""
+
+
+def _checked(resp: httpx.Response, spec: dict) -> httpx.Response:
+    if resp.status_code < 400:
+        return resp
+    try:
+        message = resp.json().get("message", "")
+    except ValueError:
+        message = resp.text[:300]
+    message = str(message)
+    for key, value in (spec.get("environment_variables") or {}).items():
+        if value and is_secret(key):
+            message = message.replace(value, "***")
+    raise TapisRequestError(f"{resp.request.method} {resp.request.url.path} -> {resp.status_code}: {message[:500]}")
+
+
 def upsert_pod(client: TapisClient, spec: dict, out: Callable[[str], None]) -> None:
     pid = spec["pod_id"]
     if client.request("GET", f"/v3/pods/{pid}").status_code == 200:
         out(f"  [{pid}] updating")
-        client.request("PUT", f"/v3/pods/{pid}", {k: v for k, v in spec.items() if k != "pod_id"}).raise_for_status()
+        _checked(client.request("PUT", f"/v3/pods/{pid}", {k: v for k, v in spec.items() if k != "pod_id"}), spec)
     else:
         out(f"  [{pid}] creating")
-        client.request("POST", "/v3/pods", spec).raise_for_status()
+        _checked(client.request("POST", "/v3/pods", spec), spec)
 
 
 def main(argv=None, env: dict[str, str] | None = None, transport: httpx.BaseTransport | None = None, out: Callable[[str], None] = print) -> int:
@@ -259,7 +280,12 @@ def main(argv=None, env: dict[str, str] | None = None, transport: httpx.BaseTran
         ensure_volume(client, UPLOAD_VOLUME_ID, "Domain evidence service uploaded papers", 10240, out)
         ensure_volume(client, VECTOR_VOLUME_ID, "Domain evidence service passage-vector caches (ids, hashes, numbers)", 10240, out)
     for pod in selected:
-        upsert_pod(client, specs[pod], out)
+        try:
+            upsert_pod(client, specs[pod], out)
+        except TapisRequestError as exc:
+            out(f"  [{specs[pod]['pod_id']}] FAILED: {exc}")
+            out("  A 502 can mean the pod was still created; check GET /v3/pods/<pod_id> before retrying.")
+            return 4
     out("Done. Run the migration next (see deploy/README.md).")
     return 0
 

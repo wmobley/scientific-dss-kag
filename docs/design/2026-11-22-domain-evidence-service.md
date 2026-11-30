@@ -1,6 +1,6 @@
 # Domain evidence service: ingestion, benchmarking and cited answers on Tapis Pods
 
-**Status:** Implemented in code and run locally (branch `domain-service`, 2026-11-22); phase 0 measurements and deployment pending. Deviations and open gaps under Decisions.
+**Status:** Implementing. First release deployed on Tapis Pods (`portals`) 2026-11-30: database, search-models and query service pods, synthetic domain only; the groundwater domain waits for UT Libraries' terms. Deviations and open gaps under Decisions.
 
 Terms used throughout, defined once:
 - **TACC**: the Texas Advanced Computing Center. **Vista**: its GPU cluster. **Tejas**: TACC's shared model endpoint
@@ -432,6 +432,11 @@ Verdicts: architect "proceed with changes", skeptic "revise", security "revise".
   - **Found:** the query service at 1 GB was killed for memory while loading a full domain's vector cache; the pod now has
     3 GB. A compact cache is the follow-up if several large domains are served.
   - First release deploys `db`, `search` and `api` only (no worker).
+- 2026-11-30, first deployment (user approved): pods `dsskagdb`, `dsskagsearch`, `dsskagapi` on `portals`, images
+  `sha-4954863`. Deviations: the database image is pinned by tag (Tapis refuses digests against its allowlist); the services
+  reach the database on port 443 through the Tapis tunnel. Only the synthetic `vbd` domain is loaded: loading the groundwater
+  layers (paper text) waits for UT Libraries' terms, the hard gate from the team review. In-depth answered in 33.5 s against
+  the 30 s target.
 - Rejected: an Abaco actor for the re-scorer, answering on Vista in production, files instead of a database, one shared corpus
   (reasons under Alternatives considered).
 - Recommendation, not yet a decision: the extended search as the in-depth mode. It is confirmed only once phase 0 re-measures it

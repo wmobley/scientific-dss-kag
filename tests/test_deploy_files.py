@@ -8,7 +8,6 @@ import httpx
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-DIGEST = re.compile(r"@sha256:[0-9a-f]{64}$")
 SECRETS = {
     "DSS_DB_OWNER_PASSWORD": "owner-secret-xyz", "DSS_DB_API_PASSWORD": "api-secret-xyz", "DSS_DB_WORKER_PASSWORD": "worker-secret-xyz",
     "DSS_SEARCH_MODELS_SECRET": "search-secret-xyz", "DSS_TOKEN_KEY": "token-key-xyz", "OPENAI_API_KEY": "tejas-key-xyz",
@@ -43,10 +42,11 @@ def test_database_and_search_models_have_no_host_port_and_stay_internal():
         assert "no-new-privileges:true" in svc["security_opt"], name
 
 
-def test_images_are_pinned_by_digest():
-    assert DIGEST.search(compose()["services"]["db"]["image"])
-    assert DIGEST.search(load_script().PGVECTOR_IMAGE)
-    assert compose()["services"]["db"]["image"] == load_script().PGVECTOR_IMAGE
+def test_images_are_pinned():
+    # The database image is pinned to a fixed build tag, not a digest: Tapis refuses "repo@sha256:..." against its allowlist.
+    image = load_script().PGVECTOR_IMAGE
+    assert re.fullmatch(r"ghcr\.io/mintproject/postgres-pgvector:sha-[0-9a-f]{7}", image)
+    assert compose()["services"]["db"]["image"] == image
     assert re.search(r"^FROM \S+@sha256:[0-9a-f]{64}$", (ROOT / "Dockerfile.service").read_text(), re.M)
 
 
@@ -111,7 +111,7 @@ def test_register_script_apply_creates_pods_when_allowlisted():
     worker = next(body for _, path, body in created if body.get("pod_id") == "dsskagworker")
     assert worker["networking"] == {} and worker["command"] == ["python", "-m", "scientific_dss_kag.worker"]
     db = next(body for _, path, body in created if body.get("pod_id") == "dsskagdb")
-    assert db["image"].startswith("ghcr.io/mintproject/postgres-pgvector@sha256:") and db["template"] == "postgres:16postgis3.5"
+    assert db["image"] == "ghcr.io/mintproject/postgres-pgvector:sha-1d23b2c" and db["template"] == "postgres:16postgis3.5"
     api = next(body for _, path, body in created if body.get("pod_id") == "dsskagapi")
     assert api["volume_mounts"]["/data/vectors"]["source_id"] == "dsskagvectors" and api["environment_variables"]["DSS_DATA_DIR"] == "/data"
     assert api["resources"]["mem_limit"] >= 3072  # a full domain's vector cache does not fit in 1 GB
@@ -159,3 +159,23 @@ def test_seed_domain_vectors_copies_only_the_domains_own_rows(tmp_path):
     model, written, target = seeder.seed(source, {("a", "h1"), ("c", "new")}, tmp_path / "vectors" / "domains" / "gw")
     assert written == 1 and target.name == "vista-Qwen-Qwen3-Embedding-0.6B.json"
     assert json.loads(target.read_text())["rows"] == [{"id": "a", "source_hash": "h1", "vector": [1.0, 0.0]}]
+
+
+def test_register_script_reports_tapis_errors_without_secrets():
+    script = load_script()
+
+    def handler(request):
+        if request.url.path == "/v3/pods/images":
+            return httpx.Response(200, json={"result": ["ghcr.io/mintproject/postgres-pgvector", "ghcr.io/someone/scientific-dss-kag-service",
+                                                        "ghcr.io/someone/scientific-dss-kag-search-models"]})
+        if request.method == "GET":
+            return httpx.Response(404, json={})
+        if request.url.path == "/v3/pods":
+            return httpx.Response(400, json={"message": f"bad value {SECRETS['DSS_DB_OWNER_PASSWORD']}"})
+        return httpx.Response(200, json={"result": {}})
+
+    lines = []
+    code = script.main(["--owner", "someone", "--pods", "db", "--apply"], env={**SECRETS, "TAPIS_TOKEN": "t"},
+                       transport=httpx.MockTransport(handler), out=lines.append)
+    text = "\n".join(lines)
+    assert code == 4 and "FAILED" in text and "400" in text and SECRETS["DSS_DB_OWNER_PASSWORD"] not in text and "***" in text

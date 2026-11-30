@@ -1309,3 +1309,22 @@ a second project `other-team` the signed-in user does not belong to.
 
 Seeding: 15,528 of 15,529 passage vectors copied from the Vista cache `vista-Qwen-Qwen3-Embedding-0.6B.json` (same model the
 phase 0 test used for passages). One question each, not a benchmark run.
+
+
+## 2026-11-30: first deployment on Tapis Pods (`portals`)
+
+Pods `dsskagdb` (MINT `postgres-pgvector:sha-1d23b2c`), `dsskagsearch` and `dsskagapi` (images `sha-4954863`), created with
+`deploy/tapis/register_pods.py --pods db search api --apply`. Roles, migrations and grants applied from the laptop through
+`dsskagdb.pods.portals.tapis.io:443`. Loaded: project `gw-team`, synthetic domain `vbd` (5 passages); no layer with paper text.
+
+| check (live, `https://dsskagapi.pods.portals.tapis.io`) | result |
+|---|---|
+| `/health` | 200 |
+| no token / bad token | 401 / 401 |
+| signed-in user's projects and domains | `gw-team` admin; `vbd` only |
+| non-member on another project's domain (5 GET routes and ask) | 404 on all (test project deleted afterwards) |
+| search pod without / with a wrong shared secret | 401 / 401 |
+| question text or token in api and search pod logs | 0 |
+| plain question, first after search pod start | answered, 53.8 s (models loading) |
+| in-depth question | answered, 33.5 s (target 30 s; mostly Tejas judging) |
+| plain question, warm | answered, 4.4 s |

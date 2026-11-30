@@ -27,14 +27,14 @@ to change them later, `ALTER ROLE` inside the database or remove the `db-data` v
    > `ghcr.io/wmobley/scientific-dss-kag-search-models`. They are public images built from github.com/wmobley/scientific-dss-kag.
 
    The database pod uses MINT's `ghcr.io/mintproject/postgres-pgvector` (PostgreSQL 16, PostGIS 3.5, pgvector), which is
-   already allowlisted for the MINT dev stack, pinned by digest (its build tag `sha-1d23b2c`).
+   already allowlisted for the MINT dev stack, pinned to its fixed build tag `sha-1d23b2c` (Tapis refuses digest-pinned images against the allowlist).
 3. **Dry run** (default, calls nothing, secrets redacted). The first release leaves out the ingestion worker:
    `python deploy/tapis/register_pods.py --image-tag sha-<short commit> --pods db search api`
 4. **Apply**, with the secrets and a portals-tenant token in the environment (same variable names as `.env.service.example`):
    `TAPIS_TOKEN=... python deploy/tapis/register_pods.py --image-tag sha-<short commit> --pods db search api --apply`
    The script stops before creating anything if an image is not allowlisted. Order: volumes (`dsskagdbdata`, `dsskaguploads`,
    `dsskagvectors`), then `dsskagdb`, `dsskagsearch`, `dsskagapi` (and `dsskagworker` when selected).
-5. **Migrate** once the database pod is running: run `deploy/db-grants/apply.py` with `DSS_DB_HOST=dsskagdb.pods.portals.tapis.io`,
+5. **Migrate** once the database pod is running: run `deploy/db-grants/apply.py` with `DSS_DB_HOST=dsskagdb.pods.portals.tapis.io`, `DSS_DB_PORT=443`,
    `DSS_DB_SSLMODE=require` and the owner credentials (`DSS_DB_USER`, `DSS_DB_PASSWORD`) from a machine you control.
    `deploy/db-init/` does not run on a Tapis pod; run `001_roles.sql` and the `ALTER ROLE` statements from
    `002_passwords.sh` once as the owner before the first migration.
@@ -46,6 +46,21 @@ to change them later, `ALTER ROLE` inside the database or remove the `db-data` v
    compose `vectors` volume; on Tapis the file has to reach `dsskagvectors` at `domains/<domain id>/` (how to upload to a
    Tapis volume is not yet verified).
 8. Keep `DSS_ALLOW_JOB_SUBMISSION=0` until the first job submission has been approved.
+
+## Deployed (2026-11-30)
+
+`dsskagdb`, `dsskagsearch` and `dsskagapi` run on `portals` with images `sha-4954863`; the query service is at
+`https://dsskagapi.pods.portals.tapis.io`. Loaded: project `gw-team` with the synthetic `vbd` domain only (the groundwater
+domain waits for UT Libraries' terms, because its layers hold paper text). Learned while deploying:
+
+- **Image references:** Tapis refuses a digest-pinned image (`repo@sha256:...`) against the allowlist; pin by tag.
+- **Routes settle after AVAILABLE:** for a minute or two after a pod reports AVAILABLE (`networking_live` false), its
+  address serves a Tapis splash page (HTTP 503, or 400 for POST) and PostgreSQL connections end with "SSL error: unexpected
+  eof". Wait for `networking_live: true` before testing or migrating.
+- **PostgreSQL from outside a pod:** `dsskagdb.pods.portals.tapis.io:443`, `sslmode=require`, standard negotiation (not
+  `sslnegotiation=direct`).
+- **A 502 from `POST /v3/pods`** can still create the pod (seen with the 5 GB search-models image); check before retrying.
+- **First question after a search-models start** takes about a minute while the models load.
 
 ## Known gaps
 
