@@ -166,6 +166,8 @@ def test_postgres_store_round_trip(monkeypatch):
     assert pg.job(other, job["id"]) is None
     assert pg.add_usage("alice", project, "tejas") == 1
     assert project + "-d" in pg.domain_ids()
+    pg.put_question(project, project + "-d", "rq-1", "research", "drafted", {"query": "q"})   # migration 003 allows the set
+    assert pg.question(project, project + "-d", "rq-1")["question_set"] == "research"
 
 
 def test_reserve_usage_is_one_step_under_simultaneous_requests():

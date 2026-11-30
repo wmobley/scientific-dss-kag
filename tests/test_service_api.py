@@ -301,6 +301,24 @@ def test_two_reviewers_and_the_publish_gate(env, monkeypatch):
     assert "ceiling" in card["sets"]["sentences"]
 
 
+def test_review_listing_reports_status_against_the_required_reviewers(env, monkeypatch):
+    client, store, _ = env
+    store.put_question("team-a", "vbd", "rq-1", "research", "drafted", {"query": "A broad question?", "rubric": "", "section": "5 Input",
+                                                                         "linked_questions": {"paragraph": [{"id": "y-001", "query": "q"}], "sentence": []}})
+    monkeypatch.setenv("DSS_REQUIRED_REVIEWERS", "1")
+    listing = client.get("/domains/vbd/questions", headers=as_("rita")).json()
+    assert listing["required_reviewers"] == 1
+    q = next(x for x in listing["questions"] if x["id"] == "rq-1")
+    assert q["status"] == "pending" and q["reviews"] == 0 and q["question_set"] == "research" and q["case"]["section"] == "5 Input"
+    assert client.post("/domains/vbd/questions/rq-1/review", json={"decision": "edit", "edited_case": {"query": "A sharper question?"}},
+                       headers=as_("rita")).status_code == 200
+    q = next(x for x in client.get("/domains/vbd/questions", headers=as_("rita")).json()["questions"] if x["id"] == "rq-1")
+    assert q["status"] == "accepted" and q["reviews"] == 1 and q["my_decision"] == "edit"
+    monkeypatch.setenv("DSS_REQUIRED_REVIEWERS", "2")
+    q = next(x for x in client.get("/domains/vbd/questions", headers=as_("rita")).json()["questions"] if x["id"] == "rq-1")
+    assert q["status"] == "pending"
+
+
 def test_human_questions_need_a_reviewer(env):
     client, _, _ = env
     body = {"id": "h-1", "query": "What drives dengue spread?", "rubric": "Vector density and climate."}

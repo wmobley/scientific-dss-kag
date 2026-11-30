@@ -26,7 +26,7 @@ DOMAIN_FILES = ("domain.json", "corpus.json", "catalog.json", "pathway.json", "c
 LAYER_FILES = ("layer.json", "corpus.json", "entities.json", "links.json")
 DOMAIN_STATUSES = ("draft", "processing", "review", "published", "archived")
 JOB_STATES = ("queued", "running", "waiting", "done", "failed", "cancelled")
-QUESTION_SETS = ("sentences", "paragraphs", "human")
+QUESTION_SETS = ("sentences", "paragraphs", "human", "research")  # research: one per gold-review section (migration 003)
 DECISIONS = ("accept", "edit", "reject")
 
 

@@ -758,7 +758,7 @@ def judge_with_chat(chat):
 
 
 def accepted_cases(store, project_id, domain_id, question_sets=None):
-    """(cases, info): the questions two reviewers accepted, by the same rule as the publish gate (gate.merge_reviews)."""
+    """(cases, info): the questions the required reviewers accepted, by the same rule as the publish gate (gate.merge_reviews)."""
     from .gate import merge_reviews
     questions = [q for q in store.domain_questions(project_id, domain_id) if not question_sets or q["question_set"] in question_sets]
     merged = merge_reviews(questions, store.question_reviews(project_id, domain_id))
@@ -795,7 +795,7 @@ def benchmark(ctx, job):
         raise PipelineError("same_model", "the judge must be a different model from the drafter and the answerer")
     accepted, info = accepted_cases(ctx.store, project, domain, params.get("question_sets"))
     if not accepted:
-        raise PipelineError("no_accepted_questions", "no question has been accepted by two reviewers")
+        raise PipelineError("no_accepted_questions", "no question has been accepted by the required number of reviewers")
     configurations = list(params.get("configurations") or ctx.configurations)
     unknown = [c for c in configurations if c not in CONFIGURATIONS]
     if unknown:
