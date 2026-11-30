@@ -17,7 +17,7 @@
   <div class="chrome-user">
     <span id="avatar" class="avatar" hidden></span>
     <span id="who"></span>
-    <a id="signout" class="chrome-button" href="https://portals.tapis.io/v3/oauth2/logout" hidden>Sign Out</a>
+    <a id="signout" class="chrome-button" href="/" hidden>Sign Out</a>
   </div>
 </header>
 
@@ -25,9 +25,10 @@
 <section id="signin" class="card" hidden>
   <h2>Sign in</h2>
   <p class="muted">This service signs you in with your TACC account through Tapis.</p>
-  <p><a class="button" href="/">Sign in with TACC</a></p>
+  <p><a id="signin-tacc" class="button" href="/">Sign in with TACC</a></p>
+  <p id="signin-error"></p>
   <details><summary>Local development</summary>
-    <p class="muted">Only for running the service without Tapis's pod login in front of it.</p>
+    <p class="muted">Only for running the service locally without the TACC sign-in.</p>
     <form id="signin-form">
       <input id="token" type="password" autocomplete="off" placeholder="Tapis access token (portals)" aria-label="Tapis access token">
       <button type="submit">Use token</button>

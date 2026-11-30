@@ -224,6 +224,18 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
     def index():
         return HTMLResponse(files("scientific_dss_kag").joinpath("static/service.html").read_text())
 
+    @app.get("/oauth2/callback", response_class=HTMLResponse, include_in_schema=False)
+    def oauth2_callback():
+        # Tapis returns here after sign-in with the token in the URL fragment; the page itself reads it (MINT's pattern).
+        return HTMLResponse(files("scientific_dss_kag").joinpath("static/service.html").read_text())
+
+    @app.get("/auth-config", include_in_schema=False)
+    def auth_config():
+        """What the page needs to send people to TACC sign-in. Public by design: a client id is not a secret."""
+        base = "https://portals.tapis.io"  # the only sign-in tenant auth.TapisTokenVerifier accepts
+        return {"client_id": os.environ.get("DSS_OAUTH_CLIENT_ID", "").strip() or DEFAULT_OAUTH_CLIENT_ID,
+                "authorize_url": base + "/v3/oauth2/authorize", "logout_url": base + "/v3/oauth2/logout"}
+
     @app.get("/service.js", include_in_schema=False)
     def index_js():
         return Response(files("scientific_dss_kag").joinpath("static/service.js").read_text(), media_type="text/javascript")
@@ -503,6 +515,7 @@ def _stale(job):
     return age.total_seconds() > 60 * _int_env("DSS_JOB_STALE_MINUTES", 180)
 
 
+DEFAULT_OAUTH_CLIENT_ID = "dsskag-prod"  # Tapis OAuth client on portals, callback https://dsskagapi.pods.portals.tapis.io/oauth2/callback
 LOGOS = frozenset({"tacc-white.png", "utaustin-white.png"})  # TACC and UT Austin marks, as in MINT's DYNAMO interface
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 
