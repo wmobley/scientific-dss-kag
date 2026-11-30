@@ -51,6 +51,10 @@ class FakeChat:
     def __call__(self, messages, max_tokens=1500, timeout=None):
         self.calls += 1
         system = messages[0]["content"] if messages[0]["role"] == "system" else ""
+        if "Cite in the text" in system:   # the service's written-answer ("synthesis") prompt
+            ids = [e["id"] for e in json.loads(messages[1]["content"])["evidence"]]
+            text = f"A combined finding [{ids[0]}]. A second point the sources agree on [{ids[-1]}]."
+            return ChatReply(json.dumps({"status": "answered", "answer": text, "gaps": [], "uncertainties": []}), "stop", "fake")
         if "allowed" in system.lower() or "evidence_ids" in system:
             ids = json.loads(messages[1]["content"])["evidence"]
             reply = {"status": "answered", "claims": [{"text": "A cited finding.", "evidence_ids": [ids[0]["id"]]}], "gaps": [], "uncertainties": []}
@@ -133,7 +137,9 @@ def test_plain_and_in_depth_questions_end_to_end(env):
     assert plain.status_code == 200, plain.text
     body = plain.json()
     assert body["answer"]["status"] == "answered" and body["citations"] and body["experimental"] is False
-    assert all(set(c) == {"id", "source_id", "layer", "score"} for c in body["citations"])  # ids and scores, no passage text
+    assert body["answer"]["text"].startswith("A combined finding [") and len(body["answer"]["claims"]) == 2  # written answer, claims derived
+    assert all(set(c) == {"id", "source_id", "title", "year", "layer", "score"} for c in body["citations"])  # metadata, no passage text
+    assert all("passage" not in c for c in body["citations"])
     deep = client.post("/domains/vbd/ask", json={"query": "mosquito habitat suitability and climate", "mode": "in_depth"}, headers=as_("alice"))
     assert deep.status_code == 200, deep.text
     assert deep.json()["experimental"] is True
