@@ -207,6 +207,30 @@ def test_sign_in_config_and_callback_page_are_public(env, monkeypatch):
     assert page.status_code == 200 and 'id="signin-tacc"' in page.text  # the page reads the token from the fragment itself
 
 
+def test_a_domain_without_prepared_vectors_is_refused_at_once(env, tmp_path, monkeypatch):
+    _, store, chat = env
+
+    class Unprepared(FakeEmbedder):
+        calls = 0
+
+        def missing_count(self, evidence):
+            return 10_000
+
+        def embedding_scores(self, *args):
+            Unprepared.calls += 1
+            raise AssertionError("must not embed")
+
+    monkeypatch.setenv("DSS_MAX_INLINE_EMBED", "256")
+    models = ServiceModels(answer_chat=chat, embedder=Unprepared(), rerank=fake_rerank, answer_model="fake")
+    client = TestClient(create_service_app(store=store, authenticator=HeaderAuth(), models=models, upload_dir=tmp_path / "u",
+                                           limits=Limits(user_daily=5, project_daily=100, in_depth_user_daily=4, upload_bytes=1024, uploads_per_domain=3)))
+    before = chat.calls
+    for mode in ("plain", "in_depth"):
+        response = client.post("/domains/vbd/ask", json={"query": "mosquito habitat", "mode": mode}, headers=as_("alice"))
+        assert response.status_code == 503 and response.json()["detail"]["code"] == "index_not_ready"
+    assert store.usage(username="alice") == 0 and chat.calls == before and Unprepared.calls == 0
+
+
 def test_vector_folders_exist_for_every_domain_and_new_ones(tmp_path, monkeypatch):
     monkeypatch.setenv("DSS_DATA_DIR", str(tmp_path))
     store = MemoryStore()

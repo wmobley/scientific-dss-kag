@@ -505,6 +505,11 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
             retriever = cache.get(project_id, domain_id)
             try:
                 retrieval = _search(retriever, models, body)
+            except VectorsNotReady as exc:  # refused before any model call: give the whole reservation back
+                store.add_usage(user, project_id, body.mode, -calls)
+                log.warning("search refused: %d passages of the domain have no vectors", exc.missing)
+                raise HTTPException(503, {"code": "index_not_ready", "message": "This domain's search index is not ready yet. "
+                                          "A project admin needs to prepare its passage vectors before it can answer questions."}) from None
             except Exception as exc:  # the search models or the in-depth judging call failed: nothing to charge for the answer
                 spent = 1 if body.mode == "in_depth" else 0  # the in-depth judging call may have been spent
                 store.add_usage(user, project_id, body.mode, spent - calls)  # give back the rest of the reservation
@@ -565,6 +570,14 @@ def _cross_site_write(request):
     return urlsplit(origin).netloc.lower() != host.split(",")[0].strip().lower()
 
 
+class VectorsNotReady(Exception):
+    """Too many of a domain's passages lack vectors to embed them during a question (seed them first)."""
+
+    def __init__(self, missing):
+        super().__init__(f"{missing} passages have no vectors")
+        self.missing = missing
+
+
 def _search(retriever, models, body):
     from .evaluation import retrieve_for
     from .strategies import RetrievalStrategies
@@ -575,6 +588,12 @@ def _search(retriever, models, body):
             if card.get("source_id") and card.get("summary"):
                 summaries[card["source_id"]] = card["summary"]
     embedder = models.embedder_of(retriever.domain)
+    if hasattr(embedder, "missing_count"):
+        # A domain whose passages have no vectors yet would be embedded inside this request: thousands of passages, far past
+        # any timeout, and it would hold the search-models pod (one request at a time) for every other domain meanwhile.
+        missing = embedder.missing_count(retriever.evidence_for(case.layers))
+        if missing > _int_env("DSS_MAX_INLINE_EMBED", 256):
+            raise VectorsNotReady(missing)
     strategies = RetrievalStrategies(retriever, models.answer_chat, embedder, rerank=models.rerank, candidates=64, per_source_cap=1,
                                      summaries=summaries)
     config = IN_DEPTH_CONFIG if body.mode == "in_depth" else PLAIN_CONFIG
