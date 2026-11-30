@@ -204,19 +204,50 @@ async function ask(ev) {
   } catch (e) { clear($("answer"), el("div", { class: "alert" }, e.message)); }
 }
 
+const CITATION_MARK = /\[\s*([A-Za-z0-9_.:-]+(?:\s*[,;]\s*[A-Za-z0-9_.:-]+)*)\s*\]/g;
+
 function renderAnswer(data) {
-  const body = [];
   const a = data.answer || {};
-  if (a.status === "answered") {
-    for (const c of a.claims || []) {
-      body.push(el("div", { class: "claim" }, c.text, ...(c.evidence_ids || []).map((id) => el("button", { class: "cite", type: "button", title: "Show passage", onclick: (ev) => showPassage(ev.currentTarget, id) }, id))));
+  const byId = Object.fromEntries((data.citations || []).map((c) => [c.id, c]));
+  const order = [];   // evidence ids in order of first citation in the text: [1], [2], ...
+  const number = (id) => { if (!order.includes(id)) order.push(id); return order.indexOf(id) + 1; };
+  // Text with [evidence-id] marks becomes text with numbered, clickable [n] buttons (ids not retrieved stay as plain text).
+  const inline = (node, text) => {
+    let position = 0;
+    for (const mark of text.matchAll(CITATION_MARK)) {
+      const ids = mark[1].split(/\s*[,;]\s*/).filter((id) => byId[id]);
+      if (!ids.length) continue;
+      node.append(text.slice(position, mark.index).replace(/\s+$/, ""));
+      for (const id of ids) {
+        const n = number(id);
+        node.append(el("button", { class: "cite", type: "button", title: byId[id].title || id, "data-ref": String(n), onclick: () => toggleReference(n) }, `[${n}]`));
+      }
+      position = mark.index + mark[0].length;
     }
-    if ((a.gaps || []).length) body.push(el("p", { class: "muted" }, "Gaps: " + a.gaps.join("; ")));
+    node.append(text.slice(position));
+    return node;
+  };
+  const body = [];
+  if (a.status === "answered" && a.text) {
+    for (const paragraph of a.text.split(/\n\s*\n/)) body.push(inline(el("p", { class: "answer-text" }), paragraph));
+  } else if (a.status === "answered") {  // an older-format answer: list its claims
+    for (const c of a.claims || []) body.push(el("p", { class: "answer-text" }, c.text, ...(c.evidence_ids || []).map((id) => {
+      const n = number(id); return el("button", { class: "cite", type: "button", onclick: () => toggleReference(n) }, `[${n}]`); })));
   } else {
     body.push(el("p", { class: "muted" }, a.status === "abstained" ? "The evidence found does not support an answer." : `No answer (${(a.failure && a.failure.code) || a.status}).`));
   }
-  if (data.experimental) body.push(el("p", { class: "muted" }, "In-depth mode is experimental: its gain over plain search is not yet confirmed on this service."));
-  const out = [cardOf("Answer", `${(data.citations || []).length} passages cited · ${data.mode === "in_depth" ? "in depth" : "plain"} search`, ...body)];
+  const notes = [];
+  if ((a.gaps || []).length) notes.push(inline(el("p", { class: "muted answer-note" }, el("strong", {}, "Not covered by the evidence: ")), a.gaps.join("; ")));
+  if ((a.uncertainties || []).length) notes.push(inline(el("p", { class: "muted answer-note" }, el("strong", {}, "Uncertainties: ")), a.uncertainties.join("; ")));
+  if (data.experimental) notes.push(el("p", { class: "muted" }, "In-depth mode is experimental: its gain over plain search is not yet confirmed on this service."));
+  const references = order.length ? el("div", { class: "references" }, el("h3", {}, "References"),
+    el("ol", {}, ...order.map((id, i) => {
+      const c = byId[id] || {};
+      return el("li", { id: `ref-${i + 1}` }, el("button", { class: "ref-title", type: "button", onclick: () => toggleReference(i + 1) },
+        c.title || c.source_id || id, c.year ? ` (${c.year})` : ""), el("span", { class: "muted ref-id" }, ` ${id}`));
+    }))) : "";
+  const out = [cardOf("Answer", `${order.length} passages from ${new Set(order.map((id) => (byId[id] || {}).source_id || id)).size} papers cited · ${data.mode === "in_depth" ? "in-depth" : "plain"} search`,
+    ...body, ...notes, references)];
   const card = data.scorecard;
   if (card) {
     const rows = Object.entries(card.sets).map(([name, s]) => el("tr", {}, el("td", {}, name), el("td", {}, String(s.questions)), el("td", {}, fmt(s.agreement_no_answer_as_zero)),
@@ -225,16 +256,21 @@ function renderAnswer(data) {
       table(["Question set", "Questions", "Agreement", "Right paper", "Right passage", "Known ceiling"], rows)));
   }
   clear($("answer"), el("div", { class: "stack" }, ...out));
+  answerOrder = order;
 }
 
-async function showPassage(button, id) {
-  const claim = button.closest(".claim");
-  const open = claim.querySelector(`.passage[data-id="${CSS.escape(id)}"]`);
+let answerOrder = [];
+async function toggleReference(n) {
+  const item = $(`ref-${n}`); if (!item) return;
+  const id = answerOrder[n - 1];
+  for (const b of document.querySelectorAll(`.cite[data-ref="${n}"]`)) b.classList.toggle("active");
+  const open = item.querySelector(".passage");
   if (open) { open.remove(); return; }
+  item.scrollIntoView({ block: "nearest", behavior: "smooth" });
   try {
     const p = await api(`/domains/${current.id}/passages/${encodeURIComponent(id)}`);
-    claim.append(el("div", { class: "passage", "data-id": id }, el("strong", {}, p.title || p.source_id), p.passage));
-  } catch (e) { claim.append(el("div", { class: "passage error", "data-id": id }, e.message)); }
+    item.append(el("div", { class: "passage" }, p.passage));
+  } catch (e) { item.append(el("div", { class: "passage error" }, e.message)); }
 }
 
 // ---- review ----

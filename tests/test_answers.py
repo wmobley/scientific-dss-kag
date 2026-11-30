@@ -153,3 +153,38 @@ def test_parse_accepts_a_reply_that_omits_the_empty_note_lists():
     from scientific_dss_kag.answers import parse_answer_text, check_citations
     out = parse_answer_text('{"status": "answered", "claims": [{"text": "A supported claim.", "evidence_ids": ["e1"]}]}')
     assert out.gaps == [] and out.uncertainties == [] and check_citations(out, ["e1"]) == {"e1"}
+
+
+
+# ---- the service's written answer ("synthesis", 2026-11-30) ----
+from scientific_dss_kag.answers import SYNTHESIS_INSTRUCTIONS, parse_synthesis, synthesis_claims
+
+
+def test_synthesis_derives_claims_from_in_text_citations():
+    text = ("Line charts suit continuous data over time, e.g. price trends [ev-a][ev-b]. Emphasize the key series [ev-c].\n\n"
+            "Sources differ on point markers [ev-d, ev-e].")
+    assert synthesis_claims(text) == [("Line charts suit continuous data over time, e.g. price trends", ["ev-a", "ev-b"]),
+                                      ("Emphasize the key series", ["ev-c"]), ("Sources differ on point markers", ["ev-d", "ev-e"])]
+    fields, cited = parse_synthesis(json.dumps({"status": "answered", "answer": text}), {"ev-a", "ev-b", "ev-c", "ev-d", "ev-e"})
+    assert cited == {"ev-a", "ev-b", "ev-c", "ev-d", "ev-e"} and fields["text"] == text and len(fields["claims"]) == 3
+    assert fields["gaps"] == [] and fields["uncertainties"] == []
+
+
+@pytest.mark.parametrize("answer, allowed, code", [
+    ("Cited [ev-a]. But this whole sentence states something without any citation.", {"ev-a"}, "uncited_text"),
+    ("No citations anywhere in this answer at all.", {"ev-a"}, "uncited_text"),
+    ("Claim [ev-x].", {"ev-a"}, "unretrieved_citation"),
+    ("", {"ev-a"}, "inconsistent_status"),
+])
+def test_synthesis_fails_closed(answer, allowed, code):
+    with pytest.raises(AnswerError) as info:
+        parse_synthesis(json.dumps({"status": "answered", "answer": answer}), allowed)
+    assert info.value.code == code
+
+
+def test_synthesis_abstention_and_prompt():
+    fields, cited = parse_synthesis('<think>x</think>{"status": "abstained", "answer": "", "gaps": ["nothing on axes"]}', {"ev-a"})
+    assert fields["status"] == "abstained" and fields["claims"] == [] and cited == set() and fields["gaps"] == ["nothing on axes"]
+    assert "Lead with the answer" in SYNTHESIS_INSTRUCTIONS and "square brackets" in SYNTHESIS_INSTRUCTIONS
+    messages = build_messages("q", [{"id": "ev-a", "passage": "p", "origin": "o"}], {"ev-a"}, strict_hint=True, variant="synthesis")
+    assert "Cite in the text" in messages[0]["content"] and '["ev-a"]' in messages[0]["content"]

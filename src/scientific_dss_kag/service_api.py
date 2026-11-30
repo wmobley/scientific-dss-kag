@@ -609,9 +609,12 @@ def _documents(retriever, filename):
 
 def _answer(models, query, retrieval):
     from .answers import VistaAnswerer
-    return VistaAnswerer(models.answer_chat, models.answer_model, models.transport_error, label="tejas").answer(query, retrieval)
+    # "synthesis": one written answer to the question with in-text citations (the research benchmarks keep the claim list)
+    return VistaAnswerer(models.answer_chat, models.answer_model, models.transport_error, label="tejas", variant="synthesis").answer(query, retrieval)
 
 
 def _citation(result):
-    e = result.get("evidence", {})
-    return {"id": e.get("id"), "source_id": e.get("source_id"), "layer": result.get("layer"), "score": result.get("score")}
+    e, source = result.get("evidence", {}), result.get("source") or {}
+    # Paper metadata only (title, year), for the References list; passage text is fetched separately by members.
+    return {"id": e.get("id"), "source_id": e.get("source_id"), "title": source.get("title"), "year": source.get("year"),
+            "layer": result.get("layer"), "score": result.get("score")}

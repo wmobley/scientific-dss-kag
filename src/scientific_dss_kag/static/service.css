@@ -164,3 +164,18 @@ td .btn { height: 32px; padding: 0 10px; font-size: 13px; }
   .chrome-footer { padding: 0 16px; font-size: 12px; }
   th, td { padding: 10px 12px; }
 }
+
+/* ---- written answer with numbered citations ---- */
+.answer-text { font-size: 15px; line-height: 1.7; }
+.answer-text + .answer-text { margin-top: 12px; }
+.answer-text .cite, .answer-note .cite { display: inline; margin: 0 0 0 1px; padding: 0 1px; border: 0; border-radius: 4px; background: transparent; color: hsl(221 83% 45%);
+  font: 600 12px/1 var(--font-sans); vertical-align: super; cursor: pointer; }
+.answer-text .cite:hover, .answer-text .cite.active, .answer-note .cite:hover { background: hsl(221 83% 45% / 0.1); }
+.references h3 { margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.references ol { margin: 0; padding-left: 24px; font-size: 13px; }
+.references li { padding: 3px 0; }
+.references li::marker { color: var(--muted-foreground); font-weight: 600; }
+.ref-title { padding: 0; border: 0; background: none; color: var(--foreground); font: inherit; text-align: left; cursor: pointer; }
+.ref-title:hover { text-decoration: underline; }
+.ref-id { font-size: 11px; }
+.answer-note { font-size: 13px; }
