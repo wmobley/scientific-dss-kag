@@ -62,6 +62,23 @@ def _today():
     return _now().date()
 
 
+_ADD_USAGE_SQL = ("INSERT INTO usage (day, username, project_id, kind, calls) VALUES (current_date, %s, %s, %s, %s) "
+                  "ON CONFLICT (day, username, project_id, kind) DO UPDATE SET calls = usage.calls + EXCLUDED.calls RETURNING calls")
+_USAGE_SQL = ("SELECT COALESCE(sum(calls), 0) AS n FROM usage WHERE day = COALESCE(%s::date, current_date) AND (%s::text IS NULL OR username = %s) "
+              "AND (%s::text IS NULL OR project_id = %s) AND (%s::text IS NULL OR kind = %s)")
+
+
+def _limit_hit(usage, username, project_id, kind, calls, user_daily, project_daily, kind_daily):
+    """Which daily limit *calls* more would pass, given a usage(username=, project_id=, kind=) reader; None if none."""
+    if usage(username=username) + calls > user_daily:
+        return "user"
+    if usage(project_id=project_id) + calls > project_daily:
+        return "project"
+    if kind_daily is not None and usage(username=username, kind=kind) + calls > kind_daily:
+        return "kind"
+    return None
+
+
 class BaseStore:
     """Validation shared by both implementations; subclasses implement the _-prefixed primitives."""
 
@@ -397,6 +414,15 @@ class MemoryStore(BaseStore):
             self.usage_rows[key] = self.usage_rows.get(key, 0) + calls
             return self.usage_rows[key]
 
+    def reserve_usage(self, username, project_id, kind, calls, *, user_daily, project_daily, kind_daily=None):
+        """Check today's limits and record *calls* in one step. Returns None when reserved, else the limit hit:
+        "user", "project" or "kind" (nothing is recorded then)."""
+        with self._lock:
+            reason = _limit_hit(self.usage, username, project_id, kind, calls, user_daily, project_daily, kind_daily)
+            if reason is None:
+                self.add_usage(username, project_id, kind, calls)
+            return reason
+
     def usage(self, username=None, project_id=None, kind=None, day=None):
         day = day or _today()
         return sum(v for (d, u, p, k), v in self.usage_rows.items() if d == day and (username is None or u == username)
@@ -693,15 +719,26 @@ class PostgresStore(BaseStore):
         self._q("DELETE FROM user_tokens WHERE username = %s", (username,))
 
     def add_usage(self, username, project_id, kind, calls=1):
-        row = self._q("INSERT INTO usage (day, username, project_id, kind, calls) VALUES (current_date, %s, %s, %s, %s) "
-                      "ON CONFLICT (day, username, project_id, kind) DO UPDATE SET calls = usage.calls + EXCLUDED.calls RETURNING calls",
-                      (username, project_id, kind, calls), one=True)
+        row = self._q(_ADD_USAGE_SQL, (username, project_id, kind, calls), one=True)
         return row["calls"]
 
+    def reserve_usage(self, username, project_id, kind, calls, *, user_daily, project_daily, kind_daily=None):
+        """As MemoryStore.reserve_usage. Transaction-scoped advisory locks on the user and the project (always in that
+        order, so two requests cannot deadlock) make the check and the insert one step across pods and threads."""
+        with self.connect() as conn:  # one transaction: committed on exit, rolled back on error
+            conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", ("dss-usage:user:" + username,))
+            conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", ("dss-usage:project:" + project_id,))
+
+            def usage(username=None, project_id=None, kind=None):
+                return int(conn.execute(_USAGE_SQL, (None, username, username, project_id, project_id, kind, kind)).fetchone()[0])
+
+            reason = _limit_hit(usage, username, project_id, kind, calls, user_daily, project_daily, kind_daily)
+            if reason is None:
+                conn.execute(_ADD_USAGE_SQL, (username, project_id, kind, calls))
+            return reason
+
     def usage(self, username=None, project_id=None, kind=None, day=None):
-        row = self._q("SELECT COALESCE(sum(calls), 0) AS n FROM usage WHERE day = COALESCE(%s::date, current_date) AND (%s::text IS NULL OR username = %s) "
-                      "AND (%s::text IS NULL OR project_id = %s) AND (%s::text IS NULL OR kind = %s)",
-                      (day, username, username, project_id, project_id, kind, kind), one=True)
+        row = self._q(_USAGE_SQL, (day, username, username, project_id, project_id, kind, kind), one=True)
         return int(row["n"])
 
 

@@ -441,3 +441,41 @@ def test_vista_embeddings_with_passage_context_use_their_own_cache_and_prefix_on
     assert ctx._text(card) == "card text"
     with pytest.raises(ValueError):
         VistaEmbeddings(embed_client(calls), cache_dir=tmp_path / "vectors", context=context, context_name="Bad Name")
+
+
+def test_vista_embeddings_embed_a_corpus_once_under_simultaneous_first_questions(dss_layer, tmp_path):
+    import threading
+    import time
+    dss_layer()
+    r = Retriever(domain="groundwater-subsidence")
+    evidence = r.evidence_for(["dss", "domain"])
+    calls = []
+    client = embed_client(calls)
+    slow_embed = client.embed
+
+    def embed(texts, timeout=None):  # widen the race: a slow model call is when duplicate work used to happen
+        time.sleep(0.02)
+        return slow_embed(texts)
+
+    client.embed = embed
+    embedder = VistaEmbeddings(client, cache_dir=tmp_path / "vectors")
+    results, errors, start = [], [], threading.Barrier(8)
+
+    def ask(i):
+        start.wait()
+        try:
+            results.append(embedder.embedding_scores(f"question {i % 2}", evidence, r.corpus_hash)[0])
+        except Exception as exc:  # e.g. "dictionary changed size during iteration" while saving the cache
+            errors.append(exc)
+
+    threads = [threading.Thread(target=ask, args=(i,)) for i in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert errors == [] and len(results) == 8
+    corpus_calls = [c for c in calls if len(json.loads(c.content)["input"]) > 1]
+    batches = math.ceil(len(evidence) / EMBED_BATCH)
+    assert len(corpus_calls) == batches  # the corpus once, not once per thread
+    assert len(calls) == batches + 2      # plus one call per distinct question
+    assert len(json.loads(embedder.cache_path.read_text())["rows"]) == len({e.id for e in evidence})

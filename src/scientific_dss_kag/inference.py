@@ -201,6 +201,9 @@ class VistaEmbeddings:
         self._vectors = None
         self._queries = {}
         self._query_disk = None  # sha256(query) -> vector, loaded lazily from query_cache_path
+        # One service process shares an instance across request threads: the lock keeps the lazy loads, the cache dicts and
+        # the file writes consistent, and makes simultaneous first questions embed a corpus once rather than once each.
+        self._lock = threading.RLock()
 
     @property
     def cache_path(self):
@@ -287,6 +290,10 @@ class VistaEmbeddings:
 
     def embed_missing(self, evidence):
         """Embed the passages not yet cached, EMBED_BATCH per call. Returns the usage records."""
+        with self._lock:
+            return self._embed_missing(evidence)
+
+    def _embed_missing(self, evidence):
         self._load()
         missing = [e for e in evidence if self._key(e) not in self._vectors]
         usage = []
@@ -303,18 +310,20 @@ class VistaEmbeddings:
     def embedding_scores(self, query, evidence, corpus_hash):
         if not evidence:
             return {}, []
-        usage = self.embed_missing(evidence)
-        if query not in self._queries:
-            self._load_queries()
-            key = self._query_key(query)
-            if key in self._query_disk:
-                self._queries[query] = self._query_disk[key]
-            else:
-                vectors, query_usage = self.client.embed([query])
-                self._queries[query] = self._query_disk[key] = vectors[0]
-                self._save_queries()
-                usage.append({"operation": "query_embedding", "usage": query_usage})
-        qv = self._queries[query]
-        if any(len(self._vectors[self._key(e)]) != len(qv) for e in evidence):
+        with self._lock:
+            usage = self._embed_missing(evidence)
+            if query not in self._queries:
+                self._load_queries()
+                key = self._query_key(query)
+                if key in self._query_disk:
+                    self._queries[query] = self._query_disk[key]
+                else:
+                    vectors, query_usage = self.client.embed([query])
+                    self._queries[query] = self._query_disk[key] = vectors[0]
+                    self._save_queries()
+                    usage.append({"operation": "query_embedding", "usage": query_usage})
+            qv = self._queries[query]
+            vectors = [self._vectors[self._key(e)] for e in evidence]
+        if any(len(v) != len(qv) for v in vectors):
             raise ClassifierError("Query and corpus embedding dimensions differ.")
-        return {e.id: sum(a * b for a, b in zip(qv, self._vectors[self._key(e)])) for e in evidence}, usage
+        return {e.id: sum(a * b for a, b in zip(qv, v)) for e, v in zip(evidence, vectors)}, usage

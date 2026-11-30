@@ -149,6 +149,32 @@ def test_daily_caps_fail_closed_before_any_model_call(env):
     assert response.status_code == 429 and chat.calls == before
 
 
+def test_simultaneous_questions_cannot_pass_the_daily_limit_together(env):
+    from concurrent.futures import ThreadPoolExecutor
+    client, store, _ = env
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        codes = list(pool.map(lambda _: client.post("/domains/vbd/ask", json={"query": "mosquito habitat suitability"}, headers=as_("alice")).status_code, range(10)))
+    assert sorted(codes) == [200] * 5 + [429] * 5
+    assert store.usage(username="alice") == 5
+
+
+def test_a_failed_search_gives_back_the_unspent_reservation(env, tmp_path):
+    _, store, chat = env
+
+    class BrokenEmbedder(FakeEmbedder):
+        def embedding_scores(self, query, evidence, corpus_hash):
+            raise RuntimeError("search models down")
+
+    models = ServiceModels(answer_chat=chat, embedder=BrokenEmbedder(), rerank=fake_rerank, answer_model="fake")
+    app = create_service_app(store=store, authenticator=HeaderAuth(), models=models, upload_dir=tmp_path / "uploads2",
+                             limits=Limits(user_daily=5, project_daily=100, in_depth_user_daily=4, upload_bytes=1024, uploads_per_domain=3))
+    client = TestClient(app)
+    assert client.post("/domains/vbd/ask", json={"query": "mosquito habitat", "mode": "plain"}, headers=as_("alice")).status_code == 503
+    assert store.usage(username="alice") == 0  # plain: nothing was spent
+    assert client.post("/domains/vbd/ask", json={"query": "mosquito habitat", "mode": "in_depth"}, headers=as_("alice")).status_code == 503
+    assert store.usage(username="alice") == 1  # in-depth: the judging call may have been spent
+
+
 def test_uploads_check_type_size_quota_and_duplicates(env, tmp_path):
     client, store, _ = env
     pdf = b"%PDF-1.7\n" + b"x" * 100

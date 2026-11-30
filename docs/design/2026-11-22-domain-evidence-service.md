@@ -418,6 +418,20 @@ Verdicts: architect "proceed with changes", skeptic "revise", security "revise".
   measured 0.29 against 0.45 (proposed after design review; awaiting approval).
 - 2026-11-30: repositories stay on the user's personal `wmobley` GitHub account. The service stays in `wmobley/scientific-dss-kag`; the web interface gets its own repository there, matching the separate-repo pattern of other DSO frontends. Moving to the `In-For-Disaster-Analytics` organization was considered and not chosen (user).
 - 2026-11-30: tenant is `portals` for the service and its jobs. The pod memory limit is taken as sufficient for the ~6 GB search-models pod. Pods are treated as reachable from outside (no internal-only networking assumed); protection rests on auth: TLS on the database, per-service roles, strong passwords, and the shared secret on search-models routes (user).
+- 2026-11-30, deploy preparation (branch `deploy-prep`; verification log 2026-11-30):
+  - **Database image:** MINT's `ghcr.io/mintproject/postgres-pgvector` (PostgreSQL 16, PostGIS 3.5, pgvector), already on
+    the portals allowlist, pinned by digest, with MINT's pod template. Replaces `pgvector/pgvector`; one fewer allowlist request.
+  - **Fixed:** the search-models image listened on 8001 while compose and the pod spec call 8000.
+  - **Fixed (QA gaps):** the daily caps are now reserved atomically (check and record in one step; advisory locks in
+    PostgreSQL), unspent calls are given back when the search fails; the per-domain vector cache and in-process models are
+    locked, so simultaneous first questions embed a corpus once.
+  - **Found and fixed:** the query service had no writable vector-cache location (`DSS_DATA_DIR` unset; read-only file system
+    in compose, lost on restart on a pod). It is now `/data/vectors` on a volume (`dsskagvectors` on Tapis).
+  - **Found:** a full domain's first question embeds its whole corpus (~15,500 passages) inside the request, which cannot
+    finish. Large domains are seeded from an existing cache made with the same model (`scripts/seed_domain_vectors.py`).
+  - **Found:** the query service at 1 GB was killed for memory while loading a full domain's vector cache; the pod now has
+    3 GB. A compact cache is the follow-up if several large domains are served.
+  - First release deploys `db`, `search` and `api` only (no worker).
 - Rejected: an Abaco actor for the re-scorer, answering on Vista in production, files instead of a database, one shared corpus
   (reasons under Alternatives considered).
 - Recommendation, not yet a decision: the extended search as the in-depth mode. It is confirmed only once phase 0 re-measures it
