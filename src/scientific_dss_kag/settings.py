@@ -22,8 +22,9 @@ MODEL_PATTERN = r"[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,99}(?:/[a-zA-Z0-9_][a-zA-Z0-9_.:
 # DYNAMO/MINT catalog API hosts (read-only GETs). The production host is not documented; add it when verified.
 ALLOWED_CATALOG_HOSTS = frozenset({"mintdevapi.pods.portals.tapis.io"})
 # Tapis tenant hosts the job-output reader (tapis_jobs.py, GET only) may send a JWT to. The user's FlexServ job runs in the
-# `public` tenant (2026-11-16). An explicit allowlist, never a suffix match: lookalike hosts must fail.
-ALLOWED_TAPIS_HOSTS = frozenset({"public.tapis.io"})
+# `public` tenant (2026-11-16); the service and its jobs use `portals` (2026-11-30). An explicit allowlist, never a suffix
+# match: lookalike hosts must fail.
+ALLOWED_TAPIS_HOSTS = frozenset({"public.tapis.io", "portals.tapis.io"})
 
 
 def catalog_url_from_env():

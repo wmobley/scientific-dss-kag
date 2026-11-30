@@ -83,6 +83,7 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       # Cache only the final layers (mode=min) and per image: the model layers would overflow the 10 GB Actions cache.
+      # Pull request runs only read the cache: their token cannot write it ("cache write denied: token has no writable scopes").
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
@@ -93,7 +94,7 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ matrix.name }}
-          cache-to: type=gha,scope=${{ matrix.name }},mode=min
+          cache-to: ${{ github.event_name != 'pull_request' && format('type=gha,scope={0},mode=min', matrix.name) || '' }}
 
       - name: Summary
         if: github.event_name != 'pull_request'
