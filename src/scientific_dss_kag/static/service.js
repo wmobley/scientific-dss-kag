@@ -274,32 +274,94 @@ async function toggleReference(n) {
 }
 
 // ---- review ----
+const SET_LABELS = { research: "Research questions", paragraphs: "Paragraph questions", sentences: "Sentence questions", human: "Written by people" };
+const SET_ORDER = ["research", "paragraphs", "sentences", "human"];
+const STATUS_BADGE = { accepted: "badge-default", pending: "badge-secondary", rejected: "badge-outline", disagreement: "badge-warn" };
+let reviewFilter = "all";
+
 async function loadReview() {
   const data = await api(`/domains/${current.id}/questions`);
-  clear($("review-summary"), el("div", { class: "row" },
-    el("span", { class: "badge badge-default" }, `${data.accepted} accepted`), el("span", { class: "badge badge-secondary" }, `${data.pending.length} waiting`),
-    el("span", { class: "badge badge-outline" }, `${data.rejected.length} rejected`), el("span", { class: "badge badge-outline" }, `${data.disagreements.length} disagreements`)));
-  if (!data.questions.length) { clear($("review-list"), el("p", { class: "empty" }, "No questions to review yet.")); return; }
-  clear($("review-list"), el("div", {}, ...data.questions.map((q) => {
-    const decide = (decision) => async () => {
-      let edited_case;
-      if (decision === "edit") {
-        const query = prompt("Edited question", q.case.query || ""); if (query === null) return;
-        const rubric = prompt("Edited reference answer", q.case.rubric || ""); if (rubric === null) return;
-        edited_case = Object.assign({}, q.case, { query, rubric });
-      }
-      try { await api(`/domains/${current.id}/questions/${encodeURIComponent(q.id)}/review`, { json: { decision, edited_case } }); await loadReview(); }
-      catch (e) { alert(e.message); }
+  const need = data.required_reviewers || 2;
+  $("review-rule").textContent = need === 1
+    ? "A question enters the benchmark once a reviewer accepts it (or edits it). A rejection keeps it out."
+    : `A question enters the benchmark only when ${need} reviewers accept it. Your decisions are independent of the other reviewers'.`;
+  const counts = { all: data.questions.length };
+  for (const q of data.questions) counts[q.question_set] = (counts[q.question_set] || 0) + 1;
+  clear($("review-summary"), el("div", { class: "stack-sm" },
+    el("div", { class: "row" }, el("span", { class: "badge badge-default" }, `${data.accepted} accepted`), el("span", { class: "badge badge-secondary" }, `${data.pending.length} waiting`),
+      el("span", { class: "badge badge-outline" }, `${data.rejected.length} rejected`), el("span", { class: "badge badge-outline" }, `${data.disagreements.length} disagreements`),
+      el("span", { class: "muted" }, need === 1 ? "Each question needs one reviewer's decision." : `Each question needs ${need} reviewers to accept it.`)),
+    el("div", { class: "segmented", role: "tablist" }, ...["all", ...SET_ORDER.filter((s) => counts[s])].map((name) =>
+      el("button", { type: "button", class: reviewFilter === name ? "active" : "", onclick: () => { reviewFilter = name; loadReview().catch(showError("review-list")); } },
+        `${name === "all" ? "All" : SET_LABELS[name]} (${counts[name] || 0})`)))));
+  const shown = data.questions.filter((q) => reviewFilter === "all" || q.question_set === reviewFilter);
+  if (!shown.length) { clear($("review-list"), el("p", { class: "empty" }, "No questions to review yet.")); return; }
+  const groups = SET_ORDER.filter((name) => shown.some((q) => q.question_set === name));
+  clear($("review-list"), ...groups.map((name) => el("div", { class: "review-group" },
+    el("h3", { class: "group-title" }, SET_LABELS[name] || name),
+    ...shown.filter((q) => q.question_set === name).map((q) => reviewItem(q, need)))));
+}
+
+function reviewItem(q, need) {
+  const c = q.case || {};
+  const item = el("div", { class: "question" });
+  const statusText = q.status === "pending" ? `waiting (${q.reviews} of ${need})` : q.status;
+  const head = el("div", { class: "row" }, el("strong", {}, q.id), el("span", { class: "badge " + (STATUS_BADGE[q.status] || "badge-secondary") }, statusText),
+    c.section ? el("span", { class: "muted" }, `Section ${c.section}`) : el("span", { class: "badge badge-outline" }, q.origin));
+  const body = [head, el("div", { class: "question-text" }, c.query || "")];
+  if (q.question_set === "research") {
+    const linked = c.linked_questions || {};
+    const para = linked.paragraph || [], sent = linked.sentence || [];
+    body.push(el("div", { class: "muted" }, para.length ? `No reference answer: scored against its ${para.length} linked paragraph questions.`
+      : "No reference answer, and no linked paragraph questions yet: not scored until some are drafted."));
+    body.push(el("div", { class: "muted" }, `Gold papers: ${(c.expected_sources || []).length} in the corpus` + (c.cited_not_ingested ? ` · ${c.cited_not_ingested} cited works not ingested` : "")));
+    if (para.length || sent.length) {
+      body.push(el("details", { class: "linked" }, el("summary", {}, `Linked questions (${para.length} paragraph, ${sent.length} sentence)`),
+        ...(para.length ? [el("div", { class: "linked-kind" }, "Paragraph"), el("ul", {}, ...para.map((x) => el("li", {}, el("span", { class: "muted" }, x.id + " "), x.query)))] : []),
+        ...(sent.length ? [el("div", { class: "linked-kind" }, "Sentence"), el("ul", {}, ...sent.map((x) => el("li", {}, el("span", { class: "muted" }, x.id + " "), x.query)))] : [])));
+    }
+  } else {
+    body.push(el("div", { class: "muted" }, "Reference: " + (c.rubric || "–")));
+  }
+  if (q.check) body.push(el("div", { class: q.check.supported === false ? "error" : "muted" }, q.check.supported === false ? "Second model: no passage states this answer." : "Second model: supported."));
+  const decide = async (decision, edited_case) => {
+    try { await api(`/domains/${current.id}/questions/${encodeURIComponent(q.id)}/review`, { json: { decision, edited_case } }); await loadReview(); }
+    catch (e) { alert(e.message); }
+  };
+  const actions = el("div", { class: "row" }, el("span", { class: "muted" }, `Your decision: ${q.my_decision || "none"}`),
+    el("button", { class: "btn btn-outline btn-xs", type: "button", onclick: () => decide("accept") }, "Accept"),
+    el("button", { class: "btn btn-outline btn-xs", type: "button", onclick: () => openEditor(item, q, decide) }, "Edit"),
+    el("button", { class: "btn btn-destructive-outline btn-xs", type: "button", onclick: () => decide("reject") }, "Reject"));
+  if (q.status === "disagreement" && isAdminOf(current.project_id)) {
+    const settle = (decision) => async () => {
+      try { await api(`/domains/${current.id}/questions/${encodeURIComponent(q.id)}/settle`, { json: { decision } }); await loadReview(); } catch (e) { alert(e.message); }
     };
-    const check = q.check ? el("div", { class: q.check.supported === false ? "error" : "muted" }, q.check.supported === false ? "Second model: no passage states this answer." : "Second model: supported.") : "";
-    return el("div", { class: "question" },
-      el("div", { class: "row" }, el("strong", {}, q.id), el("span", { class: "badge badge-secondary" }, q.question_set), el("span", { class: "badge badge-outline" }, q.origin)),
-      el("div", {}, q.case.query || ""), el("div", { class: "muted" }, "Reference: " + (q.case.rubric || "")), check,
-      el("div", { class: "row" }, el("span", { class: "muted" }, `Your decision: ${q.my_decision || "none"}`),
-        el("button", { class: "btn btn-outline btn-xs", type: "button", onclick: decide("accept") }, "Accept"),
-        el("button", { class: "btn btn-outline btn-xs", type: "button", onclick: decide("edit") }, "Edit"),
-        el("button", { class: "btn btn-destructive-outline btn-xs", type: "button", onclick: decide("reject") }, "Reject")));
-  })));
+    actions.append(el("span", { class: "muted" }, "Settle:"), el("button", { class: "btn btn-outline btn-xs", type: "button", onclick: settle("accept") }, "Accept"),
+      el("button", { class: "btn btn-destructive-outline btn-xs", type: "button", onclick: settle("reject") }, "Reject"));
+  }
+  body.push(actions);
+  item.append(...body);
+  return item;
+}
+
+function openEditor(item, q, decide) {
+  if (item.querySelector(".editor")) return;
+  const c = q.case || {};
+  const query = el("textarea", { class: "input textarea", rows: "2", "aria-label": "Question" }); query.value = c.query || "";
+  const rubric = el("textarea", { class: "input textarea", rows: "3", "aria-label": "Reference answer" }); rubric.value = c.rubric || "";
+  const editor = el("form", { class: "editor stack-sm" }, el("label", { class: "field-label" }, "Question"), query,
+    ...(q.question_set === "research" ? [] : [el("label", { class: "field-label" }, "Reference answer"), rubric]),
+    el("div", { class: "row" }, el("button", { class: "btn btn-primary btn-xs", type: "submit" }, "Save and accept"),
+      el("button", { class: "btn btn-ghost btn-xs", type: "button", onclick: () => editor.remove() }, "Cancel")));
+  editor.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const edited = { query: query.value.trim() };
+    if (q.question_set !== "research") edited.rubric = rubric.value.trim();
+    if (!edited.query) return;
+    decide("edit", edited);
+  });
+  item.append(editor);
+  query.focus();
 }
 
 // ---- build ----

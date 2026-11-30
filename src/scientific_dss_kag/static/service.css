@@ -179,3 +179,19 @@ td .btn { height: 32px; padding: 0 10px; font-size: 13px; }
 .ref-title:hover { text-decoration: underline; }
 .ref-id { font-size: 11px; }
 .answer-note { font-size: 13px; }
+
+/* ---- review tab ---- */
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--radius); background: var(--muted); }
+.segmented button { height: 30px; padding: 0 12px; border: 0; border-radius: 4px; background: transparent; color: var(--muted-foreground);
+  font: 500 13px/1 var(--font-sans); cursor: pointer; }
+.segmented button.active { background: var(--background); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.review-group + .review-group { margin-top: 24px; }
+.group-title { margin: 8px 0 4px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-foreground); }
+.question-text { font-weight: 500; }
+.badge-warn { background: hsl(38 92% 50% / 0.15); color: hsl(28 80% 32%); }
+details.linked summary { margin-top: 0; font-size: 13px; }
+details.linked ul { margin: 6px 0 0; padding-left: 20px; font-size: 13px; }
+details.linked li { padding: 2px 0; }
+.linked-kind { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--muted-foreground); }
+.editor { margin-top: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--muted); }
+.field-label { font-size: 13px; font-weight: 500; }

@@ -137,6 +137,12 @@ touching plain or in depth.
 - 2026-11-30: score against the linked paragraph questions' reviewed rubrics instead of new RQ-level reference answers
   (proposed).
 
+- 2026-11-30 (user): one reviewer for now. `DSS_REQUIRED_REVIEWERS` (default 2, set to 1 on the pod) is used by the review
+  merge and the publish gate; the interface states the rule and each question's status (accepted, waiting n of N, rejected,
+  disagreement). Research questions are a question set of their own (`research`, migration 003), loaded into a domain with
+  `scripts/import_review_questions.py`; the Review tab groups questions by set and shows each research question's section,
+  gold papers and linked paragraph and sentence questions, with an inline editor.
+
 ## User feedback / decisions
 
 - 2026-11-30: "We would need to pull the research questions from our gold standard review papers." "ok do it."

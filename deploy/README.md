@@ -74,6 +74,8 @@ fragment; the page checks its random `state`, keeps the token in `sessionStorage
 The service verifies every token with Tapis (userinfo) as before. Sign Out clears the token and opens
 `/v3/oauth2/logout`. `DSS_OAUTH_CLIENT_ID` overrides the client (e.g. a localhost client for development).
 
+Question review: `DSS_REQUIRED_REVIEWERS` sets how many reviewers must accept a question (default 2; the pod runs with 1).
+
 Access comes from project membership: a signed-in user in no project gets a "No access yet" page; project admins add people
 by TACC username in the Members tab (or `POST /projects/{id}/members`). `DSS_PROJECT_CREATORS` (comma-separated usernames)
 says who may create projects. Scripts call the API with `Authorization: Bearer <portals token>`.

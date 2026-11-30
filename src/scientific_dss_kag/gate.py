@@ -1,8 +1,9 @@
 """Two-person question review, the domain scorecard, and the publish gate (docs/design/2026-11-22-domain-evidence-service.md,
 "Domain lifecycle" steps 5 to 7 and the team review's "trust signal" changes).
 
-- A question enters the benchmark only when two different reviewers both accepted it (an edit counts as acceptance of the
-  edited version; two different edits are a disagreement). Any rejection keeps it out. One review is "pending".
+- A question enters the benchmark only when DSS_REQUIRED_REVIEWERS different reviewers (default 2; 1 while a project has a
+  single reviewer) accepted it (an edit counts as acceptance of the edited version; two different edits are a disagreement).
+  Any rejection keeps it out. Fewer reviews than required is "pending".
 - The scorecard never collapses to one number: it reports each question set separately (single-paper sentences, review
   paragraphs, human-written), with no answer counted as 0, paper recall, the passage recall where passage marks exist, the
   known ceiling of each set, and "N of M cited papers ingested".
@@ -14,6 +15,7 @@ CEILINGS = {
     "sentences": "drafted from the review's single-paper sentences; agreement reached 0.84 to 0.90 when the right passage was found",
     "paragraphs": "references are the review's own synthesis across papers; agreement has topped out near 0.7",
     "human": "written by people from scratch; the best predictor of real use",
+    "research": "one per section of a gold review; scored against that section's paragraph questions, not a reference answer",
 }
 VERDICT_SCORE = {"agrees": 1.0, "partially_agrees": 0.5}
 EDITABLE_FIELDS = ("query", "rubric", "expected_sources")  # a reviewer's edit can change only these; exclusions and layers stay
@@ -35,9 +37,15 @@ def _float_env(name, default):
         return default
 
 
-def merge_reviews(questions, reviews, required=2):
+def required_reviewers():
+    """How many different reviewers must accept a question (DSS_REQUIRED_REVIEWERS, default 2, at least 1)."""
+    return max(1, _int_env("DSS_REQUIRED_REVIEWERS", 2))
+
+
+def merge_reviews(questions, reviews, required=None):
     """questions: store rows; reviews: store rows. Returns {"accepted": [case...], "pending": [ids], "rejected": [ids],
     "disagreements": [{"id", "decisions"}]}. Accepted cases carry the agreed (possibly edited) case with its id and set."""
+    required = required_reviewers() if required is None else required
     by_question, settled = {}, {}
     for r in reviews:
         if r["reviewer"].startswith(SETTLED_PREFIX):
@@ -118,7 +126,9 @@ def publish_check(domain, runs, merged, coverage):
     if not current:
         reasons.append("no benchmark run on the current papers; run the benchmark after the last change")
     if len(merged["accepted"]) < min_accepted:
-        reasons.append(f"{len(merged['accepted'])} questions accepted by two reviewers; at least {min_accepted} are needed")
+        reviewers = required_reviewers()
+        by = "one reviewer" if reviewers == 1 else f"{reviewers} reviewers"
+        reasons.append(f"{len(merged['accepted'])} questions accepted by {by}; at least {min_accepted} are needed")
     if merged["disagreements"]:
         reasons.append(f"{len(merged['disagreements'])} reviewer disagreements to settle")
     if not coverage or not coverage.get("cited"):
