@@ -143,6 +143,16 @@ touching plain or in depth.
   `scripts/import_review_questions.py`; the Review tab groups questions by set and shows each research question's section,
   gold papers and linked paragraph and sentence questions, with an inline editor.
 
+- 2026-11-30 (user): decomposition is a hierarchy, e.g. "what information can a system collect" -> the kinds of data
+  (interactions such as clicks, biometric data such as eye tracking, what users declare, context, information known
+  beforehand) -> facets of each kind -> sentence-level facts. The gold tree takes its middle level from the review's own
+  subsections: 29 sub-questions under the 7 Yanez research questions (spec `children`), each with its own passages, gold
+  papers and linked paragraph and sentence questions; Walling's challenges have no subsections and go straight to their
+  paragraph questions. The Review tab shows each research question as a tree (breakdown with progress, sub-questions labelled
+  by kind with their own status and actions, linked questions folded beneath), and shows the agreed wording of an edited
+  question with an "edited" tag. The answering mode moves to three levels with one planning call (about 10 to 12 Tejas calls
+  per question); plan alignment is scored against the sub-questions.
+
 ## User feedback / decisions
 
 - 2026-11-30: "We would need to pull the research questions from our gold standard review papers." "ok do it."

@@ -1,53 +1,416 @@
 {
-  "note": "Research questions taken from the gold review papers' own structure (2026-11-30, draft for review). One question per section of the review: Yanez 2025's five adaptation components plus evaluation and open challenges; Walling & Vaneeckhaute 2020's 13 challenges (its Table 1). Plain language, no author names. `start` is the review passage where the section begins; a section runs to the next section's start or to `end`. scripts/build_review_questions.py fills in passage ranges, gold papers and the linked paragraph and sentence questions, and writes review-questions.draft.json.",
-  "reviews": {
-    "yanez": {"layer": "dss", "source_id": "dk-yanez2025", "end": "ev-dk-yanez2025-181", "citation_style": "keys",
-              "paragraph_sets": ["dss-layer-answers-yanez-paragraphs.json"], "sentence_sets": ["dss-layer-answers-yanez-sentences.json"]},
-    "walling": {"layer": "edss", "source_id": "dk-walling2020", "end": "ev-dk-walling2020-083", "citation_style": "author-year",
-                "table_passages": ["ev-dk-walling2020-014", "ev-dk-walling2020-015", "ev-dk-walling2020-016"],
-                "paragraph_sets": ["edss-layer-answers-walling-paragraphs.json"], "sentence_sets": ["edss-layer-answers-walling-sentences.json"]}
+ "note": "Research questions taken from the gold review papers' own structure (2026-11-30, draft for review). One question per section of the review: Yanez 2025's five adaptation components plus evaluation and open challenges; Walling & Vaneeckhaute 2020's 13 challenges (its Table 1). Plain language, no author names. `start` is the review passage where the section begins; a section runs to the next section's start or to `end`. scripts/build_review_questions.py fills in passage ranges, gold papers and the linked paragraph and sentence questions, and writes review-questions.draft.json. A question may have `children`: sub-questions, one per subsection of its section (the kind of data, technique or measure), each with its own `start`; passages before the first child stay with the parent. Walling's challenges have no subsections, so their tree goes from the challenge straight to its paragraph questions.",
+ "reviews": {
+  "yanez": {
+   "layer": "dss",
+   "source_id": "dk-yanez2025",
+   "end": "ev-dk-yanez2025-181",
+   "citation_style": "keys",
+   "paragraph_sets": [
+    "dss-layer-answers-yanez-paragraphs.json"
+   ],
+   "sentence_sets": [
+    "dss-layer-answers-yanez-sentences.json"
+   ]
   },
-  "questions": [
-    {"id": "rq-y1", "review": "yanez", "section": "5 Input", "start": "ev-dk-yanez2025-039",
-     "query": "What kinds of information about a user can an adaptive visualization system collect, and what are the strengths and limits of each kind?"},
-    {"id": "rq-y2", "review": "yanez", "section": "6 User modelling", "start": "ev-dk-yanez2025-064",
-     "query": "How do adaptive visualization systems turn the data they collect about a user into a model of that user?"},
-    {"id": "rq-y3", "review": "yanez", "section": "7 User representation", "start": "ev-dk-yanez2025-090",
-     "query": "Which user characteristics, long-term and short-term, have adaptive visualizations adapted to, and how do those characteristics affect how people use visualizations?"},
-    {"id": "rq-y4", "review": "yanez", "section": "8 Adaptation assignment", "start": "ev-dk-yanez2025-127",
-     "query": "How do adaptive visualization systems decide which adaptation to apply for a particular user?"},
-    {"id": "rq-y5", "review": "yanez", "section": "9 Intervention", "start": "ev-dk-yanez2025-140",
-     "query": "In what ways, and how strongly, can a visualization system adapt or intervene to help a user?"},
-    {"id": "rq-y6", "review": "yanez", "section": "10 Evaluation", "start": "ev-dk-yanez2025-157",
-     "query": "How are user-adaptive visualization systems evaluated, and which metrics and study methods are used?"},
-    {"id": "rq-y7", "review": "yanez", "section": "11 Challenges and future research", "start": "ev-dk-yanez2025-175",
-     "query": "What are the main open challenges and research directions for user-adaptive visualizations?"},
-
-    {"id": "rq-w01", "review": "walling", "section": "4.1.1 Identifying stakeholders", "table_item": ["Stakeholder", 1], "start": "ev-dk-walling2020-020",
-     "query": "How should the developers of an environmental decision support system identify who its stakeholders are?"},
-    {"id": "rq-w02", "review": "walling", "section": "4.1.2 Prioritizing stakeholder influence and participation", "table_item": ["Stakeholder", 2], "start": "ev-dk-walling2020-024",
-     "query": "How should stakeholder influence and participation be prioritized when developing an environmental decision support system?"},
-    {"id": "rq-w03", "review": "walling", "section": "4.1.3 Establishing a strong relationship between developers and stakeholders", "table_item": ["Stakeholder", 3], "start": "ev-dk-walling2020-029",
-     "query": "How can developers build a strong working relationship with the stakeholders of a decision support system?"},
-    {"id": "rq-w04", "review": "walling", "section": "4.1.4 Eliciting the problem situation", "table_item": ["Stakeholder", 4], "start": "ev-dk-walling2020-034",
-     "query": "How should developers draw out and understand the problem situation from stakeholders before building a decision support system?"},
-    {"id": "rq-w05", "review": "walling", "section": "4.2.1 Understanding the type of decision to be supported", "table_item": ["Model", 1], "start": "ev-dk-walling2020-040",
-     "query": "Why does the type of decision being supported matter for the design of a decision support system, and what types of decisions are there?"},
-    {"id": "rq-w06", "review": "walling", "section": "4.2.2 Selecting a decision support method", "table_item": ["Model", 2], "start": "ev-dk-walling2020-045",
-     "query": "How should a decision support method be chosen for an environmental decision support system?"},
-    {"id": "rq-w07", "review": "walling", "section": "4.2.3 Determining the simplicity of the models", "table_item": ["Model", 3], "start": "ev-dk-walling2020-056",
-     "query": "How simple or complex should the models inside an environmental decision support system be?"},
-    {"id": "rq-w08", "review": "walling", "section": "4.2.4 Dealing with uncertainty", "table_item": ["Model", 4], "start": "ev-dk-walling2020-059",
-     "query": "How can an environmental decision support system deal with uncertainty in its models and results?"},
-    {"id": "rq-w09", "review": "walling", "section": "4.2.5 Dealing with variable results", "table_item": ["Model", 5], "start": "ev-dk-walling2020-064",
-     "query": "What should a decision support system do when different methods or models give different results?"},
-    {"id": "rq-w10", "review": "walling", "section": "4.3.1 Providing pertinent queries and results", "table_item": ["System", 1], "start": "ev-dk-walling2020-070",
-     "query": "How can a decision support system make sure the questions it lets users ask, and the results it returns, are relevant to them?"},
-    {"id": "rq-w11", "review": "walling", "section": "4.3.2 Communicating how the results have been achieved and their limitations", "table_item": ["System", 2], "start": "ev-dk-walling2020-074",
-     "query": "How should a decision support system explain how its results were reached and what their limitations are?"},
-    {"id": "rq-w12", "review": "walling", "section": "4.3.3 Producing a user-friendly system", "table_item": ["System", 3], "start": "ev-dk-walling2020-077",
-     "query": "What makes an environmental decision support system user-friendly?"},
-    {"id": "rq-w13", "review": "walling", "section": "4.3.4 Determining appropriate system restrictiveness", "table_item": ["System", 4], "start": "ev-dk-walling2020-080",
-     "query": "How restrictive should a decision support system be in guiding or limiting what its users can do?"}
-  ]
+  "walling": {
+   "layer": "edss",
+   "source_id": "dk-walling2020",
+   "end": "ev-dk-walling2020-083",
+   "citation_style": "author-year",
+   "table_passages": [
+    "ev-dk-walling2020-014",
+    "ev-dk-walling2020-015",
+    "ev-dk-walling2020-016"
+   ],
+   "paragraph_sets": [
+    "edss-layer-answers-walling-paragraphs.json"
+   ],
+   "sentence_sets": [
+    "edss-layer-answers-walling-sentences.json"
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "rq-y1",
+   "review": "yanez",
+   "section": "5 Input",
+   "start": "ev-dk-yanez2025-039",
+   "query": "What kinds of information about a user can an adaptive visualization system collect, and what are the strengths and limits of each kind?",
+   "children": [
+    {
+     "id": "rq-y1.1",
+     "kind": "Interactions",
+     "start": "ev-dk-yanez2025-041",
+     "query": "What can a user's interactions with a visualization system, such as clicks, selections and navigation, reveal about them, and what are the limits of interaction data?"
+    },
+    {
+     "id": "rq-y1.2",
+     "kind": "Biometric data",
+     "start": "ev-dk-yanez2025-044",
+     "query": "What biometric data, such as eye tracking, brain activity and physiological signals, has been collected from visualization users, and what does it reveal?"
+    },
+    {
+     "id": "rq-y1.3",
+     "kind": "What users declare",
+     "start": "ev-dk-yanez2025-052",
+     "query": "What can users tell an adaptive visualization system directly about themselves, and when is that useful?"
+    },
+    {
+     "id": "rq-y1.4",
+     "kind": "Context",
+     "start": "ev-dk-yanez2025-053",
+     "query": "How can a visualization adapt to the user's context, such as their device, screen size or location?"
+    },
+    {
+     "id": "rq-y1.5",
+     "kind": "Information known beforehand",
+     "start": "ev-dk-yanez2025-054",
+     "query": "What information known about a user before they start can an adaptive visualization use?"
+    },
+    {
+     "id": "rq-y1.6",
+     "kind": "Strengths and limits",
+     "start": "ev-dk-yanez2025-055",
+     "query": "What are the main strengths, limits and open problems of each kind of user input?"
+    }
+   ]
+  },
+  {
+   "id": "rq-y2",
+   "review": "yanez",
+   "section": "6 User modelling",
+   "start": "ev-dk-yanez2025-064",
+   "query": "How do adaptive visualization systems turn the data they collect about a user into a model of that user?",
+   "children": [
+    {
+     "id": "rq-y2.1",
+     "kind": "Explicit modelling",
+     "start": "ev-dk-yanez2025-065",
+     "query": "How can a user model be built from what users state directly, through selections, questionnaires and standardized tests?"
+    },
+    {
+     "id": "rq-y2.2",
+     "kind": "Inferring from behaviour",
+     "start": "ev-dk-yanez2025-073",
+     "query": "How do systems infer a model of the user from observed behaviour, using machine learning such as regression, classification, deep learning, clustering and language processing?"
+    },
+    {
+     "id": "rq-y2.3",
+     "kind": "Choosing a technique",
+     "start": "ev-dk-yanez2025-085",
+     "query": "How should a system choose which user-modelling technique to use?"
+    }
+   ]
+  },
+  {
+   "id": "rq-y3",
+   "review": "yanez",
+   "section": "7 User representation",
+   "start": "ev-dk-yanez2025-090",
+   "query": "Which user characteristics, long-term and short-term, have adaptive visualizations adapted to, and how do those characteristics affect how people use visualizations?",
+   "children": [
+    {
+     "id": "rq-y3.1",
+     "kind": "Personality",
+     "start": "ev-dk-yanez2025-091",
+     "query": "How do personality traits affect how people use visualizations, and have systems adapted to them?"
+    },
+    {
+     "id": "rq-y3.2",
+     "kind": "Cognitive abilities",
+     "start": "ev-dk-yanez2025-105",
+     "query": "How do cognitive abilities, such as perceptual speed and working memory, affect visualization use?"
+    },
+    {
+     "id": "rq-y3.3",
+     "kind": "Experience and bias",
+     "start": "ev-dk-yanez2025-109",
+     "query": "How do a user's experience and biases affect how they use visualizations?"
+    },
+    {
+     "id": "rq-y3.4",
+     "kind": "Demographics",
+     "start": "ev-dk-yanez2025-114",
+     "query": "Do demographic characteristics, such as age or gender, affect visualization use?"
+    },
+    {
+     "id": "rq-y3.5",
+     "kind": "Visual preferences",
+     "start": "ev-dk-yanez2025-115",
+     "query": "How have systems adapted to users' visual preferences?"
+    },
+    {
+     "id": "rq-y3.6",
+     "kind": "Cognitive states",
+     "start": "ev-dk-yanez2025-116",
+     "query": "Which short-term cognitive states, such as confusion, workload or attention, have systems detected and adapted to?"
+    },
+    {
+     "id": "rq-y3.7",
+     "kind": "Analysis goals",
+     "start": "ev-dk-yanez2025-123",
+     "query": "How can a system use the user's analysis goals to adapt?"
+    },
+    {
+     "id": "rq-y3.8",
+     "kind": "Open questions",
+     "start": "ev-dk-yanez2025-124",
+     "query": "What is still unknown about which user characteristics matter for adaptive visualizations?"
+    }
+   ]
+  },
+  {
+   "id": "rq-y4",
+   "review": "yanez",
+   "section": "8 Adaptation assignment",
+   "start": "ev-dk-yanez2025-127",
+   "query": "How do adaptive visualization systems decide which adaptation to apply for a particular user?",
+   "children": [
+    {
+     "id": "rq-y4.1",
+     "kind": "Expert rules",
+     "start": "ev-dk-yanez2025-128",
+     "query": "How are expert rules used to decide when and how to adapt a visualization?"
+    },
+    {
+     "id": "rq-y4.2",
+     "kind": "Data-driven algorithms",
+     "start": "ev-dk-yanez2025-131",
+     "query": "How can data-driven algorithms, such as classifiers or genetic algorithms, decide which adaptation to apply?"
+    },
+    {
+     "id": "rq-y4.3",
+     "kind": "Comparison and open areas",
+     "start": "ev-dk-yanez2025-134",
+     "query": "How do expert rules and data-driven approaches compare, and what remains to be researched?"
+    }
+   ]
+  },
+  {
+   "id": "rq-y5",
+   "review": "yanez",
+   "section": "9 Intervention",
+   "start": "ev-dk-yanez2025-140",
+   "query": "In what ways, and how strongly, can a visualization system adapt or intervene to help a user?",
+   "children": [
+    {
+     "id": "rq-y5.1",
+     "kind": "Degree of guidance",
+     "start": "ev-dk-yanez2025-140",
+     "query": "How strongly can a system guide users: by orienting them, directing them or prescribing what to do?"
+    },
+    {
+     "id": "rq-y5.2",
+     "kind": "Where it intervenes",
+     "start": "ev-dk-yanez2025-148",
+     "query": "Where can an intervention happen: before a visualization is shown, within an existing visualization, or between visualizations?"
+    },
+    {
+     "id": "rq-y5.3",
+     "kind": "Trade-offs and open areas",
+     "start": "ev-dk-yanez2025-152",
+     "query": "What are the trade-offs and open questions about adaptive interventions?"
+    }
+   ]
+  },
+  {
+   "id": "rq-y6",
+   "review": "yanez",
+   "section": "10 Evaluation",
+   "start": "ev-dk-yanez2025-157",
+   "query": "How are user-adaptive visualization systems evaluated, and which metrics and study methods are used?",
+   "children": [
+    {
+     "id": "rq-y6.1",
+     "kind": "Qualitative measures",
+     "start": "ev-dk-yanez2025-158",
+     "query": "Which qualitative measures, such as user experience and perceived usefulness, are used to evaluate adaptive visualizations?"
+    },
+    {
+     "id": "rq-y6.2",
+     "kind": "Quantitative measures",
+     "start": "ev-dk-yanez2025-165",
+     "query": "Which quantitative measures, such as task time, accuracy and the performance of the user model, are used?"
+    },
+    {
+     "id": "rq-y6.3",
+     "kind": "Study methods",
+     "start": "ev-dk-yanez2025-170",
+     "query": "Which study methods are used to evaluate user-adaptive visualizations?"
+    }
+   ]
+  },
+  {
+   "id": "rq-y7",
+   "review": "yanez",
+   "section": "11 Challenges and future research",
+   "start": "ev-dk-yanez2025-175",
+   "query": "What are the main open challenges and research directions for user-adaptive visualizations?",
+   "children": [
+    {
+     "id": "rq-y7.1",
+     "kind": "Open challenges",
+     "start": "ev-dk-yanez2025-175",
+     "query": "What open research challenges remain for user-adaptive visualizations, and which related fields could help?"
+    },
+    {
+     "id": "rq-y7.2",
+     "kind": "System or user in control",
+     "start": "ev-dk-yanez2025-177",
+     "query": "When should the system adapt the visualization, and when should users customize it themselves?"
+    },
+    {
+     "id": "rq-y7.3",
+     "kind": "Risks and limitations",
+     "start": "ev-dk-yanez2025-178",
+     "query": "What risks and limitations come with monitoring users and adapting visualizations to them?"
+    }
+   ]
+  },
+  {
+   "id": "rq-w01",
+   "review": "walling",
+   "section": "4.1.1 Identifying stakeholders",
+   "table_item": [
+    "Stakeholder",
+    1
+   ],
+   "start": "ev-dk-walling2020-020",
+   "query": "How should the developers of an environmental decision support system identify who its stakeholders are?"
+  },
+  {
+   "id": "rq-w02",
+   "review": "walling",
+   "section": "4.1.2 Prioritizing stakeholder influence and participation",
+   "table_item": [
+    "Stakeholder",
+    2
+   ],
+   "start": "ev-dk-walling2020-024",
+   "query": "How should stakeholder influence and participation be prioritized when developing an environmental decision support system?"
+  },
+  {
+   "id": "rq-w03",
+   "review": "walling",
+   "section": "4.1.3 Establishing a strong relationship between developers and stakeholders",
+   "table_item": [
+    "Stakeholder",
+    3
+   ],
+   "start": "ev-dk-walling2020-029",
+   "query": "How can developers build a strong working relationship with the stakeholders of a decision support system?"
+  },
+  {
+   "id": "rq-w04",
+   "review": "walling",
+   "section": "4.1.4 Eliciting the problem situation",
+   "table_item": [
+    "Stakeholder",
+    4
+   ],
+   "start": "ev-dk-walling2020-034",
+   "query": "How should developers draw out and understand the problem situation from stakeholders before building a decision support system?"
+  },
+  {
+   "id": "rq-w05",
+   "review": "walling",
+   "section": "4.2.1 Understanding the type of decision to be supported",
+   "table_item": [
+    "Model",
+    1
+   ],
+   "start": "ev-dk-walling2020-040",
+   "query": "Why does the type of decision being supported matter for the design of a decision support system, and what types of decisions are there?"
+  },
+  {
+   "id": "rq-w06",
+   "review": "walling",
+   "section": "4.2.2 Selecting a decision support method",
+   "table_item": [
+    "Model",
+    2
+   ],
+   "start": "ev-dk-walling2020-045",
+   "query": "How should a decision support method be chosen for an environmental decision support system?"
+  },
+  {
+   "id": "rq-w07",
+   "review": "walling",
+   "section": "4.2.3 Determining the simplicity of the models",
+   "table_item": [
+    "Model",
+    3
+   ],
+   "start": "ev-dk-walling2020-056",
+   "query": "How simple or complex should the models inside an environmental decision support system be?"
+  },
+  {
+   "id": "rq-w08",
+   "review": "walling",
+   "section": "4.2.4 Dealing with uncertainty",
+   "table_item": [
+    "Model",
+    4
+   ],
+   "start": "ev-dk-walling2020-059",
+   "query": "How can an environmental decision support system deal with uncertainty in its models and results?"
+  },
+  {
+   "id": "rq-w09",
+   "review": "walling",
+   "section": "4.2.5 Dealing with variable results",
+   "table_item": [
+    "Model",
+    5
+   ],
+   "start": "ev-dk-walling2020-064",
+   "query": "What should a decision support system do when different methods or models give different results?"
+  },
+  {
+   "id": "rq-w10",
+   "review": "walling",
+   "section": "4.3.1 Providing pertinent queries and results",
+   "table_item": [
+    "System",
+    1
+   ],
+   "start": "ev-dk-walling2020-070",
+   "query": "How can a decision support system make sure the questions it lets users ask, and the results it returns, are relevant to them?"
+  },
+  {
+   "id": "rq-w11",
+   "review": "walling",
+   "section": "4.3.2 Communicating how the results have been achieved and their limitations",
+   "table_item": [
+    "System",
+    2
+   ],
+   "start": "ev-dk-walling2020-074",
+   "query": "How should a decision support system explain how its results were reached and what their limitations are?"
+  },
+  {
+   "id": "rq-w12",
+   "review": "walling",
+   "section": "4.3.3 Producing a user-friendly system",
+   "table_item": [
+    "System",
+    3
+   ],
+   "start": "ev-dk-walling2020-077",
+   "query": "What makes an environmental decision support system user-friendly?"
+  },
+  {
+   "id": "rq-w13",
+   "review": "walling",
+   "section": "4.3.4 Determining appropriate system restrictiveness",
+   "table_item": [
+    "System",
+    4
+   ],
+   "start": "ev-dk-walling2020-080",
+   "query": "How restrictive should a decision support system be in guiding or limiting what its users can do?"
+  }
+ ]
 }
