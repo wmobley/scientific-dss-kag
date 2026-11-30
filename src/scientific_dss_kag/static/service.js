@@ -285,43 +285,70 @@ async function loadReview() {
   $("review-rule").textContent = need === 1
     ? "A question enters the benchmark once a reviewer accepts it (or edits it). A rejection keeps it out."
     : `A question enters the benchmark only when ${need} reviewers accept it. Your decisions are independent of the other reviewers'.`;
-  const counts = { all: data.questions.length };
-  for (const q of data.questions) counts[q.question_set] = (counts[q.question_set] || 0) + 1;
+  // Research questions form trees: a question per review section, with sub-questions (case.parent) per subsection.
+  const byParent = {};
+  for (const q of data.questions) if (q.case && q.case.parent) (byParent[q.case.parent] = byParent[q.case.parent] || []).push(q);
+  const roots = data.questions.filter((q) => !(q.case && q.case.parent));
+  const counts = { all: roots.length };
+  for (const q of roots) counts[q.question_set] = (counts[q.question_set] || 0) + 1;
+  const subCount = data.questions.length - roots.length;
   clear($("review-summary"), el("div", { class: "stack-sm" },
     el("div", { class: "row" }, el("span", { class: "badge badge-default" }, `${data.accepted} accepted`), el("span", { class: "badge badge-secondary" }, `${data.pending.length} waiting`),
       el("span", { class: "badge badge-outline" }, `${data.rejected.length} rejected`), el("span", { class: "badge badge-outline" }, `${data.disagreements.length} disagreements`),
       el("span", { class: "muted" }, need === 1 ? "Each question needs one reviewer's decision." : `Each question needs ${need} reviewers to accept it.`)),
     el("div", { class: "segmented", role: "tablist" }, ...["all", ...SET_ORDER.filter((s) => counts[s])].map((name) =>
       el("button", { type: "button", class: reviewFilter === name ? "active" : "", onclick: () => { reviewFilter = name; loadReview().catch(showError("review-list")); } },
-        `${name === "all" ? "All" : SET_LABELS[name]} (${counts[name] || 0})`)))));
-  const shown = data.questions.filter((q) => reviewFilter === "all" || q.question_set === reviewFilter);
+        `${name === "all" ? "All" : SET_LABELS[name]} (${counts[name] || 0}${name === "research" && subCount ? ` + ${subCount} sub-questions` : ""})`)))));
+  const shown = roots.filter((q) => reviewFilter === "all" || q.question_set === reviewFilter);
   if (!shown.length) { clear($("review-list"), el("p", { class: "empty" }, "No questions to review yet.")); return; }
   const groups = SET_ORDER.filter((name) => shown.some((q) => q.question_set === name));
   clear($("review-list"), ...groups.map((name) => el("div", { class: "review-group" },
     el("h3", { class: "group-title" }, SET_LABELS[name] || name),
-    ...shown.filter((q) => q.question_set === name).map((q) => reviewItem(q, need)))));
+    ...shown.filter((q) => q.question_set === name).map((q) => reviewTree(q, byParent[q.id] || [], need)))));
 }
 
-function reviewItem(q, need) {
+// A research question with its breakdown: the root item, then its sub-questions on tree lines, each with its linked questions.
+function reviewTree(q, children, need) {
+  const root = reviewItem(q, need, { hasChildren: children.length > 0 });
+  if (!children.length) return root;
+  const done = children.filter((c) => c.status === "accepted").length;
+  const tree = el("ol", { class: "tree" }, ...children.map((c) => el("li", { class: "tree-node" }, reviewItem(c, need, { compact: true }))));
+  const toggle = el("button", { class: "tree-toggle", type: "button", "aria-expanded": "true" },
+    `Breakdown: ${children.length} sub-questions · ${done} accepted`);
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open)); tree.hidden = open;
+  });
+  root.append(toggle, tree);
+  return root;
+}
+
+function reviewItem(q, need, opts = {}) {
   const c = q.case || {};
-  const item = el("div", { class: "question" });
+  const item = el("div", { class: "question" + (opts.compact ? " question-compact" : "") });
   const statusText = q.status === "pending" ? `waiting (${q.reviews} of ${need})` : q.status;
-  const head = el("div", { class: "row" }, el("strong", {}, q.id), el("span", { class: "badge " + (STATUS_BADGE[q.status] || "badge-secondary") }, statusText),
-    c.section ? el("span", { class: "muted" }, `Section ${c.section}`) : el("span", { class: "badge badge-outline" }, q.origin));
-  const body = [head, el("div", { class: "question-text" }, c.query || "")];
+  const label = opts.compact && c.kind ? el("span", { class: "node-kind" }, c.kind) : el("strong", {}, q.id);
+  const where = opts.compact ? el("span", { class: "muted node-id" }, q.id)
+    : c.section ? el("span", { class: "muted" }, `Section ${c.section}`) : el("span", { class: "badge badge-outline" }, q.origin);
+  const head = el("div", { class: "row" }, label, el("span", { class: "badge " + (STATUS_BADGE[q.status] || "badge-secondary") }, statusText), where);
+  const edited = q.agreed && q.agreed.query && q.agreed.query !== c.query;
+  const body = [head, el("div", { class: "question-text" }, (edited ? q.agreed.query : c.query) || "", edited ? el("span", { class: "badge badge-outline edited", title: `Drafted as: ${c.query}` }, "edited") : "")];
   if (q.question_set === "research") {
     const linked = c.linked_questions || {};
     const para = linked.paragraph || [], sent = linked.sentence || [];
-    body.push(el("div", { class: "muted" }, para.length ? `No reference answer: scored against its ${para.length} linked paragraph questions.`
-      : "No reference answer, and no linked paragraph questions yet: not scored until some are drafted."));
+    if (!opts.hasChildren) {
+      body.push(el("div", { class: "muted" }, para.length ? `No reference answer: scored against its ${para.length} linked paragraph questions.`
+        : sent.length ? `No reference answer: scored against its ${sent.length} linked sentence questions.`
+        : "Nothing to score against yet: no paragraph or sentence questions come from this part of the review."));
+    }
     body.push(el("div", { class: "muted" }, `Gold papers: ${(c.expected_sources || []).length} in the corpus` + (c.cited_not_ingested ? ` · ${c.cited_not_ingested} cited works not ingested` : "")));
     if (para.length || sent.length) {
-      body.push(el("details", { class: "linked" }, el("summary", {}, `Linked questions (${para.length} paragraph, ${sent.length} sentence)`),
+      body.push(el("details", { class: "linked" }, el("summary", {}, opts.hasChildren ? `Questions on the section's introduction (${para.length + sent.length})` : `Linked questions (${para.length} paragraph, ${sent.length} sentence)`),
         ...(para.length ? [el("div", { class: "linked-kind" }, "Paragraph"), el("ul", {}, ...para.map((x) => el("li", {}, el("span", { class: "muted" }, x.id + " "), x.query)))] : []),
         ...(sent.length ? [el("div", { class: "linked-kind" }, "Sentence"), el("ul", {}, ...sent.map((x) => el("li", {}, el("span", { class: "muted" }, x.id + " "), x.query)))] : [])));
     }
   } else {
-    body.push(el("div", { class: "muted" }, "Reference: " + (c.rubric || "–")));
+    body.push(el("div", { class: "muted" }, "Reference: " + ((q.agreed && q.agreed.rubric) || c.rubric || "–")));
   }
   if (q.check) body.push(el("div", { class: q.check.supported === false ? "error" : "muted" }, q.check.supported === false ? "Second model: no passage states this answer." : "Second model: supported."));
   const decide = async (decision, edited_case) => {

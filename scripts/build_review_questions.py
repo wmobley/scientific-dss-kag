@@ -86,25 +86,43 @@ def main(argv=None):
             for filename in review[kind]:
                 for case in json.loads((BENCH / filename).read_text())["cases"]:
                     cases[case["id"]] = (kind.split("_")[0], case_passage(case["id"]))
+        def node(section, extra=""):
+            """Gold papers, uncounted citations and linked questions for a run of review passages."""
+            numbers = {int(p.rsplit("-", 1)[1]) for p in section}
+            keys = set().union(set(), *(cited_keys(by_id[p]["passage"], review["citation_style"]) for p in section))
+            keys |= cited_keys(extra, review["citation_style"]) if extra else set()
+            matched = {cite: next((key_to_source[norm(k)] for k in cite if norm(k) in key_to_source), None) for cite in keys}
+            return {"review_passages": section,
+                    "expected_sources": sorted({source for source in matched.values() if source} - {review["source_id"]}),
+                    "cited_not_ingested": len({min(map(norm, cite)) for cite, source in matched.items() if source is None}),
+                    "linked_questions": {kind: sorted(c for c, (k, n) in cases.items() if k == kind and n in numbers)
+                                         for kind in ("paragraph", "sentence")}}
+
+        common = {"layer": review["layer"], "exclude_sources": [review["source_id"]]}
         for q, lo, hi in zip(questions, starts, starts[1:]):
             section = order[lo:hi]
-            numbers = {int(p.rsplit("-", 1)[1]) for p in section}
-            keys = set().union(*(cited_keys(by_id[p]["passage"], review["citation_style"]) for p in section))
-            if q.get("table_item"):
-                keys |= cited_keys(table.get(tuple(q["table_item"]), ""), review["citation_style"])
-            matched = {cite: next((key_to_source[norm(k)] for k in cite if norm(k) in key_to_source), None) for cite in keys}
-            gold = sorted({source for source in matched.values() if source} - {review["source_id"]})
-            linked = {"paragraph": sorted(c for c, (kind, n) in cases.items() if kind == "paragraph" and n in numbers),
-                      "sentence": sorted(c for c, (kind, n) in cases.items() if kind == "sentence" and n in numbers)}
-            out["questions"].append({**{k: q[k] for k in ("id", "review", "section", "query")}, "layer": review["layer"],
-                                     "exclude_sources": [review["source_id"]], "review_passages": section,
-                                     "expected_sources": gold, "cited_not_ingested": len({min(map(norm, cite)) for cite, source in matched.items() if source is None}),
-                                     "linked_questions": linked})
+            table_row = table.get(tuple(q["table_item"]), "") if q.get("table_item") else ""
+            parent = {**{k: q[k] for k in ("id", "review", "section", "query")}, **common, **node(section, table_row), "parent": None, "kind": None}
+            kids = q.get("children", [])
+            if kids:
+                bounds = [order.index(c["start"]) for c in kids] + [hi]
+                if bounds != sorted(bounds) or bounds[0] < lo:
+                    sys.exit(f"{q['id']}: sub-question starts are not in reading order inside the section")
+                parent["linked_questions"] = node(order[lo:bounds[0]])["linked_questions"]  # questions on the intro passages only
+                parent["children"] = [c["id"] for c in kids]
+                out["questions"].append(parent)
+                for c, clo, chi in zip(kids, bounds, bounds[1:]):
+                    out["questions"].append({"id": c["id"], "review": name, "section": f'{q["section"]} › {c["kind"]}', "query": c["query"],
+                                             **common, **node(order[clo:chi]), "parent": q["id"], "kind": c["kind"], "children": []})
+            else:
+                parent["children"] = []
+                out["questions"].append(parent)
         out["reviews"][name] = {"source_id": review["source_id"], "layer": review["layer"], "questions": len(questions),
+                                "sub_questions": sum(len(q.get("children", [])) for q in questions),
                                 "table_rows_found": len(table) if review.get("table_passages") else None}
     (BENCH / "review-questions.draft.json").write_text(json.dumps(out, indent=1) + "\n")
     for q in out["questions"]:
-        print(f'{q["id"]:7} {len(q["review_passages"]):3} passages  {len(q["expected_sources"]):3} gold papers  '
+        print(f'{"  " if q["parent"] else ""}{q["id"]:9} {len(q["review_passages"]):3} passages  {len(q["expected_sources"]):3} gold papers  '
               f'(+{q["cited_not_ingested"]} cited, not ingested)  linked: {len(q["linked_questions"]["paragraph"])} paragraph, '
               f'{len(q["linked_questions"]["sentence"])} sentence  | {q["section"]}')
     print("reviews:", out["reviews"])

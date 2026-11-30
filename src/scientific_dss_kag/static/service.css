@@ -195,3 +195,18 @@ details.linked li { padding: 2px 0; }
 .linked-kind { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--muted-foreground); }
 .editor { margin-top: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--muted); }
 .field-label { font-size: 13px; font-weight: 500; }
+
+/* ---- research question trees ---- */
+.tree-toggle { margin-top: 4px; padding: 0; border: 0; background: none; color: var(--foreground); font: 600 13px/1.4 var(--font-sans); cursor: pointer; text-align: left; }
+.tree-toggle::before { content: "▾ "; color: var(--muted-foreground); }
+.tree-toggle[aria-expanded="false"]::before { content: "▸ "; }
+.tree { list-style: none; margin: 4px 0 0 6px; padding: 0 0 0 18px; border-left: 2px solid var(--border); }
+.tree-node { position: relative; }
+.tree-node::before { content: ""; position: absolute; left: -18px; top: 22px; width: 14px; border-top: 2px solid var(--border); }
+.question-compact { padding: 10px 0; border-top: 0; }
+.question-compact + .question-compact { border-top: 1px solid var(--border); }
+.tree-node + .tree-node .question-compact { border-top: 1px dashed var(--border); }
+.node-kind { font-weight: 600; }
+.node-id { font-size: 12px; }
+.question-compact .question-text { font-weight: 400; }
+.edited { margin-left: 8px; font-size: 11px; vertical-align: middle; }

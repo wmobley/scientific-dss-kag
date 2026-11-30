@@ -314,6 +314,7 @@ def test_review_listing_reports_status_against_the_required_reviewers(env, monke
                        headers=as_("rita")).status_code == 200
     q = next(x for x in client.get("/domains/vbd/questions", headers=as_("rita")).json()["questions"] if x["id"] == "rq-1")
     assert q["status"] == "accepted" and q["reviews"] == 1 and q["my_decision"] == "edit"
+    assert q["agreed"]["query"] == "A sharper question?" and q["case"]["query"] == "A broad question?"   # drafted wording kept
     monkeypatch.setenv("DSS_REQUIRED_REVIEWERS", "2")
     q = next(x for x in client.get("/domains/vbd/questions", headers=as_("rita")).json()["questions"] if x["id"] == "rq-1")
     assert q["status"] == "pending"

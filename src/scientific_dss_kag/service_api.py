@@ -441,6 +441,7 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
         merged = gate.merge_reviews(qs, reviews)
         mine = {r["question_id"]: r["decision"] for r in reviews if r["reviewer"] == scope["principal"].username}
         status = {c["id"]: "accepted" for c in merged["accepted"]}
+        agreed = {c["id"]: {k: c.get(k) for k in gate.EDITABLE_FIELDS} for c in merged["accepted"]}  # the accepted wording, edits applied
         status.update({i: "pending" for i in merged["pending"]})
         status.update({i: "rejected" for i in merged["rejected"]})
         status.update({d["id"]: "disagreement" for d in merged["disagreements"]})
@@ -449,7 +450,8 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
             if not r["reviewer"].startswith(gate.SETTLED_PREFIX):
                 counts[r["question_id"]] = counts.get(r["question_id"], 0) + 1
         return {"questions": [{"id": q["id"], "question_set": q["question_set"], "origin": q["origin"], "case": q["case"], "check": q["check"],
-                               "my_decision": mine.get(q["id"]), "status": status.get(q["id"], "pending"), "reviews": counts.get(q["id"], 0)} for q in qs],
+                               "my_decision": mine.get(q["id"]), "status": status.get(q["id"], "pending"), "reviews": counts.get(q["id"], 0),
+                               "agreed": agreed.get(q["id"])} for q in qs],
                 "required_reviewers": gate.required_reviewers(),
                 "accepted": len(merged["accepted"]), "pending": merged["pending"], "rejected": merged["rejected"], "disagreements": merged["disagreements"]}
 

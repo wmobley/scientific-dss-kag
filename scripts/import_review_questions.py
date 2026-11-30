@@ -1,8 +1,9 @@
 """Load a gold review's research questions into a service domain for review in the interface.
 
 Reads experiments/benchmarks/review-questions.draft.json (built by scripts/build_review_questions.py) and the benchmark
-files of the linked paragraph and sentence questions, and writes one "research" question per review section into the
-domain, origin "drafted", waiting for review. Each carries its section, gold papers, the number of cited works not in the
+files of the linked paragraph and sentence questions, and writes one "research" question per review section, and one per
+subsection under it (a sub-question with `parent`, e.g. the kinds of user data under "what information is collected"), into
+the domain, origin "drafted", waiting for review. Each carries its section, gold papers, the number of cited works not in the
 corpus, and its linked paragraph and sentence questions (ids and question text, our own wording). Questions that already
 exist are left alone unless --replace. Prints ids and counts only. Uses DSS_DB_* (store.DatabaseSettings).
 
@@ -36,7 +37,8 @@ def research_cases(review, draft=None, bench=BENCH):
         out.append((q["id"], {"id": q["id"], "query": q["query"], "rubric": "", "expected_sources": q["expected_sources"],
                               "context": ["Evidence"], "capability": "synthesis", "layers": [q["layer"]],
                               "exclude_sources": q["exclude_sources"], "section": q["section"], "review": review,
-                              "cited_not_ingested": q["cited_not_ingested"], "linked_questions": linked}))
+                              "cited_not_ingested": q["cited_not_ingested"], "linked_questions": linked,
+                              "parent": q.get("parent"), "kind": q.get("kind"), "children": q.get("children", [])}))
     return out
 
 

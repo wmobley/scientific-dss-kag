@@ -1,17 +1,19 @@
 {
- "note": "Research questions taken from the gold review papers' own structure (2026-11-30, draft for review). One question per section of the review: Yanez 2025's five adaptation components plus evaluation and open challenges; Walling & Vaneeckhaute 2020's 13 challenges (its Table 1). Plain language, no author names. `start` is the review passage where the section begins; a section runs to the next section's start or to `end`. scripts/build_review_questions.py fills in passage ranges, gold papers and the linked paragraph and sentence questions, and writes this file. Generated; edit the spec, not this file.",
+ "note": "Research questions taken from the gold review papers' own structure (2026-11-30, draft for review). One question per section of the review: Yanez 2025's five adaptation components plus evaluation and open challenges; Walling & Vaneeckhaute 2020's 13 challenges (its Table 1). Plain language, no author names. `start` is the review passage where the section begins; a section runs to the next section's start or to `end`. scripts/build_review_questions.py fills in passage ranges, gold papers and the linked paragraph and sentence questions, and writes this file. A question may have `children`: sub-questions, one per subsection of its section (the kind of data, technique or measure), each with its own `start`; passages before the first child stay with the parent. Walling's challenges have no subsections, so their tree goes from the challenge straight to its paragraph questions. Generated; edit the spec, not this file.",
  "status": "draft: research questions not yet reviewed by two people",
  "reviews": {
   "yanez": {
    "source_id": "dk-yanez2025",
    "layer": "dss",
    "questions": 7,
+   "sub_questions": 29,
    "table_rows_found": null
   },
   "walling": {
    "source_id": "dk-walling2020",
    "layer": "edss",
    "questions": 13,
+   "sub_questions": 0,
    "table_rows_found": 13
   }
  },
@@ -98,34 +100,257 @@
    ],
    "cited_not_ingested": 15,
    "linked_questions": {
-    "paragraph": [
-     "y-045",
-     "y-048",
-     "y-052",
-     "y-057",
-     "y-058"
-    ],
+    "paragraph": [],
     "sentence": [
      "y2-040-1",
-     "y2-040-2",
+     "y2-040-2"
+    ]
+   },
+   "parent": null,
+   "kind": null,
+   "children": [
+    "rq-y1.1",
+    "rq-y1.2",
+    "rq-y1.3",
+    "rq-y1.4",
+    "rq-y1.5",
+    "rq-y1.6"
+   ]
+  },
+  {
+   "id": "rq-y1.1",
+   "review": "yanez",
+   "section": "5 Input \u203a Interactions",
+   "query": "What can a user's interactions with a visualization system, such as clicks, selections and navigation, reveal about them, and what are the limits of interaction data?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-041",
+    "ev-dk-yanez2025-042",
+    "ev-dk-yanez2025-043"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16",
+    "dk-ref-ca95",
+    "dk-ref-clrt20",
+    "dk-ref-cmn80",
+    "dk-ref-gra06",
+    "dk-ref-gw09",
+    "dk-ref-kc12",
+    "dk-ref-ml12",
+    "dk-ref-oczc15",
+    "dk-ref-oyc15",
+    "dk-ref-vh16"
+   ],
+   "cited_not_ingested": 3,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": [
      "y2-041-1",
      "y2-043-2",
-     "y2-043-3",
+     "y2-043-3"
+    ]
+   },
+   "parent": "rq-y1",
+   "kind": "Interactions",
+   "children": []
+  },
+  {
+   "id": "rq-y1.2",
+   "review": "yanez",
+   "section": "5 Input \u203a Biometric data",
+   "query": "What biometric data, such as eye tracking, brain activity and physiological signals, has been collected from visualization users, and what does it reveal?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-044",
+    "ev-dk-yanez2025-045",
+    "ev-dk-yanez2025-046",
+    "ev-dk-yanez2025-047",
+    "ev-dk-yanez2025-048",
+    "ev-dk-yanez2025-049",
+    "ev-dk-yanez2025-050",
+    "ev-dk-yanez2025-051"
+   ],
+   "expected_sources": [
+    "dk-ref-blic21",
+    "dk-ref-ch09",
+    "dk-ref-ckc08",
+    "dk-ref-clrt20",
+    "dk-ref-gkg18",
+    "dk-ref-lcc17",
+    "dk-ref-ltc21",
+    "dk-ref-ltcc15",
+    "dk-ref-okcp19",
+    "dk-ref-pbc18",
+    "dk-ref-pyo13",
+    "dk-ref-ray09",
+    "dk-ref-sc20",
+    "dk-ref-scc13",
+    "dk-ref-scc14",
+    "dk-ref-slh21",
+    "dk-ref-ssv18",
+    "dk-ref-tcc19",
+    "dk-ref-tcsc13"
+   ],
+   "cited_not_ingested": 7,
+   "linked_questions": {
+    "paragraph": [
+     "y-045",
+     "y-048"
+    ],
+    "sentence": [
      "y2-044-1",
      "y2-044-2",
      "y2-046-1",
      "y2-049-1",
      "y2-050-1",
-     "y2-051-1",
+     "y2-051-1"
+    ]
+   },
+   "parent": "rq-y1",
+   "kind": "Biometric data",
+   "children": []
+  },
+  {
+   "id": "rq-y1.3",
+   "review": "yanez",
+   "section": "5 Input \u203a What users declare",
+   "query": "What can users tell an adaptive visualization system directly about themselves, and when is that useful?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-052"
+   ],
+   "expected_sources": [
+    "dk-ref-cch14a",
+    "dk-ref-scc13",
+    "dk-ref-scc14",
+    "dk-ref-tcsc13",
+    "dk-ref-vh16"
+   ],
+   "cited_not_ingested": 2,
+   "linked_questions": {
+    "paragraph": [
+     "y-052"
+    ],
+    "sentence": []
+   },
+   "parent": "rq-y1",
+   "kind": "What users declare",
+   "children": []
+  },
+  {
+   "id": "rq-y1.4",
+   "review": "yanez",
+   "section": "5 Input \u203a Context",
+   "query": "How can a visualization adapt to the user's context, such as their device, screen size or location?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-053"
+   ],
+   "expected_sources": [
+    "dk-ref-dgdlm15",
+    "dk-ref-ml12",
+    "dk-ref-wllm13"
+   ],
+   "cited_not_ingested": 0,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": [
      "y2-053-1",
      "y2-053-2",
-     "y2-053-3",
+     "y2-053-3"
+    ]
+   },
+   "parent": "rq-y1",
+   "kind": "Context",
+   "children": []
+  },
+  {
+   "id": "rq-y1.5",
+   "review": "yanez",
+   "section": "5 Input \u203a Information known beforehand",
+   "query": "What information known about a user before they start can an adaptive visualization use?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-054"
+   ],
+   "expected_sources": [
+    "dk-ref-arg20",
+    "dk-ref-jh13"
+   ],
+   "cited_not_ingested": 0,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": [
      "y2-054-1",
-     "y2-054-2",
+     "y2-054-2"
+    ]
+   },
+   "parent": "rq-y1",
+   "kind": "Information known beforehand",
+   "children": []
+  },
+  {
+   "id": "rq-y1.6",
+   "review": "yanez",
+   "section": "5 Input \u203a Strengths and limits",
+   "query": "What are the main strengths, limits and open problems of each kind of user input?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-055",
+    "ev-dk-yanez2025-056",
+    "ev-dk-yanez2025-057",
+    "ev-dk-yanez2025-058",
+    "ev-dk-yanez2025-059",
+    "ev-dk-yanez2025-060",
+    "ev-dk-yanez2025-061",
+    "ev-dk-yanez2025-062",
+    "ev-dk-yanez2025-063"
+   ],
+   "expected_sources": [
+    "dk-ref-bcs16",
+    "dk-ref-clrt20",
+    "dk-ref-lco20",
+    "dk-ref-ltc21",
+    "dk-ref-ml12",
+    "dk-ref-mzjs18",
+    "dk-ref-ogw19",
+    "dk-ref-ott20",
+    "dk-ref-pyh12",
+    "dk-ref-wllm13",
+    "dk-ref-xow20"
+   ],
+   "cited_not_ingested": 4,
+   "linked_questions": {
+    "paragraph": [
+     "y-057",
+     "y-058"
+    ],
+    "sentence": [
      "y2-059-1",
      "y2-060-1"
     ]
-   }
+   },
+   "parent": "rq-y1",
+   "kind": "Strengths and limits",
+   "children": []
   },
   {
    "id": "rq-y2",
@@ -196,21 +421,111 @@
    ],
    "cited_not_ingested": 13,
    "linked_questions": {
+    "paragraph": [],
+    "sentence": [
+     "y2-064-1"
+    ]
+   },
+   "parent": null,
+   "kind": null,
+   "children": [
+    "rq-y2.1",
+    "rq-y2.2",
+    "rq-y2.3"
+   ]
+  },
+  {
+   "id": "rq-y2.1",
+   "review": "yanez",
+   "section": "6 User modelling \u203a Explicit modelling",
+   "query": "How can a user model be built from what users state directly, through selections, questionnaires and standardized tests?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-065",
+    "ev-dk-yanez2025-066",
+    "ev-dk-yanez2025-067",
+    "ev-dk-yanez2025-068",
+    "ev-dk-yanez2025-069",
+    "ev-dk-yanez2025-070",
+    "ev-dk-yanez2025-071",
+    "ev-dk-yanez2025-072"
+   ],
+   "expected_sources": [
+    "dk-ref-cch14a",
+    "dk-ref-cm08",
+    "dk-ref-lkk17",
+    "dk-ref-lky19",
+    "dk-ref-mzjs18",
+    "dk-ref-scc13",
+    "dk-ref-slc20"
+   ],
+   "cited_not_ingested": 5,
+   "linked_questions": {
     "paragraph": [
      "y-065",
-     "y-071",
-     "y-073",
-     "y-077",
-     "y-080",
-     "y-085",
-     "y-087"
+     "y-071"
     ],
     "sentence": [
-     "y2-064-1",
      "y2-069-1",
      "y2-069-2",
      "y2-070-1",
-     "y2-072-1",
+     "y2-072-1"
+    ]
+   },
+   "parent": "rq-y2",
+   "kind": "Explicit modelling",
+   "children": []
+  },
+  {
+   "id": "rq-y2.2",
+   "review": "yanez",
+   "section": "6 User modelling \u203a Inferring from behaviour",
+   "query": "How do systems infer a model of the user from observed behaviour, using machine learning such as regression, classification, deep learning, clustering and language processing?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-073",
+    "ev-dk-yanez2025-074",
+    "ev-dk-yanez2025-075",
+    "ev-dk-yanez2025-076",
+    "ev-dk-yanez2025-077",
+    "ev-dk-yanez2025-078",
+    "ev-dk-yanez2025-079",
+    "ev-dk-yanez2025-080",
+    "ev-dk-yanez2025-081",
+    "ev-dk-yanez2025-082",
+    "ev-dk-yanez2025-083",
+    "ev-dk-yanez2025-084"
+   ],
+   "expected_sources": [
+    "dk-ref-abh15",
+    "dk-ref-clrt20",
+    "dk-ref-gc15",
+    "dk-ref-gmhz13",
+    "dk-ref-gsc23",
+    "dk-ref-lcc16b",
+    "dk-ref-ltcc15",
+    "dk-ref-ml12",
+    "dk-ref-pbc18",
+    "dk-ref-sc20",
+    "dk-ref-scc13",
+    "dk-ref-scc14",
+    "dk-ref-slh21",
+    "dk-ref-xow20"
+   ],
+   "cited_not_ingested": 1,
+   "linked_questions": {
+    "paragraph": [
+     "y-073",
+     "y-077",
+     "y-080"
+    ],
+    "sentence": [
      "y2-075-1",
      "y2-076-1",
      "y2-079-1",
@@ -218,10 +533,54 @@
      "y2-082-1",
      "y2-084-1",
      "y2-084-2",
-     "y2-084-3",
+     "y2-084-3"
+    ]
+   },
+   "parent": "rq-y2",
+   "kind": "Inferring from behaviour",
+   "children": []
+  },
+  {
+   "id": "rq-y2.3",
+   "review": "yanez",
+   "section": "6 User modelling \u203a Choosing a technique",
+   "query": "How should a system choose which user-modelling technique to use?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-085",
+    "ev-dk-yanez2025-086",
+    "ev-dk-yanez2025-087",
+    "ev-dk-yanez2025-088",
+    "ev-dk-yanez2025-089"
+   ],
+   "expected_sources": [
+    "dk-ref-bka18",
+    "dk-ref-clrt17",
+    "dk-ref-clrt20",
+    "dk-ref-gc15",
+    "dk-ref-gglby16",
+    "dk-ref-pbc18",
+    "dk-ref-sc20",
+    "dk-ref-slh21",
+    "dk-ref-wbfe17",
+    "dk-ref-zff22"
+   ],
+   "cited_not_ingested": 6,
+   "linked_questions": {
+    "paragraph": [
+     "y-085",
+     "y-087"
+    ],
+    "sentence": [
      "y2-089-1"
     ]
-   }
+   },
+   "parent": "rq-y2",
+   "kind": "Choosing a technique",
+   "children": []
   },
   {
    "id": "rq-y3",
@@ -334,25 +693,78 @@
    ],
    "cited_not_ingested": 18,
    "linked_questions": {
+    "paragraph": [],
+    "sentence": [
+     "y2-090-1",
+     "y2-090-2"
+    ]
+   },
+   "parent": null,
+   "kind": null,
+   "children": [
+    "rq-y3.1",
+    "rq-y3.2",
+    "rq-y3.3",
+    "rq-y3.4",
+    "rq-y3.5",
+    "rq-y3.6",
+    "rq-y3.7",
+    "rq-y3.8"
+   ]
+  },
+  {
+   "id": "rq-y3.1",
+   "review": "yanez",
+   "section": "7 User representation \u203a Personality",
+   "query": "How do personality traits affect how people use visualizations, and have systems adapted to them?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-091",
+    "ev-dk-yanez2025-092",
+    "ev-dk-yanez2025-093",
+    "ev-dk-yanez2025-094",
+    "ev-dk-yanez2025-095",
+    "ev-dk-yanez2025-096",
+    "ev-dk-yanez2025-097",
+    "ev-dk-yanez2025-098",
+    "ev-dk-yanez2025-099",
+    "ev-dk-yanez2025-100",
+    "ev-dk-yanez2025-101",
+    "ev-dk-yanez2025-102",
+    "ev-dk-yanez2025-103",
+    "ev-dk-yanez2025-104"
+   ],
+   "expected_sources": [
+    "dk-ref-cctl15",
+    "dk-ref-clrt20",
+    "dk-ref-cm08",
+    "dk-ref-cosm20",
+    "dk-ref-gf10",
+    "dk-ref-lct19",
+    "dk-ref-lky19",
+    "dk-ref-ltc21",
+    "dk-ref-mzjs18",
+    "dk-ref-ott20",
+    "dk-ref-oyc15",
+    "dk-ref-scc13",
+    "dk-ref-slc20",
+    "dk-ref-zcy11",
+    "dk-ref-zoc13"
+   ],
+   "cited_not_ingested": 5,
+   "linked_questions": {
     "paragraph": [
      "y-091",
      "y-093",
      "y-096",
      "y-097",
      "y-099",
-     "y-104",
-     "y-107",
-     "y-108",
-     "y-112",
-     "y-113",
-     "y-116",
-     "y-121",
-     "y-125",
-     "y-126"
+     "y-104"
     ],
     "sentence": [
-     "y2-090-1",
-     "y2-090-2",
      "y2-092-1",
      "y2-094-1",
      "y2-094-2",
@@ -363,22 +775,270 @@
      "y2-102-3",
      "y2-102-4",
      "y2-103-1",
-     "y2-103-2",
-     "y2-105-1",
+     "y2-103-2"
+    ]
+   },
+   "parent": "rq-y3",
+   "kind": "Personality",
+   "children": []
+  },
+  {
+   "id": "rq-y3.2",
+   "review": "yanez",
+   "section": "7 User representation \u203a Cognitive abilities",
+   "query": "How do cognitive abilities, such as perceptual speed and working memory, affect visualization use?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-105",
+    "ev-dk-yanez2025-106",
+    "ev-dk-yanez2025-107",
+    "ev-dk-yanez2025-108"
+   ],
+   "expected_sources": [
+    "dk-ref-bwh23",
+    "dk-ref-moc21",
+    "dk-ref-oph16",
+    "dk-ref-ott20",
+    "dk-ref-slc20",
+    "dk-ref-tc14"
+   ],
+   "cited_not_ingested": 2,
+   "linked_questions": {
+    "paragraph": [
+     "y-107",
+     "y-108"
+    ],
+    "sentence": [
+     "y2-105-1"
+    ]
+   },
+   "parent": "rq-y3",
+   "kind": "Cognitive abilities",
+   "children": []
+  },
+  {
+   "id": "rq-y3.3",
+   "review": "yanez",
+   "section": "7 User representation \u203a Experience and bias",
+   "query": "How do a user's experience and biases affect how they use visualizations?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-109",
+    "ev-dk-yanez2025-110",
+    "ev-dk-yanez2025-111",
+    "ev-dk-yanez2025-112",
+    "ev-dk-yanez2025-113"
+   ],
+   "expected_sources": [
+    "dk-ref-blic21",
+    "dk-ref-brbf14",
+    "dk-ref-clrt17",
+    "dk-ref-clrt20",
+    "dk-ref-cm08",
+    "dk-ref-gglby16",
+    "dk-ref-lc19",
+    "dk-ref-lkk17",
+    "dk-ref-ltc21",
+    "dk-ref-ltcc15",
+    "dk-ref-mdf12",
+    "dk-ref-po23",
+    "dk-ref-rmb11",
+    "dk-ref-sfn20",
+    "dk-ref-slc20",
+    "dk-ref-sza18",
+    "dk-ref-tcc18",
+    "dk-ref-tcsc13",
+    "dk-ref-wbfe17"
+   ],
+   "cited_not_ingested": 7,
+   "linked_questions": {
+    "paragraph": [
+     "y-112",
+     "y-113"
+    ],
+    "sentence": [
      "y2-109-1",
-     "y2-110-1",
+     "y2-110-1"
+    ]
+   },
+   "parent": "rq-y3",
+   "kind": "Experience and bias",
+   "children": []
+  },
+  {
+   "id": "rq-y3.4",
+   "review": "yanez",
+   "section": "7 User representation \u203a Demographics",
+   "query": "Do demographic characteristics, such as age or gender, affect visualization use?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-114"
+   ],
+   "expected_sources": [],
+   "cited_not_ingested": 0,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   },
+   "parent": "rq-y3",
+   "kind": "Demographics",
+   "children": []
+  },
+  {
+   "id": "rq-y3.5",
+   "review": "yanez",
+   "section": "7 User representation \u203a Visual preferences",
+   "query": "How have systems adapted to users' visual preferences?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-115"
+   ],
+   "expected_sources": [
+    "dk-ref-jh06",
+    "dk-ref-jh07"
+   ],
+   "cited_not_ingested": 1,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": [
      "y2-115-1",
-     "y2-115-2",
+     "y2-115-2"
+    ]
+   },
+   "parent": "rq-y3",
+   "kind": "Visual preferences",
+   "children": []
+  },
+  {
+   "id": "rq-y3.6",
+   "review": "yanez",
+   "section": "7 User representation \u203a Cognitive states",
+   "query": "Which short-term cognitive states, such as confusion, workload or attention, have systems detected and adapted to?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-116",
+    "ev-dk-yanez2025-117",
+    "ev-dk-yanez2025-118",
+    "ev-dk-yanez2025-119",
+    "ev-dk-yanez2025-120",
+    "ev-dk-yanez2025-121",
+    "ev-dk-yanez2025-122"
+   ],
+   "expected_sources": [
+    "dk-ref-arg20",
+    "dk-ref-dgdlm15",
+    "dk-ref-heh09",
+    "dk-ref-lkh16",
+    "dk-ref-ott20",
+    "dk-ref-pyo13",
+    "dk-ref-sc20",
+    "dk-ref-wllm13"
+   ],
+   "cited_not_ingested": 3,
+   "linked_questions": {
+    "paragraph": [
+     "y-116",
+     "y-121"
+    ],
+    "sentence": [
      "y2-117-1",
      "y2-117-2",
      "y2-119-1",
-     "y2-119-2",
+     "y2-119-2"
+    ]
+   },
+   "parent": "rq-y3",
+   "kind": "Cognitive states",
+   "children": []
+  },
+  {
+   "id": "rq-y3.7",
+   "review": "yanez",
+   "section": "7 User representation \u203a Analysis goals",
+   "query": "How can a system use the user's analysis goals to adapt?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-123"
+   ],
+   "expected_sources": [
+    "dk-ref-aagp23",
+    "dk-ref-bgv16",
+    "dk-ref-bm13",
+    "dk-ref-ltc21",
+    "dk-ref-pbc18",
+    "dk-ref-wlmb14"
+   ],
+   "cited_not_ingested": 2,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": [
      "y2-123-1",
      "y2-123-2",
      "y2-123-3",
      "y2-123-4"
     ]
-   }
+   },
+   "parent": "rq-y3",
+   "kind": "Analysis goals",
+   "children": []
+  },
+  {
+   "id": "rq-y3.8",
+   "review": "yanez",
+   "section": "7 User representation \u203a Open questions",
+   "query": "What is still unknown about which user characteristics matter for adaptive visualizations?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-124",
+    "ev-dk-yanez2025-125",
+    "ev-dk-yanez2025-126"
+   ],
+   "expected_sources": [
+    "dk-ref-bcs16",
+    "dk-ref-bgv16",
+    "dk-ref-bm13",
+    "dk-ref-bo24",
+    "dk-ref-gmob22",
+    "dk-ref-gz09",
+    "dk-ref-ltm17",
+    "dk-ref-mgo20",
+    "dk-ref-ogw19",
+    "dk-ref-raw16",
+    "dk-ref-wbfe17",
+    "dk-ref-yaksj07"
+   ],
+   "cited_not_ingested": 2,
+   "linked_questions": {
+    "paragraph": [
+     "y-125",
+     "y-126"
+    ],
+    "sentence": []
+   },
+   "parent": "rq-y3",
+   "kind": "Open questions",
+   "children": []
   },
   {
    "id": "rq-y4",
@@ -417,18 +1077,116 @@
    ],
    "cited_not_ingested": 5,
    "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   },
+   "parent": null,
+   "kind": null,
+   "children": [
+    "rq-y4.1",
+    "rq-y4.2",
+    "rq-y4.3"
+   ]
+  },
+  {
+   "id": "rq-y4.1",
+   "review": "yanez",
+   "section": "8 Adaptation assignment \u203a Expert rules",
+   "query": "How are expert rules used to decide when and how to adapt a visualization?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-128",
+    "ev-dk-yanez2025-129",
+    "ev-dk-yanez2025-130"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16",
+    "dk-ref-cas18",
+    "dk-ref-ltc21",
+    "dk-ref-mzjs18",
+    "dk-ref-si94"
+   ],
+   "cited_not_ingested": 2,
+   "linked_questions": {
     "paragraph": [
-     "y-128",
-     "y-131"
+     "y-128"
     ],
     "sentence": [
      "y2-129-1",
      "y2-129-2",
-     "y2-130-1",
+     "y2-130-1"
+    ]
+   },
+   "parent": "rq-y4",
+   "kind": "Expert rules",
+   "children": []
+  },
+  {
+   "id": "rq-y4.2",
+   "review": "yanez",
+   "section": "8 Adaptation assignment \u203a Data-driven algorithms",
+   "query": "How can data-driven algorithms, such as classifiers or genetic algorithms, decide which adaptation to apply?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-131",
+    "ev-dk-yanez2025-132",
+    "ev-dk-yanez2025-133"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16",
+    "dk-ref-bp05",
+    "dk-ref-cbl12",
+    "dk-ref-mzjs18"
+   ],
+   "cited_not_ingested": 1,
+   "linked_questions": {
+    "paragraph": [
+     "y-131"
+    ],
+    "sentence": [
      "y2-132-2",
      "y2-133-1"
     ]
-   }
+   },
+   "parent": "rq-y4",
+   "kind": "Data-driven algorithms",
+   "children": []
+  },
+  {
+   "id": "rq-y4.3",
+   "review": "yanez",
+   "section": "8 Adaptation assignment \u203a Comparison and open areas",
+   "query": "How do expert rules and data-driven approaches compare, and what remains to be researched?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-134",
+    "ev-dk-yanez2025-135",
+    "ev-dk-yanez2025-136",
+    "ev-dk-yanez2025-137",
+    "ev-dk-yanez2025-138",
+    "ev-dk-yanez2025-139"
+   ],
+   "expected_sources": [
+    "dk-ref-tblo21",
+    "dk-ref-zwad21"
+   ],
+   "cited_not_ingested": 1,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   },
+   "parent": "rq-y4",
+   "kind": "Comparison and open areas",
+   "children": []
   },
   {
    "id": "rq-y5",
@@ -476,24 +1234,130 @@
    ],
    "cited_not_ingested": 6,
    "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   },
+   "parent": null,
+   "kind": null,
+   "children": [
+    "rq-y5.1",
+    "rq-y5.2",
+    "rq-y5.3"
+   ]
+  },
+  {
+   "id": "rq-y5.1",
+   "review": "yanez",
+   "section": "9 Intervention \u203a Degree of guidance",
+   "query": "How strongly can a system guide users: by orienting them, directing them or prescribing what to do?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-140",
+    "ev-dk-yanez2025-141",
+    "ev-dk-yanez2025-142",
+    "ev-dk-yanez2025-143",
+    "ev-dk-yanez2025-144",
+    "ev-dk-yanez2025-145",
+    "ev-dk-yanez2025-146",
+    "ev-dk-yanez2025-147"
+   ],
+   "expected_sources": [
+    "dk-ref-bcs16",
+    "dk-ref-ggl14",
+    "dk-ref-gkg18",
+    "dk-ref-ltc21",
+    "dk-ref-pbc18",
+    "dk-ref-ssv18"
+   ],
+   "cited_not_ingested": 3,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": [
+     "y2-140-1",
+     "y2-143-1",
+     "y2-145-1",
+     "y2-147-1",
+     "y2-147-2"
+    ]
+   },
+   "parent": "rq-y5",
+   "kind": "Degree of guidance",
+   "children": []
+  },
+  {
+   "id": "rq-y5.2",
+   "review": "yanez",
+   "section": "9 Intervention \u203a Where it intervenes",
+   "query": "Where can an intervention happen: before a visualization is shown, within an existing visualization, or between visualizations?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-148",
+    "ev-dk-yanez2025-149",
+    "ev-dk-yanez2025-150",
+    "ev-dk-yanez2025-151"
+   ],
+   "expected_sources": [
+    "dk-ref-bcs16",
+    "dk-ref-blic21",
+    "dk-ref-ott20"
+   ],
+   "cited_not_ingested": 1,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": [
+     "y2-148-1",
+     "y2-149-1",
+     "y2-150-1",
+     "y2-151-1"
+    ]
+   },
+   "parent": "rq-y5",
+   "kind": "Where it intervenes",
+   "children": []
+  },
+  {
+   "id": "rq-y5.3",
+   "review": "yanez",
+   "section": "9 Intervention \u203a Trade-offs and open areas",
+   "query": "What are the trade-offs and open questions about adaptive interventions?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-152",
+    "ev-dk-yanez2025-153",
+    "ev-dk-yanez2025-154",
+    "ev-dk-yanez2025-155",
+    "ev-dk-yanez2025-156"
+   ],
+   "expected_sources": [
+    "dk-ref-cch14a",
+    "dk-ref-dsk14",
+    "dk-ref-gw09",
+    "dk-ref-krd22",
+    "dk-ref-mwn19",
+    "dk-ref-zcy11"
+   ],
+   "cited_not_ingested": 2,
+   "linked_questions": {
     "paragraph": [
      "y-152",
      "y-153",
      "y-154",
      "y-156"
     ],
-    "sentence": [
-     "y2-140-1",
-     "y2-143-1",
-     "y2-145-1",
-     "y2-147-1",
-     "y2-147-2",
-     "y2-148-1",
-     "y2-149-1",
-     "y2-150-1",
-     "y2-151-1"
-    ]
-   }
+    "sentence": []
+   },
+   "parent": "rq-y5",
+   "kind": "Trade-offs and open areas",
+   "children": []
   },
   {
    "id": "rq-y6",
@@ -567,16 +1431,160 @@
    ],
    "cited_not_ingested": 16,
    "linked_questions": {
+    "paragraph": [],
+    "sentence": [
+     "y2-157-1"
+    ]
+   },
+   "parent": null,
+   "kind": null,
+   "children": [
+    "rq-y6.1",
+    "rq-y6.2",
+    "rq-y6.3"
+   ]
+  },
+  {
+   "id": "rq-y6.1",
+   "review": "yanez",
+   "section": "10 Evaluation \u203a Qualitative measures",
+   "query": "Which qualitative measures, such as user experience and perceived usefulness, are used to evaluate adaptive visualizations?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-158",
+    "ev-dk-yanez2025-159",
+    "ev-dk-yanez2025-160",
+    "ev-dk-yanez2025-161",
+    "ev-dk-yanez2025-162",
+    "ev-dk-yanez2025-163",
+    "ev-dk-yanez2025-164"
+   ],
+   "expected_sources": [
+    "dk-ref-aagp23",
+    "dk-ref-abh15",
+    "dk-ref-ahm16",
+    "dk-ref-bgv16",
+    "dk-ref-boh13",
+    "dk-ref-gsc23",
+    "dk-ref-kcgk16",
+    "dk-ref-mdf12",
+    "dk-ref-mzjs18",
+    "dk-ref-plw23",
+    "dk-ref-speb18",
+    "dk-ref-ssv18",
+    "dk-ref-sza18",
+    "dk-ref-vbcc18",
+    "dk-ref-wqm17",
+    "dk-ref-zbns21"
+   ],
+   "cited_not_ingested": 6,
+   "linked_questions": {
     "paragraph": [
-     "y-162",
+     "y-162"
+    ],
+    "sentence": [
+     "y2-161-1"
+    ]
+   },
+   "parent": "rq-y6",
+   "kind": "Qualitative measures",
+   "children": []
+  },
+  {
+   "id": "rq-y6.2",
+   "review": "yanez",
+   "section": "10 Evaluation \u203a Quantitative measures",
+   "query": "Which quantitative measures, such as task time, accuracy and the performance of the user model, are used?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-165",
+    "ev-dk-yanez2025-166",
+    "ev-dk-yanez2025-167",
+    "ev-dk-yanez2025-168",
+    "ev-dk-yanez2025-169"
+   ],
+   "expected_sources": [
+    "dk-ref-bgv16",
+    "dk-ref-blic21",
+    "dk-ref-bwh23",
+    "dk-ref-dkzh20",
+    "dk-ref-gkg18",
+    "dk-ref-kcgk16",
+    "dk-ref-lc19",
+    "dk-ref-ltc21",
+    "dk-ref-oyc15",
+    "dk-ref-pyo13",
+    "dk-ref-sfn20",
+    "dk-ref-ssv18",
+    "dk-ref-vh16",
+    "dk-ref-wwz22"
+   ],
+   "cited_not_ingested": 10,
+   "linked_questions": {
+    "paragraph": [
      "y-165",
-     "y-167",
+     "y-167"
+    ],
+    "sentence": [
+     "y2-166-1"
+    ]
+   },
+   "parent": "rq-y6",
+   "kind": "Quantitative measures",
+   "children": []
+  },
+  {
+   "id": "rq-y6.3",
+   "review": "yanez",
+   "section": "10 Evaluation \u203a Study methods",
+   "query": "Which study methods are used to evaluate user-adaptive visualizations?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-170",
+    "ev-dk-yanez2025-171",
+    "ev-dk-yanez2025-172",
+    "ev-dk-yanez2025-173",
+    "ev-dk-yanez2025-174"
+   ],
+   "expected_sources": [
+    "dk-ref-abh15",
+    "dk-ref-arg20",
+    "dk-ref-blic21",
+    "dk-ref-boh13",
+    "dk-ref-bwh23",
+    "dk-ref-cagm22",
+    "dk-ref-fs22",
+    "dk-ref-ggl14",
+    "dk-ref-gglby16",
+    "dk-ref-gsc23",
+    "dk-ref-kcgk16",
+    "dk-ref-lc19",
+    "dk-ref-lqs23",
+    "dk-ref-ltc21",
+    "dk-ref-mzjs18",
+    "dk-ref-sc20",
+    "dk-ref-slh21",
+    "dk-ref-speb18",
+    "dk-ref-ssv18",
+    "dk-ref-tcc19",
+    "dk-ref-wllm13",
+    "dk-ref-zff22"
+   ],
+   "cited_not_ingested": 7,
+   "linked_questions": {
+    "paragraph": [
      "y-170"
     ],
     "sentence": [
-     "y2-157-1",
-     "y2-161-1",
-     "y2-166-1",
      "y2-171-1",
      "y2-171-2",
      "y2-172-1",
@@ -585,7 +1593,10 @@
      "y2-173-2",
      "y2-174-1"
     ]
-   }
+   },
+   "parent": "rq-y6",
+   "kind": "Study methods",
+   "children": []
   },
   {
    "id": "rq-y7",
@@ -609,11 +1620,89 @@
    ],
    "cited_not_ingested": 1,
    "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   },
+   "parent": null,
+   "kind": null,
+   "children": [
+    "rq-y7.1",
+    "rq-y7.2",
+    "rq-y7.3"
+   ]
+  },
+  {
+   "id": "rq-y7.1",
+   "review": "yanez",
+   "section": "11 Challenges and future research \u203a Open challenges",
+   "query": "What open research challenges remain for user-adaptive visualizations, and which related fields could help?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-175",
+    "ev-dk-yanez2025-176"
+   ],
+   "expected_sources": [],
+   "cited_not_ingested": 0,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   },
+   "parent": "rq-y7",
+   "kind": "Open challenges",
+   "children": []
+  },
+  {
+   "id": "rq-y7.2",
+   "review": "yanez",
+   "section": "11 Challenges and future research \u203a System or user in control",
+   "query": "When should the system adapt the visualization, and when should users customize it themselves?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-177"
+   ],
+   "expected_sources": [
+    "dk-ref-lc19"
+   ],
+   "cited_not_ingested": 0,
+   "linked_questions": {
     "paragraph": [
      "y-177"
     ],
     "sentence": []
-   }
+   },
+   "parent": "rq-y7",
+   "kind": "System or user in control",
+   "children": []
+  },
+  {
+   "id": "rq-y7.3",
+   "review": "yanez",
+   "section": "11 Challenges and future research \u203a Risks and limitations",
+   "query": "What risks and limitations come with monitoring users and adapting visualizations to them?",
+   "layer": "dss",
+   "exclude_sources": [
+    "dk-yanez2025"
+   ],
+   "review_passages": [
+    "ev-dk-yanez2025-178",
+    "ev-dk-yanez2025-179",
+    "ev-dk-yanez2025-180"
+   ],
+   "expected_sources": [],
+   "cited_not_ingested": 1,
+   "linked_questions": {
+    "paragraph": [],
+    "sentence": []
+   },
+   "parent": "rq-y7",
+   "kind": "Risks and limitations",
+   "children": []
   },
   {
    "id": "rq-w01",
@@ -646,7 +1735,10 @@
      "w-023"
     ],
     "sentence": []
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w02",
@@ -672,7 +1764,10 @@
    "linked_questions": {
     "paragraph": [],
     "sentence": []
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w03",
@@ -702,7 +1797,10 @@
      "w-033"
     ],
     "sentence": []
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w04",
@@ -734,7 +1832,10 @@
     "sentence": [
      "w2-039-1"
     ]
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w05",
@@ -765,7 +1866,10 @@
     "sentence": [
      "w2-041-1"
     ]
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w06",
@@ -817,7 +1921,10 @@
      "w-052"
     ],
     "sentence": []
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w07",
@@ -838,7 +1945,10 @@
    "linked_questions": {
     "paragraph": [],
     "sentence": []
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w08",
@@ -873,7 +1983,10 @@
      "w-061"
     ],
     "sentence": []
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w09",
@@ -903,7 +2016,10 @@
      "w-069"
     ],
     "sentence": []
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w10",
@@ -925,7 +2041,10 @@
    "linked_questions": {
     "paragraph": [],
     "sentence": []
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w11",
@@ -948,7 +2067,10 @@
    "linked_questions": {
     "paragraph": [],
     "sentence": []
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w12",
@@ -969,7 +2091,10 @@
    "linked_questions": {
     "paragraph": [],
     "sentence": []
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   },
   {
    "id": "rq-w13",
@@ -995,7 +2120,10 @@
     "sentence": [
      "w2-082-1"
     ]
-   }
+   },
+   "parent": null,
+   "kind": null,
+   "children": []
   }
  ]
 }
