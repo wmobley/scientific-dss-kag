@@ -80,6 +80,7 @@ def main(argv=None):
     parser.add_argument("--generator", choices=["vista", "tejas"], default="vista")
     parser.add_argument("--search", choices=["vista", "remote"], default="vista")
     parser.add_argument("--no-judge", action="store_true", help="answers only; score later")
+    parser.add_argument("--start-repetition", type=int, default=1, help="number the first repetition (to continue a run)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     arms = [a for a in args.arms.split(",") if a]
@@ -107,7 +108,7 @@ def main(argv=None):
     if args.generator == "vista" or args.search == "vista":
         from scientific_dss_kag.inference import InferenceClient
         from scientific_dss_kag.settings import InferenceSettings
-        vista_client = InferenceClient(InferenceSettings.from_env(), attempt_budget=max(50, plan["answer_calls_at_most"] * 3))
+        vista_client = InferenceClient(InferenceSettings.from_env(), attempt_budget=5000)  # searches also spend embed and rerank requests on the job
     search = search_models_from_env({**os.environ, "DSS_SEARCH_MODELS": args.search}, vista_client=vista_client)
     if args.generator == "vista":
         from scientific_dss_kag.context_inference import ClassifierError
@@ -145,7 +146,7 @@ def main(argv=None):
                          "judge_model": judge_chat.model if judge_chat else None, "started": stamp,
                          "note": "coverage: judge verdict against each linked paragraph question's reviewed reference answer; no model text here"},
               "rows": []}
-    for rep in range(1, args.repetitions + 1):
+    for rep in range(args.start_repetition, args.start_repetition + args.repetitions):
         for root, kids, linked in questions:
             for arm in arms:
                 started = time.monotonic()

@@ -188,3 +188,9 @@ def test_synthesis_abstention_and_prompt():
     assert "Lead with the answer" in SYNTHESIS_INSTRUCTIONS and "square brackets" in SYNTHESIS_INSTRUCTIONS
     messages = build_messages("q", [{"id": "ev-a", "passage": "p", "origin": "o"}], {"ev-a"}, strict_hint=True, variant="synthesis")
     assert "Cite in the text" in messages[0]["content"] and '["ev-a"]' in messages[0]["content"]
+
+
+def test_synthesis_accepts_line_breaks_inside_the_json_string():
+    reply = '{"status": "answered", "answer": "First point [ev-a].\n\nSecond point [ev-b].", "gaps": []}'.replace("\\n", "\n")
+    fields, cited = parse_synthesis(reply, {"ev-a", "ev-b"})
+    assert cited == {"ev-a", "ev-b"} and fields["text"].count("\n") == 2 and len(fields["claims"]) == 2

@@ -168,7 +168,12 @@ def parse_synthesis(text, allowed):
     try:
         synth = SynthesizedAnswer.model_validate_json(json_text)
     except ValidationError:
-        raise AnswerError("unparseable", "The reply did not match the answer shape.") from None
+        # Models asked for "paragraphs separated by a blank line" often put real line breaks inside the JSON string, which
+        # strict JSON forbids (Qwen3-32B on Vista, 2026-11-30); accept them, then validate the same way.
+        try:
+            synth = SynthesizedAnswer.model_validate(json.loads(json_text, strict=False))
+        except (ValueError, ValidationError):
+            raise AnswerError("unparseable", "The reply did not match the answer shape.") from None
     if synth.status == "answered" and not synth.answer.strip():
         raise AnswerError("inconsistent_status", "Status and answer disagree.")
     pairs = synthesis_claims(synth.answer) if synth.status == "answered" else []
