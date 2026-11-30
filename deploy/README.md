@@ -40,11 +40,14 @@ to change them later, `ALTER ROLE` inside the database or remove the `db-data` v
    `002_passwords.sh` once as the owner before the first migration.
 6. **Load the project and domains** with `scripts/service_bootstrap.py` (owner credentials, as in step 5).
 7. **Seed each large domain's vectors** into the `dsskagvectors` volume. Without this, a domain's first question embeds its
-   whole corpus on the search-models pod (about 15,500 passages for the groundwater domain), which runs far past any request
-   timeout. `scripts/seed_domain_vectors.py` writes only that domain's rows (ids, hashes, numbers) from an existing cache made
-   with the same embedding model, e.g. `data/vectors/vista-Qwen-Qwen3-Embedding-0.6B.json`. Locally it writes into the
-   compose `vectors` volume; on Tapis the file has to reach `dsskagvectors` at `domains/<domain id>/` (how to upload to a
-   Tapis volume is not yet verified).
+   whole corpus on the search-models pod (about 10,000 to 15,500 passages for the DSS domains), which runs far past any
+   request timeout. Build the file with `scripts/seed_domain_vectors.py --project <p> --domain <d> --source
+   data/vectors/vista-Qwen-Qwen3-Embedding-0.6B.json --data-dir work/seed` (database settings of the `dss_api` role; it
+   writes only that domain's rows: ids, hashes, numbers), then upload it:
+   `curl -X POST -H "X-Tapis-Token: $TOKEN" -F "file=@work/seed/vectors/domains/<d>/vista-Qwen-Qwen3-Embedding-0.6B.json"
+   https://portals.tapis.io/v3/pods/volumes/dsskagvectors/upload/domains/<d>/vista-Qwen-Qwen3-Embedding-0.6B.json`.
+   The upload cannot create folders, so the service creates `domains/<d>/` itself (at start for every domain, and when a
+   domain is created); a 30 MB upload took 13 s.
 8. Keep `DSS_ALLOW_JOB_SUBMISSION=0` until the first job submission has been approved.
 
 ## Deployed (2026-11-30)

@@ -165,6 +165,7 @@ def test_postgres_store_round_trip(monkeypatch):
     job = pg.create_job(project, project + "-d", "process", {}, "alice")
     assert pg.job(other, job["id"]) is None
     assert pg.add_usage("alice", project, "tejas") == 1
+    assert project + "-d" in pg.domain_ids()
 
 
 def test_reserve_usage_is_one_step_under_simultaneous_requests():

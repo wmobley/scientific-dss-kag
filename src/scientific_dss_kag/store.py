@@ -253,6 +253,10 @@ class MemoryStore(BaseStore):
     def project_domains(self, project_id):
         return [copy.deepcopy(d) for d in sorted(self.domains.values(), key=lambda d: d["id"]) if d["project_id"] == project_id]
 
+    def domain_ids(self):
+        """Every domain id, across projects (for housekeeping such as creating vector-cache folders; no content)."""
+        return sorted(self.domains)
+
     def _put_document(self, project_id, domain_id, filename, content):
         with self._lock:
             self.documents[(domain_id, filename)] = content
@@ -560,6 +564,9 @@ class PostgresStore(BaseStore):
 
     def project_domains(self, project_id):
         return self._q(f"SELECT {self._DOMAIN_COLS} FROM domains WHERE project_id = %s ORDER BY id", (project_id,))
+
+    def domain_ids(self):
+        return [r["id"] for r in self._q("SELECT id FROM domains ORDER BY id")]
 
     def _put_document(self, project_id, domain_id, filename, content):
         with self.connect() as conn:
