@@ -115,6 +115,11 @@ def test_register_script_apply_creates_pods_when_allowlisted():
     api = next(body for _, path, body in created if body.get("pod_id") == "dsskagapi")
     assert api["volume_mounts"]["/data/vectors"]["source_id"] == "dsskagvectors" and api["environment_variables"]["DSS_DATA_DIR"] == "/data"
     assert api["resources"]["mem_limit"] >= 3072  # a full domain's vector cache does not fit in 1 GB
+    login = api["networking"]["default"]
+    assert login["tapis_auth"] is True and login["tapis_auth_allowed_users"] == ["*"]   # who may use what comes from project membership
+    assert login["tapis_auth_response_headers"] == {"X-Tapis-Token": "<<token>>"} and login["tapis_auth_excluded_paths"] == ["/health"]
+    search = next(body for _, path, body in created if body.get("pod_id") == "dsskagsearch")
+    assert "tapis_auth" not in search["networking"]["default"]   # service-to-service, guarded by its shared secret
     volumes = [body["volume_id"] for _, path, body in created if path == "/v3/pods/volumes"]
     assert volumes == ["dsskagdbdata", "dsskaguploads", "dsskagvectors"]
 

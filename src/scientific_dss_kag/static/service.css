@@ -1,24 +1,82 @@
-:root { --bg: #f6f7f9; --card: #fff; --ink: #1d2330; --muted: #5d6676; --line: #dde1e8; --accent: #2b5fb4; --warn: #9a5b00; --bad: #a3262a; --good: #22703a; }
-@media (prefers-color-scheme: dark) { :root { --bg: #14171c; --card: #1d2129; --ink: #e6e9ee; --muted: #9aa3b2; --line: #2e3440; --accent: #7aa7f0; --warn: #e0a44a; --bad: #f07a7e; --good: #6cc48a; } }
+/* Domain evidence service. Matches MINT's DYNAMO interface (mintproject/monorepo ui-react): its light and dark colour
+   tokens (src/styles/globals.css, written here as hsl()), 0.5rem corners, and the dark chrome: the 50px #222 header and
+   footer with a #7f7f7f rule, Roboto stack, and the TACC and UT Austin marks centred in the header. */
+:root {
+  --background: hsl(0 0% 100%); --foreground: hsl(222.2 84% 4.9%);
+  --card: hsl(0 0% 100%); --primary: hsl(222.2 47.4% 11.2%); --primary-foreground: hsl(210 40% 98%);
+  --secondary: hsl(210 40% 96.1%); --muted: hsl(210 40% 96.1%); --muted-foreground: hsl(215.4 16.3% 46.9%);
+  --accent: hsl(210 40% 96.1%); --destructive: hsl(0 72% 46%); --border: hsl(214.3 31.8% 91.4%);
+  --ring: hsl(222.2 84% 4.9%); --radius: 0.5rem; --good: hsl(142 64% 30%); --warn: hsl(32 95% 36%);
+  --chrome-bg: #222222; --chrome-fg: #ffffff; --chrome-rule: #7f7f7f; --chrome-muted: #888888;
+  --chrome-font: Roboto, ui-sans-serif, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: hsl(222.2 84% 4.9%); --foreground: hsl(210 40% 98%);
+    --card: hsl(222.2 84% 4.9%); --primary: hsl(210 40% 98%); --primary-foreground: hsl(222.2 47.4% 11.2%);
+    --secondary: hsl(217.2 32.6% 17.5%); --muted: hsl(217.2 32.6% 17.5%); --muted-foreground: hsl(215 20.2% 65.1%);
+    --accent: hsl(217.2 32.6% 17.5%); --destructive: hsl(0 72% 62%); --border: hsl(217.2 32.6% 17.5%);
+    --ring: hsl(212.7 26.8% 83.9%); --good: hsl(142 50% 55%); --warn: hsl(38 90% 60%);
+  }
+}
 * { box-sizing: border-box; }
-body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
-header { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--card); }
-h1 { font-size: 18px; margin: 0; } h2 { font-size: 16px; margin: 0 0 8px; } h3 { font-size: 14px; margin: 16px 0 6px; }
-main, #signin { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
-.muted { color: var(--muted); } .tag { font-size: 11px; padding: 1px 6px; border-radius: 9px; border: 1px solid var(--warn); color: var(--warn); }
-input, textarea, button { font: inherit; color: inherit; }
-input, textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
-form { display: flex; gap: 8px; flex-wrap: wrap; } form input { flex: 1 1 260px; } #ask-form { flex-direction: column; }
-button { padding: 7px 12px; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 6px; cursor: pointer; }
-button.secondary, nav button { background: transparent; color: var(--accent); }
-nav { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; } nav button.active { background: var(--accent); color: #fff; }
+body { margin: 0; display: flex; flex-direction: column; min-height: 100vh; font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--background); color: var(--foreground); }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+/* ---- chrome (header and footer), as in DYNAMO ---- */
+.chrome { background: var(--chrome-bg); color: var(--chrome-fg); font-family: var(--chrome-font); font-size: 13px; flex-shrink: 0; }
+.chrome-header { position: relative; display: flex; align-items: center; justify-content: space-between; height: 50px; padding: 0 16px;
+  border-bottom: 1px solid var(--chrome-rule); }
+.chrome-title { font-size: 16px; font-weight: 500; line-height: 1; }
+.branding { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; height: 36px; }
+.branding img { height: 28px; width: auto; display: block; }
+.branding-rule { width: 1px; height: 28px; margin: 0 17px; background: #fff; }
+.chrome-user { display: flex; align-items: center; gap: 12px; }
+.chrome-user #who { color: rgb(255 255 255 / 0.7); }
+.avatar { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%;
+  background: rgb(255 255 255 / 0.15); font-weight: 500; text-transform: uppercase; }
+.chrome-button { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: calc(var(--radius) - 2px); color: #fff; text-decoration: none; background: transparent; }
+.chrome-button:hover { background: rgb(255 255 255 / 0.1); }
+.chrome-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 50px; padding: 0 24px; color: var(--chrome-muted); }
+.chrome-footer a { margin-left: .2rem; text-decoration: none; } .chrome-footer a:hover { text-decoration: underline; }
+@media (max-width: 760px) { .branding { display: none; } .chrome-user #who { display: none; } .chrome-footer { padding: 0 16px; font-size: 12px; } }
+
+/* ---- content ---- */
+.page { flex: 1 0 auto; width: 100%; max-width: 1040px; margin: 0 auto; padding: 8px 16px 24px; }
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.01em; } h3 { font-size: 14px; font-weight: 600; margin: 16px 0 6px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin: 16px 0;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); }
+.muted { color: var(--muted-foreground); }
+.tag { font-size: 11px; padding: 1px 8px; border-radius: 9999px; background: var(--secondary); color: var(--warn); font-weight: 500; }
+input, textarea, select, button { font: inherit; color: inherit; }
+input, textarea, select { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); background: var(--background); }
+input[type=radio] { width: auto; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, .domain:focus-visible {
+  outline: 2px solid var(--ring); outline-offset: 2px; }
+form { display: flex; gap: 8px; flex-wrap: wrap; } form input { flex: 1 1 260px; } form select { flex: 0 0 140px; } #ask-form { flex-direction: column; }
+button, a.button { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; border: 1px solid var(--primary);
+  background: var(--primary); color: var(--primary-foreground); border-radius: calc(var(--radius) - 2px); cursor: pointer; font-weight: 500; text-decoration: none; }
+button:hover, a.button:hover { opacity: 0.9; }
+button.secondary { background: var(--background); color: var(--foreground); border-color: var(--border); }
+button.secondary:hover { background: var(--accent); opacity: 1; }
+button.danger { background: var(--background); color: var(--destructive); border-color: var(--border); }
+nav { display: inline-flex; gap: 4px; margin-top: 16px; padding: 4px; border-radius: var(--radius); background: var(--muted); flex-wrap: wrap; }
+nav button { height: 32px; background: transparent; border-color: transparent; color: var(--muted-foreground); }
+nav button.active { background: var(--background); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.domain { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; cursor: pointer; }
-.domain.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-table { border-collapse: collapse; width: 100%; font-size: 13px; } th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.claim { margin: 8px 0; } .cite { font-size: 12px; color: var(--accent); cursor: pointer; text-decoration: underline; margin-right: 6px; border: 0; background: none; padding: 0; }
-.passage { font-size: 13px; background: var(--bg); border-left: 3px solid var(--accent); padding: 6px 10px; margin: 6px 0; white-space: pre-wrap; }
-.error { color: var(--bad); } .ok { color: var(--good); }
-.question { border-top: 1px solid var(--line); padding: 8px 0; } .question .row button { padding: 4px 10px; }
-@media (max-width: 600px) { header { flex-direction: column; } }
+.domain { padding: 10px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); margin: 8px 0; cursor: pointer; }
+.domain:hover { background: var(--accent); }
+.domain.selected { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; } th { font-weight: 500; color: var(--muted-foreground); }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.claim { margin: 8px 0; } .cite { height: auto; font-size: 12px; color: var(--foreground); cursor: pointer; text-decoration: underline; margin-right: 6px;
+  border: 0; background: none; padding: 0; font-weight: 400; }
+.passage { font-size: 13px; background: var(--muted); border-left: 3px solid var(--primary); border-radius: 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0;
+  padding: 8px 12px; margin: 6px 0; white-space: pre-wrap; }
+.error { color: var(--destructive); } .ok { color: var(--good); }
+.question { border-top: 1px solid var(--border); padding: 10px 0; } .question .row button, td button { height: 30px; padding: 0 10px; }
+details summary { cursor: pointer; color: var(--muted-foreground); margin-top: 8px; }

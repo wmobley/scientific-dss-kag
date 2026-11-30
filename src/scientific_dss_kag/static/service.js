@@ -1,7 +1,9 @@
-// Domain evidence service interface. No external scripts; the sign-in token lives only in this variable (never stored).
-// All server text is inserted with textContent, never as HTML.
+// Domain evidence service interface. No external scripts. All server text is inserted with textContent, never as HTML.
+// Sign-in: on Tapis Pods, Tapis's pod login sits in front of this page; the browser holds its session cookie and Tapis
+// forwards the user's token to the service, so the page only asks /me who is signed in. Locally (no pod login) a token or
+// a development user can be given under "Local development"; it lives only in the `auth` variable (never stored).
 "use strict";
-let auth = null;          // {header: name, value}
+let auth = null;          // {header: name, value}: local development only
 let me = null;
 let domains = [];
 let current = null;       // selected domain record
@@ -21,7 +23,7 @@ async function api(path, options = {}) {
   const headers = Object.assign({}, options.headers || {});
   if (auth) headers[auth.header] = auth.value;
   if (options.json !== undefined) { headers["content-type"] = "application/json"; options.body = JSON.stringify(options.json); }
-  const response = await fetch(path, { method: options.method || (options.body ? "POST" : "GET"), headers, body: options.body, credentials: "omit" });
+  const response = await fetch(path, { method: options.method || (options.body ? "POST" : "GET"), headers, body: options.body, credentials: "same-origin" });
   let data = null;
   try { data = await response.json(); } catch (_) { /* empty body */ }
   if (!response.ok) {
@@ -32,19 +34,38 @@ async function api(path, options = {}) {
   return data;
 }
 
-async function signIn(header, value) {
-  auth = { header, value };
+async function start() {
   try {
     me = await api("/me");
   } catch (e) {
-    auth = null; me = null;
-    clear($("who"), el("span", { class: "error" }, e.message));
+    me = null;
+    $("signin").hidden = false; $("app").hidden = true; $("no-access").hidden = true;
+    if (e.status !== 401) clear($("who"), el("span", { class: "error" }, e.message));
     return;
   }
-  $("token").value = ""; $("dev-user").value = "";
-  clear($("who"), `Signed in as ${me.username}`);
-  $("signin").hidden = true; $("app").hidden = false;
+  showUser();
+  if (!me.has_access) {
+    $("no-access-user").textContent = me.username;
+    $("no-access").hidden = false; $("app").hidden = true; $("signin").hidden = true;
+    return;
+  }
+  $("signin").hidden = true; $("no-access").hidden = true; $("app").hidden = false;
+  $("members-tab").hidden = !Object.values(me.projects || {}).includes("admin");
   await loadDomains();
+}
+
+function showUser() {
+  clear($("who"), me.username);
+  $("avatar").textContent = (me.username || "?").slice(0, 1);
+  $("avatar").hidden = false;
+  $("signout").hidden = Boolean(auth);  // a local-development sign-in has no Tapis session to end
+}
+
+async function signIn(header, value) {  // local development only
+  auth = { header, value };
+  $("token").value = ""; $("dev-user").value = "";
+  await start();
+  if (!me) { auth = null; clear($("who"), el("span", { class: "error" }, "That sign-in was not accepted.")); }
 }
 
 async function loadDomains() {
@@ -69,6 +90,7 @@ function fmt(x) { return x == null ? "–" : Number(x).toFixed(2); }
 function select(d) {
   current = d;
   for (const id of ["ask-domain", "review-domain", "build-domain"]) $(id).textContent = `— ${d.title}`;
+  $("members-project").textContent = `— project ${d.project_id}`;
   for (const node of document.querySelectorAll(".domain")) node.classList.toggle("selected", node.textContent.includes(`(${d.id},`));
   clear($("answer")); refreshTab();
 }
@@ -83,6 +105,7 @@ function refreshTab() {
   if (!current) return;
   if (activeTab() === "review") loadReview().catch(showError("review-list"));
   if (activeTab() === "build") loadBuild().catch(showError("uploads"));
+  if (activeTab() === "members") loadMembers().catch(showError("member-list"));
 }
 function showError(target) { return (e) => clear($(target), el("p", { class: "error" }, e.message)); }
 
@@ -186,6 +209,39 @@ async function publish() {
   catch (e) { clear($("publish-result"), el("p", { class: "error" }, e.message), ...(e.reasons || []).map((r) => el("p", { class: "muted" }, "• " + r))); }
 }
 
+// ---- members (project admins) ----
+function isAdminOf(projectId) { return me && me.projects && me.projects[projectId] === "admin"; }
+
+async function loadMembers() {
+  if (!isAdminOf(current.project_id)) {
+    clear($("member-list"), el("p", { class: "muted" }, "Only this project's admins manage its members."));
+    $("member-form").hidden = true; return;
+  }
+  $("member-form").hidden = false;
+  const data = await api(`/projects/${encodeURIComponent(current.project_id)}/members`);
+  const rows = data.members.map((m) => el("tr", {}, el("td", {}, m.username), el("td", {}, m.role),
+    el("td", {}, m.username === me.username ? el("span", { class: "muted" }, "you") :
+      el("button", { class: "danger", onclick: () => removeMember(m.username) }, "Remove"))));
+  clear($("member-list"), el("div", { class: "table-wrap" }, el("table", {}, el("tr", {}, ...["TACC username", "Role", ""].map((h) => el("th", {}, h))), ...rows)));
+}
+
+async function addMember(ev) {
+  ev.preventDefault();
+  const username = $("member-username").value.trim();
+  if (!username) return;
+  try {
+    await api(`/projects/${encodeURIComponent(current.project_id)}/members`, { json: { username, role: $("member-role").value } });
+    $("member-username").value = ""; await loadMembers();
+  } catch (e) { clear($("member-list"), el("p", { class: "error" }, e.message)); }
+}
+
+async function removeMember(username) {
+  if (!confirm(`Remove ${username} from project ${current.project_id}?`)) return;
+  try { await api(`/projects/${encodeURIComponent(current.project_id)}/members/${encodeURIComponent(username)}`, { method: "DELETE" }); await loadMembers(); }
+  catch (e) { alert(e.message); }
+}
+
+$("member-form").addEventListener("submit", addMember);
 $("signin-form").addEventListener("submit", (ev) => { ev.preventDefault(); const t = $("token").value.trim(); if (t) signIn("authorization", "Bearer " + t); });
 $("dev-form").addEventListener("submit", (ev) => { ev.preventDefault(); const u = $("dev-user").value.trim(); if (u) signIn("x-dev-user", u); });
 $("ask-form").addEventListener("submit", ask);
@@ -193,3 +249,4 @@ $("upload-form").addEventListener("submit", upload);
 $("publish").addEventListener("click", publish);
 for (const b of document.querySelectorAll("nav button")) b.addEventListener("click", () => showTab(b.dataset.tab));
 for (const b of document.querySelectorAll("[data-job]")) b.addEventListener("click", () => startJob(b.dataset.job));
+start();
