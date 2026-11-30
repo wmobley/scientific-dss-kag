@@ -17,14 +17,10 @@ to change them later, `ALTER ROLE` inside the database or remove the `db-data` v
 
 ## Deploy to Tapis Pods (steps for you; each needs your approval)
 
-1. **Build and push the images** (public GHCR packages; Tapis pulls anonymously):
-   ```
-   docker build -f Dockerfile.service -t ghcr.io/<owner>/scientific-dss-kag-service:<tag> .
-   docker build -f Dockerfile.search-models -t ghcr.io/<owner>/scientific-dss-kag-search-models:<tag> .
-   docker push ghcr.io/<owner>/scientific-dss-kag-service:<tag>
-   docker push ghcr.io/<owner>/scientific-dss-kag-search-models:<tag>
-   ```
-   Then set both packages to public in GitHub.
+1. **Build and push the images.** `.github/workflows/build-images.yml` builds both for `linux/amd64` on every push to `main`
+   that touches the image sources (or by hand from the Actions tab) and pushes `ghcr.io/wmobley/scientific-dss-kag-service` and
+   `ghcr.io/wmobley/scientific-dss-kag-search-models`, tagged `sha-<short commit>` and `latest`. After the first run, set both
+   packages to public in GitHub. Deploy with a pinned tag: `--image-tag sha-<short commit>`.
 2. **Ask the TACC administrator to allowlist the image paths.** Suggested text:
    > Please add these image repositories to the Tapis Pods image allowlist for the `portals` tenant, so they appear in
    > `GET https://portals.tapis.io/v3/pods/images`: `ghcr.io/<owner>/scientific-dss-kag-service`,

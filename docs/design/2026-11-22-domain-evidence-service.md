@@ -417,6 +417,7 @@ Verdicts: architect "proceed with changes", skeptic "revise", security "revise".
 - 2026-11-22: questions are embedded by the small embedder in a processor-only pod, not by E5-Mistral on Tejas, because E5-Mistral
   measured 0.29 against 0.45 (proposed after design review; awaiting approval).
 - 2026-11-30: repositories stay on the user's personal `wmobley` GitHub account. The service stays in `wmobley/scientific-dss-kag`; the web interface gets its own repository there, matching the separate-repo pattern of other DSO frontends. Moving to the `In-For-Disaster-Analytics` organization was considered and not chosen (user).
+- 2026-11-30: tenant is `portals` for the service and its jobs. The pod memory limit is taken as sufficient for the ~6 GB search-models pod. Pods are treated as reachable from outside (no internal-only networking assumed); protection rests on auth: TLS on the database, per-service roles, strong passwords, and the shared secret on search-models routes (user).
 - Rejected: an Abaco actor for the re-scorer, answering on Vista in production, files instead of a database, one shared corpus
   (reasons under Alternatives considered).
 - Recommendation, not yet a decision: the extended search as the in-depth mode. It is confirmed only once phase 0 re-measures it
