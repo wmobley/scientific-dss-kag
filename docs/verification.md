@@ -1411,3 +1411,20 @@ All five decompose failures were `compose_unparseable`: the saved reply for y1 (
 6,000 characters, rejected by the 4,000-character written-answer limit and reported as unparseable. Fixed: an over-long
 answer now fails with its own code (`too_long`); a composed answer may run to 9,000 characters; the compose prompt asks for
 two to four sentences per part. Not adopted yet: the five failed cells need a rerun before decompose has a fair comparison.
+
+### Decompose rerun with the length fix (job 7eb53838, 2026-12-01)
+
+Decompose only, 2 repetitions × 7 Yanez questions, axis planner, parts in parallel (`decomposition-yanez-20261201T024902Z.json`).
+Compared with the plain and in-depth runs above.
+
+| arm | answered | coverage | gold recall | time per answer |
+|---|---|---|---|---|
+| plain | 15 / 15 | 0.36 | 0.08 | 40 s |
+| in depth | 13 / 14 | 0.37 | 0.08 | 73 s |
+| decompose | 14 / 14 | 0.31 | 0.14 | 143 s |
+
+Per question, mean coverage (plain / in depth / decompose): y1 .57/.70/.30, y2 .21/.21/.32, y3 .34/.43/.20,
+y4 .50/.38/.62, y5 .38/.44/.25, y6 .44/.62/.50, y7 0/0/0. Averaged per question, decompose is 0.03 below plain
+(3 better, 3 worse) and 0.08 below in depth (2 better, 4 worse). Every decomposed answer succeeded (27 Vista requests each).
+Gold-paper recall rises from 0.08 to 0.14: splitting the question reaches more of the review's own papers, but the
+composed answer covers fewer of the reviewed points. Decision: decompose is not adopted; the gate was +0.05 over both.

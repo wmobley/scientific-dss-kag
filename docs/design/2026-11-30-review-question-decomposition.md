@@ -172,6 +172,11 @@ touching plain or in depth.
   +0.06 over in depth, carried by two questions; 5 of 14 decomposed answers failed on the written-answer length limit
   (fixed). Decision: not adopted yet; rerun the failed cells on the next job before deciding.
 
+- 2026-12-01: rerun with the length fix, 14 of 14 answered. Coverage 0.31 against plain 0.36 and in depth 0.37 (per
+  question: 0.03 below plain, 0.08 below in depth); gold-paper recall 0.14 against 0.08. Decision: decompose is not adopted
+  as an answer mode. The research-question hierarchy, the review interface and the axis planner stay; the mode stays
+  behind the evaluation script only.
+
 ## User feedback / decisions
 
 - 2026-11-30: "We would need to pull the research questions from our gold standard review papers." "ok do it."
