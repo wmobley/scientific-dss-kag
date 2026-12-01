@@ -1450,3 +1450,21 @@ review predicted: plans follow whatever papers they are shown. Cards keep plans 
 do not (4 of 13 unreadable again at 3,000 tokens, so the budget was not the cause). Per-question scores swing widely
 (n=13, one judge pass); the gap on the axis is large enough to act on. Yanez (held out) not run: the decision rule
 already applies and no prompt was tuned.
+
+### Cards attached to each part (explorer spec, no generation calls, 2026-12-01)
+
+`scripts/eval_attach.py`: for each part of the saved `axis` plans, the layer's paper summary cards ranked against the part
+question as the explorer will (one embedding pass, one rerank call per part, deployed search-models pod); a hit when the
+attached papers include one of the research question's cited papers. Random = the expected rate for the same number
+of random papers.
+
+| review | parts scored | 5 attached | random 5 | 15 attached | random 15 |
+|---|---|---|---|---|---|
+| Walling (`attach-walling-20261201T133314Z.json`, 13 plans) | 48 of 63 | **0.58** | 0.35 | **0.85** | 0.65 |
+| Yanez (`attach-yanez-20261201T134911Z.json`, 5 plans) | 25 | 0.52 | 0.50 | 0.84 | 0.74 |
+
+Reading: on Walling the attached cards clearly beat chance. On Yanez the test is weak: each research question cites up to
+59 of the 116 papers, so random papers already hit half the time, and 5 attached cards barely beat that. 15 beat it by
+0.10. Parts are scored against the whole research question's papers, not per part, which favours random. The attached
+cards are therefore shown as "papers whose notes match this part", never as the evidence, as the spec says. Slow on the
+pod (about 20 minutes for 88 parts) because each part re-embedded every card; the service will embed the cards once.

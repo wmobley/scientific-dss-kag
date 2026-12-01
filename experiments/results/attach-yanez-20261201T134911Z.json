@@ -1,0 +1,294 @@
+{
+ "header": {
+  "review": "yanez",
+  "plans": "yanez-20261201T012950Z.jsonl",
+  "variant": "axis",
+  "started": "20261201T134911Z"
+ },
+ "rows": [
+  {
+   "question_id": "rq-y1",
+   "part": 0,
+   "review_papers_with_cards": 41,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.892,
+   "hit@15": true,
+   "random@15": 0.999
+  },
+  {
+   "question_id": "rq-y1",
+   "part": 1,
+   "review_papers_with_cards": 41,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.892,
+   "hit@15": true,
+   "random@15": 0.999
+  },
+  {
+   "question_id": "rq-y1",
+   "part": 2,
+   "review_papers_with_cards": 41,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.892,
+   "hit@15": true,
+   "random@15": 0.999
+  },
+  {
+   "question_id": "rq-y1",
+   "part": 3,
+   "review_papers_with_cards": 41,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.892,
+   "hit@15": true,
+   "random@15": 0.999
+  },
+  {
+   "question_id": "rq-y1",
+   "part": 4,
+   "review_papers_with_cards": 41,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.892,
+   "hit@15": true,
+   "random@15": 0.999
+  },
+  {
+   "question_id": "rq-y2",
+   "part": 0,
+   "review_papers_with_cards": 28,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.756,
+   "hit@15": true,
+   "random@15": 0.988
+  },
+  {
+   "question_id": "rq-y2",
+   "part": 1,
+   "review_papers_with_cards": 28,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.756,
+   "hit@15": true,
+   "random@15": 0.988
+  },
+  {
+   "question_id": "rq-y2",
+   "part": 2,
+   "review_papers_with_cards": 28,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.756,
+   "hit@15": true,
+   "random@15": 0.988
+  },
+  {
+   "question_id": "rq-y2",
+   "part": 3,
+   "review_papers_with_cards": 28,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.756,
+   "hit@15": true,
+   "random@15": 0.988
+  },
+  {
+   "question_id": "rq-y2",
+   "part": 4,
+   "review_papers_with_cards": 28,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.756,
+   "hit@15": true,
+   "random@15": 0.988
+  },
+  {
+   "question_id": "rq-y4",
+   "part": 0,
+   "review_papers_with_cards": 9,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.337,
+   "hit@15": true,
+   "random@15": 0.726
+  },
+  {
+   "question_id": "rq-y4",
+   "part": 1,
+   "review_papers_with_cards": 9,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.337,
+   "hit@15": true,
+   "random@15": 0.726
+  },
+  {
+   "question_id": "rq-y4",
+   "part": 2,
+   "review_papers_with_cards": 9,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.337,
+   "hit@15": true,
+   "random@15": 0.726
+  },
+  {
+   "question_id": "rq-y4",
+   "part": 3,
+   "review_papers_with_cards": 9,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.337,
+   "hit@15": true,
+   "random@15": 0.726
+  },
+  {
+   "question_id": "rq-y4",
+   "part": 4,
+   "review_papers_with_cards": 9,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.337,
+   "hit@15": true,
+   "random@15": 0.726
+  },
+  {
+   "question_id": "rq-y5",
+   "part": 0,
+   "review_papers_with_cards": 13,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.454,
+   "hit@15": true,
+   "random@15": 0.852
+  },
+  {
+   "question_id": "rq-y5",
+   "part": 1,
+   "review_papers_with_cards": 13,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.454,
+   "hit@15": false,
+   "random@15": 0.852
+  },
+  {
+   "question_id": "rq-y5",
+   "part": 2,
+   "review_papers_with_cards": 13,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.454,
+   "hit@15": true,
+   "random@15": 0.852
+  },
+  {
+   "question_id": "rq-y5",
+   "part": 3,
+   "review_papers_with_cards": 13,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.454,
+   "hit@15": true,
+   "random@15": 0.852
+  },
+  {
+   "question_id": "rq-y5",
+   "part": 4,
+   "review_papers_with_cards": 13,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.454,
+   "hit@15": true,
+   "random@15": 0.852
+  },
+  {
+   "question_id": "rq-y7",
+   "part": 0,
+   "review_papers_with_cards": 1,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": true,
+   "random@5": 0.043,
+   "hit@15": true,
+   "random@15": 0.129
+  },
+  {
+   "question_id": "rq-y7",
+   "part": 1,
+   "review_papers_with_cards": 1,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.043,
+   "hit@15": false,
+   "random@15": 0.129
+  },
+  {
+   "question_id": "rq-y7",
+   "part": 2,
+   "review_papers_with_cards": 1,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.043,
+   "hit@15": true,
+   "random@15": 0.129
+  },
+  {
+   "question_id": "rq-y7",
+   "part": 3,
+   "review_papers_with_cards": 1,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.043,
+   "hit@15": false,
+   "random@15": 0.129
+  },
+  {
+   "question_id": "rq-y7",
+   "part": 4,
+   "review_papers_with_cards": 1,
+   "pool": 116,
+   "rerank_failed": false,
+   "hit@5": false,
+   "random@5": 0.043,
+   "hit@15": false,
+   "random@15": 0.129
+  }
+ ],
+ "summary": {
+  "parts": 25,
+  "parts_scored": 25,
+  "rerank_failed": 0,
+  "hit@5": 0.52,
+  "random@5": 0.496,
+  "hit@15": 0.84,
+  "random@15": 0.739
+ }
+}
