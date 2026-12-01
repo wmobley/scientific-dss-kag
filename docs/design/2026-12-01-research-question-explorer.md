@@ -303,6 +303,9 @@ adds tables. Rollback: hide the tab and leave the tables in place.
   - A promotion counts 1 toward the user's daily call total (usage kind `promote`, at most 10 a day).
   - "Break down further" answers the new narrower questions at once from the interface (one call each), because that is
     what pressing it means.
+  - Attaching cards uses the re-scorer only, with no embedding step, because the search pod embeds on a CPU (270 s for
+    16 cards). This covers up to 128 cards per layer set; a layer with more cards needs its card vectors seeded first,
+    like passage vectors.
 
 ## User feedback / decisions
 

@@ -237,3 +237,34 @@ def test_in_flight_cap():
     assert cap.acquire("u") and cap.acquire("u") and not cap.acquire("u") and cap.acquire("v")
     cap.release("u")
     assert cap.acquire("u")
+
+
+def test_attaching_makes_no_embedding_call(env, monkeypatch):
+    client, store, chat, _ = env
+    eid, view = _planned(client)
+    pid = view["parts"][0]["id"]
+    calls = []
+    monkeypatch.setattr(FakeEmbedder, "embedding_scores", lambda self, q, ev, h: calls.append(len(ev)) or ({}, []))
+    out = client.post(f"/domains/vbd/explorations/{eid}/parts/{pid}/notes", json={"count": 3}, headers=as_("max"))
+    assert out.status_code == 200 and len(out.json()["parts"][0]["attached"]) == 3
+    assert calls == []  # cards are re-scored directly; the slow embedding step is skipped
+
+
+def test_attaching_reports_a_failed_rerank(tmp_path):
+    from scientific_dss_kag.service_api import ServiceModels
+    store = MemoryStore()
+    store.create_project("team-a", "Team A", "alice")
+    for name in domain_mod.builtin_layers():
+        import_file_layer(store, name)
+    import_file_domain(store, "team-a", "vector-borne-disease", domain_id="vbd")
+    store.set_domain_status("team-a", "vbd", "published", "alice")
+    store.put_document("team-a", "vbd", "cards.json", _cards(store, "team-a", "vbd"))
+
+    def broken_rerank(query, documents, top_n=None):
+        raise RuntimeError("pod busy")
+
+    models = ServiceModels(answer_chat=ExplorerChat(), embedder=FakeEmbedder(), rerank=broken_rerank, answer_model="fake", transport_error=Down)
+    client = TestClient(create_service_app(store=store, authenticator=HeaderAuth(), models=models, upload_dir=tmp_path / "u", project_creators=set()))
+    eid, view = _planned(client, user="alice")
+    out = client.post(f"/domains/vbd/explorations/{eid}/parts/{view['parts'][0]['id']}/notes", json={}, headers=as_("alice"))
+    assert out.status_code == 503 and out.json()["detail"]["code"] == "search_unavailable"
