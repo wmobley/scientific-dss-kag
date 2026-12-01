@@ -197,18 +197,11 @@ class Decomposer:
             return self._failed(f"plan_{exc.code}" if not exc.code.startswith("plan_") else exc.code, [], calls)
         except self.transport_error:
             return self._failed("plan_endpoint_error", [], calls)
-        def answer_part(part):
-            pooled = pool_results([self.search(q) for q in [part["question"], *part["facets"]]], self.part_passages)
-            answer = self.answerer.answer(part["question"], {"results": pooled, "corpus_hash": None})
-            return pooled, {**part, "passages": [r["evidence"]["id"] for r in pooled], "status": answer["status"],
-                            "failure": answer.get("failure"), "text": answer.get("text", ""),
-                            "cited": [c["evidence"]["id"] for c in answer.get("citations", [])]}
-
         if self.workers > 1:
             with ThreadPoolExecutor(max_workers=min(self.workers, len(parts))) as pool:
-                outcomes = list(pool.map(answer_part, parts))   # keeps the plan's order
+                outcomes = list(pool.map(self.answer_part, parts))   # keeps the plan's order
         else:
-            outcomes = [answer_part(part) for part in parts]
+            outcomes = [self.answer_part(part) for part in parts]
         results_by_id, done = {}, []
         for pooled, part_done in outcomes:
             for r in pooled:
@@ -219,22 +212,41 @@ class Decomposer:
         if not answered:
             return {"status": "abstained", "text": "", "claims": [], "citations": [], "gaps": [p["question"] for p in done],
                     "uncertainties": [], "parts": done, "axis": axis, "plan_variant": self.plan_variant, "model_calls": calls, "provider": self.label, "model": self.model}
+        calls += 1
+        composed = self.compose(question, done, results_by_id)
+        if composed["status"] == "failed":
+            return {**self._failed(composed["failure"], done, calls), **({"failed_reply": composed["failed_reply"]} if "failed_reply" in composed else {})}
+        return {**composed, "parts": done, "axis": axis, "plan_variant": self.plan_variant, "model_calls": calls, "provider": self.label, "model": self.model}
+
+    def answer_part(self, part):
+        """(pooled results, answered part): one search per part question and facet, pooled (one passage per paper first),
+        and one cited answer (one model call). Never raises for a model failure: it comes back in "status"/"failure"."""
+        pooled = pool_results([self.search(q) for q in [part["question"], *part.get("facets", [])]], self.part_passages)
+        answer = self.answerer.answer(part["question"], {"results": pooled, "corpus_hash": None})
+        return pooled, {**part, "passages": [r["evidence"]["id"] for r in pooled], "status": answer["status"],
+                        "failure": answer.get("failure"), "text": answer.get("text", ""),
+                        "cited": [c["evidence"]["id"] for c in answer.get("citations", [])]}
+
+    def compose(self, question, parts, results_by_id):
+        """One written answer from answered parts ({"label", "question", "text", "cited", "status"}); citations only from
+        what the parts cited (results_by_id: evidence id -> result). One model call. {"status": "failed", "failure"} on
+        a parse or endpoint failure, or "abstained" when no part was answered (no call)."""
+        answered = [p for p in parts if p.get("status") == "answered" and p.get("text")]
+        if not answered:
+            return {"status": "abstained", "text": "", "claims": [], "citations": [], "gaps": [p["question"] for p in parts], "uncertainties": []}
         allowed = {eid: results_by_id[eid] for p in answered for eid in p["cited"] if eid in results_by_id}
         payload = {"question": question, "parts": [{"label": p["label"], "question": p["question"], "answer": p["text"]} for p in answered],
-                   "unanswered_parts": [p["question"] for p in done if p not in answered]}
+                   "unanswered_parts": [p["question"] for p in parts if p not in answered]}
         reply_text = None
         try:
-            calls += 1
             reply_text = self._call(COMPOSE_INSTRUCTIONS + json.dumps(sorted(allowed)) + "\n", json.dumps(payload), COMPOSE_MAX_TOKENS)
             fields, cited = parse_synthesis(reply_text, allowed, max_chars=MAX_COMPOSED_CHARS)
         except (AnswerError, DecompositionError) as exc:  # before transport_error, as above
-            failed = self._failed(f"compose_{exc.code}", done, calls)
-            failed["failed_reply"] = (reply_text or "")[:6000]  # model text, for diagnosis; callers keep it out of results files
-            return failed
+            # failed_reply: model text, for diagnosis; callers keep it out of results files
+            return {"status": "failed", "failure": f"compose_{exc.code}", "failed_reply": (reply_text or "")[:6000]}
         except self.transport_error:
-            return self._failed("compose_endpoint_error", done, calls)
-        return {**fields, "citations": [allowed[eid] for eid in sorted(cited)], "parts": done, "axis": axis, "plan_variant": self.plan_variant, "model_calls": calls,
-                "provider": self.label, "model": self.model}
+            return {"status": "failed", "failure": "compose_endpoint_error"}
+        return {**fields, "citations": [allowed[eid] for eid in sorted(cited)]}
 
     def _failed(self, code, parts, calls):
         return {"status": "failed", "failure": code, "text": "", "claims": [], "citations": [], "gaps": [], "uncertainties": [],
