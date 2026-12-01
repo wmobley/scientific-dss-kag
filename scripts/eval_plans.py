@@ -9,8 +9,17 @@ Alignment with the review's own sub-questions is reported for questions that hav
 Writes experiments/results/plans-<questions>-<stamp>.json (scores only) and the plans under work/plans/ (git-ignored, 0600).
 Search for the evidence planner: local layer text with the deployed search-models pod (DSS_SEARCH_MODELS_URL/_SECRET).
 
+Notes planner (2026-12-01 explorer spec): `--variants notes` plans from the paper summary cards' findings, once per paper
+condition in --notes-papers: `retrieved` (the papers whose cards best match the question, as the explorer picks them),
+`oracle` (the review's own cited papers that have cards) and `random` (a seeded random sample of the layer's papers). If
+random matches retrieved, the notes add nothing; if oracle is far ahead, finding the papers is the bottleneck. Extra
+scores: share of parts resting on at least one finding, share of parts citing a finding from a review paper, and the
+share of the review's papers (with cards) among the papers given.
+
 Usage: uv run --env-file .env python scripts/eval_plans.py --questions walling --variants v0,axis,axis_evidence
+       uv run --env-file .env python scripts/eval_plans.py --questions walling --variants axis,axis_evidence,notes
 """
+import random
 import argparse
 import datetime
 import json
@@ -70,9 +79,13 @@ def main(argv=None):
     parser.add_argument("--questions", choices=["walling", "yanez"], required=True)
     parser.add_argument("--variants", default="v0,axis,axis_lean,axis_evidence")
     parser.add_argument("--role", choices=["tuning", "held-out"], default=None, help="recorded in the header (default: walling tuning, yanez held-out)")
+    parser.add_argument("--notes-papers", default="retrieved,oracle,random", help="paper conditions for the notes planner")
+    parser.add_argument("--keep", type=int, default=15, help="papers whose notes the planner reads (retrieved and random)")
     args = parser.parse_args(argv)
 
+    from scientific_dss_kag.cards import card_docs, findings_digest, load_cards
     from scientific_dss_kag.decomposition import Decomposer, DecompositionError, PLAN_VARIANTS
+    from scientific_dss_kag.strategies import rank_papers_by_cards
     from scientific_dss_kag.evaluation import retrieve_for
     from scientific_dss_kag.inference import VistaEmbeddings
     from scientific_dss_kag.retrieval import Retriever
@@ -87,7 +100,12 @@ def main(argv=None):
         sys.exit(f"unknown variants; choose from {sorted(PLAN_VARIANTS)}")
     planner_chat = TejasChat(OpenAISettings.from_env(), os.environ.get("DSS_ANSWER_MODEL", "").strip() or "Qwen3-32B")
     judge_chat = TejasChat(OpenAISettings.from_env(), os.environ.get("DSS_JUDGE_MODEL", "").strip() or "gpt-oss-120b")
-    search_models = search_models_from_env({**os.environ, "DSS_SEARCH_MODELS": "remote"}) if "axis_evidence" in variants else None
+    conditions = [c for c in args.notes_papers.split(",") if c] if "notes" in variants else []
+    if set(conditions) - {"retrieved", "oracle", "random"}:
+        sys.exit("--notes-papers takes retrieved, oracle, random")
+    runs = [(v, None) for v in variants if v != "notes"] + [("notes", c) for c in conditions]
+    needs_models = "axis_evidence" in variants or "retrieved" in conditions
+    search_models = search_models_from_env({**os.environ, "DSS_SEARCH_MODELS": "remote"}) if needs_models else None
     retriever = Retriever(domain=os.environ.get("DSS_DOMAIN", "groundwater-subsidence")) if search_models else None
     embedder = VistaEmbeddings(search_models) if search_models else None
 
@@ -97,7 +115,7 @@ def main(argv=None):
     raw_dir = ROOT / "work" / "plans"
     raw_dir.mkdir(parents=True, exist_ok=True)
     raw = os.fdopen(os.open(raw_dir / f"{args.questions}-{stamp}.jsonl", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8")
-    result = {"header": {"questions": args.questions, "role": role, "variants": variants, "planner_model": planner_chat.model,
+    result = {"header": {"questions": args.questions, "role": role, "variants": [v if c is None else f"{v}:{c}" for v, c in runs], "keep": args.keep, "planner_model": planner_chat.model,
                          "judge_model": judge_chat.model, "started": stamp,
                          "note": "plan quality judged against the question only (no gold tree); alignment is a diagnostic"}, "rows": []}
     for root, kids in roots(args.questions):
@@ -106,17 +124,39 @@ def main(argv=None):
             strategies = RetrievalStrategies(retriever, planner_chat, embedder, rerank=search_models.rerank, candidates=64, per_source_cap=1)
             return retrieve_for(retriever, case, PLAIN_CONFIG, 16, embedder=embedder, strategies=strategies)
 
-        for variant in variants:
-            row = {"question_id": root["id"], "variant": variant}
+        cards = load_cards(root["layer"]) if conditions else []
+        excluded = set(root["exclude_sources"])
+        pool = [c for c in cards if c["source_id"] not in excluded]
+        gold = {s for s in root.get("expected_sources", []) if s in {c["source_id"] for c in pool}}
+        papers_for = {}
+        if "retrieved" in conditions:
+            papers_for["retrieved"] = rank_papers_by_cards(root["query"], card_docs(pool), embedder, search_models.rerank, args.keep)["kept"]
+        if "oracle" in conditions:
+            papers_for["oracle"] = [s for s in root.get("expected_sources", []) if s in gold]
+        if "random" in conditions:
+            papers_for["random"] = random.Random(root["id"]).sample([c["source_id"] for c in pool], min(args.keep, len(pool)))
+
+        for variant, condition in runs:
+            label = variant if condition is None else f"{variant}:{condition}"
+            row = {"question_id": root["id"], "variant": label}
+            notes, index = (findings_digest(pool, papers_for[condition]) if condition else (None, {}))
+            if condition:
+                given = set(papers_for[condition])
+                row.update({"papers_given": len(given), "review_papers_with_notes": len(gold),
+                            "review_papers_given": round(len(given & gold) / len(gold), 3) if gold else None})
             try:
                 axis, parts = Decomposer(evidence_search, planner_chat, planner_chat.model, TejasError, plan_variant=variant,
-                                         evidence_search=evidence_search if search_models else None).plan(root["query"])
+                                         evidence_search=evidence_search if search_models else None).plan(root["query"], notes=notes)
             except (DecompositionError, TejasError) as exc:
                 row["failure"] = getattr(exc, "code", type(exc).__name__)
                 result["rows"].append(row)
-                print(f"{root['id']:7} {variant:14} plan failed: {row['failure']}", flush=True)
+                print(f"{root['id']:7} {label:16} plan failed: {row['failure']}", flush=True)
                 continue
             row["parts"] = len(parts)
+            if condition:
+                row["parts_with_notes"] = round(sum(1 for p in parts if p.get("findings")) / len(parts), 3)
+                row["parts_citing_review_paper"] = (round(sum(1 for p in parts if any(index[f]["source_id"] in gold for f in p.get("findings", []))) / len(parts), 3)
+                                                    if gold else None)
             plan_text = json.dumps([{"label": p["label"], "question": p["question"], "facets": p["facets"]} for p in parts])  # facets: properties live there
             try:
                 verdict = json_reply(judge_chat([{"role": "user", "content": PLAN_JUDGE.format(question=root["query"], plan=plan_text)}],
@@ -135,17 +175,23 @@ def main(argv=None):
                 except Exception as exc:
                     row["alignment_failure"] = type(exc).__name__
             result["rows"].append(row)
-            raw.write(json.dumps({"question_id": root["id"], "variant": variant, "axis": axis, "parts": parts, "judge": verdict}) + "\n")
+            raw.write(json.dumps({"question_id": root["id"], "variant": label, "axis": axis, "parts": parts, "judge": verdict}) + "\n")
             raw.flush()
             out_path.write_text(json.dumps(result, indent=1) + "\n")
-            print(f"{root['id']:7} {variant:14} parts={row['parts']} quality={row.get('quality')} on_axis={row.get('on_axis')} "
-                  f"distinct={row.get('distinct')} covers={row.get('covers')} align={row.get('alignment')}", flush=True)
+            print(f"{root['id']:7} {label:16} parts={row['parts']} quality={row.get('quality')} on_axis={row.get('on_axis')} "
+                  f"distinct={row.get('distinct')} covers={row.get('covers')} align={row.get('alignment')} "
+                  f"notes={row.get('parts_with_notes')} review={row.get('parts_citing_review_paper')} given={row.get('review_papers_given')}", flush=True)
     summary = {}
-    for variant in variants:
+    for variant in result["header"]["variants"]:
         rows = [r for r in result["rows"] if r["variant"] == variant and "quality" in r]
         mean = lambda key: round(sum(r[key] for r in rows if key in r) / max(1, sum(1 for r in rows if key in r)), 3) if rows else None  # noqa: E731
         summary[variant] = {"plans": len(rows), "quality": mean("quality"), "on_axis": mean("on_axis"), "distinct": mean("distinct"),
-                            "covers": mean("covers"), "alignment": mean("alignment") if any("alignment" in r for r in rows) else None}
+                            "covers": mean("covers"), "alignment": mean("alignment") if any("alignment" in r for r in rows) else None,
+                            "failed": sum(1 for r in result["rows"] if r["variant"] == variant and "failure" in r)}
+        for key in ("parts_with_notes", "parts_citing_review_paper", "review_papers_given"):
+            vals = [r[key] for r in rows if r.get(key) is not None]
+            if vals:
+                summary[variant][key] = round(sum(vals) / len(vals), 3)
     result["summary"] = summary
     out_path.write_text(json.dumps(result, indent=1) + "\n")
     raw.close()

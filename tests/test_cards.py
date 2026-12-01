@@ -43,3 +43,17 @@ def test_card_text_and_docs(tmp_path, monkeypatch):
     docs = cards.card_docs(loaded)
     assert docs[0].id == "card-dk-p1" and docs[0].source_id == "dk-p1" and docs[0].passage == "Paper one Studies gaze. Gaze predicts skill. experiment gaze, skill"
     assert cards.load_cards("nope") == []
+
+
+def test_findings_digest_is_labels_and_ids_only_in_the_given_order():
+    from scientific_dss_kag.cards import findings_digest
+    cards = [
+        {"source_id": "p-a", "title": "Paper A", "summary": "SECRET SUMMARY", "findings": [{"label": f"finding {i}", "passage_ids": [f"ev-a-{i}"]} for i in range(8)]},
+        {"source_id": "p-b", "title": "Paper B", "summary": "x", "findings": [{"label": "  only   one ", "passage_ids": ["ev-b-1"]}, {"label": ""}]},
+        {"source_id": "p-c", "title": "Paper C", "findings": []},
+    ]
+    digest, index = findings_digest(cards, ["p-b", "p-missing", "p-a", "p-c"], per_paper=6)
+    assert [d["paper"] for d in digest] == ["Paper B", "Paper A"]
+    assert digest[0]["findings"] == [{"id": "p-b#f1", "finding": "only one"}] and len(digest[1]["findings"]) == 6
+    assert "SECRET" not in str(digest) and index["p-a#f3"] == {"source_id": "p-a", "passage_ids": ["ev-a-2"]}
+    assert len(findings_digest(cards, ["p-a", "p-b"], max_papers=1)[0]) == 1

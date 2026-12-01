@@ -101,6 +101,27 @@ def _fuse(rankings, k):
     return [{**first[i], "score": round(scores[i], 6)} for i in order]
 
 
+def rank_papers_by_cards(query, docs, embedder, rerank, keep):
+    """The papers whose cards best match `query`: embedding order over the card docs (cards.card_docs), then one cross-encoder
+    call over at most MAX_CARDS_RERANKED of them. Returns {"kept": [source_id, ...], "scored", "failure", "error"}; a failed
+    rerank keeps the embedding order. Used by the cards strategy and by the explorer's notes step."""
+    order = list(range(len(docs)))
+    if embedder is not None:
+        try:
+            scores, _ = embedder.embedding_scores(query, docs, "cards")
+            order = sorted(order, key=lambda i: -scores.get(docs[i].id, 0.0))
+        except Exception:
+            pass
+    shortlist = order[:MAX_CARDS_RERANKED]
+    failure, error = False, None
+    try:
+        ranked = rerank(query, [docs[i].passage[:PASSAGE_CHARS * 3] for i in shortlist], top_n=min(keep, len(shortlist)))
+        kept_idx = [shortlist[j] for j, _ in ranked][:keep]
+    except Exception as exc:
+        failure, kept_idx, error = True, shortlist[:keep], type(exc).__name__
+    return {"kept": [docs[i].source_id for i in kept_idx], "scored": len(shortlist), "failure": failure, "error": error}
+
+
 class RetrievalStrategies:
     def __init__(self, retriever, chat, embedder=None, candidates=DEFAULT_CANDIDATES, rerank=None, cards=None, keep_papers=DEFAULT_KEEP_PAPERS, per_source_cap=0,
                  facets_cache=None, summaries=None, extra_per_paper=EXTENDED_EXTRA_PER_PAPER, new_papers=EXTENDED_NEW_PAPERS,
@@ -250,25 +271,12 @@ class RetrievalStrategies:
             out["strategy"] = {**out["strategy"], "name": "cards", "papers_kept": [], "cards_scored": 0, "fallback": "no cards"}
             return out
         started = time.perf_counter()
-        order = list(range(len(docs)))
-        if self.embedder is not None:
-            try:
-                scores, _ = self.embedder.embedding_scores(request.query, docs, "cards")
-                order = sorted(order, key=lambda i: -scores.get(docs[i].id, 0.0))
-            except Exception:
-                pass
-        shortlist = order[:MAX_CARDS_RERANKED]
         self.calls += 1
-        failure, error = False, None
-        try:
-            ranked = self.rerank(request.query, [docs[i].passage[:PASSAGE_CHARS * 3] for i in shortlist], top_n=min(self.keep_papers, len(shortlist)))
-            kept_idx = [shortlist[j] for j, _ in ranked][:self.keep_papers]
-        except Exception as exc:
-            failure, kept_idx, error = True, shortlist[:self.keep_papers], type(exc).__name__
-        kept = [docs[i].source_id for i in kept_idx]
+        picked = rank_papers_by_cards(request.query, docs, self.embedder, self.rerank, self.keep_papers)
+        kept, failure, error = picked["kept"], picked["failure"], picked["error"]
         latency = round(time.perf_counter() - started, 3)
         out = self._xrerank(request.model_copy(update={"only_sources": kept}))
-        out["strategy"] = {**out["strategy"], "name": "cards", "papers_kept": kept, "cards_scored": len(shortlist), "cards_available": len(docs),
+        out["strategy"] = {**out["strategy"], "name": "cards", "papers_kept": kept, "cards_scored": picked["scored"], "cards_available": len(docs),
                            "parse_failure": failure or out["strategy"]["parse_failure"], "error": error or out["strategy"].get("error"), "calls": out["strategy"]["calls"] + 1,
                            "latency_s": round(latency + out["strategy"]["latency_s"], 3)}
         return out

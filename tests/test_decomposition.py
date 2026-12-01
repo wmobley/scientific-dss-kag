@@ -106,7 +106,7 @@ from scientific_dss_kag.decomposition import AXIS_INSTRUCTIONS, PLAN_VARIANTS, e
 
 
 def test_planner_versions_and_their_prompts_are_general():
-    assert set(PLAN_VARIANTS) == {"v0", "axis", "axis_lean", "axis_evidence"}
+    assert set(PLAN_VARIANTS) == {"v0", "axis", "axis_lean", "axis_evidence", "notes"}
     # the worked example comes from outside both gold reviews, not from a test question
     assert "soil moisture" in AXIS_INSTRUCTIONS and "visualization" not in AXIS_INSTRUCTIONS.lower() and "decision support" not in AXIS_INSTRUCTIONS.lower()
     with pytest.raises(ValueError):
@@ -137,3 +137,36 @@ def test_evidence_planner_searches_once_and_sends_one_line_per_paper():
     assert searched == ["Which sensors measure soil moisture?"]
     assert [p["title"] for p in sent["papers"]] == ["p-a", "p-b"] and sent["papers"][0]["line"] == "passage ev-a1"
     assert len(evidence_digest({"results": [result(f"ev-{i}", f"p-{i}") for i in range(40)]})) == 16
+
+
+# ---- notes planner (2026-12-01 explorer spec) ----
+from scientific_dss_kag.decomposition import NOTES_ADDENDUM  # noqa: E402
+
+
+def test_notes_planner_sends_the_digest_and_keeps_only_known_finding_ids():
+    notes = [{"paper": "Probe study", "findings": [{"id": "p-a#f1", "finding": "Probes drift."}, {"id": "p-a#f2", "finding": "Probes are cheap."}]}]
+    plan = json.dumps({"axis": "kinds of sensors", "parts": [
+        {"label": "Probes", "question": "How do soil probes measure moisture?", "facets": [], "findings": ["p-a#f1", "invented#f9", "p-a#f1"]},
+        {"label": "Satellites", "question": "How do satellites estimate soil moisture?", "facets": [], "findings": []}]})
+    sent = {}
+
+    class Spy(FakeChat):
+        def __call__(self, messages, max_tokens=1500, timeout=None):
+            sent["system"], sent["user"] = messages[0]["content"], json.loads(messages[1]["content"])
+            return super().__call__(messages, max_tokens, timeout)
+
+    axis, parts = Decomposer(fake_search, Spy(plan=plan), "fake", plan_variant="notes").plan("Which sensors measure soil moisture?", notes=notes)
+    assert NOTES_ADDENDUM in sent["system"] and sent["user"]["notes"] == notes
+    assert axis == "kinds of sensors" and parts[0]["findings"] == ["p-a#f1"] and parts[1]["findings"] == []
+
+
+def test_notes_planner_without_notes_falls_back_to_the_axis_planner():
+    sent = {}
+
+    class Spy(FakeChat):
+        def __call__(self, messages, max_tokens=1500, timeout=None):
+            sent["system"], sent["user"] = messages[0]["content"], json.loads(messages[1]["content"])
+            return super().__call__(messages, max_tokens, timeout)
+
+    _, parts = Decomposer(fake_search, Spy(), "fake", plan_variant="notes").plan("Which sensors measure soil moisture?", notes=[])
+    assert sent["system"] == AXIS_INSTRUCTIONS and "notes" not in sent["user"] and all("findings" not in p for p in parts)

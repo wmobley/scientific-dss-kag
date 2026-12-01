@@ -1428,3 +1428,25 @@ y4 .50/.38/.62, y5 .38/.44/.25, y6 .44/.62/.50, y7 0/0/0. Averaged per question,
 (3 better, 3 worse) and 0.08 below in depth (2 better, 4 worse). Every decomposed answer succeeded (27 Vista requests each).
 Gold-paper recall rises from 0.08 to 0.14: splitting the question reaches more of the review's own papers, but the
 composed answer covers fewer of the reviewed points. Decision: decompose is not adopted; the gate was +0.05 over both.
+
+### Planning from the paper summary cards (explorer spec, planning test on Walling, 2026-12-01)
+
+Tejas planner and judge, 13 Walling research questions (tuning set), `plans-walling-20261201T125258Z.json`. `notes` reads the findings of 15
+papers' summary cards; `retrieved` = the papers whose cards best match the question, `oracle` = the review's own cited
+papers, `random` = 15 random papers. `axis_evidence` reran at the 3,000-token budget as a control.
+
+| planner | readable | quality | parts on the question's axis | distinct | covers | parts citing a review paper | review papers given |
+|---|---|---|---|---|---|---|---|
+| axis (question only) | 13 / 13 | **0.75** | **0.95** | 0.38 | 0.90 | – | – |
+| axis_evidence (passage lines) | 9 / 13 | 0.57 | 0.80 | 0.27 | 0.63 | – | – |
+| notes, retrieved | 13 / 13 | 0.56 | 0.66 | 0.23 | 0.80 | 0.42 | 0.43 |
+| notes, oracle | 13 / 13 | 0.61 | 0.72 | 0.43 | 0.67 | 0.94 | 1.00 |
+| notes, random | 13 / 13 | 0.56 | 0.63 | 0.39 | 0.67 | 0.38 | 0.50 |
+
+Reading: by the rule fixed in the spec before the run, the notes add nothing to the breakdown: retrieved papers plan no
+better than random ones (quality 0.56 both; parts citing a review paper 0.42 against 0.38). Reading notes first pulls
+parts off the question's axis (0.95 down to 0.63–0.72), even with the review's own papers, which is the failure the
+review predicted: plans follow whatever papers they are shown. Cards keep plans readable (13 of 13) where passage lines
+do not (4 of 13 unreadable again at 3,000 tokens, so the budget was not the cause). Per-question scores swing widely
+(n=13, one judge pass); the gap on the axis is large enough to act on. Yanez (held out) not run: the decision rule
+already applies and no prompt was tuned.
