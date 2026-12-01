@@ -82,6 +82,7 @@ def main(argv=None):
     parser.add_argument("--no-judge", action="store_true", help="answers only; score later")
     parser.add_argument("--start-repetition", type=int, default=1, help="number the first repetition (to continue a run)")
     parser.add_argument("--workers", type=int, default=5, help="decompose: parts answered side by side")
+    parser.add_argument("--plan-variant", default="axis", help="decomposition planner version (decomposition.PLAN_VARIANTS)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     arms = [a for a in args.arms.split(",") if a]
@@ -135,7 +136,7 @@ def main(argv=None):
         if arm == "decompose":
             def part_search(query):
                 return retrieve_for(retriever, case_for(query, root), PLAIN_CONFIG, 4, embedder=embedder, strategies=strategies)
-            return Decomposer(part_search, chat, model, err, workers=args.workers).answer(root["query"])
+            return Decomposer(part_search, chat, model, err, workers=args.workers, plan_variant=args.plan_variant).answer(root["query"])
         config = IN_DEPTH_CONFIG if arm == "in_depth" else PLAIN_CONFIG
         retrieval = retrieve_for(retriever, case_for(root["query"], root), config, 8, embedder=embedder, strategies=strategies)
         return VistaAnswerer(chat, model, err, label=args.generator, variant="synthesis").answer(root["query"], retrieval)
@@ -147,7 +148,7 @@ def main(argv=None):
     raw_path = raw_dir / f"{args.review}-{stamp}.jsonl"
     raw = os.fdopen(os.open(raw_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8")
     result = {"header": {**plan, "review": args.review, "generator": args.generator, "answer_model": model, "search": args.search,
-                         "judge_model": judge_chat.model if judge_chat else None, "started": stamp,
+                         "judge_model": judge_chat.model if judge_chat else None, "started": stamp, "plan_variant": args.plan_variant,
                          "note": "coverage: judge verdict against each linked paragraph question's reviewed reference answer; no model text here"},
               "rows": []}
     def fresh_clients():

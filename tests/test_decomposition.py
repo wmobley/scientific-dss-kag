@@ -99,3 +99,41 @@ def test_parts_answered_side_by_side_keep_the_plan_order():
     out = Decomposer(search, chat, "fake", workers=3).answer("What kinds of information about a user can a system collect?")
     assert out["status"] == "answered" and [p["label"] for p in out["parts"]] == ["Interactions", "Biometric data"]
     assert sorted(chat.calls) == sorted(["plan", "part", "part", "compose"]) and out["model_calls"] == 4
+
+
+# ---- planner versions (2026-11-30) ----
+from scientific_dss_kag.decomposition import AXIS_INSTRUCTIONS, PLAN_VARIANTS, evidence_digest, plan_axis  # noqa: E402
+
+
+def test_planner_versions_and_their_prompts_are_general():
+    assert set(PLAN_VARIANTS) == {"v0", "axis", "axis_lean", "axis_evidence"}
+    # the worked example comes from outside both gold reviews, not from a test question
+    assert "soil moisture" in AXIS_INSTRUCTIONS and "visualization" not in AXIS_INSTRUCTIONS.lower() and "decision support" not in AXIS_INSTRUCTIONS.lower()
+    with pytest.raises(ValueError):
+        Decomposer(fake_search, FakeChat(), "fake", plan_variant="tuned")
+
+
+def test_axis_is_read_from_the_plan_and_returned():
+    plan = json.dumps({"axis": "kinds of sensors", "parts": [{"label": "Probes", "question": "How do soil probes measure moisture?", "facets": []}]})
+    assert plan_axis(plan) == "kinds of sensors" and plan_axis('{"parts": []}') is None
+    out = Decomposer(fake_search, FakeChat(plan=plan), "fake", plan_variant="axis").answer("Which sensors measure soil moisture?")
+    assert out["axis"] == "kinds of sensors" and out["plan_variant"] == "axis"
+
+
+def test_evidence_planner_searches_once_and_sends_one_line_per_paper():
+    searched, sent = [], {}
+
+    def wide(query):
+        searched.append(query)
+        return {"results": [result("ev-a1", "p-a"), result("ev-a2", "p-a"), result("ev-b1", "p-b")]}
+
+    class Spy(FakeChat):
+        def __call__(self, messages, max_tokens=1500, timeout=None):
+            if "You plan how to answer" in messages[0]["content"]:
+                sent.update(json.loads(messages[1]["content"]))
+            return super().__call__(messages, max_tokens, timeout)
+
+    Decomposer(fake_search, Spy(), "fake", plan_variant="axis_evidence", evidence_search=wide).answer("Which sensors measure soil moisture?")
+    assert searched == ["Which sensors measure soil moisture?"]
+    assert [p["title"] for p in sent["papers"]] == ["p-a", "p-b"] and sent["papers"][0]["line"] == "passage ev-a1"
+    assert len(evidence_digest({"results": [result(f"ev-{i}", f"p-{i}") for i in range(40)]})) == 16

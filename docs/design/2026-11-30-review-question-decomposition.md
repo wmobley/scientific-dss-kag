@@ -153,6 +153,21 @@ touching plain or in depth.
   question with an "edited" tag. The answering mode moves to three levels with one planning call (about 10 to 12 Tejas calls
   per question); plan alignment is scored against the sub-questions.
 
+- 2026-11-30 (user): breaking a question down is partly subjective, so a valid plan can differ from the review's tree.
+  Scoring changes: the adoption decision rests on coverage, gold recall and citations, which do not depend on how the
+  question was split; alignment with the gold tree is a diagnostic only; plan quality is judged against the question
+  alone (the judge states the question's axis, then checks parts are on it, distinct, and address what the question names).
+- 2026-11-30 (user: "tune the cheap model but make sure it's generalizable"): planner versions written from general
+  principles of a clean breakdown, with a worked example from outside both reviews (soil-moisture sensors). Tuned on the
+  13 Walling questions (planning only, Tejas Qwen3-32B, judge gpt-oss-120b), then measured once on the 7 held-out Yanez
+  questions. Tuning (results plans-walling-20261201T012301Z): quality v0 0.59, axis 0.75, axis_lean 0.67, axis_evidence
+  0.57 (4 of 13 plans unreadable); parts on the question's axis v0 0.60, axis 0.95. Held out (plans-yanez-20261201T012950Z):
+  on the axis v0 0.59, axis 0.92; quality 0.73 vs 0.78 (within noise at n=5 to 7); covers 0.95 vs 0.73 (judge over-lists
+  missing aspects on two questions); 2 of 7 axis plans cut off at 1800 tokens. Decision: `axis` is the default planner,
+  planning budget 3000 tokens; the no-padding and evidence-first versions are dropped; tuning stopped to avoid fitting
+  the tuning set; the held-out set is not re-used for tuning. Two judge fixes were made during tuning (show facets to the
+  judge; count only aspects the question names) because the first "covers" score was 0 for nearly every plan.
+
 ## User feedback / decisions
 
 - 2026-11-30: "We would need to pull the research questions from our gold standard review papers." "ok do it."
