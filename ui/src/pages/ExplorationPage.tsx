@@ -7,6 +7,7 @@ import { Link, useNavigate, useOutletContext, useParams, useSearchParams } from 
 import { ConfirmButton } from '@/components/common/ConfirmButton';
 import { PageTitle } from '@/components/common/PageTitle';
 import { CitedText, EvidenceProvider } from '@/components/evidence/CitedText';
+import { PaperOverview } from '@/components/evidence/PaperOverview';
 import { ReferenceList } from '@/components/evidence/ReferenceList';
 import { Button } from '@/components/ui/Button';
 import { Disclosure } from '@/components/ui/Disclosure';
@@ -211,6 +212,8 @@ export default function ExplorationPage() {
               </section>
             ) : null}
 
+            <PaperOverview papers={x.parts.flatMap((p) => p.attached)} domainId={domain.id} size="normal" />
+
             <nav className="dss-navigator" aria-label="Parts">
               {tops.map((p, i) => {
                 const s = STATUS[withFlight(p).status];
@@ -246,6 +249,7 @@ export default function ExplorationPage() {
               {tops.map((p) => (
                 <PartItem
                   key={p.id}
+                  domainId={domain.id}
                   x={x}
                   part={withFlight(p)}
                   allParts={x.parts.map(withFlight)}
@@ -268,6 +272,7 @@ export default function ExplorationPage() {
 }
 
 interface PartItemProps {
+  domainId: string;
   x: Exploration;
   part: Part;
   allParts: Part[];
@@ -302,6 +307,7 @@ function PartItem(props: PartItemProps) {
 }
 
 function PartBody({
+  domainId,
   x,
   part,
   allParts,
@@ -350,47 +356,50 @@ function PartBody({
       {part.kind !== 'followup' ? (
         <>
           {part.attached.length ? (
-            <Disclosure
-              summary={`Papers whose notes match this part${part.status === 'answered' ? ` · ${part.attached.filter((a) => a.cited).length} cited by the answer` : ''}`}
-              count={part.attached.length}
-              size="small"
-            >
-              <ul className="m-0 list-none p-0">
-                {part.attached.map((a) => (
-                  <li key={a.source_id} className="dss-item">
-                    <div className="dss-item__head">
-                      <strong>{a.title ?? a.source_id}</strong>
-                      {a.year ? <span className="dss-muted">{a.year}</span> : null}
-                      {a.cited === true ? (
-                        <Pill tone="done">cited</Pill>
-                      ) : a.cited === false ? (
-                        <Pill tone="outline">not cited</Pill>
+            <>
+              <PaperOverview papers={part.attached} domainId={domainId} />
+              <Disclosure
+                summary={`Papers whose notes match this part${part.status === 'answered' ? ` · ${part.attached.filter((a) => a.cited).length} cited by the answer` : ''}`}
+                count={part.attached.length}
+                size="small"
+              >
+                <ul className="m-0 list-none p-0">
+                  {part.attached.map((a) => (
+                    <li key={a.source_id} className="dss-item">
+                      <div className="dss-item__head">
+                        <strong>{a.title ?? a.source_id}</strong>
+                        {a.year ? <span className="dss-muted">{a.year}</span> : null}
+                        {a.cited === true ? (
+                          <Pill tone="done">cited</Pill>
+                        ) : a.cited === false ? (
+                          <Pill tone="outline">not cited</Pill>
+                        ) : null}
+                        <Button
+                          size="small"
+                          variant="link"
+                          onClick={() => onRemovePaper(part.id, a.source_id)}
+                          title="Remove this paper from the part"
+                        >
+                          Remove
+                        </Button>
+                      </div>
+                      {a.summary ? <p className="dss-muted">{a.summary}</p> : null}
+                      {a.findings.length ? (
+                        <ul className="dss-small m-0 pl-lg">
+                          {a.findings.map((f) => (
+                            <li key={f}>{f}</li>
+                          ))}
+                        </ul>
                       ) : null}
-                      <Button
-                        size="small"
-                        variant="link"
-                        onClick={() => onRemovePaper(part.id, a.source_id)}
-                        title="Remove this paper from the part"
-                      >
-                        Remove
-                      </Button>
-                    </div>
-                    {a.summary ? <p className="dss-muted">{a.summary}</p> : null}
-                    {a.findings.length ? (
-                      <ul className="dss-small m-0 pl-lg">
-                        {a.findings.map((f) => (
-                          <li key={f}>{f}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-              <p className="dss-small dss-muted mt-sm">
-                Notes are model-written summaries of each paper, shown as a guide. Answers cite the papers' own passages
-                and search the whole domain.
-              </p>
-            </Disclosure>
+                    </li>
+                  ))}
+                </ul>
+                <p className="dss-small dss-muted mt-sm">
+                  Notes are model-written summaries of each paper, shown as a guide. Answers cite the papers' own
+                  passages and search the whole domain.
+                </p>
+              </Disclosure>
+            </>
           ) : part.kind === 'part' ? (
             <Button size="small" onClick={onAttach} disabled={running}>
               Show papers whose notes match
@@ -442,6 +451,7 @@ function PartBody({
                       <Pill tone={STATUS[c.status].tone}>{STATUS[c.status].text}</Pill>
                     </div>
                     <PartBody
+                      domainId={domainId}
                       x={x}
                       part={c}
                       allParts={allParts}

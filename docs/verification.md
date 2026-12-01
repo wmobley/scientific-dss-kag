@@ -1479,3 +1479,18 @@ card vectors. Re-scoring alone is fast once the pod is free: 117 cards at full l
 explorer re-scores the cards directly with no embedding step (at most 128 cards, which covers both layers, so the ranking
 is the one the attached-cards check measured); a failed re-score is reported instead of falling back to an arbitrary
 order. Not yet verified live.
+
+### Paper descriptors, phase 1a (2026-12-01): metadata and study design drafted; spot-check sheets ready
+
+Spec `docs/design/2026-12-01-corpus-overview-and-quality-grades.md`, branch `corpus-overview`.
+- **Metadata from OpenAlex by DOI** (`scripts/fetch_paper_metadata.py`): 117/117 `dss` and 48/48 `edss` works found; venue
+  for 114 and 48, author countries for 113 and 47. Before this, `corpus.json` venue was a document type for most papers
+  and affiliation text appeared in the opening of only 77/118 and 41/48 papers. No near-duplicate venue names.
+- **Study design** (`scripts/draft_card_descriptors.py --fields design`, Tejas Qwen3-32B, one call per paper): 165/165
+  drafted, 0 failures, 1.5–7 s per call. `dss`: controlled experiment 61, system or tool paper 34, review 8, observational
+  or field study 7, theory or position paper 4, qualitative 2, case study 1. `edss`: review 25, system or tool paper 12,
+  case study 5, theory or position paper 4, observational 1, modelling 1.
+- **Stability**: a second model run on the 40-paper spot-check sample gave the same design for 40/40 papers.
+- **Spot-check sample** (`scripts/spot_check_descriptors.py sample --field design`, seed 7): 40 papers (23 `dss`, 17 `edss`)
+  over 13 layer × design strata, blind sheets for two reviewers and a consensus sheet in `work/spot-check-design/`.
+  Agreement against people: pending (reviewers fill the sheets, then `score --field design --apply`).

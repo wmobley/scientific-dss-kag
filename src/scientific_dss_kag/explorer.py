@@ -95,7 +95,7 @@ class _InFlight:
 def register_explorer_routes(app, *, store, member_of, get_models, cache, limits, search):
     """Add the explorer routes. `search(retriever, models, body)` is service_api._search (plain search with the
     vectors-not-ready guard)."""
-    from .cards import card_docs
+    from .cards import card_docs, descriptor_view
     from .decomposition import Decomposer, DecompositionError
     from .service_api import VectorsNotReady
     from .strategies import rank_papers_by_cards
@@ -109,16 +109,21 @@ def register_explorer_routes(app, *, store, member_of, get_models, cache, limits
             return cache.get(scope["project_id"], scope["domain_id"])
 
     def _cards(scope, retriever):
-        """The paper summary cards for the domain and the layers it searches (domain cards.json, then each visible layer's)."""
+        """The paper summary cards for the domain and the layers it searches (domain cards.json, then each visible layer's).
+        Each card is a copy tagged `_checked` with the spot-check results of the document it came from, so a paper's
+        descriptors and the checks that gate them always come from the same document."""
         out, seen = [], set()
         docs = [store.document(scope["project_id"], scope["domain_id"], "cards.json")]
         docs += [store.layer_document(name, "cards.json") for name in sorted(retriever.layers) if store.layer_visible(name, scope["project_id"])]
         for doc in docs:
-            for card in (doc or {}).get("cards", []) if isinstance(doc, dict) else []:
+            if not isinstance(doc, dict):
+                continue
+            checks = doc.get("descriptors_checked") if isinstance(doc.get("descriptors_checked"), dict) else {}
+            for card in doc.get("cards", []):
                 sid = card.get("source_id")
                 if sid and sid not in seen and card.get("review_status") != "rejected":
                     seen.add(sid)
-                    out.append(card)
+                    out.append({**card, "_checked": checks})
         return out
 
     def _exploration(scope, exploration_id):
@@ -184,7 +189,8 @@ def register_explorer_routes(app, *, store, member_of, get_models, cache, limits
                 card, source = cards.get(a["source_id"], {}), sources.get(a["source_id"], {})
                 attached.append({"source_id": a["source_id"], "cited": a.get("cited"), "title": source.get("title") or card.get("title"),
                                  "year": source.get("year"), "summary": card.get("summary"),
-                                 "findings": [f.get("label") for f in card.get("findings", []) if isinstance(f, dict)][:6]})
+                                 "findings": [f.get("label") for f in card.get("findings", []) if isinstance(f, dict)][:6],
+                                 **descriptor_view(card, source, card.get("_checked"), retriever._by_id)})
             out_parts.append({**{k: p[k] for k in ("id", "parent_id", "kind", "position", "label", "question", "facets", "status", "answer", "cited", "failure")},
                               "attached": attached})
         return {**{k: record[k] for k in ("id", "question", "axis", "status", "overview", "overview_cited", "promoted_question_id", "created_by", "created_at")},
