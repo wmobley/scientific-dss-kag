@@ -9,7 +9,7 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO dss_api, dss_worker;
 GRANT INSERT, UPDATE, DELETE ON
     projects, members, layers, layer_documents, domains, domain_documents, uploads,
     questions, question_reviews, jobs, user_tokens, usage,
-    explorations, exploration_parts
+    explorations, exploration_parts, label_checks, label_reviews
     TO dss_api;
 GRANT INSERT ON audit TO dss_api;
 

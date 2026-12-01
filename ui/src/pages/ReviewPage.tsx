@@ -18,6 +18,7 @@ import { useAddQuestion, useQuestions, useReview, useSettle } from '@/lib/querie
 import { useUnsavedGuard } from '@/lib/unsaved';
 
 import type { DomainOutlet } from './DomainLayout';
+import { LabelCheck } from './LabelCheck';
 
 const SET_LABELS: Record<string, string> = {
   research: 'Research questions',
@@ -35,9 +36,25 @@ const STATUS_TONE: Record<string, Tone> = {
 
 export default function ReviewPage() {
   const { domain } = useOutletContext<DomainOutlet>();
+  const [search, setSearch] = useSearchParams();
+  const labels = search.get('section') === 'labels';
+  const setSection = (labelsOn: boolean) => {
+    const next = new URLSearchParams(search);
+    if (labelsOn) next.set('section', 'labels');
+    else next.delete('section');
+    setSearch(next, { replace: true });
+  };
   return (
     <RequireRole role={domain.role} needed="reviewer">
-      <ReviewBody domainId={domain.id} projectId={domain.project_id} />
+      <div className="dss-segmented" role="group" aria-label="Review section">
+        <button type="button" aria-pressed={!labels} onClick={() => setSection(false)}>
+          Questions
+        </button>
+        <button type="button" aria-pressed={labels} onClick={() => setSection(true)}>
+          Labels to check
+        </button>
+      </div>
+      {labels ? <LabelCheck domainId={domain.id} /> : <ReviewBody domainId={domain.id} projectId={domain.project_id} />}
     </RequireRole>
   );
 }
