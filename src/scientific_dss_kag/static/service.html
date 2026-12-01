@@ -41,6 +41,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           <span>Ask</span>
         </button>
+        <button class="nav-item" data-tab="explore" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7"/><path d="M3 12h4"/><path d="M3 18h7"/><circle cx="16" cy="12" r="4"/><path d="m21 17-2-2"/></svg>
+          <span>Explore</span>
+        </button>
         <button class="nav-item" data-tab="review" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
           <span>Review questions</span>
@@ -117,6 +121,30 @@
           </div>
         </div>
         <div id="answer"></div>
+      </section>
+
+      <section id="tab-explore" class="tab stack" hidden>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Explore a research question</h2>
+            <p class="card-description">The question is broken into parts you can edit. Each part shows the papers whose notes match it and gets its own cited answer; break a part down further or ask follow-up questions.</p></div>
+          <div class="card-content">
+            <form id="explore-form" class="stack-sm">
+              <textarea id="explore-question" class="input textarea" rows="3" maxlength="1000" placeholder="A broad question, for example: what kinds of methods are used, and how are they validated?"></textarea>
+              <details class="advanced"><summary>Advanced</summary>
+                <label class="row">Papers shown per part
+                  <select id="explore-papers" class="input select-sm"><option value="5" selected>5</option><option value="10">10</option><option value="15">15</option></select>
+                </label>
+              </details>
+              <div class="row"><button class="btn btn-primary" type="submit">Break it down</button></div>
+            </form>
+          </div>
+        </div>
+        <div id="explore-view"></div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Saved explorations</h2>
+            <p class="card-description">Every member of the project can open these.</p></div>
+          <div class="card-content"><div id="explore-list"></div></div>
+        </div>
       </section>
 
       <section id="tab-review" class="tab stack" hidden>

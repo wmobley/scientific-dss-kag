@@ -115,6 +115,7 @@ def test_explore_end_to_end(env):
     ov = client.post(f"/domains/vbd/explorations/{eid}/overview", headers=as_("max")).json()
     cited_by_parts = {e for p in parts.values() for e in p["cited"]}
     assert ov["overview"] and set(ov["overview_cited"]) <= cited_by_parts and ov["parts"]  # parts stay alongside the overview
+    assert set(ov["citations"]) >= cited_by_parts and all(c["title"] and "passage" not in c for c in ov["citations"].values())
 
     reopened = client.get(f"/domains/vbd/explorations/{eid}", headers=as_("mia")).json()  # every member can see it
     assert reopened["id"] == eid and reopened["can_delete"] is False

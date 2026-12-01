@@ -166,11 +166,17 @@ def register_explorer_routes(app, *, store, member_of, get_models, cache, limits
     def _view(scope, record, retriever=None):
         """The exploration with its parts; attached papers carry their card (title, year, summary, findings) read live."""
         parts = store.exploration_parts(scope["project_id"], scope["domain_id"], record["id"])
-        cards, sources = {}, {}
-        if any(p["attached"] for p in parts) or record.get("overview_cited"):
+        cards, sources, citations = {}, {}, {}
+        cited_ids = {e for p in parts for e in p["cited"]} | set(record.get("overview_cited") or [])
+        if any(p["attached"] for p in parts) or cited_ids:
             retriever = retriever or _retriever(scope)
-            cards = {c["source_id"]: c for c in _cards(scope, retriever)}
+            if any(p["attached"] for p in parts):
+                cards = {c["source_id"]: c for c in _cards(scope, retriever)}
             sources = retriever._all_sources
+            for eid in sorted(cited_ids):  # paper metadata only, for the References list; passages are fetched separately
+                e = retriever._by_id.get(eid)
+                source = sources.get(e.source_id, {}) if e else {}
+                citations[eid] = {"id": eid, "source_id": e.source_id if e else None, "title": source.get("title"), "year": source.get("year")}
         out_parts = []
         for p in parts:
             attached = []
@@ -182,7 +188,7 @@ def register_explorer_routes(app, *, store, member_of, get_models, cache, limits
             out_parts.append({**{k: p[k] for k in ("id", "parent_id", "kind", "position", "label", "question", "facets", "status", "answer", "cited", "failure")},
                               "attached": attached})
         return {**{k: record[k] for k in ("id", "question", "axis", "status", "overview", "overview_cited", "promoted_question_id", "created_by", "created_at")},
-                "can_delete": record["created_by"] == scope["principal"].username or scope["role"] == "admin", "parts": out_parts}
+                "can_delete": record["created_by"] == scope["principal"].username or scope["role"] == "admin", "parts": out_parts, "citations": citations}
 
     def _attach(scope, retriever, models, part, count):
         cards = _cards(scope, retriever)

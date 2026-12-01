@@ -2,7 +2,7 @@
 
 ## Status
 
-Approved (2026-12-01), after the design-fit, failure-mode and security reviews.
+Implementing (2026-12-01): service, store, migration and Explore tab built on branch `explorer`; answer test and deploy pending.
 
 ## Objective
 
@@ -291,6 +291,18 @@ adds tables. Rollback: hide the tab and leave the tables in place.
   0.95. Notes planner: 0.56 / 0.66 with matched cards, 0.61 / 0.72 with the review's own papers, 0.56 / 0.63 with random
   cards. Matched cards did no better than random ones, the condition fixed beforehand for "the notes add nothing".
   Decision (user): break down first with `axis`, then attach the cards to each part.
+
+- 2026-12-01, deviations found while building:
+  - Part answers use the existing written-answer prompt unchanged. There is no added 2–5 sentence limit, and answers are
+    capped at 4,000 characters, the existing written-answer limit, not 2,000.
+  - A follow-up searches the whole domain for its own question. It does not search the part's papers first; that needs a
+    source-restricted search the service does not have yet.
+  - The 5-at-once cap per user is per service process; the API runs as one process today.
+  - Explorations are kept when their creator leaves the project, because they are shared project work. They go with
+    their domain or project.
+  - A promotion counts 1 toward the user's daily call total (usage kind `promote`, at most 10 a day).
+  - "Break down further" answers the new narrower questions at once from the interface (one call each), because that is
+    what pressing it means.
 
 ## User feedback / decisions
 
