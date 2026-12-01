@@ -4,6 +4,7 @@ export const keys = {
   domains: ['domains'] as const,
   domain: (id: string) => ['domains', id] as const,
   questions: (id: string) => ['domains', id, 'questions'] as const,
+  labelCheck: (id: string) => ['domains', id, 'labels', 'design'] as const,
   uploads: (id: string) => ['domains', id, 'uploads'] as const,
   jobs: (id: string) => ['domains', id, 'jobs'] as const,
   explorations: (id: string) => ['domains', id, 'explorations'] as const,

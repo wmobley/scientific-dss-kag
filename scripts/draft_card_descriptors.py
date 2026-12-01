@@ -13,8 +13,8 @@ up to twice, then counted as a failure. Calls run one at a time, well under the 
 Passages go only to Tejas (cost, not privacy, is the constraint there). Cards stay in the user-local layer directory.
 
 Usage: uv run --env-file .env python scripts/draft_card_descriptors.py --layer dss --fields design [--limit 5] [--redo]
-       [--sources dk-ref-a,dk-ref-b] [--out work/rerun.json]   (--out writes the drafts to a separate file, for the
-       spot-check's second run, leaving cards.json untouched)
+       [--sources dk-ref-a,dk-ref-b] [--rerun]   (--rerun drafts the fields again into `descriptors_rerun` on each card,
+       leaving the drafted values untouched; the Review tab's spot-check compares the two runs)
 """
 import argparse
 import hashlib
@@ -108,7 +108,7 @@ def main(argv=None):
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--redo", action="store_true")
     parser.add_argument("--sources", help="comma-separated source ids; default every card of the layer")
-    parser.add_argument("--out", help="write drafts here ({source_id: {field: value}}) instead of updating cards.json")
+    parser.add_argument("--rerun", action="store_true", help="draft again into descriptors_rerun (only for cards drafted with the current prompt)")
     args = parser.parse_args(argv)
     fields = [f for f in args.fields.split(",") if f]
     if not fields or set(fields) - set(FIELDS):
@@ -124,8 +124,12 @@ def main(argv=None):
     doc = json.loads(path.read_text())
     cards = {c["source_id"]: c for c in doc["cards"]}
     wanted = args.sources.split(",") if args.sources else sorted(cards)
-    rerun = {} if args.out else None
-    todo = [sid for sid in wanted if sid in cards and sid in by_source and (args.redo or args.out or any(f not in cards[sid] for f in fields))]
+    if args.rerun:  # a second run only means something for drafts made with the same model and prompt
+        todo = [sid for sid in wanted if sid in cards and sid in by_source and all(
+            ((cards[sid].get("descriptors_origin") or {}).get(f) or {}).get("prompt_sha256") == prompt_hash(f)
+            and (args.redo or f not in (cards[sid].get("descriptors_rerun") or {})) for f in fields)]
+    else:
+        todo = [sid for sid in wanted if sid in cards and sid in by_source and (args.redo or any(f not in cards[sid] for f in fields))]
     if args.limit:
         todo = todo[:args.limit]
     print(f"layer {args.layer}: {len(cards)} cards, {len(todo)} to draft ({', '.join(fields)}) with {model}", flush=True)
@@ -135,26 +139,22 @@ def main(argv=None):
         passages = sorted(by_source[sid], key=lambda e: e.start)
         notes = []
         for field in fields:
-            if not (args.redo or args.out) and field in card:
+            if not (args.redo or args.rerun) and field in card:
                 continue
             value, details = draft_one(chat, field, card.get("title") or sid, card.get("method_setting"), passages)
             if value is None:
                 failures += 1; notes.append(f"{field}=FAILED"); continue
             origin = {"model": model, "prompt_sha256": prompt_hash(field), "drafted": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **details}
-            if rerun is not None:
-                rerun.setdefault(sid, {})[field] = value
+            if args.rerun:
+                card.setdefault("descriptors_rerun", {})[field] = value
             else:
                 card[field] = value
                 card.setdefault("descriptors_origin", {})[field] = origin
             notes.append(f"{field}={value if field == 'design' else '/'.join(v['grade'][0] for v in value.values())}"
                          + (" cut" if details["cut"] else ""))
-        if rerun is not None:
-            Path(args.out).write_text(json.dumps({"layer": args.layer, "model": model, "prompts": {f: prompt_hash(f) for f in fields},
-                                                  "drafts": rerun}, indent=1) + "\n")
-        else:
-            path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+        path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
         print(f"{n:3d} {sid:28s} {' '.join(notes)} {time.time() - t0:5.1f}s", flush=True)
-    print(f"done: {len(todo)} papers, {failures} failed fields -> {args.out or path}")
+    print(f"done: {len(todo)} papers, {failures} failed fields -> {path}")
     return 0
 
 

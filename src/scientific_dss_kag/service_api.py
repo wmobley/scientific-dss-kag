@@ -568,6 +568,9 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
     # ---- research-question explorer (explorer.py) ----
     from .explorer import register_explorer_routes
     register_explorer_routes(app, store=store, member_of=member_of, get_models=get_models, cache=cache, limits=limits, search=_search)
+    # ---- label spot-checks in the Review tab (label_check.py) ----
+    from .label_check import register_label_routes
+    register_label_routes(app, store=store, member_of=member_of, cache=cache)
 
     # ---- helpers ----
     def _retriever(scope):

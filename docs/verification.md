@@ -1494,3 +1494,18 @@ Spec `docs/design/2026-12-01-corpus-overview-and-quality-grades.md`, branch `cor
 - **Spot-check sample** (`scripts/spot_check_descriptors.py sample --field design`, seed 7): 40 papers (23 `dss`, 17 `edss`)
   over 13 layer × design strata, blind sheets for two reviewers and a consensus sheet in `work/spot-check-design/`.
   Agreement against people: pending (reviewers fill the sheets, then `score --field design --apply`).
+
+### Paper overview deployed (2026-12-01)
+
+PR #26 merged (`b3e7d69`); `dsskagapi` updated from `sha-aa79fd3` to `sha-b3e7d69` (PUT image + restart), AVAILABLE;
+`/health` 200; the served `ExplorationPage` chunk contains the new panel. Cards with OpenAlex metadata and drafted design
+not yet uploaded (live database write, run by the user); design stays hidden until the spot-check passes.
+
+### Label spot-check in the Review tab (2026-12-01, branch `label-review`)
+
+Spec revision 3. Migration 005 (`label_checks`, `label_reviews`) applied cleanly to the local test PostgreSQL; the store
+round trip passes there and in memory. Route tests cover blind review (no model or other reviewer's value until both have
+submitted), a refused third review, settling, the live report, show refused until complete and passing, Explore returning
+`design` only after show, and a re-draft making the decision stale. Python 792 passed / 10 skipped; interface 44/44.
+Second design run on all 165 cards (`--rerun`): 165/165 identical to the first run (two calls stalled on Tejas for
+29 and 75 minutes despite the 300 s timeout, then succeeded on retry in 3-8 s).

@@ -13,6 +13,7 @@ import type {
   Exploration,
   ExplorationSummary,
   Job,
+  LabelCheckView,
   JobKind,
   Me,
   Member,
@@ -149,6 +150,22 @@ export const api = {
     }),
   addQuestion: (id: string, body: { id: string; query: string; rubric: string; expected_sources: string[] }) =>
     request<{ id: string }>(`/domains/${enc(id)}/questions`, { json: body }),
+
+  labelCheck: (id: string) => request<LabelCheckView>(`/domains/${enc(id)}/labels/design`),
+  drawLabelSample: (id: string, replace: boolean) =>
+    request<LabelCheckView>(`/domains/${enc(id)}/labels/design/sample`, { json: { replace } }),
+  reviewLabel: (id: string, sourceId: string, value: string | null, note: string | null) =>
+    request<LabelCheckView>(`/domains/${enc(id)}/labels/design/papers/${enc(sourceId)}`, {
+      method: 'PUT',
+      json: { value, note },
+    }),
+  settleLabel: (id: string, sourceId: string, value: string | null, note: string | null) =>
+    request<LabelCheckView>(`/domains/${enc(id)}/labels/design/papers/${enc(sourceId)}/settle`, {
+      method: 'PUT',
+      json: { value, note },
+    }),
+  showLabels: (id: string, show: boolean) =>
+    request<LabelCheckView>(`/domains/${enc(id)}/labels/design/show`, { json: { show } }),
 
   explorations: (id: string) => request<{ explorations: ExplorationSummary[] }>(`/domains/${enc(id)}/explorations`),
   createExploration: (id: string, question: string) =>

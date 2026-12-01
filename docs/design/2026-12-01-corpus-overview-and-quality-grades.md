@@ -2,7 +2,9 @@
 
 ## Status
 
-Implementing (2026-12-01): revision 2 approved by the user. Phase 1a built on branch `corpus-overview` (not committed):
+Implementing (2026-12-01): revision 3 (spot-check in the site) approved by the user and built on branch `label-review`
+(not committed): migration 005, `label_check.py` routes, the Review tab's "Labels to check" section, second design run on
+the cards. Phase 1a was merged (PR #26) and deployed (`sha-b3e7d69`); before revision 3 it was built on branch `corpus-overview`:
 OpenAlex metadata and study design drafted for all 165 papers; spot-check sheets drawn; interface panel built. Waiting on
 the two-person design spot-check, then upload and deploy. Phase 1b (quality grades) not started.
 
@@ -133,31 +135,38 @@ layers, plus retries.
 - Every count says how many papers it covers ("design known for 14 of 15").
 - Bars are plain Tailwind `div`s: no new dependency.
 
-### C. Spot-check (design and quality only)
+### C. Spot-check in the site (revision 3: "Labels to check" in the Review tab)
 
-- `scripts/spot_check_descriptors.py sample` draws **40 papers**, stratified by layer and design, oversampling rare
-  designs, in shuffled order. It writes one sheet per reviewer to `work/` (git-ignored): paper title and DOI, the drafted
-  design and grades, and empty columns. **Reviewers grade from the full paper**, not only the cited passages, so the check
-  measures correctness, not just faithfulness to the passages.
-- **Two people** fill their sheets independently, then settle disagreements into a consensus sheet.
-- The script also runs the model a **second time on the sample** to measure run-to-run stability.
-- `spot_check_descriptors.py score` reports per field, with 95% intervals:
-  - person vs person (independent sheets); model vs consensus; model run 1 vs run 2;
-  - raw agreement plus **Gwet's AC1** (stable when one grade dominates, unlike plain kappa); "n.a." is its own category.
-- **Pass marks** (model vs consensus, raw agreement): design ≥ 0.80; each quality item ≥ 0.70, scored as **met (yes)
-  vs not met (partly, no)** with n.a. matched separately. With 40 papers these are provisional: the interval is about
-  ±14 points at 0.70, and the report says so.
-- The scorer writes `descriptors_checked` into each layer's `cards.json`:
-  `{"design": {"passed": true, "model": ..., "prompt_sha256": ...}, "quality": {...}}`. A check whose model or prompt hash
-  no longer matches a card's `descriptors_origin` counts as not passed, so a re-draft hides the field until it is
-  re-checked.
-- Results (ids and labels only) go to `experiments/results/`.
+The spot-check runs in the Review tab, per domain, with the same two-person pattern as question review. No sheets, no
+scoring script, no re-upload to switch a field on.
+
+- **Sample**: any reviewer draws the sample (`POST /domains/{id}/labels/{field}/sample`). The service takes up to 40
+  cards visible to the domain whose field is drafted, stratified by source document and drafted value (every stratum gets
+  up to 2, the rest in proportion), with a fixed seed, and stores it with the model and prompt hash of the drafts. If the
+  cards are re-drafted with another model or prompt, the sample is stale and can be redrawn (its reviews are cleared).
+- **Blind review**: each reviewer sees the paper's title, year, venue, summary and a DOI link, and picks a value (or leaves
+  a note). They do not see the model's value or the other reviewer's until **two different reviewers** have submitted for
+  that paper. A third review of a paper is refused (two people have already reviewed it).
+- **Agreed value**: two matching reviews agree automatically; when they differ, any reviewer settles it after
+  discussion. Settling is only possible once both reviews are in.
+- **Report** (computed live): person vs person, model vs agreed value, model run 1 vs run 2 (from `descriptors_rerun`
+  on the cards, drafted with `draft_card_descriptors.py --rerun`); raw agreement with a Wilson interval and Gwet's AC1
+  with a bootstrap interval; "complete" when every sampled paper has an agreed value. Pass mark: model vs agreed value
+  ≥ 0.80 for design (quality items ≥ 0.70 as met / not met / na, when phase 1b adds them).
+- **Show / hide**: when the check is complete and passes, **any reviewer** can turn the field on for the domain
+  (`POST /domains/{id}/labels/{field}/show`). The decision is stored in the database with the model and prompt hash and a
+  snapshot of the report; `_view` then includes the field. Hiding is always allowed. A re-draft makes the decision stale
+  (model or prompt no longer match), so the field is hidden until checked again.
+- Phase 1a covers `design`; the routes take the field name so phase 1b can add `quality`.
 
 ## Files likely affected
 
 - `scripts/fetch_paper_metadata.py` (new): OpenAlex venue and countries.
 - `scripts/draft_card_descriptors.py` (new): design and quality drafting.
-- `scripts/spot_check_descriptors.py` (new): sample sheets, second run, agreement scoring, `descriptors_checked`.
+- `src/scientific_dss_kag/label_check.py` (new, revision 3): sampling, agreement statistics, the report, and the label
+  routes. `migrations/005_label_checks.sql` (new): `label_checks` and `label_reviews`. `deploy/db-grants/grants.sql`:
+  API grants on both. `ui/src/pages/ReviewPage.tsx` and a new labels component: the "Labels to check" section.
+  (`scripts/spot_check_descriptors.py` from phase 1a is removed: superseded.)
 - `scripts/upload_cards.py` (new, committed): uploads a layer's `cards.json` to `layer_documents`, keeping top-level keys.
 - `src/scientific_dss_kag/cards.py`: `CARD_FIELDS` gains `venue`, `countries`, `first_author_country`, `metadata_origin`,
   `design`, `quality`, `descriptors_origin`; constants `DESIGNS`, `QUALITY_ITEMS`, `GRADES`; `descriptor_passages`;
@@ -172,7 +181,11 @@ layers, plus retries.
 
 ## API/schema changes
 
-- No database migration: all fields live inside the existing `cards.json` documents.
+- Revision 3 adds **migration 005**: `label_checks` (one row per domain and field: the sample, seed, model, prompt hash,
+  shown, report snapshot, who and when) and `label_reviews` (one row per domain, field, paper, kind `review` or `settle`,
+  and reviewer). Down: `DROP TABLE label_reviews; DROP TABLE label_checks;`. Descriptor fields still live in `cards.json`.
+- New routes (reviewer role): `GET /domains/{id}/labels/{field}`; `POST .../sample`; `PUT .../papers/{source_id}`
+  (review); `PUT .../papers/{source_id}/settle`; `POST .../show`.
 - Every route returning the exploration view: each `parts[].attached[]` gains `venue` (string|null), `countries`
   (string[]), `first_author_country` (string|null), and, when checked, `design` (string) and `quality`
   (`{aim|method_fit|data|checked|limitations: {grade, passages[]}}`). Additive; old clients ignore them.
@@ -271,6 +284,16 @@ None open. (Revision 2 changes await approval.)
   - Phased rollout: 1a overview, 1b quality grades (skeptic: test whether the panel is used before spending reviewer
     time on quality).
 - 2026-12-01: **revision 2 approved by the user**; first-author country is the default view.
+- 2026-12-01, **Revision 3** (user): the spot-check moves into the site, as a "Labels to check" section of the Review tab:
+  blind two-person review per paper, automatic agreement or settling, a live report, and a show/hide decision stored in the
+  database. **Any reviewer** may draw the sample, settle a disagreement and turn a passing field on (user's choice; no
+  admin needed). Per domain rather than over both layers at once. Rejected: local CSV sheets with a scoring script and a
+  re-upload (manual and outside the tool). Cost accepted: migration 005 and grants. The model's second run moves onto the
+  cards (`descriptors_rerun`) so the service can report stability.
+- 2026-12-01, revision 3 implementation notes: the explorer and the label routes share `cards.collect_cards`, which
+  overrides each document's `descriptors_checked` with the domain's own decision from `label_checks`. A paper reviewed
+  "can't tell" by both reviewers needs settling (no automatic agreement on an empty value). The second run covers every
+  card (165 calls), since the sample is now drawn per domain in the site.
 - 2026-12-01, implementation deviations (phase 1a):
   - `descriptors_origin` is **per field** (`{"design": {model, prompt_sha256, drafted, passages_shown, passages_total, cut},
     "quality": {...}}`), because design (1a) and quality (1b) are drafted by separate prompts at different times; each
@@ -291,3 +314,5 @@ None open. (Revision 2 changes await approval.)
   and revision 1 of the spec.
 - 2026-12-01: user approved revision 2, keeping first-author country as the default (with the "any author" toggle), and
   asked to start phase 1a.
+- 2026-12-01: user asked for the spot-check, scoring and switching-on to happen in the site; approved revision 3: any
+  reviewer can turn a field on; the section lives in the Review tab.

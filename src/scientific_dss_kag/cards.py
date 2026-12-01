@@ -100,6 +100,33 @@ def check_passed(checks, field, card):
             and check.get("model") == origin.get("model") and check.get("prompt_sha256") == origin.get("prompt_sha256"))
 
 
+def collect_cards(store, project_id, domain_id, layer_names):
+    """The cards a domain sees: its own cards.json, then each visible layer's, first source_id wins, rejected cards left out.
+    Each card is a copy tagged `_checked` with the spot-check results that gate its drafted fields, and `_document` with the
+    document it came from ("domain" or the layer name). The checks are the document's `descriptors_checked`, overridden per
+    field by the domain's own decision in the Review tab (label_checks, migration 005), so a domain can show or hide a field
+    for itself; a decision for another model or prompt is stale (check_passed compares them)."""
+    from .store import LABEL_FIELDS
+    decided = {}
+    for field in LABEL_FIELDS:
+        row = store.label_check(project_id, domain_id, field)
+        if row is not None:
+            decided[field] = {"passed": bool(row["shown"]), "model": row["model"], "prompt_sha256": row["prompt_sha256"]}
+    docs = [("domain", store.document(project_id, domain_id, "cards.json"))]
+    docs += [(name, store.layer_document(name, "cards.json")) for name in sorted(layer_names) if store.layer_visible(name, project_id)]
+    out, seen = [], set()
+    for origin, doc in docs:
+        if not isinstance(doc, dict):
+            continue
+        checks = {**(doc.get("descriptors_checked") if isinstance(doc.get("descriptors_checked"), dict) else {}), **decided}
+        for card in doc.get("cards", []):
+            sid = card.get("source_id")
+            if sid and sid not in seen and card.get("review_status") != "rejected":
+                seen.add(sid)
+                out.append({**card, "_checked": checks, "_document": origin})
+    return out
+
+
 def paper_venue(card, source):
     """The venue to show: OpenAlex's (on the card), else corpus.json's when it is not a document type."""
     venue = card.get("venue") or (source or {}).get("venue")

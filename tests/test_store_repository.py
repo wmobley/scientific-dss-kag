@@ -271,3 +271,45 @@ def test_postgres_store_explorations():
     name = [n for n in pg.layer_names(project) if n.startswith("t")][-1]
     pg.put_layer_document(name, "cards.json", {"cards": []})
     assert pg.layer_document(name, "cards.json") == {"cards": []}
+
+
+def _label_round_trip(store, project, domain):
+    store.put_label_check(project, domain, "design", "rita", sample=["dk-a", "dk-b"], seed=7, model="m", prompt_sha256="p")
+    store.record_label(project, domain, "design", "dk-a", "review", "rita", "review", "fine")
+    store.record_label(project, domain, "design", "dk-a", "review", "rita", "case study")  # a reviewer's later label replaces theirs
+    store.record_label(project, domain, "design", "dk-a", "settle", "ravi", "review")
+    store.record_label(project, domain, "design", "dk-a", "settle", "rosa", "case study")  # one settled value per paper
+    rows = store.label_reviews(project, domain, "design")
+    assert [(r["kind"], r["reviewer"], r["value"]) for r in rows] == [("review", "rita", "case study"), ("settle", "rosa", "case study")]
+    check = store.label_check(project, domain, "design")
+    assert check["sample"] == ["dk-a", "dk-b"] and check["shown"] is False and check["model"] == "m"
+    store.put_label_check(project, domain, "design", "ravi", sample=["dk-a", "dk-b"], seed=7, model="m", prompt_sha256="p", shown=True, report={"passed": True})
+    assert store.label_check(project, domain, "design")["shown"] is True and len(store.label_reviews(project, domain, "design")) == 2
+    store.put_label_check(project, domain, "design", "rita", sample=["dk-c"], seed=7, model="m", prompt_sha256="p2", clear_reviews=True)
+    assert store.label_reviews(project, domain, "design") == [] and store.label_check(project, domain, "design")["sample"] == ["dk-c"]
+    with pytest.raises(StoreError):
+        store.put_label_check(project, domain, "colour", "rita", sample=[], seed=7, model="m", prompt_sha256="p")
+    with pytest.raises(StoreError):
+        store.record_label(project, domain, "design", "bad id!", "review", "rita", "review")
+
+
+def test_label_checks_in_memory():
+    from scientific_dss_kag.store import MemoryStore
+    store = MemoryStore()
+    store.create_project("team-a", "A", "alice")
+    store.create_domain("team-a", "gw", "GW", "alice")
+    _label_round_trip(store, "team-a", "gw")
+    with pytest.raises(NotFound):
+        store.record_label("team-a", "gw", "quality", "dk-a", "review", "rita", "yes")  # no check drawn for that field
+
+
+@pytest.mark.skipif(not os.environ.get("DSS_TEST_DB_PASSWORD"), reason="set DSS_TEST_DB_PASSWORD to run against a local PostgreSQL with pgvector")
+def test_label_checks_in_postgres():
+    import secrets
+    from scientific_dss_kag.store import DatabaseSettings, PostgresStore
+    pg = PostgresStore(DatabaseSettings(password=os.environ["DSS_TEST_DB_PASSWORD"], port=int(os.environ.get("DSS_TEST_DB_PORT", "5439"))))
+    pg.migrate()
+    project = "t-" + secrets.token_hex(4)
+    pg.create_project(project, "Test", "alice")
+    pg.create_domain(project, project + "-d", "D", "alice")
+    _label_round_trip(pg, project, project + "-d")

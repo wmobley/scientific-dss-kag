@@ -258,6 +258,68 @@ export interface PartInput {
   facets: string[];
 }
 
+export interface Agreement {
+  n: number;
+  agree: number | null;
+  agree_95: [number | null, number | null];
+  ac1: number | null;
+  ac1_95: [number | null, number | null];
+}
+
+export interface LabelReviewValue {
+  reviewer: string;
+  value: string | null;
+  note: string | null;
+}
+
+export interface LabelPaper {
+  source_id: string;
+  title: string | null;
+  year: string | number | null;
+  venue: string | null;
+  doi: string | null;
+  summary: string | null;
+  my_value: string | null;
+  my_note: string | null;
+  reviewed_by_me: boolean;
+  reviews: number;
+  revealed: boolean;
+  can_review: boolean;
+  /** Only present once both reviewers have submitted. */
+  model?: string | null;
+  review_values?: LabelReviewValue[];
+  agreed?: string | null;
+  settled?: string | null;
+  can_settle?: boolean;
+  needs_settle?: boolean;
+}
+
+export interface LabelReport {
+  papers: number;
+  reviewed: number;
+  agreed: number;
+  complete: boolean;
+  passed: boolean;
+  pass_mark: number;
+  person_vs_person: Agreement;
+  model_vs_agreed: Agreement;
+  model_vs_rerun: Agreement;
+}
+
+export interface LabelCheckView {
+  field: string;
+  allowed: string[];
+  labels: Record<string, string>;
+  drafted: number;
+  pass_mark: number;
+  sample: null | { size: number; seed: number; drawn_by: string; model: string | null };
+  papers: LabelPaper[];
+  report: LabelReport | null;
+  shown: boolean;
+  stale: boolean;
+  can_show: boolean;
+}
+
 export interface ApiErrorDetail {
   code?: string;
   message?: string;

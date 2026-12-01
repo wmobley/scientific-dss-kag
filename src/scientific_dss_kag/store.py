@@ -36,6 +36,9 @@ EXPLORATION_FIELDS = ("axis", "status", "overview", "overview_cited", "promoted_
 PART_FIELDS = ("label", "question", "facets", "attached", "status", "answer", "cited", "failure", "position")
 EXPLORATION_ID = re.compile(r"ex-[0-9a-f]{32}")
 PART_ID = re.compile(r"p-[0-9a-f]{32}")
+LABEL_FIELDS = ("design", "quality")  # migration 005: model-drafted paper labels spot-checked in the Review tab
+LABEL_KINDS = ("review", "settle")
+SOURCE_ID = re.compile(r"[A-Za-z0-9_.:-]{1,200}")
 
 
 class StoreError(ValueError):
@@ -173,6 +176,42 @@ class BaseStore:
         self._record_review(project_id, domain_id, question_id, reviewer, decision, edited_case, (note or "")[:1000])
         self.audit(project_id, reviewer, "question.review", {"domain": domain_id, "question": question_id, "decision": decision})
 
+    # ---- label spot-checks (migration 005; docs/design/2026-12-01-corpus-overview-and-quality-grades.md, revision 3) ----
+    # One check per domain and field (the sample, the drafts' model and prompt hash, shown or not, a report snapshot) and its
+    # reviews. Labels only, never paper text.
+    def label_check(self, project_id, domain_id, field):
+        self._require_domain(project_id, domain_id)
+        if field not in LABEL_FIELDS:
+            raise StoreError("invalid label field")
+        return self._label_check(project_id, domain_id, field)
+
+    def put_label_check(self, project_id, domain_id, field, updated_by, *, sample, seed, model, prompt_sha256, shown=False, report=None, clear_reviews=False):
+        """Create or replace the domain's check for `field`. clear_reviews drops its reviews (a newly drawn sample)."""
+        self._require_domain(project_id, domain_id); check_username(updated_by)
+        if field not in LABEL_FIELDS:
+            raise StoreError("invalid label field")
+        if not isinstance(sample, list) or not all(isinstance(x, str) and SOURCE_ID.fullmatch(x) for x in sample) or len(sample) > 200:
+            raise StoreError("invalid label sample")
+        record = {"project_id": project_id, "domain_id": domain_id, "field": field, "sample": list(sample), "seed": int(seed), "model": model,
+                  "prompt_sha256": prompt_sha256, "shown": bool(shown), "report": json.loads(json.dumps(report)) if report is not None else None,
+                  "updated_by": updated_by}
+        self._put_label_check(record, clear_reviews)
+
+    def record_label(self, project_id, domain_id, field, source_id, kind, reviewer, value, note=None):
+        """A reviewer's label for one sampled paper (kind review), or the settled value (kind settle; replaces any earlier one)."""
+        check_username(reviewer)
+        if kind not in LABEL_KINDS or not isinstance(source_id, str) or not SOURCE_ID.fullmatch(source_id):
+            raise StoreError("invalid label review")
+        if value is not None and (not isinstance(value, str) or len(value) > 200):
+            raise StoreError("invalid label value")
+        if self.label_check(project_id, domain_id, field) is None:
+            raise NotFound("no label check")
+        self._record_label(project_id, domain_id, field, source_id, kind, reviewer, value, (note or "")[:1000] or None)
+
+    def label_reviews(self, project_id, domain_id, field):
+        self._require_domain(project_id, domain_id)
+        return self._label_reviews(project_id, domain_id, field)
+
     # ---- explorations (migration 004; docs/design/2026-12-01-research-question-explorer.md) ----
     # Every read and write takes project, domain and exploration id together; ids are random (uuid4), and a mismatch is
     # NotFound, so an id from another project or domain finds nothing.
@@ -260,6 +299,7 @@ class MemoryStore(BaseStore):
         self.audit_rows, self.tokens, self.usage_rows = [], {}, {}
         self._layer_versions = {}
         self.explorations, self.parts = {}, {}
+        self.label_checks, self.label_rows = {}, {}
 
     # primitives
     def _create_project(self, project_id, title, created_by):
@@ -496,6 +536,31 @@ class MemoryStore(BaseStore):
             now = _now().isoformat()
             old = self.parts.get((exploration_id, row["id"]))
             self.parts[(exploration_id, row["id"])] = {**row, "created_at": old["created_at"] if old else now, "updated_at": now}
+
+    def _label_check(self, project_id, domain_id, field):
+        row = self.label_checks.get((domain_id, field))
+        return copy.deepcopy(row) if row and row["project_id"] == project_id else None
+
+    def _put_label_check(self, record, clear_reviews):
+        with self._lock:
+            key = (record["domain_id"], record["field"])
+            self.label_checks[key] = {**record, "updated_at": _now().isoformat()}
+            if clear_reviews:
+                for k in [k for k in self.label_rows if k[:2] == key]:
+                    del self.label_rows[k]
+
+    def _record_label(self, project_id, domain_id, field, source_id, kind, reviewer, value, note):
+        with self._lock:
+            if kind == "settle":
+                for k in [k for k in self.label_rows if k[:4] == (domain_id, field, source_id, "settle")]:
+                    del self.label_rows[k]
+            self.label_rows[(domain_id, field, source_id, kind, reviewer)] = {
+                "project_id": project_id, "domain_id": domain_id, "field": field, "source_id": source_id, "kind": kind, "reviewer": reviewer,
+                "value": value, "note": note, "decided_at": _now().isoformat()}
+
+    def _label_reviews(self, project_id, domain_id, field):
+        return sorted((dict(r) for k, r in self.label_rows.items() if k[:2] == (domain_id, field) and r["project_id"] == project_id),
+                      key=lambda r: (r["source_id"], r["decided_at"], r["reviewer"]))
 
     def exploration_parts(self, project_id, domain_id, exploration_id):
         self._require_exploration(project_id, domain_id, exploration_id)
@@ -870,6 +935,35 @@ class PostgresStore(BaseStore):
                 "failure = EXCLUDED.failure, updated_at = now()",
                 (exploration_id, r["id"], r["parent_id"], r["kind"], r["position"], r["label"], r["question"], self._j(r["facets"]), self._j(r["attached"]),
                  r["status"], r["answer"], self._j(r["cited"]), r["failure"]))
+
+    _LABEL_CHECK_COLS = "project_id, domain_id, field, sample, seed, model, prompt_sha256, shown, report, updated_by, updated_at::text"
+
+    def _label_check(self, project_id, domain_id, field):
+        return self._q(f"SELECT {self._LABEL_CHECK_COLS} FROM label_checks WHERE domain_id = %s AND project_id = %s AND field = %s",
+                       (domain_id, project_id, field), one=True)
+
+    def _put_label_check(self, r, clear_reviews):
+        with self.connect() as conn:
+            conn.execute("INSERT INTO label_checks (project_id, domain_id, field, sample, seed, model, prompt_sha256, shown, report, updated_by) "
+                         "VALUES (%s, %s, %s, %s::jsonb, %s, %s, %s, %s, %s::jsonb, %s) ON CONFLICT (domain_id, field) DO UPDATE SET "
+                         "sample = EXCLUDED.sample, seed = EXCLUDED.seed, model = EXCLUDED.model, prompt_sha256 = EXCLUDED.prompt_sha256, "
+                         "shown = EXCLUDED.shown, report = EXCLUDED.report, updated_by = EXCLUDED.updated_by, updated_at = now()",
+                         (r["project_id"], r["domain_id"], r["field"], self._j(r["sample"]), r["seed"], r["model"], r["prompt_sha256"], r["shown"],
+                          self._j(r["report"]), r["updated_by"]))
+            if clear_reviews:
+                conn.execute("DELETE FROM label_reviews WHERE domain_id = %s AND field = %s", (r["domain_id"], r["field"]))
+
+    def _record_label(self, project_id, domain_id, field, source_id, kind, reviewer, value, note):
+        with self.connect() as conn:
+            if kind == "settle":
+                conn.execute("DELETE FROM label_reviews WHERE domain_id = %s AND field = %s AND source_id = %s AND kind = 'settle'", (domain_id, field, source_id))
+            conn.execute("INSERT INTO label_reviews (project_id, domain_id, field, source_id, kind, reviewer, value, note) VALUES (%s, %s, %s, %s, %s, %s, %s, %s) "
+                         "ON CONFLICT (domain_id, field, source_id, kind, reviewer) DO UPDATE SET value = EXCLUDED.value, note = EXCLUDED.note, decided_at = now()",
+                         (project_id, domain_id, field, source_id, kind, reviewer, value, note))
+
+    def _label_reviews(self, project_id, domain_id, field):
+        return self._q("SELECT project_id, domain_id, field, source_id, kind, reviewer, value, note, decided_at::text FROM label_reviews "
+                       "WHERE domain_id = %s AND project_id = %s AND field = %s ORDER BY source_id, decided_at, reviewer", (domain_id, project_id, field))
 
     def exploration_parts(self, project_id, domain_id, exploration_id):
         self._require_exploration(project_id, domain_id, exploration_id)

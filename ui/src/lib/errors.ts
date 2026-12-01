@@ -39,6 +39,33 @@ const BY_CODE: Record<string, (e: ApiError) => Omit<Explained, 'reasons'>> = {
     message: 'The answer model could not be reached.',
     action: 'Try again in a few minutes.',
   }),
+  nothing_drafted: () => ({
+    title: 'Nothing to check yet',
+    message: 'No study-design labels have been drafted for this domain.',
+    action: 'Draft the labels first, then draw a sample.',
+  }),
+  sample_exists: () => ({
+    title: 'A sample already exists',
+    message: 'Drawing again would clear the reviews made so far.',
+  }),
+  already_reviewed: () => ({
+    title: 'Already reviewed',
+    message: 'Both reviewers have already labelled this paper, so your label can no longer change.',
+  }),
+  invalid_value: () => ({ title: 'Not accepted', message: 'That is not one of the study designs on the list.' }),
+  not_reviewed: () => ({
+    title: 'Not reviewed yet',
+    message: 'Two people need to label this paper before it can be settled.',
+  }),
+  already_agreed: () => ({
+    title: 'Already agreed',
+    message: 'The two reviewers chose the same label, so there is nothing to settle.',
+  }),
+  not_passed: () => ({
+    title: 'Check not passed',
+    message: 'Study design can be shown in Explore only after the check passes.',
+  }),
+  no_sample: () => ({ title: 'No sample', message: 'Draw a sample of papers first.' }),
   not_ready: (e) => ({ title: 'Not ready to publish', message: e.message }),
   not_retryable: (e) => ({ title: 'Cannot retry', message: e.message }),
   not_pdf: () => ({ title: 'Not a PDF', message: 'Only PDF files can be uploaded.' }),
