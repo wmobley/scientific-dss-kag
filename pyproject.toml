@@ -32,6 +32,8 @@ scientific-dss = "scientific_dss_kag.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/scientific_dss_kag"]
+# The built interface (ui/ -> static/app) is git-ignored; without this hatchling would leave it out of the wheel.
+artifacts = ["src/scientific_dss_kag/static/app/**"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "ontology" = "scientific_dss_kag/resources/ontology"

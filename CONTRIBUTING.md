@@ -1,3 +1,5 @@
 # Contributing
 
 Read the README, student guide and design decisions. Install `.[dev]`, run `python -m pytest -q`, and reproduce `scientific-dss benchmark`. Keep the portable ontology separate from backend mappings. Add behavioral tests for provenance, applicability boundaries and unavailable integrations. Substantial/API/schema changes need a reviewed design. Never mark mocked integration tests as live verification. Do not add automated model execution, publication or destructive migration without explicit authorization.
+
+The interface lives in `ui/` (React, TypeScript, Vite, TACC Core-Styles; Node 24 or newer). From `ui/`: `npm ci`, then `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`; the build lands in `src/scientific_dss_kag/static/app` and is git-ignored. Follow the visual and interaction rules in `docs/design/2026-12-01-react-interface.md`; the page's security policy forbids inline scripts and styles, so never use `dangerouslySetInnerHTML`, pop-up select components or modal dialogs that inject style elements (the test setup fails on any injected `<style>`).

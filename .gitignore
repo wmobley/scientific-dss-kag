@@ -16,3 +16,9 @@ planning/published.json
 
 # Service stack secrets (compose.service.yaml)
 .env.service
+
+# The interface (ui/): dependencies, coverage, and the build output that hatch packages from static/app
+ui/node_modules/
+ui/coverage/
+ui/dist/
+src/scientific_dss_kag/static/app/

@@ -36,7 +36,9 @@ or with `scripts/service_bootstrap.py`.
 
 | File | What it does |
 |---|---|
-| `service_api.py` | The query service: sign-in, project checks, domains, uploads, jobs, review, benchmark, publish, ask; serves `static/service.*` |
+| `service_api.py` | The query service: sign-in, project checks, domains, uploads, jobs, review, benchmark, publish, ask; serves the built interface from `static/app` under `/app` |
+| `ui/` | The interface: a React application (TypeScript, Vite, TACC Core-Styles, TanStack Query, Radix for behaviour). `npm run build` writes it to `src/scientific_dss_kag/static/app`, which the wheel and the image include. Design: `docs/design/2026-12-01-react-interface.md` |
+| `scripts/demo_service.py` | The service with seeded in-memory data and stand-in models, for working on the interface without a database or a model endpoint |
 | `auth.py` | Tapis sign-in on the `portals` tenant (userinfo check, 60-second cache, tenant and expiry checks); membership dependencies; development sign-in for loopback |
 | `store.py`, `migrations/002_service.sql` | PostgreSQL store (in-memory version for tests); every project query takes the project id |
 | `repository.py` | Loads a database domain exactly as a directory domain; bounded cache of built domains |
@@ -59,8 +61,26 @@ uv run python scripts/service_bootstrap.py --project gw-team --title "Groundwate
 DSS_SERVICE_MODE=1 DSS_AUTH_MODE=dev uv run uvicorn scientific_dss_kag.api:app --host 127.0.0.1 --port 8093
 ```
 
-Open `http://127.0.0.1:8093/` and use "Local development" with your username (development sign-in works on loopback only and
-refuses to start on a pod). Asking needs the models:
+Open `http://127.0.0.1:8093/` (it redirects to `/app/`) and use "Local development" with your username, or add `?as=<username>`
+to the address (development sign-in works on loopback only and refuses to start on a pod). The interface must have been
+built first:
+
+```bash
+cd ui && npm ci && npm run build        # Node 24 or newer; writes src/scientific_dss_kag/static/app
+```
+
+To work on the interface itself, run the Vite dev server beside the service and open `http://127.0.0.1:5175/app/?as=<you>`;
+it proxies the API paths to port 8093 (`DSS_API_URL` changes the target):
+
+```bash
+cd ui && npm run dev
+```
+
+Without a database or models, `uv run python scripts/demo_service.py` serves the whole interface on port 8099 with
+seeded data (a published and a draft domain, review questions, uploads, jobs, a worked exploration) as `alice` (admin),
+`rita` (reviewer) or `max` (member) through `?as=`. Its responses are also the interface tests' fixtures.
+
+Asking needs the models:
 
 - **Search models from a running Vista job:** `DSS_SEARCH_MODELS=vista` plus the job's `DSS_INFER_*` settings (`work/vista-<job>.env`).
 - **Answers from Tejas:** `OPENAI_API_KEY` (or `DSS_GATEWAY_URL` and `DSS_GATEWAY_TOKEN` through the gateway).

@@ -1,0 +1,248 @@
+/**
+ * Shapes of the service's JSON, written from the return statements in service_api.py and explorer.py (the API declares
+ * request models but no response models, so these cannot be generated). tests/test_service_api.py checks that every
+ * route of the app appears in lib/api.ts, so a new route fails the suite until the client follows.
+ */
+
+export type Role = 'member' | 'reviewer' | 'admin';
+export type DomainStatus = 'draft' | 'published' | string;
+
+export interface Me {
+  username: string;
+  projects: Record<string, Role>;
+  can_create_projects: boolean;
+  has_access: boolean;
+}
+
+export interface AuthConfig {
+  client_id: string;
+  authorize_url: string;
+  logout_url: string;
+}
+
+export interface Coverage {
+  ingested: number;
+  cited: number;
+  missing?: string[];
+}
+
+export interface ScorecardSet {
+  questions: number;
+  agreement_no_answer_as_zero: number | null;
+  paper_recall: number | null;
+  fact_passage_recall: number | null;
+  ceiling: string | null;
+}
+
+export interface Scorecard {
+  run_id: string | null;
+  corpus_version: string | null;
+  sets: Record<string, ScorecardSet>;
+  coverage: Coverage | null;
+}
+
+export interface DomainSummary {
+  id: string;
+  project_id: string;
+  title: string;
+  status: DomainStatus;
+  role: Role;
+  published_at: string | null;
+  scorecard: Scorecard | null;
+}
+
+export interface DomainDetail extends DomainSummary {
+  coverage: Coverage | null;
+  created_by?: string;
+  created_at?: string;
+}
+
+export interface Citation {
+  id: string;
+  source_id: string | null;
+  title: string | null;
+  year: number | null;
+  layer?: string;
+  score?: number;
+}
+
+export interface Passage {
+  id: string;
+  source_id: string;
+  title: string | null;
+  passage: string;
+}
+
+export interface Claim {
+  text: string;
+  evidence_ids: string[];
+}
+
+export interface Answer {
+  status: 'answered' | 'abstained' | 'failed' | string;
+  text?: string | null;
+  claims?: Claim[];
+  gaps?: string[];
+  uncertainties?: string[];
+  failure?: { code?: string; message?: string } | null;
+}
+
+export type AskMode = 'plain' | 'in_depth';
+
+export interface AskResponse {
+  mode: AskMode;
+  experimental: boolean;
+  answer: Answer;
+  citations: Citation[];
+  scorecard: Scorecard | null;
+}
+
+// ---- review ----
+
+export type QuestionSet = 'research' | 'paragraphs' | 'sentences' | 'human' | string;
+export type QuestionStatus = 'accepted' | 'pending' | 'rejected' | 'disagreement';
+export type Decision = 'accept' | 'edit' | 'reject';
+
+export interface LinkedQuestion {
+  id: string;
+  query: string;
+}
+
+export interface QuestionCase {
+  query?: string;
+  rubric?: string;
+  section?: string;
+  parent?: string;
+  kind?: string;
+  expected_sources?: string[];
+  cited_not_ingested?: number;
+  linked_questions?: { paragraph?: LinkedQuestion[]; sentence?: LinkedQuestion[] };
+  [key: string]: unknown;
+}
+
+export interface Question {
+  id: string;
+  question_set: QuestionSet;
+  origin: string;
+  case: QuestionCase;
+  check: { supported?: boolean } | null;
+  my_decision: Decision | null;
+  status: QuestionStatus;
+  reviews: number;
+  agreed: { query?: string; rubric?: string } | null;
+}
+
+export interface QuestionsResponse {
+  questions: Question[];
+  required_reviewers: number;
+  accepted: number;
+  pending: string[];
+  rejected: string[];
+  disagreements: { id: string }[];
+}
+
+// ---- build ----
+
+export interface Upload {
+  id: string;
+  filename: string;
+  bytes: number;
+  sha256?: string;
+  reference_key: string | null;
+  uploaded_by?: string;
+  pages?: number | null;
+  match?: { key?: string } | null;
+  extraction?: { ok?: boolean } | null;
+}
+
+export interface UploadsResponse {
+  uploads: Upload[];
+  coverage: Coverage | null;
+}
+
+export type JobKind = 'process' | 'check' | 'benchmark';
+export type JobState = 'queued' | 'running' | 'waiting' | 'done' | 'failed' | 'cancelled' | string;
+
+export interface Job {
+  id: string;
+  domain_id: string;
+  kind: JobKind | string;
+  state: JobState;
+  step: string | null;
+  error: string | null;
+  requested_by?: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface Member {
+  username: string;
+  role: Role;
+}
+
+export interface Reference {
+  key: string;
+  title?: string | null;
+  doi?: string | null;
+  year?: number | null;
+}
+
+// ---- explore ----
+
+export type PartKind = 'part' | 'subpart' | 'followup';
+export type PartStatus = 'pending' | 'running' | 'answered' | 'failed' | 'stale';
+
+export interface AttachedPaper {
+  source_id: string;
+  cited: boolean | null;
+  title: string | null;
+  year: number | null;
+  summary: string | null;
+  findings: string[];
+}
+
+export interface Part {
+  id: string;
+  parent_id: string | null;
+  kind: PartKind;
+  position: number;
+  label: string;
+  question: string;
+  facets: string[];
+  status: PartStatus;
+  answer: string | null;
+  cited: string[];
+  failure: string | null;
+  attached: AttachedPaper[];
+}
+
+export interface ExplorationSummary {
+  id: string;
+  question: string;
+  axis: string | null;
+  status: string;
+  created_by: string;
+  created_at: string;
+  promoted_question_id: string | null;
+}
+
+export interface Exploration extends ExplorationSummary {
+  overview: string | null;
+  overview_cited: string[] | null;
+  can_delete: boolean;
+  parts: Part[];
+  citations: Record<string, Citation>;
+}
+
+export interface PartInput {
+  id?: string;
+  label: string;
+  question: string;
+  facets: string[];
+}
+
+export interface ApiErrorDetail {
+  code?: string;
+  message?: string;
+  reasons?: string[];
+}

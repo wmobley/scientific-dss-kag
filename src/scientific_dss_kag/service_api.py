@@ -10,6 +10,7 @@ import contextlib
 import hashlib
 import logging
 import os
+import re
 import secrets
 import threading
 import time
@@ -21,7 +22,7 @@ from types import SimpleNamespace
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from pydantic import BaseModel, Field
 
 from . import __version__
@@ -37,6 +38,20 @@ PLAIN_CONFIG = "vector-vista-xrerank64-cap1"
 IN_DEPTH_CONFIG = "extended-vista-xrerank64-cap1"
 MAX_JSON_BYTES = 64 * 1024
 PDF_MAGIC = b"%PDF-"
+
+# The interface (ui/, built into static/app) is served under this prefix, which no API route may start with
+# (tests/test_service_api.py checks). Bundles are fingerprinted, so they may be cached for a year; pages never are.
+PAGE_PREFIX = "/app"
+ASSET_NAME = re.compile(r"[A-Za-z0-9._-]{1,200}")
+ASSET_TYPES = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon",
+               ".otf": "font/otf", ".ttf": "font/ttf", ".woff": "font/woff", ".woff2": "font/woff2", ".map": "application/json", ".txt": "text/plain"}
+CONTENT_SECURITY_POLICY = ("default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+                           "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+MISSING_INTERFACE_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Domain Evidence</title></head>
+<body style="font-family: system-ui, sans-serif; max-width: 40em; margin: 4em auto; line-height: 1.5">
+<h1>Interface not built</h1>
+<p>The API is running, but the interface has not been built in this checkout. Run <code>npm ci &amp;&amp; npm run build</code>
+in <code>ui/</code>, then reload. The container image always ships the built interface.</p></body></html>"""
 
 
 def _int_env(name, default):
@@ -175,7 +190,7 @@ class HumanQuestionRequest(BaseModel):
     expected_sources: list[str] = Field(default_factory=list, max_length=20)
 
 
-def create_service_app(store=None, authenticator=None, models=None, upload_dir=None, limits=None, cache=None, project_creators=None):
+def create_service_app(store=None, authenticator=None, models=None, upload_dir=None, limits=None, cache=None, project_creators=None, app_dir=None):
     store = store if store is not None else store_from_env()
     authenticator = authenticator or authenticator_from_env()
     limits = limits or Limits()
@@ -231,9 +246,8 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
                  response.status_code, principal.username if principal else "-", int((time.monotonic() - started) * 1000))
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
-        response.headers["Cache-Control"] = "no-store"
-        response.headers["Content-Security-Policy"] = ("default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; "
-                                                       "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        response.headers.setdefault("Cache-Control", "no-store")  # the fingerprinted interface bundles set their own
+        response.headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY
         return response
 
     @app.exception_handler(NotFound)
@@ -249,14 +263,43 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
     def health():
         return {"status": "ok", "version": __version__, "service": True}
 
-    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
-    def index():
-        return HTMLResponse(files("scientific_dss_kag").joinpath("static/service.html").read_text())
+    # ---- the interface: a React application built into static/app, served under /app (docs/design/2026-12-01-react-interface.md) ----
+    pages = Path(app_dir) if app_dir is not None else files("scientific_dss_kag").joinpath("static/app")
 
-    @app.get("/oauth2/callback", response_class=HTMLResponse, include_in_schema=False)
+    def page():
+        index = pages.joinpath("index.html")
+        if not index.is_file():  # a source checkout without `npm run build`; the image build asserts the file exists
+            return HTMLResponse(MISSING_INTERFACE_PAGE, headers={"Cache-Control": "no-store"})
+        return HTMLResponse(index.read_text(), headers={"Cache-Control": "no-store"})
+
+    @app.get("/", include_in_schema=False)
+    def index():
+        return RedirectResponse(url=PAGE_PREFIX + "/", status_code=307)
+
+    @app.api_route(PAGE_PREFIX, methods=["GET", "HEAD"], include_in_schema=False)
+    @app.api_route(PAGE_PREFIX + "/", methods=["GET", "HEAD"], include_in_schema=False)
+    def app_index():
+        return page()
+
+    @app.api_route(PAGE_PREFIX + "/assets/{name}", methods=["GET", "HEAD"], include_in_schema=False)
+    def app_asset(name: str):
+        # Fingerprinted bundles: a name check instead of a filesystem join with user input, then a year-long cache.
+        if not ASSET_NAME.fullmatch(name) or not pages.joinpath("assets", name).is_file():
+            raise HTTPException(404, {"code": "not_found", "message": "Not found."})
+        return Response(pages.joinpath("assets", name).read_bytes(), media_type=ASSET_TYPES.get(Path(name).suffix, "application/octet-stream"),
+                        headers={"Cache-Control": "public, max-age=31536000, immutable"})
+
+    @app.api_route(PAGE_PREFIX + "/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
+    def app_page(path: str):
+        # Every other address under /app is a page route of the interface (its router reads the address), except the icon.
+        if path == "favicon.svg" and pages.joinpath(path).is_file():
+            return Response(pages.joinpath(path).read_bytes(), media_type="image/svg+xml")
+        return page()
+
+    @app.api_route("/oauth2/callback", methods=["GET", "HEAD"], include_in_schema=False)
     def oauth2_callback():
-        # Tapis returns here after sign-in with the token in the URL fragment; the page itself reads it (MINT's pattern).
-        return HTMLResponse(files("scientific_dss_kag").joinpath("static/service.html").read_text())
+        # Tapis returns here after sign-in with the token in the URL fragment; the interface reads it before it renders.
+        return page()
 
     @app.get("/auth-config", include_in_schema=False)
     def auth_config():
@@ -264,20 +307,6 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
         base = "https://portals.tapis.io"  # the only sign-in tenant auth.TapisTokenVerifier accepts
         return {"client_id": os.environ.get("DSS_OAUTH_CLIENT_ID", "").strip() or DEFAULT_OAUTH_CLIENT_ID,
                 "authorize_url": base + "/v3/oauth2/authorize", "logout_url": base + "/v3/oauth2/logout"}
-
-    @app.get("/service.js", include_in_schema=False)
-    def index_js():
-        return Response(files("scientific_dss_kag").joinpath("static/service.js").read_text(), media_type="text/javascript")
-
-    @app.get("/service.css", include_in_schema=False)
-    def index_css():
-        return Response(files("scientific_dss_kag").joinpath("static/service.css").read_text(), media_type="text/css")
-
-    @app.get("/logos/{name}", include_in_schema=False)
-    def logo(name: str):
-        if name not in LOGOS:
-            raise HTTPException(404, {"code": "not_found", "message": "Not found."})
-        return Response(files("scientific_dss_kag").joinpath(f"static/logos/{name}").read_bytes(), media_type="image/png")
 
     # ---- the signed-in user ----
     @app.get("/me")
@@ -566,7 +595,6 @@ def _stale(job):
 
 
 DEFAULT_OAUTH_CLIENT_ID = "dsskag-prod"  # Tapis OAuth client on portals, callback https://dsskagapi.pods.portals.tapis.io/oauth2/callback
-LOGOS = frozenset({"tacc-white.png", "utaustin-white.png"})  # TACC and UT Austin marks, as in MINT's DYNAMO interface
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 
 

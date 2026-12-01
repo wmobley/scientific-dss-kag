@@ -18,6 +18,8 @@ uvicorn scientific_dss_kag.api:app --host 127.0.0.1 --port 8091
 
 Open [the student workbench](http://127.0.0.1:8091) or [API docs](http://127.0.0.1:8091/docs). Port 8091 is a proposed local research-demo port, not a deployed DSO service assignment; use another free port if needed.
 
+The deployed domain evidence service (`DSS_SERVICE_MODE=1`, [docs/service.md](docs/service.md)) has its own interface in [`ui/`](ui/): a React application styled with TACC Core-Styles, built with `cd ui && npm ci && npm run build` (Node 24 or newer) and served by the API under `/app`. `uv run python scripts/demo_service.py` runs the whole service with seeded data and no models for working on it.
+
 ```bash
 scientific-dss benchmark --k 3 > benchmark.json
 curl -s http://127.0.0.1:8091/retrieve -H 'Content-Type: application/json' \
