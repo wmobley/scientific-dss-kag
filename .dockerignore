@@ -7,3 +7,7 @@ work
 dist
 .env.service
 data
+ui/node_modules
+ui/dist
+ui/coverage
+src/scientific_dss_kag/static/app

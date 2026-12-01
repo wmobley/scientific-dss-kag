@@ -2,15 +2,30 @@
 #   query service (default):  uvicorn scientific_dss_kag.api:app
 #   worker:                   python -m scientific_dss_kag.worker
 # No secrets are baked in; everything comes from environment variables at run time (see .env.service.example).
+#
+# Stage 1 builds the interface (ui/, React) into src/scientific_dss_kag/static/app; stage 2 installs the package with
+# that folder inside it (pyproject lists it as a hatch artifact), so the API serves the interface under /app.
+
+FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS ui
+WORKDIR /build/ui
+COPY ui/package.json ui/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY ui/ ./
+# vite.config.ts writes to ../src/scientific_dss_kag/static/app relative to ui/, so the output lands in /build/src/...
+RUN npm run build && test -f /build/src/scientific_dss_kag/static/app/index.html
+
 FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
 WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
+COPY --from=ui /build/src/scientific_dss_kag/static/app ./src/scientific_dss_kag/static/app
 COPY ontology ./ontology
 COPY domains ./domains
 COPY knowledge ./knowledge
 COPY experiments/benchmarks ./experiments/benchmarks
-RUN pip install --no-cache-dir . \
+RUN test -f src/scientific_dss_kag/static/app/index.html \
+    && pip install --no-cache-dir . \
+    && python -c "from importlib.resources import files; assert files('scientific_dss_kag').joinpath('static/app/index.html').is_file(), 'interface missing from the installed package'" \
     && useradd --uid 10001 --create-home researcher \
     && mkdir -p /data/uploads /data/vectors && chown researcher /data/uploads /data/vectors
 USER researcher

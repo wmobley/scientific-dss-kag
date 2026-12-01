@@ -2,6 +2,7 @@
 and a plain and an in-depth question answered end to end with stand-in models (no network)."""
 import json
 import re
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -13,7 +14,10 @@ from scientific_dss_kag.repository import import_file_domain, import_file_layer
 from scientific_dss_kag.service_api import Limits, ServiceModels, create_service_app
 from scientific_dss_kag.store import MemoryStore
 
-PUBLIC_PATHS = {"/health", "/", "/service.js", "/service.css", "/logos/{name}", "/oauth2/callback", "/auth-config", "/openapi.json"}
+PUBLIC_PATHS = {"/health", "/", "/app", "/app/", "/app/assets/{name}", "/app/{path:path}", "/oauth2/callback", "/auth-config", "/openapi.json"}
+# The page routes of the interface (ui/src/router.tsx); each must be served as the page and must not shadow an API GET.
+PAGE_ROUTES = ["/app/", "/app/domains/vbd/ask", "/app/domains/vbd/explore", "/app/domains/vbd/explore/x-1", "/app/domains/vbd/review",
+               "/app/domains/vbd/build", "/app/projects/team-a/members", "/app/manage"]
 
 
 class HeaderAuth:
@@ -64,6 +68,16 @@ class FakeChat:
         return ChatReply(json.dumps({"useful": ["yes"] * n, "missing": "", "follow_ups": []}), "stop", "fake")
 
 
+def built_interface(tmp_path):
+    """A stand-in for ui/'s build output: an index page and one fingerprinted bundle."""
+    app_dir = tmp_path / "app"
+    (app_dir / "assets").mkdir(parents=True)
+    (app_dir / "index.html").write_text('<!doctype html><html><head><script type="module" src="/app/assets/index-abc123.js"></script></head><body><div id="root"></div></body></html>')
+    (app_dir / "assets" / "index-abc123.js").write_text("console.log('interface')")
+    (app_dir / "favicon.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg'/>")
+    return app_dir
+
+
 @pytest.fixture
 def env(tmp_path):
     store = MemoryStore()
@@ -78,7 +92,7 @@ def env(tmp_path):
     models = ServiceModels(answer_chat=chat, embedder=FakeEmbedder(), rerank=fake_rerank, answer_model="fake")
     app = create_service_app(store=store, authenticator=HeaderAuth(), models=models, upload_dir=tmp_path / "uploads",
                              limits=Limits(user_daily=5, project_daily=100, in_depth_user_daily=4, upload_bytes=1024 * 1024, uploads_per_domain=3),
-                             project_creators={"alice"})
+                             project_creators={"alice"}, app_dir=built_interface(tmp_path))
     return TestClient(app), store, chat
 
 
@@ -210,7 +224,7 @@ def test_sign_in_config_and_callback_page_are_public(env, monkeypatch):
     monkeypatch.setenv("DSS_OAUTH_CLIENT_ID", "dsskag-dev")
     assert client.get("/auth-config").json()["client_id"] == "dsskag-dev"
     page = client.get("/oauth2/callback")
-    assert page.status_code == 200 and 'id="signin-tacc"' in page.text  # the page reads the token from the fragment itself
+    assert page.status_code == 200 and 'id="root"' in page.text  # the interface reads the token from the fragment before it renders
 
 
 def test_a_domain_without_prepared_vectors_is_refused_at_once(env, tmp_path, monkeypatch):
@@ -252,13 +266,74 @@ def test_vector_folders_exist_for_every_domain_and_new_ones(tmp_path, monkeypatc
     assert store.domain_ids() == ["vbd", "viz"]
 
 
-def test_logos_are_served_and_nothing_else_from_that_path(env):
+def test_the_interface_is_served_under_app(env):
     client, _, _ = env
-    for name in ("tacc-white.png", "utaustin-white.png"):
-        response = client.get(f"/logos/{name}")
-        assert response.status_code == 200 and response.headers["content-type"] == "image/png" and response.content[:8] == b"\x89PNG\r\n\x1a\n"
-    assert client.get("/logos/service.js").status_code == 404
-    assert client.get("/logos/..%2Fservice.html").status_code == 404
+    home = client.get("/", follow_redirects=False)
+    assert home.status_code == 307 and home.headers["location"] == "/app/"
+    for route in PAGE_ROUTES:
+        page = client.get(route)
+        assert page.status_code == 200 and 'id="root"' in page.text and page.headers["cache-control"] == "no-store", route
+        assert page.headers["content-security-policy"] == ("default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+                                                           "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+    assert client.head("/app/domains/vbd/ask").status_code == 200
+    assert client.get("/app/domains/vbd/ask/", follow_redirects=False).status_code in (200, 307)
+    icon = client.get("/app/favicon.svg")
+    assert icon.status_code == 200 and icon.headers["content-type"].startswith("image/svg+xml")
+
+
+def test_bundles_are_cached_for_a_year_and_nothing_else_is_served_from_assets(env):
+    client, _, _ = env
+    bundle = client.get("/app/assets/index-abc123.js")
+    assert bundle.status_code == 200 and bundle.headers["content-type"].startswith("text/javascript")
+    assert bundle.headers["cache-control"] == "public, max-age=31536000, immutable"  # the middleware keeps the route's header
+    assert client.get("/app/assets/missing.js").status_code == 404
+    for sneaky in ("/app/assets/..%2Findex.html", "/app/assets/../index.html", "/app/assets/%2e%2e/index.html"):
+        response = client.get(sneaky)  # either refused, or routed as a page address: never a file read outside assets/
+        assert response.status_code == 404 or ('id="root"' in response.text and response.headers["cache-control"] == "no-store"), sneaky
+        assert "console.log" not in response.text
+
+
+def test_no_api_route_can_shadow_a_page_route(env):
+    client, _, _ = env
+    page_paths = {"/app", "/app/", "/app/assets/{name}", "/app/{path:path}", "/oauth2/callback"}
+    for route in client.app.routes:
+        path = getattr(route, "path", None)
+        if path is None or path in page_paths:
+            continue
+        assert not path.startswith("/app"), f"{path} would shadow the interface's pages"
+        assert not path.startswith("/oauth2"), path
+    # every page route in the interface's router is GET-served as the page, so no API GET shares its path
+    for route in PAGE_ROUTES:
+        api_paths = {getattr(r, "path", "") for r in client.app.routes if "GET" in (getattr(r, "methods", None) or set())}
+        assert route not in api_paths or route.startswith("/app"), route
+
+
+def test_without_a_built_interface_the_api_still_serves_a_hint(tmp_path):
+    store = MemoryStore()
+    store.create_project("team-a", "Team A", "alice")
+    models = ServiceModels(answer_chat=FakeChat(), embedder=FakeEmbedder(), rerank=fake_rerank, answer_model="fake")
+    app = create_service_app(store=store, authenticator=HeaderAuth(), models=models, upload_dir=tmp_path / "uploads",
+                             limits=Limits(user_daily=5, project_daily=100, in_depth_user_daily=4, upload_bytes=1024, uploads_per_domain=3),
+                             project_creators=set(), app_dir=tmp_path / "nowhere")
+    client = TestClient(app)
+    page = client.get("/app/")
+    assert page.status_code == 200 and "Interface not built" in page.text
+    assert client.get("/app/assets/index-abc123.js").status_code == 404
+
+
+def test_every_api_route_is_named_in_the_interface_client(env):
+    """ui/src/lib/api.ts lists every route; a new or renamed route fails here until the client follows."""
+    client, _, _ = env
+    source = (Path(__file__).resolve().parents[1] / "ui" / "src" / "lib" / "api.ts").read_text()
+    skip = PUBLIC_PATHS | {"/openapi.json", "/docs", "/docs/oauth2-redirect", "/redoc", "/app/{path:path}"}
+    for route in client.app.routes:
+        path = getattr(route, "path", None)
+        if path is None or path in skip or not hasattr(route, "dependant"):
+            continue
+        # the client writes `${enc(id)}` where the API has `{domain_id}`; compare the literal segments
+        literal = re.sub(r"\{[^}]+\}", "", path).rstrip("/")
+        segments = [seg for seg in literal.split("/") if seg]
+        assert all(seg in source for seg in segments), f"{path} is not called by ui/src/lib/api.ts"
 
 
 def test_uploads_check_type_size_quota_and_duplicates(env, tmp_path):

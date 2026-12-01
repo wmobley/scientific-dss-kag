@@ -22,6 +22,7 @@ on:
       - ".dockerignore"
       - "pyproject.toml"
       - "src/**"
+      - "ui/**"
       - "ontology/**"
       - "domains/**"
       - "knowledge/**"
@@ -34,6 +35,7 @@ on:
       - ".dockerignore"
       - "pyproject.toml"
       - "src/**"
+      - "ui/**"
       - ".github/workflows/build-images.yml"
   workflow_dispatch:
 
