@@ -45,8 +45,10 @@ export function LabelCheck({ domainId }: { domainId: string }) {
         Study design labels
       </h2>
       <p className="dss-muted">
-        Check the model's study-design labels before they are shown in Explore. Two people label each paper without
-        seeing the model's label or each other's.
+        Check the model's study-design labels before they are shown in Explore.{' '}
+        {(view?.reviewers_required ?? 1) === 1
+          ? "One reviewer labels each paper without seeing the model's label."
+          : "Two people label each paper without seeing the model's label or each other's."}
       </p>
       {q.isPending ? <Skeleton lines={4} /> : null}
       {q.isError ? <ErrorMessage error={q.error} /> : null}
@@ -159,7 +161,8 @@ function ReportPanel({ domainId, view }: { domainId: string; view: LabelCheckVie
     <section aria-label="Agreement report" className="c-card dss-card flex flex-col gap-sm p-md">
       <div className="dss-item__head">
         <strong>
-          {report.agreed} of {report.papers} papers agreed · {report.reviewed} reviewed by two people
+          {report.agreed} of {report.papers} papers agreed · {report.reviewed} reviewed
+          {(report.reviewers_required ?? 1) === 2 ? ' by two people' : ''}
         </strong>
         <Pill tone={status.tone}>{status.text}</Pill>
       </div>
@@ -176,7 +179,7 @@ function ReportPanel({ domainId, view }: { domainId: string; view: LabelCheckVie
           </tr>
         </thead>
         <tbody>
-          <AgreementRow title="People vs each other" a={report.person_vs_person} />
+          {report.person_vs_person ? <AgreementRow title="People vs each other" a={report.person_vs_person} /> : null}
           <AgreementRow title="Model vs agreed label" a={report.model_vs_agreed} />
           <AgreementRow title="Model run 1 vs run 2" a={report.model_vs_rerun} />
         </tbody>
@@ -265,7 +268,7 @@ function PaperRow({
       ) : p.can_review ? (
         <ReviewForm domainId={domainId} view={view} paper={p} name={name} />
       ) : (
-        <p className="dss-small dss-muted">Two people have already reviewed this paper.</p>
+        <p className="dss-small dss-muted">This paper has already been reviewed.</p>
       )}
     </article>
   );

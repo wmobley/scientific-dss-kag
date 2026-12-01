@@ -73,36 +73,37 @@ def test_members_cannot_check_labels_and_nothing_exists_before_a_sample(env):
     assert client.get("/domains/vbd/labels/quality", headers=as_("rita")).status_code == 404  # phase 1b
 
 
-def test_blind_review_settle_report_and_show(env):
+def test_one_reviewer_design_check_report_and_show(env):
     client, store, cards = env
     drawn = client.post(f"{URL}/sample", json={}, headers=as_("rita")).json()
     sample = [p["source_id"] for p in drawn["papers"]]
-    assert len(sample) == min(40, len(cards)) and drawn["sample"]["model"] == "Qwen3-32B"
+    assert len(sample) == min(20, len(cards)) and drawn["reviewers_required"] == 1 and drawn["sample"]["model"] == "Qwen3-32B"
     assert client.post(f"{URL}/sample", json={}, headers=as_("ravi")).status_code == 409  # replacing needs replace: true
     model = {c["source_id"]: c["design"] for c in cards}
-    first = sample[0]
+    first, second = sample[0], sample[1]
 
-    view = client.put(f"{URL}/papers/{first}", json={"value": model[first]}, headers=as_("rita")).json()
-    row = next(p for p in view["papers"] if p["source_id"] == first)
-    assert row["my_value"] == model[first] and row["revealed"] is False and "model" not in row  # blind until both have reviewed
-    other = next(p for p in client.get(URL, headers=as_("ravi")).json()["papers"] if p["source_id"] == first)
-    assert other["reviews"] == 1 and "review_values" not in other and other["my_value"] is None
-    assert client.put(f"{URL}/papers/{first}", json={"value": "not a design"}, headers=as_("ravi")).status_code == 422
-
+    blind = next(p for p in client.get(URL, headers=as_("rita")).json()["papers"] if p["source_id"] == first)
+    assert blind["revealed"] is False and "model" not in blind  # the model's label is hidden until the paper is reviewed
+    assert client.put(f"{URL}/papers/{first}", json={"value": "not a design"}, headers=as_("rita")).status_code == 422
     wrong = next(d for d in DESIGNS if d != model[first])
-    row = next(p for p in client.put(f"{URL}/papers/{first}", json={"value": wrong}, headers=as_("ravi")).json()["papers"] if p["source_id"] == first)
-    assert row["revealed"] and row["model"] == model[first] and row["needs_settle"] and row["agreed"] is None
-    assert client.put(f"{URL}/papers/{first}", json={"value": wrong}, headers=as_("rosa")).status_code == 409  # a third review is refused
-    row = next(p for p in client.put(f"{URL}/papers/{first}/settle", json={"value": model[first]}, headers=as_("rosa")).json()["papers"]
-               if p["source_id"] == first)
-    assert row["agreed"] == model[first] and not row["needs_settle"]
+    row = next(p for p in client.put(f"{URL}/papers/{first}", json={"value": wrong}, headers=as_("rita")).json()["papers"] if p["source_id"] == first)
+    assert row["revealed"] and row["model"] == model[first] and row["agreed"] == wrong and not row["needs_settle"]  # one review stands
+    assert client.put(f"{URL}/papers/{first}", json={"value": wrong}, headers=as_("ravi")).status_code == 409  # already reviewed
+    assert client.put(f"{URL}/papers/{first}/settle", json={"value": model[first]}, headers=as_("ravi")).status_code == 409  # nothing to settle
 
-    for sid in sample[1:]:
-        client.put(f"{URL}/papers/{sid}", json={"value": model[sid]}, headers=as_("rita"))
-        view = client.put(f"{URL}/papers/{sid}", json={"value": model[sid]}, headers=as_("ravi")).json()
+    row = next(p for p in client.put(f"{URL}/papers/{second}", json={"value": None, "note": "unclear"}, headers=as_("ravi")).json()["papers"]
+               if p["source_id"] == second)
+    assert row["needs_settle"] and row["agreed"] is None  # "can't tell" needs settling
+    row = next(p for p in client.put(f"{URL}/papers/{second}/settle", json={"value": model[second]}, headers=as_("rosa")).json()["papers"]
+               if p["source_id"] == second)
+    assert row["agreed"] == model[second]
+
+    for sid in sample[2:]:
+        view = client.put(f"{URL}/papers/{sid}", json={"value": model[sid]}, headers=as_("rita")).json()
     report = view["report"]
-    assert report["complete"] and report["passed"] and report["model_vs_agreed"]["agree"] == 1.0 and report["model_vs_rerun"]["agree"] == 1.0
-    assert report["person_vs_person"]["agree"] < 1.0 and view["can_show"] and not view["shown"]
+    assert report["complete"] and report["person_vs_person"] is None and report["model_vs_rerun"]["agree"] == 1.0
+    assert report["model_vs_agreed"]["agree"] == round((len(sample) - 1) / len(sample), 3)
+    assert report["passed"] is (report["model_vs_agreed"]["agree"] >= 0.80) and view["can_show"] is report["passed"]
 
     eid, plan = _planned(client, user="rita")
     pid = plan["parts"][0]["id"]
@@ -123,6 +124,17 @@ def test_blind_review_settle_report_and_show(env):
     assert all("design" not in a for a in attached)
     redrawn = client.post(f"{URL}/sample", json={}, headers=as_("rita")).json()  # a stale sample can be redrawn without replace
     assert not redrawn["stale"] and redrawn["report"]["reviewed"] == 0
+
+
+def test_two_reviewer_rules_for_quality():
+    rev = lambda who, value, t: {"source_id": "p", "kind": "review", "reviewer": who, "value": value, "decided_at": t}  # noqa: E731
+    rows = [rev("rita", "yes", "1"), rev("ravi", "no", "2"), rev("rosa", "yes", "3")]
+    reviews, settled = lc.paper_state(rows, "p", required=2)
+    assert [r["reviewer"] for r in reviews] == ["rita", "ravi"] and settled is None  # only the first two count
+    assert lc.agreed_value(reviews, None, 2) is None and lc.agreed_value(reviews, "yes", 2) == "yes"
+    assert lc.agreed_value(reviews[:1], None, 2) is None  # one of two reviews is not enough
+    assert lc.agreed_value([rev("rita", "yes", "1"), rev("ravi", "yes", "2")], None, 2) == "yes"
+    assert lc.agreed_value(reviews[:1], None, 1) == "yes" and lc.agreed_value([rev("rita", None, "1")], None, 1) is None
 
 
 def test_show_is_refused_until_the_check_passes(env):

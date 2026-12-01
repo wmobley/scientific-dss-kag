@@ -1,9 +1,10 @@
 """Spot-checking model-drafted paper labels in the Review tab (docs/design/2026-12-01-corpus-overview-and-quality-grades.md,
 revision 3).
 
-A reviewer draws a sample of up to 40 papers whose label (for now: study design) the model drafted. Two different reviewers
-label each paper blind: neither the model's value nor the other reviewer's is shown until both have submitted. Matching
-reviews agree automatically; differing ones are settled by any reviewer. The report compares person with person, model
+A reviewer draws a sample of papers whose label the model drafted (study design: 20 papers, one reviewer, since 2026-12-01;
+quality: 40 papers, two reviewers). Reviewers label blind: the model's value (and the other reviewer's) stays hidden until
+the required reviews are in. With two reviewers, matching reviews agree automatically and differing ones are settled by any
+reviewer; with one, the review is the agreed value (an empty "can't tell" needs settling). The report compares person with person, model
 with the agreed value, and the model's two runs (raw agreement with a Wilson interval, Gwet's AC1 with a bootstrap
 interval). When every sampled paper has an agreed value and the model meets the pass mark, any reviewer can show the field
 for the domain; the decision is stored with the drafts' model and prompt hash, so a re-draft hides the field again
@@ -21,6 +22,8 @@ from .domain import use_repository
 from .repository import StoreRepository
 
 SAMPLE_SIZE = 40
+SAMPLE_SIZES = {"design": 20, "quality": 40}  # design: one reviewer, 20 papers (user, 2026-12-01); quality keeps the two-person check
+REVIEWERS_REQUIRED = {"design": 1, "quality": 2}
 PER_STRATUM = 2
 SEED = 7
 PASS_MARKS = {"design": 0.80, "quality": 0.70}
@@ -93,40 +96,44 @@ def drafts_origin(cards, field):
     return origins.most_common(1)[0][0] if origins else (None, None)
 
 
-def paper_state(rows, source_id):
-    """(first two reviews by different reviewers, settled value or None) for one paper."""
+def paper_state(rows, source_id, required=2):
+    """(the first `required` reviews by different reviewers, settled value or None) for one paper."""
     reviews, seen = [], set()
     for r in rows:
         if r["source_id"] == source_id and r["kind"] == "review" and r["reviewer"] not in seen:
             seen.add(r["reviewer"]); reviews.append(r)
     settled = next((r["value"] for r in rows if r["source_id"] == source_id and r["kind"] == "settle"), None)
-    return reviews[:2], settled
+    return reviews[:required], settled
 
 
-def agreed_value(reviews, settled):
-    if len(reviews) == 2 and reviews[0]["value"] is not None and reviews[0]["value"] == reviews[1]["value"]:
+def agreed_value(reviews, settled, required=2):
+    """One reviewer's value stands on its own when one is required; two must match; otherwise the settled value."""
+    if required == 1 and len(reviews) == 1 and reviews[0]["value"] is not None:
+        return reviews[0]["value"]
+    if required == 2 and len(reviews) == 2 and reviews[0]["value"] is not None and reviews[0]["value"] == reviews[1]["value"]:
         return reviews[0]["value"]
     return settled
 
 
 def build_report(field, sample, cards_by_id, rows):
-    cats = list(DESIGNS)
+    cats, required = list(DESIGNS), REVIEWERS_REQUIRED[field]
     person, model_agreed, model_rerun, agreed_count, reviewed = [], [], [], 0, 0
     for sid in sample:
         card = cards_by_id.get(sid, {})
-        reviews, settled = paper_state(rows, sid)
-        agreed = agreed_value(reviews, settled)
-        if len(reviews) == 2:
+        reviews, settled = paper_state(rows, sid, required)
+        agreed = agreed_value(reviews, settled, required)
+        if len(reviews) == required:
             reviewed += 1
-            person.append((reviews[0]["value"], reviews[1]["value"]))
+            if required == 2:
+                person.append((reviews[0]["value"], reviews[1]["value"]))
         agreed_count += agreed is not None
         model_agreed.append((card.get(field), agreed))
         model_rerun.append((card.get(field), (card.get("descriptors_rerun") or {}).get(field)))
     mc = agreement(model_agreed, cats)
     complete = bool(sample) and agreed_count == len(sample)
     return {"papers": len(sample), "reviewed": reviewed, "agreed": agreed_count, "complete": complete, "pass_mark": PASS_MARKS[field],
-            "passed": complete and mc["agree"] is not None and mc["agree"] >= PASS_MARKS[field],
-            "person_vs_person": agreement(person, cats), "model_vs_agreed": mc, "model_vs_rerun": agreement(model_rerun, cats)}
+            "reviewers_required": required, "passed": complete and mc["agree"] is not None and mc["agree"] >= PASS_MARKS[field],
+            "person_vs_person": agreement(person, cats) if required == 2 else None, "model_vs_agreed": mc, "model_vs_rerun": agreement(model_rerun, cats)}
 
 
 # ---- routes ----
@@ -171,7 +178,8 @@ def register_label_routes(app, *, store, member_of, cache):
         check = _check(scope, field)
         drafted = sum(1 for c in cards if c.get(field) is not None)
         out = {"field": field, "allowed": list(DESIGNS), "labels": DESIGN_LABELS, "drafted": drafted, "sample": None, "papers": [],
-               "report": None, "shown": False, "stale": False, "can_show": False, "pass_mark": PASS_MARKS[field]}
+               "report": None, "shown": False, "stale": False, "can_show": False, "pass_mark": PASS_MARKS[field],
+               "reviewers_required": REVIEWERS_REQUIRED[field], "sample_size": SAMPLE_SIZES[field]}
         if check is None:
             return out
         rows = store.label_reviews(scope["project_id"], scope["domain_id"], field)
@@ -181,17 +189,18 @@ def register_label_routes(app, *, store, member_of, cache):
         papers = []
         for sid in check["sample"]:
             card, source = by_id.get(sid, {}), retriever._all_sources.get(sid) or {}
-            reviews, settled = paper_state(rows, sid)
+            required = REVIEWERS_REQUIRED[field]
+            reviews, settled = paper_state(rows, sid, required)
             mine = next((r for r in rows if r["source_id"] == sid and r["kind"] == "review" and r["reviewer"] == me), None)
-            revealed = len(reviews) == 2
+            revealed = len(reviews) == required
             entry = {"source_id": sid, "title": source.get("title") or card.get("title"), "year": source.get("year"), "venue": paper_venue(card, source),
                      "doi": source.get("doi"), "summary": card.get("summary"), "my_value": mine["value"] if mine else None,
                      "my_note": mine["note"] if mine else None, "reviewed_by_me": mine is not None, "reviews": len(reviews), "revealed": revealed,
-                     "can_review": mine is not None or len(reviews) < 2}
-            if revealed:  # both reviewers have submitted: nothing left to bias
-                matched = agreed_value(reviews, None)
+                     "can_review": mine is not None or len(reviews) < required}
+            if revealed:  # every required reviewer has submitted: nothing left to bias
+                matched = agreed_value(reviews, None, required)
                 entry.update({"model": card.get(field), "review_values": [{"reviewer": r["reviewer"], "value": r["value"], "note": r["note"]} for r in reviews],
-                              "agreed": agreed_value(reviews, settled), "settled": settled,
+                              "agreed": agreed_value(reviews, settled, required), "settled": settled,
                               "can_settle": matched is None, "needs_settle": matched is None and settled is None})
             papers.append(entry)
         out.update({"sample": {"size": len(check["sample"]), "seed": check["seed"], "drawn_by": check["updated_by"], "model": check["model"]},
@@ -216,7 +225,7 @@ def register_label_routes(app, *, store, member_of, cache):
         candidates = [(c["_document"], c["source_id"], c[field]) for c in cards
                       if c.get(field) in DESIGNS and ((c.get("descriptors_origin") or {}).get(field) or {}).get("prompt_sha256") == prompt
                       and ((c.get("descriptors_origin") or {}).get(field) or {}).get("model") == model]
-        sample = [p[1] for p in stratified_sample(candidates)]
+        sample = [p[1] for p in stratified_sample(candidates, n=SAMPLE_SIZES[field])]
         store.put_label_check(scope["project_id"], scope["domain_id"], field, scope["principal"].username, sample=sample, seed=SEED, model=model,
                               prompt_sha256=prompt, shown=False, report=None, clear_reviews=True)
         _audit(scope, "labels.sample", {"field": field, "papers": len(sample)})
@@ -236,9 +245,10 @@ def register_label_routes(app, *, store, member_of, cache):
             raise HTTPException(422, {"code": "invalid_value", "message": "Choose one of the listed values."})
         me = scope["principal"].username
         rows = store.label_reviews(scope["project_id"], scope["domain_id"], field)
-        reviews, _ = paper_state(rows, source_id)
-        if len(reviews) >= 2 and me not in {r["reviewer"] for r in reviews}:
-            raise HTTPException(409, {"code": "already_reviewed", "message": "Two people have already reviewed this paper."})
+        required = REVIEWERS_REQUIRED[field]
+        reviews, _ = paper_state(rows, source_id, required)
+        if len(reviews) >= required and me not in {r["reviewer"] for r in reviews}:
+            raise HTTPException(409, {"code": "already_reviewed", "message": "This paper has already been reviewed."})
         store.record_label(scope["project_id"], scope["domain_id"], field, source_id, "review", me, body.value, body.note)
         _audit(scope, "labels.review", {"field": field, "paper": source_id})
         return _view(scope, field)
@@ -249,11 +259,12 @@ def register_label_routes(app, *, store, member_of, cache):
         _sampled(scope, field, source_id)
         if body.value not in DESIGNS:
             raise HTTPException(422, {"code": "invalid_value", "message": "Choose one of the listed values."})
-        reviews, _ = paper_state(store.label_reviews(scope["project_id"], scope["domain_id"], field), source_id)
-        if len(reviews) < 2:
-            raise HTTPException(409, {"code": "not_reviewed", "message": "Both reviews are needed before settling."})
-        if agreed_value(reviews, None) is not None:
-            raise HTTPException(409, {"code": "already_agreed", "message": "The two reviews already agree."})
+        required = REVIEWERS_REQUIRED[field]
+        reviews, _ = paper_state(store.label_reviews(scope["project_id"], scope["domain_id"], field), source_id, required)
+        if len(reviews) < required:
+            raise HTTPException(409, {"code": "not_reviewed", "message": "The paper needs its review(s) before settling."})
+        if agreed_value(reviews, None, required) is not None:
+            raise HTTPException(409, {"code": "already_agreed", "message": "The paper already has an agreed label."})
         store.record_label(scope["project_id"], scope["domain_id"], field, source_id, "settle", scope["principal"].username, body.value, body.note)
         _audit(scope, "labels.settle", {"field": field, "paper": source_id})
         return _view(scope, field)

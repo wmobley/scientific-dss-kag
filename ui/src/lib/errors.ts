@@ -55,7 +55,7 @@ const BY_CODE: Record<string, (e: ApiError) => Omit<Explained, 'reasons'>> = {
   invalid_value: () => ({ title: 'Not accepted', message: 'That is not one of the study designs on the list.' }),
   not_reviewed: () => ({
     title: 'Not reviewed yet',
-    message: 'Two people need to label this paper before it can be settled.',
+    message: 'This paper needs its review before it can be settled.',
   }),
   already_agreed: () => ({
     title: 'Already agreed',
