@@ -301,7 +301,10 @@ export interface LabelReport {
   complete: boolean;
   passed: boolean;
   pass_mark: number;
-  person_vs_person: Agreement;
+  /** How many reviewers each paper needs (design 1, quality 2). */
+  reviewers_required?: number;
+  /** Null when one reviewer is required. */
+  person_vs_person: Agreement | null;
   model_vs_agreed: Agreement;
   model_vs_rerun: Agreement;
 }
@@ -312,6 +315,8 @@ export interface LabelCheckView {
   labels: Record<string, string>;
   drafted: number;
   pass_mark: number;
+  reviewers_required?: number;
+  sample_size?: number;
   sample: null | { size: number; seed: number; drawn_by: string; model: string | null };
   papers: LabelPaper[];
   report: LabelReport | null;

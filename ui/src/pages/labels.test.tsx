@@ -72,6 +72,7 @@ const sampled: LabelCheckView = {
     complete: false,
     passed: false,
     pass_mark: 0.8,
+    reviewers_required: 2,
     person_vs_person: agreement(0.5),
     model_vs_agreed: agreement(null),
     model_vs_rerun: agreement(0.9),

@@ -290,6 +290,12 @@ None open. (Revision 2 changes await approval.)
   admin needed). Per domain rather than over both layers at once. Rejected: local CSV sheets with a scoring script and a
   re-upload (manual and outside the tool). Cost accepted: migration 005 and grants. The model's second run moves onto the
   cards (`descriptors_rerun`) so the service can report stability.
+- 2026-12-01, **design check lightened** (user): study design is checked by **one reviewer on 20 papers**
+  (`label_check.SAMPLE_SIZES`, `REVIEWERS_REQUIRED`); the review is the agreed value, an empty "can't tell" needs settling,
+  and the report has no person-vs-person figure. Reason: design is the easy case (165/165 identical across two model runs;
+  most method lines already name the type), so the model's error rate is what matters; the person-vs-person figure is kept
+  for the judgement-heavy quality grades (two reviewers, 40 papers). With 20 papers the interval is about ±17 points at
+  0.80, stated as provisional. Rejected for design: two reviewers on 40 papers (the effort outweighed the value).
 - 2026-12-01, revision 3 implementation notes: the explorer and the label routes share `cards.collect_cards`, which
   overrides each document's `descriptors_checked` with the domain's own decision from `label_checks`. A paper reviewed
   "can't tell" by both reviewers needs settling (no automatic agreement on an empty value). The second run covers every
@@ -316,3 +322,5 @@ None open. (Revision 2 changes await approval.)
   asked to start phase 1a.
 - 2026-12-01: user asked for the spot-check, scoring and switching-on to happen in the site; approved revision 3: any
   reviewer can turn a field on; the section lives in the Review tab.
+- 2026-12-01: user asked what agreement on study design is for; chose the lighter check for design: **one reviewer, 20
+  papers**. Quality grades keep the two-person, 40-paper check.

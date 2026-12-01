@@ -1509,3 +1509,10 @@ submitted), a refused third review, settling, the live report, show refused unti
 `design` only after show, and a re-draft making the decision stale. Python 792 passed / 10 skipped; interface 44/44.
 Second design run on all 165 cards (`--rerun`): 165/165 identical to the first run (two calls stalled on Tejas for
 29 and 75 minutes despite the 300 s timeout, then succeeded on retry in 3-8 s).
+
+### Label spot-check deployed (2026-12-01)
+
+PR #27 merged (`25cdae6`); migration 005 and grants applied by the user; `dsskagapi` updated from `sha-b3e7d69` to
+`sha-25cdae6`, AVAILABLE. `/health` 200; `GET /domains/dss-viz/labels/design` without sign-in returns 401 (route present;
+an unknown route returns 404); the served `ReviewPage` chunk contains the "Labels to check" section. Card upload and a
+signed-in check pending.
