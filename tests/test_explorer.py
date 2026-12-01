@@ -268,3 +268,22 @@ def test_attaching_reports_a_failed_rerank(tmp_path):
     eid, view = _planned(client, user="alice")
     out = client.post(f"/domains/vbd/explorations/{eid}/parts/{view['parts'][0]['id']}/notes", json={}, headers=as_("alice"))
     assert out.status_code == 503 and out.json()["detail"]["code"] == "search_unavailable"
+
+
+def test_attached_papers_carry_descriptors_gated_by_their_own_documents_checks(env):
+    client, store, _, _ = env
+    doc = store.document("team-a", "vbd", "cards.json")
+    origin = {"design": {"model": "m", "prompt_sha256": "p"}}
+    for card in doc["cards"]:
+        card.update({"venue": "Malaria Journal", "countries": ["KE", "GB"], "first_author_country": "KE", "design": "modelling or simulation",
+                     "descriptors_origin": origin})
+    store.put_document("team-a", "vbd", "cards.json", doc)
+    eid, view = _planned(client)
+    pid = view["parts"][0]["id"]
+    papers = client.post(f"/domains/vbd/explorations/{eid}/parts/{pid}/notes", json={"count": 3}, headers=as_("max")).json()["parts"][0]["attached"]
+    assert papers and all(p["venue"] == "Malaria Journal" and p["countries"] == ["KE", "GB"] and p["first_author_country"] == "KE" for p in papers)
+    assert all("design" not in p and "quality" not in p for p in papers)  # not checked yet: left out of the response
+    store.put_document("team-a", "vbd", "cards.json", {**doc, "descriptors_checked": {"design": {"passed": True, "model": "m", "prompt_sha256": "p"}}})
+    again = client.get(f"/domains/vbd/explorations/{eid}", headers=as_("max")).json()["parts"][0]["attached"]
+    assert all(p["design"] == "modelling or simulation" for p in again)
+    assert all("_checked" not in p for p in again)

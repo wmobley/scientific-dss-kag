@@ -4,6 +4,8 @@ import { HttpResponse, http } from 'msw';
 import { describe, expect, it } from 'vitest';
 
 import { TOKEN_KEY } from '@/lib/auth/token-store';
+import type { AttachedPaper } from '@/lib/api-types';
+import { exploration } from '@/test/msw/handlers';
 import { server } from '@/test/msw/server';
 import { checkA11y, renderApp } from '@/test/render';
 
@@ -113,6 +115,115 @@ describe('Explore', () => {
     expect(first).toHaveAttribute('data-state', 'open');
     await client.invalidateQueries();
     await waitFor(() => expect(first).toHaveAttribute('data-state', 'open'));
+  });
+});
+
+describe('About these papers', () => {
+  const withPapers = (attached: AttachedPaper[]) =>
+    server.use(
+      http.get('/domains/:id/explorations/:eid', () =>
+        HttpResponse.json({
+          ...exploration,
+          parts: exploration.parts.map((p) => (p.id === 'p-1' ? { ...p, attached } : p)),
+        }),
+      ),
+    );
+  const base = (i: number, extra: Partial<AttachedPaper> = {}): AttachedPaper => ({
+    source_id: `src-${i}`,
+    cited: null,
+    title: `Paper ${i}`,
+    year: 2015 + (i % 5),
+    summary: null,
+    findings: [],
+    ...extra,
+  });
+  const openOverview = async (user: ReturnType<typeof userEvent.setup>) => {
+    await screen.findByRole('heading', { level: 1, name: /What methods are used/ });
+    await user.click(screen.getAllByRole('button', { name: /About these papers/ })[0]!);
+  };
+
+  it('works on responses without the new fields: plain year list, no design block, no table', async () => {
+    const user = userEvent.setup();
+    renderApp('/domains/vbd/explore/x-1');
+    await openOverview(user);
+    expect(await screen.findByText('year known for 2 of 2')).toBeInTheDocument();
+    expect(screen.getByText('2015–2019: 2')).toBeInTheDocument();
+    expect(screen.queryByText('Study design')).not.toBeInTheDocument();
+    expect(screen.queryByText('Reporting completeness')).not.toBeInTheDocument();
+    expect(screen.getByText('venue known for 0 of 2')).toBeInTheDocument();
+  });
+
+  it('shows plain lists under ten papers, with design and coverage', async () => {
+    const user = userEvent.setup();
+    withPapers([
+      base(1, { design: 'review', venue: 'Journal A', first_author_country: 'US', countries: ['US'] }),
+      base(2, { design: 'review' }),
+      base(3),
+    ]);
+    renderApp('/domains/vbd/explore/x-1');
+    await openOverview(user);
+    expect(await screen.findByText('review: 2')).toBeInTheDocument();
+    expect(screen.getByText('design known for 2 of 3')).toBeInTheDocument();
+    expect(screen.getByText('venue known for 1 of 3')).toBeInTheDocument();
+    expect(screen.queryByText('Journal A')).not.toBeInTheDocument(); // venue rows only from ten papers
+  });
+
+  it('shows bars from ten papers, a country toggle with a note, and the grade table with passages', async () => {
+    const user = userEvent.setup();
+    server.use(
+      http.get('/domains/:id/passages/:eid', ({ params }) =>
+        params.eid === 'ev-gone'
+          ? HttpResponse.json({ detail: { code: 'not_found', message: 'Not found.' } }, { status: 404 })
+          : HttpResponse.json({
+              id: params.eid,
+              source_id: 's',
+              title: 't',
+              passage: `Passage for ${String(params.eid)}.`,
+            }),
+      ),
+    );
+    const papers = Array.from({ length: 12 }, (_, i) =>
+      base(i, {
+        design: 'controlled experiment',
+        venue: 'Journal A',
+        first_author_country: 'US',
+        countries: ['US', 'CA'],
+        ...(i === 0
+          ? {
+              quality: {
+                aim: { grade: 'yes' as const, passages: ['ev-1'] },
+                method_fit: { grade: 'partly' as const, passages: ['ev-gone'] },
+                data: { grade: 'no' as const, passages: [] },
+                checked: { grade: 'na' as const, passages: [] },
+                limitations: { grade: 'yes' as const, passages: [] },
+              },
+            }
+          : {}),
+      }),
+    );
+    withPapers([...papers, papers[0]!]); // a repeat is counted once
+    const { container } = renderApp('/domains/vbd/explore/x-1');
+    await openOverview(user);
+    expect(await screen.findByText('design known for 12 of 12')).toBeInTheDocument();
+    expect(screen.getByText('controlled experiment')).toBeInTheDocument(); // a bar row, not "name: n"
+    expect(screen.queryByText('controlled experiment: 12')).not.toBeInTheDocument();
+    expect(screen.getByText('Country of the first author')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Show any author' }));
+    expect(screen.getByText(/totals can exceed the number of papers/)).toBeInTheDocument();
+
+    const table = screen.getByRole('table', { name: 'Reporting completeness by paper' });
+    expect(within(table).getAllByRole('row')).toHaveLength(13);
+    expect(within(table).getAllByText('Y')).toHaveLength(2);
+    expect(within(table).getByText('P')).toBeInTheDocument();
+    expect(within(table).getByText('N')).toBeInTheDocument();
+    expect(within(table).getByText('n.a.')).toBeInTheDocument();
+    expect(within(table).getAllByLabelText('none').length).toBeGreaterThan(0); // papers without a checklist
+    await user.click(within(table).getByRole('button', { name: /Aim stated: yes/ }));
+    expect(await screen.findByText('Passage for ev-1.')).toBeInTheDocument();
+    await user.click(within(table).getByRole('button', { name: /Method fits the aim: partly/ }));
+    expect(await screen.findByText('passage no longer available')).toBeInTheDocument();
+    expect(screen.getByText(/does not say whether the findings are true/)).toBeInTheDocument();
+    expect(await checkA11y(container)).toHaveNoViolations();
   });
 });
 

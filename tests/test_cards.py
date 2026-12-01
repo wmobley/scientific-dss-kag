@@ -57,3 +57,53 @@ def test_findings_digest_is_labels_and_ids_only_in_the_given_order():
     assert digest[0]["findings"] == [{"id": "p-b#f1", "finding": "only one"}] and len(digest[1]["findings"]) == 6
     assert "SECRET" not in str(digest) and index["p-a#f3"] == {"source_id": "p-a", "passage_ids": ["ev-a-2"]}
     assert len(findings_digest(cards, ["p-a", "p-b"], max_papers=1)[0]) == 1
+
+
+# ---- paper descriptors (docs/design/2026-12-01-corpus-overview-and-quality-grades.md) ----
+
+def test_descriptor_passages_reach_the_middle_of_a_long_paper():
+    from scientific_dss_kag.cards import descriptor_passages
+    passages = [P(f"ev-{i}", f"Body paragraph {i} " + "x" * 80, i) for i in range(60)]
+    passages[30] = P("ev-30", "3. Methods. We recruited 40 participants.", 30)
+    passages[35] = P("ev-35", "4.2 Results of the user study.", 35)
+    chosen, cut = descriptor_passages(passages, max_chars=1500)
+    ids = [p.id for p in chosen]
+    assert ids[:3] == ["ev-0", "ev-1", "ev-2"] and "ev-30" in ids and "ev-35" in ids and cut is True
+    assert ids == sorted(ids, key=lambda s: int(s.split("-")[1]))  # paper order
+    middle = [int(s.split("-")[1]) for s in ids if s not in ("ev-30", "ev-35")][3:]
+    assert min(middle) < 20 and max(middle) > 40  # the leftover room is spread over the paper, not only its start
+    assert descriptor_passages(passages[:5])[1] is False  # a short paper is shown whole
+
+
+def test_parse_design_and_quality_validate_the_reply():
+    from scientific_dss_kag.cards import parse_design, parse_quality, QUALITY_ITEMS
+    assert parse_design({"design": " Controlled   Experiment "}) == "controlled experiment"
+    assert parse_design({"design": "randomized trial"}) is None and parse_design("junk") is None
+    shown = [P("ev-a", "x", 0), P("ev-b", "y", 1)]
+    good = {"quality": {k: {"grade": "yes", "passages": [2, 9, 2, True]} for k in QUALITY_ITEMS}}
+    out = parse_quality(good, shown)
+    assert set(out) == set(QUALITY_ITEMS) and out["aim"] == {"grade": "yes", "passages": ["ev-b"]}
+    missing = {"quality": {k: {"grade": "yes"} for k in list(QUALITY_ITEMS)[:4]}}
+    assert parse_quality(missing, shown) is None
+    assert parse_quality({"quality": {**good["quality"], "aim": {"grade": "maybe"}}}, shown) is None
+
+
+def test_descriptor_view_shows_drafted_fields_only_after_a_matching_check():
+    from scientific_dss_kag.cards import descriptor_view, card_text
+    origin = {"design": {"model": "Qwen3-32B", "prompt_sha256": "abc"}, "quality": {"model": "Qwen3-32B", "prompt_sha256": "q1"}}
+    card = {"source_id": "p", "title": "T", "summary": "S", "venue": "IEEE TVCG", "countries": ["CA", "US"], "first_author_country": "CA",
+            "design": "controlled experiment", "descriptors_origin": origin,
+            "quality": {"aim": {"grade": "yes", "passages": ["ev-1", "ev-gone"]}, "bogus": {"grade": "yes"}}}
+    base = {"venue": "IEEE TVCG", "countries": ["CA", "US"], "first_author_country": "CA"}
+    assert descriptor_view(card, {}, {}) == base  # nothing checked: drafted fields left out
+    checks = {"design": {"passed": True, "model": "Qwen3-32B", "prompt_sha256": "abc"},
+              "quality": {"passed": True, "model": "Qwen3-32B", "prompt_sha256": "q1"}}
+    view = descriptor_view(card, {}, checks, known_passages={"ev-1"})
+    assert view["design"] == "controlled experiment" and view["quality"] == {"aim": {"grade": "yes", "passages": ["ev-1"]}}
+    stale = {**checks, "design": {"passed": True, "model": "Qwen3-32B", "prompt_sha256": "older"}}
+    assert "design" not in descriptor_view(card, {}, stale)  # re-drafted with a new prompt: hidden until re-checked
+    assert "design" not in descriptor_view(card, {}, {**checks, "design": {**checks["design"], "passed": False}})
+    assert descriptor_view({"source_id": "p"}, {"venue": "conference-paper"}, {})["venue"] is None  # a document type is not a venue
+    assert descriptor_view({"source_id": "p"}, {"venue": "CHI"}, {})["venue"] == "CHI"
+    plain = {k: card[k] for k in ("source_id", "title", "summary")}
+    assert card_text(card) == card_text(plain)  # descriptors never change what the re-scorer reads

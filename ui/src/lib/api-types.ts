@@ -199,7 +199,24 @@ export interface AttachedPaper {
   year: number | null;
   summary: string | null;
   findings: string[];
+  // Added for the "About these papers" panel; every one is absent on older responses.
+  venue?: string | null;
+  countries?: string[];
+  first_author_country?: string | null;
+  /** Present only when the design field passed its spot-check. */
+  design?: string;
+  /** Present only when the quality checklist was drafted and checked. */
+  quality?: PaperQuality;
 }
+
+export type QualityGrade = 'yes' | 'partly' | 'no' | 'na';
+export interface QualityItem {
+  grade: QualityGrade;
+  /** Evidence ids of the passages the grade rests on. */
+  passages: string[];
+}
+export type PaperQuality = Partial<Record<QualityKey, QualityItem>>;
+export type QualityKey = 'aim' | 'method_fit' | 'data' | 'checked' | 'limitations';
 
 export interface Part {
   id: string;
