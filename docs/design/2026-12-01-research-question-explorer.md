@@ -1,4 +1,4 @@
-# Research-question explorer: read the notes, break the question down, answer each part, dig deeper
+# Research-question explorer: break the question down, attach the notes, answer each part, dig deeper
 
 ## Status
 
@@ -7,8 +7,9 @@ Approved (2026-12-01), after the design-fit, failure-mode and security reviews.
 ## Objective
 
 Let a project member ask a broad research question and get a structured, cited answer they can explore. The service first
-reads its notes on the papers, then breaks the question down into parts grounded in what those notes say. It answers
-each part separately, and the member can then break a part down further or ask follow-up questions.
+breaks the question down from the question itself, then attaches its notes on the papers (the summary cards) to each
+part, so the member sees which papers back each part. It answers each part separately, and the member can then break a
+part down further or ask follow-up questions.
 
 ## User need
 
@@ -37,7 +38,7 @@ each part separately, and the member can then break a part down further or ask f
   - Walling: 0.69 keeping 10, 0.79 keeping 15.
 
   As a search method for answers, this was **not adopted**: it ended 0.05–0.10 below plain reranked search. The explorer
-  uses it only to choose which notes the planner reads. Every part answer still searches the whole domain.
+  uses it only to pick which papers' notes are shown beside each part. Every part answer still searches the whole domain.
 - **Planner** (`decomposition.py`, `axis` version): turns a question into its axis plus up to 5 parts with up to 3 facets
   each, from the question alone. It was tuned on Walling and held out on Yanez: 92–95% of parts are the right kind. An
   earlier evidence-first version (`axis_evidence`, one passage line per paper, 1800-token budget) was dropped: plan
@@ -58,29 +59,27 @@ each part separately, and the member can then break a part down further or ask f
 
 ### Order of work
 
-1. **Planning test** (Tejas, no Vista job, no UI). Shows whether planning from the notes is worth building (test plan).
+1. **Planning test** (Tejas): done 2026-12-01. Planning from the notes was worse than planning from the question (see
+   Decisions), so the breakdown comes first and the notes are attached to its parts.
 2. **Answer test** (next FlexServ job), with a budget-matched control.
-3. **Build the service and UI**: first ask → papers → breakdown → answers → save, then dig deeper and promote. Both are in
-   scope; the order only keeps each step testable.
-
-If the planning test shows the notes add nothing (random papers do as well as retrieved ones), the explorer still ships,
-using the `axis` planner from the question alone, and the paper list becomes information only.
+3. **Build the service and UI**: first ask → breakdown → notes per part → answers → save, then dig deeper and promote.
+   Both are in scope; the order only keeps each step testable.
 
 ### Flow
 
 1. **Ask.** The member types a research question into a new **Explore** tab of a domain.
-2. **Read the notes.** The papers whose notes best match the question are picked (15 by default; an **Advanced** setting
-   lets the member keep more, up to 30). The member sees the list (title, year, one-line summary) and can remove papers
-   or add one by search. No generation call: one embedding call and one rerank call.
-3. **Break the question down from the notes.** The planner gets the question plus the kept papers' findings (labels and
-   ids only, at most 6 per paper). It returns the axis and up to 5 parts. Each part names the finding ids it rests on and
-   has up to 3 facets. A part with no supporting finding is allowed and labelled **"no matching notes; answered from a
-   search of the whole domain"**. It is not called a gap, because the notes miss many relevant papers (0.56 kept on Yanez).
-4. **Check the breakdown.** The parts are shown as a tree with their supporting-paper counts. The member can rename,
-   remove, merge or add parts. Nothing is answered until the member presses **Answer**.
-5. **Answer each part**, one request per part, in parallel from the browser. Each part's search starts from the cited
-   findings' passages, then runs a normal whole-domain search for the part question, at most 10 passages, one per paper
-   first. The answer is 2–5 sentences with numbered citations. There is no combined rewrite.
+2. **Break the question down.** The `axis` planner splits the question into its axis and up to 5 parts with up to 3
+   facets each, from the question alone. One generation call.
+3. **Check the breakdown.** The parts are shown as a tree. The member can rename, remove, merge or add parts.
+4. **Attach the notes.** For each part, the papers whose summary cards best match the part question are attached (5 by
+   default; an **Advanced** setting shows more, up to 15). Each shows its title, year, card summary and findings. No
+   generation call: one embedding call for the domain's cards and one rerank call per part. The member can remove an
+   attached paper. Attaching runs again when a part's question changes. Nothing is answered until the member presses
+   **Answer**.
+5. **Answer each part**, one request per part, in parallel from the browser. Each part runs a normal whole-domain
+   search for the part question (at most 10 passages, one per paper first), the same search the decomposition tests
+   used; the attached papers do not restrict it. After answering, each attached paper is marked as **cited** or
+   **not cited** by the answer, and a part whose answer cites none of its attached papers says so. The answer is 2–5 sentences with numbered citations. There is no combined rewrite.
 6. **Dig deeper**, per part:
    - **Break down further**: the part's facets become sub-parts, one level deep, answered the same way.
    - **Ask a follow-up**: a free question about that part, at most 5 per part. It searches the part's papers first, then
@@ -97,19 +96,17 @@ using the `axis` planner from the question alone, and the paper list becomes inf
 
 - `decomposition.py`:
   - `Decomposer.answer_part(part, seed_passages=())` becomes a public method, and `answer` calls it.
-  - `plan(question, notes=None)`; `notes` is a new entry in `PLAN_VARIANTS` beside `axis`.
-  - `parse_plan` is extended to read finding ids.
+  - The explorer plans with `axis`. The `notes` planner (`plan(question, notes=...)`) stays as an evaluated, unused
+    version, like `axis_lean`.
   - `compose` stays and is used only by the overview.
   - A follow-up is `answer_part` with a free question and the part's papers as the seed.
-- `cards.py`: `findings_digest(cards)` returns labels and ids only.
+- `strategies.py`: `rank_papers_by_cards` (extracted from the cards strategy, done) picks the attached papers per part.
 - `service_api.py`: shared helpers `_cards(retriever)` and `_strategies(retriever, models)`, used by `ask` and the
   explorer. Every generation endpoint uses the `VectorsNotReady` guard and the 503 mapping.
 
 ### Prompt changes
 
-- Planner version `notes`: the axis rules unchanged, plus "group these findings into parts; each part names the finding ids
-  it uses; add a part with no findings only for an aspect the question names explicitly". The example stays the
-  soil-moisture one, outside both gold reviews.
+- Planner: `axis`, unchanged. Card text never goes into the planning prompt.
 - Part prompt: the existing part instructions, with a 2–5 sentence limit.
 - The question, member-edited labels and facets, follow-up text and card text are each placed in a delimited data block,
   with an instruction to ignore instructions inside them. Citations are accepted only from the retrieved passages.
@@ -133,10 +130,11 @@ follow the `ask` rule. Every route is audited (`store.audit`) without question o
 
 | Method and path | Does | Calls reserved |
 |---|---|---|
-| `POST /domains/{id}/explorations` | create from a question; returns the kept papers and their notes | 0 |
-| `PATCH /domains/{id}/explorations/{eid}` | change the paper list | 0 |
-| `POST …/{eid}/plan` | break down from the notes | 1 |
-| `PUT …/{eid}/parts` | save the edited breakdown; parts whose question changed are marked stale | 0 |
+| `POST /domains/{id}/explorations` | create from a question | 0 |
+| `POST …/{eid}/plan` | break the question down (`axis` planner) | 1 |
+| `PUT …/{eid}/parts` | save the edited breakdown; parts whose question changed are marked stale and re-attached | 0 |
+| `POST …/{eid}/parts/{pid}/notes` | attach the best-matching papers' cards to a part (`count` 1–15, default 5) | 0 |
+| `PATCH …/{eid}/parts/{pid}` | remove an attached paper | 0 |
 | `POST …/{eid}/parts/{pid}/answer` | answer one stored part (the question is read from the store, never from the request) | 1 |
 | `POST …/{eid}/parts/{pid}/expand` | facets become sub-parts (one level); each is answered by its own `answer` call | 0 |
 | `POST …/{eid}/parts/{pid}/followups` | answer a follow-up (at most 5 per part) | 1 |
@@ -159,10 +157,9 @@ follow the `ask` rule. Every route is audited (`store.audit`) without question o
 - Up to 10 promotions per user per day.
 
 **Tables** (one row per part, so parallel answers never overwrite each other):
-- `explorations`: id, project_id, domain_id, created_by, question, papers (ids), axis, status (papers_chosen, planned,
-  answering, done), promoted_question_id, created and updated times. Indexed on (project_id, domain_id) and created_by.
+- `explorations`: id, project_id, domain_id, created_by, question, axis, status (planned, answering, done), promoted_question_id, created and updated times. Indexed on (project_id, domain_id) and created_by.
 - `exploration_parts`: id, exploration_id, parent_id, kind (part, subpart, followup), position, label, question, facets,
-  finding_ids, status (pending, running, answered, failed, stale), answer text (capped at 2,000 characters), cited
+  attached paper ids, cited flags per attached paper, status (pending, running, answered, failed, stale), answer text (capped at 2,000 characters), cited
   evidence ids, failure code, created and updated times.
 
 **What is stored:**
@@ -181,22 +178,19 @@ follow the `ask` rule. Every route is audited (`store.audit`) without question o
 
 ## Data flow
 
-Question → notes search (embed, rerank) → kept papers → planner (question + finding labels and ids) → parts with finding
-ids → member edits → per part, one request each: passages of the cited findings + whole-domain search → part answer
-(cited) → part row. Follow-ups: the part's papers first, then a domain search → answer → follow-up row under the part.
+Question → `axis` planner → parts → member edits → per part: cards ranked against the part question (embed, rerank) →
+attached papers → per part, one request each: whole-domain search → part answer (cited) → attached papers marked cited
+or not → part row. Follow-ups: the part's attached papers first, then a domain search → answer → follow-up row under the
+part.
 
 ## Risks and tradeoffs
 
-- **The notes are unreviewed model text** (decision below). A wrong finding can become a confident part, because parts cite
-  finding ids. Mitigations:
-  - Notes shape only the breakdown; answers cite passages.
-  - The notes behind each part are shown.
-  - Finding ids are checked against the stored cards when saved and when used.
-- **The notes miss papers.** On Yanez, 15 kept papers include only 56% of the review's cited papers. Plans may lean toward
-  whatever was retrieved rather than the question's axis. Part answers still search the whole domain, and the
-  "no matching notes" label avoids calling a missed topic a gap. The planning test measures this directly.
-- **Evidence-first planning failed before**, and its failure is not explained: content or budget. The planning test
-  includes `axis_evidence` at the new budget as a control.
+- **The notes are unreviewed model text** (decision below). They no longer shape the breakdown or the answer: they are
+  shown beside each part, and answers cite passages. A wrong card can only mislead a reader who trusts the card over
+  the cited passages.
+- **The attached papers can miss relevant ones** (card matching keeps about half of a review's papers on Yanez). They are
+  shown as "papers whose notes match this part", not as the evidence; answers search the whole domain, and the cited
+  or not-cited marks show where the answer drew on other papers.
 - **Held-out reuse.** Yanez is the only scored set for answers and was already the held-out set for the planner. Tuning
   happens on Walling only. Yanez planning is measured once and is not used to change prompts.
 - **Endpoint limits.** The FlexServ client once ran out of requests at 27–47 requests per question. Single-part requests
@@ -219,8 +213,9 @@ ids → member edits → per part, one request each: passages of the cited findi
 ## Alternatives considered
 
 - **One combined answer from the parts** (2026-11-30): coverage 0.31 against 0.36. Kept only as the optional overview.
-- **Plan from the question alone** (`axis`): the fallback, and the shipped planner if the notes test fails.
-- **Plan from raw passages** (`axis_evidence`): dropped earlier; rerun once as a control.
+- **Read the notes first, then break down** (`notes` planner, the user's first direction): tested 2026-12-01 and
+  rejected. Plans from matched cards were no better than from random cards and drifted off the question's axis.
+- **Plan from raw passages** (`axis_evidence`): unreadable on 4 of 13 questions even at 3,000 tokens; dropped.
 - **Answer immediately without showing the breakdown**: faster, but the breakdown is the member's judgement call.
 - **No saving, a stateless first version** (failure-mode review): rejected because saving, reopening and promotion are
   requested. The one-row-per-part design removes the concurrency risk that motivated it.
@@ -228,18 +223,10 @@ ids → member edits → per part, one request each: passages of the cited findi
 
 ## Test plan
 
-**Planning test** (Tejas; `eval_plans.py`).
-- Planners: `notes` against `axis`, plus `axis_evidence` at 3000 tokens as a control.
-- Papers given to `notes`, three ways:
-  - **retrieved**: the 15 papers chosen by their notes;
-  - **oracle**: the review's own cited papers;
-  - **random**: 15 random papers.
-- Sets: Walling (13 questions; 3 have no ingested papers and are reported separately) for tuning; Yanez (7) once.
-- Report: on the axis, distinct, covers, readable plans, the share of parts citing at least one of the review's papers, and
-  the share of the review's papers reached by the part searches.
-- Reading:
-  - If random matches retrieved, the notes add nothing, and the `axis` planner ships.
-  - If oracle beats retrieved by a lot, finding the papers is the bottleneck.
+**Planning test** (Tejas; `eval_plans.py`): done 2026-12-01 on Walling; see `docs/verification.md` and Decisions.
+
+**Attached papers** (cheap, no generation): for each part of the `axis` plans on both reviews, the share of parts whose
+attached papers include one of the review's cited papers, with 5 and 15 attached, against 5 random papers.
 
 **Answer test** (next FlexServ job; `eval_decomposition.py`, Yanez).
 - Arms, scored on the unedited plan:
@@ -251,8 +238,7 @@ ids → member edits → per part, one request each: passages of the cited findi
 - Diagnostics: coverage per 100 words, and the original single-answer plain and in-depth results.
 
 **Unit and service tests.**
-- Notes digest: labels and ids only, at most 6 per paper and 30 papers.
-- Plan parsing: unknown finding ids are dropped; parts with no notes are labelled.
+- Attaching: papers per part bounded 1–15; re-attached when a part question changes; cited and not-cited marks.
 - `answer_part`.
 - Fallback to `axis` without cards.
 - Store round trip in both implementations, including parallel part writes.
@@ -286,9 +272,11 @@ adds tables. Rollback: hide the tab and leave the tables in place.
 - 2026-12-01: answer each part separately and show the hierarchy; no combined rewrite as the main output (combined 0.31
   against plain 0.36).
 - 2026-12-01: the breakdown is shown and editable before answering, because breaking a question down is a judgement call.
-- 2026-12-01: read the notes on the papers before breaking the question down (user direction).
+- 2026-12-01: read the notes on the papers before breaking the question down (user direction). Superseded after the
+  planning test (below).
 - 2026-12-01: the notes are the processed paper summary cards, used unreviewed; no card review step or screen.
-- 2026-12-01: 15 papers by default; an advanced setting keeps more, up to 30.
+- 2026-12-01: 15 papers by default; an advanced setting keeps more, up to 30. Superseded the same day: papers are now
+  attached per part, 5 by default and up to 15 in the advanced setting.
 - 2026-12-01: any project member can turn an exploration into a research question; it enters unreviewed.
 - 2026-12-01 (reviews): one row per part; `explore` usage kind with per-call reservation and refund; project-scoped
   lookups with random ids; ids stored instead of copied text; delete by creator or admin; promote idempotent, capped and
@@ -299,6 +287,11 @@ adds tables. Rollback: hide the tab and leave the tables in place.
 - 2026-12-01: corrected an error in the first draft, which quoted the Walling figures (0.69 / 0.79) as Yanez figures.
   Yanez is 0.47 / 0.56.
 
+- 2026-12-01: planning test on Walling (13 questions). Question-only `axis` planner: quality 0.75, parts on the axis
+  0.95. Notes planner: 0.56 / 0.66 with matched cards, 0.61 / 0.72 with the review's own papers, 0.56 / 0.63 with random
+  cards. Matched cards did no better than random ones, the condition fixed beforehand for "the notes add nothing".
+  Decision (user): break down first with `axis`, then attach the cards to each part.
+
 ## User feedback / decisions
 
 - 2026-12-01: "So our design should use a research question, break it down and answer, then give the user the ability to
@@ -308,3 +301,4 @@ adds tables. Rollback: hide the tab and leave the tables in place.
 - 2026-12-01: "Anyone should be able to set up a research question." "Let the member choose if they need more as an
   advanced [setting]."
 - 2026-12-01: "[The daily allowance] can be done later before production." "Check this, then I approve."
+- 2026-12-01: "Yes, break down first, then attach the cards."
