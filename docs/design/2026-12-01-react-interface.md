@@ -2,9 +2,11 @@
 
 ## Status
 
-Implemented on branch `react-interface` (2026-12-01; approved the same day by the user: "Great lets do it"). Not yet
-committed, merged or deployed: the commit, the pull request, the pod check with the branch image and the deploy are
-the user's calls (approval gates). The spec was revised twice before approval: after the design reviewer, architect
+Implemented on branch `react-interface` (2026-12-01; approved the same day by the user: "Great lets do it"), committed
+as `8708145` and opened as pull request #23 (https://github.com/wmobley/scientific-dss-kag/pull/23) with the user's
+approval of the commit, push and pull request, the dependency list, and the pod check before merge. The branch image
+build was started on GitHub (`workflow_dispatch`, tag `sha-8708145`); the deploy to the pod and the merge remain the
+user's steps. The spec was revised twice before approval: after the design reviewer, architect
 and skeptic read the first draft, and after a site-wide evaluation from screenshots of every tab (both recorded under
 Decisions). Deviations from the approved design are recorded under Decisions ("implementation deviations and findings").
 
@@ -763,6 +765,13 @@ Decided: Vite dev port 5175; one pull request.
     semantic status colours, accordion with navigator, side-column references, review filters and queue, pipeline
     stepper with job states and Cancel/Retry all render as designed. Fixed from the check: Delete separated from the
     other actions, reference numbers aligned to the first line, "1 disagreement" pluralised.
+- 2026-12-01, approvals ("I approve all 4"): the commit, push and pull request (#23); the npm dependency list as pinned
+  in `ui/package.json`, including the esbuild and rollup native binaries that Vite brings; the pod check with the branch
+  image before merge; and leaving the Next-list items (job polling, Markdown export, remaining-budget display,
+  browser-driven tests) to a follow-up. The DSO architecture docs were committed and pushed. The pod registration
+  dry run was not executed from this session (the tool refused it as a deployment action); the command is in the pull
+  request and below for the user to run: `python deploy/tapis/register_pods.py --image-tag sha-8708145 --pods api`,
+  then with `--apply` and `TAPIS_TOKEN` set; rollback is `--image-tag sha-d0af1c5`.
 - 2026-12-01: the user chose TACC Core-Styles (https://tacc.github.io/Core-Styles/) for the look. Checked: npm
   `@tacc/core-styles` 2.59.2, MIT, pure CSS built with PostCSS, tokens in `src/lib/tokens.json`, Benton Sans shipped
   as files, `dist/` offers whole bundles and per-layer files; `base.css` pulls Roboto from Google Fonts and
