@@ -6,6 +6,7 @@ import { ErrorMessage } from '@/components/ui/Message';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useAuth } from '@/lib/auth/useAuth';
 import { DomainsProvider, useDomainList } from '@/lib/domains-context';
+import { landingFor } from '@/lib/landing';
 import { useDomains } from '@/lib/queries/domains';
 
 import { SignInPage } from './pages/SignInPage';
@@ -62,10 +63,12 @@ export function Root() {
 export function HomeRoute() {
   const domains = useDomainList();
   const first = domains[0];
-  return first ? <Navigate to={`/domains/${encodeURIComponent(first.id)}/ask`} replace /> : <NoDomainsPage />;
+  return first ? <Navigate to={landingFor(first)} replace /> : <NoDomainsPage />;
 }
 
 export function RedirectToAsk() {
   const { id } = useParams();
-  return <Navigate to={`/domains/${encodeURIComponent(id ?? '')}/ask`} replace />;
+  const domains = useDomainList();
+  const domain = domains.find((d) => d.id === id);
+  return <Navigate to={domain ? landingFor(domain) : `/domains/${encodeURIComponent(id ?? '')}/ask`} replace />;
 }

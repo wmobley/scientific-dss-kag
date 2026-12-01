@@ -542,11 +542,20 @@ button {
   font-size: var(--global-font-size--small);
   color: var(--global-color-danger--dark);
 }
+.dss-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--global-space--normal);
+  align-items: start;
+}
 .dss-form-row {
   display: flex;
   gap: var(--global-space--small);
-  align-items: flex-end;
+  align-items: flex-start;
   flex-wrap: wrap;
+}
+.dss-form-row > .c-button {
+  margin-top: calc(var(--global-font-size--medium) * 1.5 + var(--global-space--x-small));
 }
 .dss-form-row > .dss-field {
   flex: 1 1 240px;
