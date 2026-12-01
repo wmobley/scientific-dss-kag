@@ -154,10 +154,27 @@ describe('Review', () => {
   });
 });
 
+describe('landing pages', () => {
+  it('opens a draft domain on Build for its admin and a published one on Ask', async () => {
+    const { router } = renderApp('/domains/vbd-draft');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Build' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/domains/vbd-draft/build');
+    await router.navigate('/domains/vbd');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Ask' })).toBeInTheDocument();
+  });
+
+  it('shows "New domain" as the top-level creation page with the domain form first', async () => {
+    renderApp('/manage');
+    expect(await screen.findByRole('heading', { level: 1, name: 'New domain' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Create domain and open Build' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Create a project/ })).toBeInTheDocument();
+  });
+});
+
 describe('Build and Members', () => {
   it('shows the pipeline with the latest job state and cancel for a running job', async () => {
     const { container } = renderApp('/domains/vbd/build');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Build domain' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Build' })).toBeInTheDocument();
     expect(await screen.findByText('walling-2017-review.pdf')).toBeInTheDocument();
     expect(screen.getAllByText('running').length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();

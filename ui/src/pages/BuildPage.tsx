@@ -65,7 +65,7 @@ function BuildBody({ domainId, admin }: { domainId: string; admin: boolean }) {
   return (
     <>
       <PageTitle
-        text="Build domain"
+        text="Build"
         lede="Upload the review paper and the papers it cites, then run the pipeline and publish to members."
       />
       <UploadCard domainId={domainId} />

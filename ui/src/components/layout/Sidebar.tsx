@@ -4,6 +4,7 @@ import { NavLink, useParams } from 'react-router-dom';
 
 import type { DomainSummary, Role } from '@/lib/api-types';
 import { useAuth } from '@/lib/auth/useAuth';
+import { landingFor } from '@/lib/landing';
 
 const RANK: Record<Role, number> = { member: 0, reviewer: 1, admin: 2 };
 
@@ -50,7 +51,7 @@ export function Sidebar({
                 return (
                   <div key={d.id}>
                     <NavLink
-                      to={`/domains/${encodeURIComponent(d.id)}/ask`}
+                      to={landingFor(d)}
                       className={clsx('dss-nav__item', current && 'dss-nav__item--active')}
                       title={`${d.title} (${d.status})`}
                       onClick={onNavigate}
@@ -81,7 +82,7 @@ export function Sidebar({
                           <Item
                             to={`/domains/${d.id}/review`}
                             icon={<ClipboardCheck aria-hidden="true" />}
-                            label="Review questions"
+                            label="Review"
                             onNavigate={onNavigate}
                           />
                         ) : null}
@@ -89,7 +90,7 @@ export function Sidebar({
                           <Item
                             to={`/domains/${d.id}/build`}
                             icon={<Wrench aria-hidden="true" />}
-                            label="Build domain"
+                            label="Build"
                             onNavigate={onNavigate}
                           />
                         ) : null}
@@ -111,12 +112,7 @@ export function Sidebar({
         {me?.can_create_projects || Object.values(me?.projects ?? {}).includes('admin') ? (
           <>
             <div className="dss-separator" />
-            <Item
-              to="/manage"
-              icon={<Database aria-hidden="true" />}
-              label="Projects and domains"
-              onNavigate={onNavigate}
-            />
+            <Item to="/manage" icon={<Database aria-hidden="true" />} label="New domain" onNavigate={onNavigate} />
           </>
         ) : null}
       </nav>

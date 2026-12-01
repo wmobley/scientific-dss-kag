@@ -796,6 +796,15 @@ Decided: Vite dev port 5175; one pull request.
     image `sha-d0af1c5` remains the rollback.
   - Lesson for the deploy script: before `--apply`, compare the secret values it would send with the live pods
     (hashes only) and carry the live values over; the script should do this itself.
+- 2026-12-01, after the deploy (the user: should Build be top-level? "isn't build a domain for building a new
+  domain?"): the old label "Build domain" on a per-domain page read as "create a domain". Decided: creating a domain
+  is the top-level step and building it (papers, pipeline, publish) stays under the domain. Changes: the top-level
+  page is "New domain" (the create-domain form first, with "Create domain and open Build"; project creation folded
+  under it for the few who may create projects); the domain pages are Ask, Explore, Review, Build; a draft domain
+  opens on Build for reviewers and admins and a published one on Ask (`lib/landing.ts`, used by the sidebar, the home
+  route and the domain index route). Also fixed from the user's screenshot of the live manage page: form rows aligned
+  their controls to the bottom, so a field with a hint pushed its neighbours out of line; rows now align to the top
+  and side-by-side fields use a grid.
 - 2026-12-01: the user chose TACC Core-Styles (https://tacc.github.io/Core-Styles/) for the look. Checked: npm
   `@tacc/core-styles` 2.59.2, MIT, pure CSS built with PostCSS, tokens in `src/lib/tokens.json`, Benton Sans shipped
   as files, `dist/` offers whole bundles and per-layer files; `base.css` pulls Roboto from Google Fonts and
