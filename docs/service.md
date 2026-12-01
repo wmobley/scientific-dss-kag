@@ -8,9 +8,26 @@ approvals listed at the end.
 
 | Role in a project | Can |
 |---|---|
-| member | Ask questions of the project's **published** domains (plain, or in-depth marked experimental), read cited passages, upload papers to a domain being built |
+| member | Ask questions of the project's **published** domains (plain, or in-depth marked experimental), read cited passages, upload papers to a domain being built; explore research questions and turn an exploration into an unreviewed research question; delete their own explorations |
 | reviewer | Everything a member can, on draft domains too; review drafted questions; add questions written from scratch |
-| admin | Everything a reviewer can; add or remove members; create domains; set the review and its reference list; start, cancel and retry pipeline jobs; publish |
+| admin | Everything a reviewer can; delete any exploration in the project; add or remove members; create domains; set the review and its reference list; start, cancel and retry pipeline jobs; publish |
+
+### Explore (research-question explorer, 2026-12-01)
+
+The **Explore** tab takes a broad research question and:
+
+1. breaks it into up to 5 parts with one model call (the `axis` planner, from the question alone);
+2. lets the member edit the breakdown;
+3. shows, for each part, the papers whose summary cards best match it (5 by default, up to 15 under Advanced; no model
+   call);
+4. answers each part separately with numbered citations (one call per part);
+5. lets the member break a part down further (its narrower questions are answered at once), ask up to 5 follow-ups per
+   part, or write an optional overview from the part answers.
+
+Explorations are saved to the project, and every member can open them. Endpoints are under
+`/domains/{id}/explorations` (see `explorer.py`). Model calls count against their own daily limit,
+`DSS_CAP_EXPLORE_USER_DAILY` (default 140), and failed calls are given back. Design and test results:
+`docs/design/2026-12-01-research-question-explorer.md`.
 
 Non-members get "not found" for everything in a project. Projects are created by usernames listed in `DSS_PROJECT_CREATORS`
 or with `scripts/service_bootstrap.py`.
@@ -63,6 +80,7 @@ The whole stack in containers (database, migrations, query service, worker, sear
 | `DSS_SEARCH_MODELS_RERANK_MODEL` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | re-scorer in the search-models pod; `BAAI/bge-reranker-v2-m3` (also in the image) is about 24 times slower on a processor |
 | `DSS_ANSWER_MODEL` | `Qwen3-32B` | answer model on Tejas |
 | `DSS_CAP_USER_DAILY`, `DSS_CAP_PROJECT_DAILY`, `DSS_CAP_IN_DEPTH_USER_DAILY` | 200, 2000, 40 | daily Tejas calls (an in-depth question counts 2) |
+| `DSS_CAP_EXPLORE_USER_DAILY` | 140 | daily explorer calls per user (planning, part answers, follow-ups, overviews; to be set before production) |
 | `DSS_UPLOAD_DIR`, `DSS_UPLOAD_MAX_BYTES`, `DSS_UPLOADS_PER_DOMAIN` | `data/uploads`, 50 MB, 400 | uploaded papers |
 | `DSS_PUBLISH_MIN_QUESTIONS`, `DSS_PUBLISH_MIN_COVERAGE` | 20, 0.6 | publish gate |
 | `DSS_PROJECT_CREATORS` | empty | usernames allowed to create projects |

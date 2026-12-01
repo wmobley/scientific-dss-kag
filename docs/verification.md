@@ -1348,3 +1348,123 @@ Found: a domain whose `domain.json` declares no `layers` loads every layer visib
 `gw-team` silently attached it to `vbd` (10,053 passages, refused as not prepared). Fixed for `vbd` by declaring `layers: []`.
 Before this fix, an unprepared domain embedded its whole corpus inside the question and jammed the search-models pod for all
 domains; it is now refused at once (`index_not_ready`).
+
+
+## 2026-11-30: first FlexServ run of the decomposition test (job 0de0f481, partial)
+
+Job 0de0f481 (FlexServ-1.4.0, 2 h): the default Qwen3.5-0.8B and the 0.6B embedder unloaded, bge-reranker-v2-m3 and the
+0.6B embedder loaded, Qwen/Qwen3-32B loaded last (first request 502 at the 300 s gateway timeout, listed about 10 min after
+the request). `scripts/eval_decomposition.py --review yanez --generator vista --search vista`, judge gpt-oss-120b on Tejas.
+Results `experiments/results/decomposition-yanez-20261130T222023Z.json` and `...T231637Z.json` (ids and scores only).
+
+Coverage (judge verdicts against the reviewed reference answers of each research question's linked paragraph questions;
+repetition 1 only):
+
+| | y1 | y2 | y3 | y4 | y5 | y6 | y7 |
+|---|---|---|---|---|---|---|---|
+| plain | 0.60 | 0.21 | 0.32 | 0.50 | 0.38 | 0.38 | 0.00 |
+| in depth | failed (uncited text) | 0.21 | 0.43 | 0.50 | 0.38 | 0.63 | 0.00 |
+| decompose | failed | 0.00 | failed | 0.50 | failed | failed | not run |
+| plan alignment | 0.83 | 0.00 | 0.38 | 0.67 | 0.67 | 1.00 | |
+
+Gold-paper recall where decompose answered: y2 0.21 (plain 0.14), y4 0.22 (plain 0.11).
+
+What went wrong, and the fixes (commit ad23b23 and after):
+- 4 of 6 composed answers failed as unparseable: Qwen3-32B wrote the requested blank-line paragraph breaks as raw line breaks
+  inside the JSON string. `parse_synthesis` now accepts them (json strict=False), which also protects the service.
+- The run stopped twice on the client's request allowance (600 per client instance, answers, embeds, reranks and retries all
+  count). One decomposed question exhausted it in the rerun, far more than the ~47 requests expected; the cause (retries on
+  long 32B replies or uncached passage embeddings) is not known. The script now makes a fresh client per question and records
+  each answer's request count (`vista_requests`).
+- Decomposed answers took 4.5 to 7 min each; parts are now answered side by side (`--workers 5`).
+
+Reading: one repetition, with most decomposed answers failed, says nothing yet about the adoption rule. In depth matched or
+beat plain on every question it answered. The decomposition plans matched the review's own sub-questions well on 4 of 6.
+
+
+## 2026-12-01: decomposition test, both repetitions (jobs 0de0f481 and 7eb53838)
+
+Job 7eb53838 (models swapped as before; all three answering). Decompose repetition 1 with the axis planner, parts answered
+side by side, a fresh client per question (results `...20261201T014649Z.json`), then repetition 2 of all three arms
+(`...20261201T021036Z.json`); plain and in-depth repetition 1 from job 0de0f481 (`...20261130T222023Z.json`). Judge
+gpt-oss-120b on Tejas; 7 Yanez research questions.
+
+| arm | answered | coverage when answered | coverage, failures as 0 | gold recall | time per answer |
+|---|---|---|---|---|---|
+| plain | 14 / 14 | 0.35 | 0.35 | 0.08 | 40 s |
+| in depth | 13 / 14 | 0.37 | 0.35 | 0.08 | 73 s |
+| decompose | 9 / 14 | 0.36 | 0.23 | 0.09 when answered | 181 s |
+
+Per question, coverage repetition 1 / 2 (F failed):
+
+| | y1 | y2 | y3 | y4 | y5 | y6 | y7 |
+|---|---|---|---|---|---|---|---|
+| plain | .60/.60 | .21/.21 | .32/.36 | .50/.50 | .38/.38 | .38/.50 | 0/0 |
+| in depth | F/.70 | .21/.21 | .43/.43 | .50/.25 | .38/.50 | .63/.63 | 0/0 |
+| decompose | F/F | .42/.29 | F/.32 | .75/.75 | F/.25 | F/.50 | 0/0 |
+
+On the 9 question-repetitions where decompose answered: +0.07 coverage over plain and +0.06 over in depth on the same cell,
+carried by y2 and y4 (worse on y3 and y5, equal on y6 and y7). y7 has one linked paragraph question and scores 0 everywhere.
+Vista requests per decomposed question 27 to 47 (the earlier exhaustion did not recur).
+
+All five decompose failures were `compose_unparseable`: the saved reply for y1 (repetition 2) is a valid answer longer than
+6,000 characters, rejected by the 4,000-character written-answer limit and reported as unparseable. Fixed: an over-long
+answer now fails with its own code (`too_long`); a composed answer may run to 9,000 characters; the compose prompt asks for
+two to four sentences per part. Not adopted yet: the five failed cells need a rerun before decompose has a fair comparison.
+
+### Decompose rerun with the length fix (job 7eb53838, 2026-12-01)
+
+Decompose only, 2 repetitions × 7 Yanez questions, axis planner, parts in parallel (`decomposition-yanez-20261201T024902Z.json`).
+Compared with the plain and in-depth runs above.
+
+| arm | answered | coverage | gold recall | time per answer |
+|---|---|---|---|---|
+| plain | 15 / 15 | 0.36 | 0.08 | 40 s |
+| in depth | 13 / 14 | 0.37 | 0.08 | 73 s |
+| decompose | 14 / 14 | 0.31 | 0.14 | 143 s |
+
+Per question, mean coverage (plain / in depth / decompose): y1 .57/.70/.30, y2 .21/.21/.32, y3 .34/.43/.20,
+y4 .50/.38/.62, y5 .38/.44/.25, y6 .44/.62/.50, y7 0/0/0. Averaged per question, decompose is 0.03 below plain
+(3 better, 3 worse) and 0.08 below in depth (2 better, 4 worse). Every decomposed answer succeeded (27 Vista requests each).
+Gold-paper recall rises from 0.08 to 0.14: splitting the question reaches more of the review's own papers, but the
+composed answer covers fewer of the reviewed points. Decision: decompose is not adopted; the gate was +0.05 over both.
+
+### Planning from the paper summary cards (explorer spec, planning test on Walling, 2026-12-01)
+
+Tejas planner and judge, 13 Walling research questions (tuning set), `plans-walling-20261201T125258Z.json`. `notes` reads the findings of 15
+papers' summary cards; `retrieved` = the papers whose cards best match the question, `oracle` = the review's own cited
+papers, `random` = 15 random papers. `axis_evidence` reran at the 3,000-token budget as a control.
+
+| planner | readable | quality | parts on the question's axis | distinct | covers | parts citing a review paper | review papers given |
+|---|---|---|---|---|---|---|---|
+| axis (question only) | 13 / 13 | **0.75** | **0.95** | 0.38 | 0.90 | – | – |
+| axis_evidence (passage lines) | 9 / 13 | 0.57 | 0.80 | 0.27 | 0.63 | – | – |
+| notes, retrieved | 13 / 13 | 0.56 | 0.66 | 0.23 | 0.80 | 0.42 | 0.43 |
+| notes, oracle | 13 / 13 | 0.61 | 0.72 | 0.43 | 0.67 | 0.94 | 1.00 |
+| notes, random | 13 / 13 | 0.56 | 0.63 | 0.39 | 0.67 | 0.38 | 0.50 |
+
+Reading: by the rule fixed in the spec before the run, the notes add nothing to the breakdown: retrieved papers plan no
+better than random ones (quality 0.56 both; parts citing a review paper 0.42 against 0.38). Reading notes first pulls
+parts off the question's axis (0.95 down to 0.63–0.72), even with the review's own papers, which is the failure the
+review predicted: plans follow whatever papers they are shown. Cards keep plans readable (13 of 13) where passage lines
+do not (4 of 13 unreadable again at 3,000 tokens, so the budget was not the cause). Per-question scores swing widely
+(n=13, one judge pass); the gap on the axis is large enough to act on. Yanez (held out) not run: the decision rule
+already applies and no prompt was tuned.
+
+### Cards attached to each part (explorer spec, no generation calls, 2026-12-01)
+
+`scripts/eval_attach.py`: for each part of the saved `axis` plans, the layer's paper summary cards ranked against the part
+question as the explorer will (one embedding pass, one rerank call per part, deployed search-models pod); a hit when the
+attached papers include one of the research question's cited papers. Random = the expected rate for the same number
+of random papers.
+
+| review | parts scored | 5 attached | random 5 | 15 attached | random 15 |
+|---|---|---|---|---|---|
+| Walling (`attach-walling-20261201T133314Z.json`, 13 plans) | 48 of 63 | **0.58** | 0.35 | **0.85** | 0.65 |
+| Yanez (`attach-yanez-20261201T134911Z.json`, 5 plans) | 25 | 0.52 | 0.50 | 0.84 | 0.74 |
+
+Reading: on Walling the attached cards clearly beat chance. On Yanez the test is weak: each research question cites up to
+59 of the 116 papers, so random papers already hit half the time, and 5 attached cards barely beat that. 15 beat it by
+0.10. Parts are scored against the whole research question's papers, not per part, which favours random. The attached
+cards are therefore shown as "papers whose notes match this part", never as the evidence, as the spec says. Slow on the
+pod (about 20 minutes for 88 parts) because each part re-embedded every card; the service will embed the cards once.

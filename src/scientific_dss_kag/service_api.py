@@ -52,6 +52,7 @@ class Limits:
     user_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_USER_DAILY", 200))
     project_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_PROJECT_DAILY", 2000))
     in_depth_user_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_IN_DEPTH_USER_DAILY", 40))
+    explore_user_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_EXPLORE_USER_DAILY", 140))  # explorer calls; set before production
     upload_bytes: int = field(default_factory=lambda: _int_env("DSS_UPLOAD_MAX_BYTES", 50 * 1024 * 1024))
     uploads_per_domain: int = field(default_factory=lambda: _int_env("DSS_UPLOADS_PER_DOMAIN", 400))
 
@@ -534,6 +535,10 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
             card = gate.scorecard(runs[-1], store.domain_questions(project_id, domain_id), _coverage(project_id, domain_id))
         return {"mode": body.mode, "experimental": body.mode == "in_depth", "answer": answer,
                 "citations": [_citation(r) for r in retrieval.get("results", [])], "scorecard": card}
+
+    # ---- research-question explorer (explorer.py) ----
+    from .explorer import register_explorer_routes
+    register_explorer_routes(app, store=store, member_of=member_of, get_models=get_models, cache=cache, limits=limits, search=_search)
 
     # ---- helpers ----
     def _retriever(scope):

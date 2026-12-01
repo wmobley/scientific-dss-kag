@@ -1,0 +1,706 @@
+{
+ "header": {
+  "questions": 7,
+  "arms": [
+   "decompose"
+  ],
+  "repetitions": 2,
+  "answer_calls_at_most": 98,
+  "judge_calls": 88,
+  "review": "yanez",
+  "generator": "vista",
+  "answer_model": "Qwen/Qwen3-32B",
+  "search": "vista",
+  "judge_model": "gpt-oss-120b",
+  "started": "20261201T024902Z",
+  "plan_variant": "axis",
+  "note": "coverage: judge verdict against each linked paragraph question's reviewed reference answer; no model text here"
+ },
+ "rows": [
+  {
+   "question_id": "rq-y1",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 230.9,
+   "model_calls": 7,
+   "citations": 26,
+   "gold_recall": 0.286,
+   "coverage": 0.2,
+   "verdicts": {
+    "y-045": "disagrees",
+    "y-048": "partially_agrees",
+    "y-052": "partially_agrees",
+    "y-057": "disagrees",
+    "y-058": "disagrees"
+   },
+   "plan_alignment": 0.833,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 8
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 8
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 8
+    },
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y2",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 113.3,
+   "model_calls": 7,
+   "citations": 8,
+   "gold_recall": 0.071,
+   "coverage": 0.286,
+   "verdicts": {
+    "y-065": "disagrees",
+    "y-071": "disagrees",
+    "y-073": "agrees",
+    "y-077": "partially_agrees",
+    "y-080": "disagrees",
+    "y-085": "disagrees",
+    "y-087": "partially_agrees"
+   },
+   "plan_alignment": 0.333,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y3",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 144.1,
+   "model_calls": 7,
+   "citations": 15,
+   "gold_recall": 0.186,
+   "coverage": 0.143,
+   "verdicts": {
+    "y-091": "disagrees",
+    "y-093": "disagrees",
+    "y-096": "disagrees",
+    "y-097": "disagrees",
+    "y-099": "partially_agrees",
+    "y-104": "disagrees",
+    "y-107": "disagrees",
+    "y-108": "disagrees",
+    "y-112": "partially_agrees",
+    "y-113": "disagrees",
+    "y-116": "disagrees",
+    "y-121": "partially_agrees",
+    "y-125": "partially_agrees",
+    "y-126": "disagrees"
+   },
+   "plan_alignment": 0.125,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 8
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y4",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 113.1,
+   "model_calls": 7,
+   "citations": 5,
+   "gold_recall": 0.111,
+   "coverage": 0.5,
+   "verdicts": {
+    "y-128": "partially_agrees",
+    "y-131": "partially_agrees"
+   },
+   "plan_alignment": 0.667,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y5",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 165.3,
+   "model_calls": 7,
+   "citations": 18,
+   "gold_recall": 0.214,
+   "coverage": 0.375,
+   "verdicts": {
+    "y-152": "disagrees",
+    "y-153": "partially_agrees",
+    "y-154": "agrees",
+    "y-156": "disagrees"
+   },
+   "plan_alignment": 0.667,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y6",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 120.2,
+   "model_calls": 7,
+   "citations": 11,
+   "gold_recall": 0.077,
+   "coverage": 0.5,
+   "verdicts": {
+    "y-162": "disagrees",
+    "y-165": "partially_agrees",
+    "y-167": "agrees",
+    "y-170": "partially_agrees"
+   },
+   "plan_alignment": 1.0,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 2
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y7",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 153.2,
+   "model_calls": 7,
+   "citations": 12,
+   "gold_recall": 0.0,
+   "coverage": 0.0,
+   "verdicts": {
+    "y-177": "disagrees"
+   },
+   "plan_alignment": 0.333,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    },
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y1",
+   "arm": "decompose",
+   "repetition": 2,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 150.5,
+   "model_calls": 7,
+   "citations": 9,
+   "gold_recall": 0.143,
+   "coverage": 0.4,
+   "verdicts": {
+    "y-045": "partially_agrees",
+    "y-048": "partially_agrees",
+    "y-052": "partially_agrees",
+    "y-057": "disagrees",
+    "y-058": "partially_agrees"
+   },
+   "plan_alignment": 0.833,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 8
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y2",
+   "arm": "decompose",
+   "repetition": 2,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 139.5,
+   "model_calls": 7,
+   "citations": 17,
+   "gold_recall": 0.143,
+   "coverage": 0.357,
+   "verdicts": {
+    "y-065": "disagrees",
+    "y-071": "disagrees",
+    "y-073": "agrees",
+    "y-077": "partially_agrees",
+    "y-080": "disagrees",
+    "y-085": "partially_agrees",
+    "y-087": "partially_agrees"
+   },
+   "plan_alignment": 0.333,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y3",
+   "arm": "decompose",
+   "repetition": 2,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 141.4,
+   "model_calls": 7,
+   "citations": 16,
+   "gold_recall": 0.186,
+   "coverage": 0.25,
+   "verdicts": {
+    "y-091": "disagrees",
+    "y-093": "disagrees",
+    "y-096": "disagrees",
+    "y-097": "disagrees",
+    "y-099": "partially_agrees",
+    "y-104": "partially_agrees",
+    "y-107": "partially_agrees",
+    "y-108": "disagrees",
+    "y-112": "partially_agrees",
+    "y-113": "disagrees",
+    "y-116": "disagrees",
+    "y-121": "partially_agrees",
+    "y-125": "agrees",
+    "y-126": "disagrees"
+   },
+   "plan_alignment": 0.125,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y4",
+   "arm": "decompose",
+   "repetition": 2,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 128.5,
+   "model_calls": 7,
+   "citations": 10,
+   "gold_recall": 0.222,
+   "coverage": 0.75,
+   "verdicts": {
+    "y-128": "partially_agrees",
+    "y-131": "agrees"
+   },
+   "plan_alignment": 0.667,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 9
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y5",
+   "arm": "decompose",
+   "repetition": 2,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 127.2,
+   "model_calls": 7,
+   "citations": 17,
+   "gold_recall": 0.214,
+   "coverage": 0.125,
+   "verdicts": {
+    "y-152": "disagrees",
+    "y-153": "disagrees",
+    "y-154": "partially_agrees",
+    "y-156": "disagrees"
+   },
+   "plan_alignment": 0.667,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y6",
+   "arm": "decompose",
+   "repetition": 2,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 124.9,
+   "model_calls": 7,
+   "citations": 9,
+   "gold_recall": 0.051,
+   "coverage": 0.5,
+   "verdicts": {
+    "y-162": "disagrees",
+    "y-165": "partially_agrees",
+    "y-167": "partially_agrees",
+    "y-170": "agrees"
+   },
+   "plan_alignment": 1.0,
+   "parts": [
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 2
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y7",
+   "arm": "decompose",
+   "repetition": 2,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 27,
+   "latency_s": 152.5,
+   "model_calls": 7,
+   "citations": 11,
+   "gold_recall": 0.0,
+   "coverage": 0.0,
+   "verdicts": {
+    "y-177": "disagrees"
+   },
+   "plan_alignment": 0.333,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "decompose": {
+   "answers": 14,
+   "answered": 14,
+   "coverage": 0.313,
+   "gold_recall": 0.136,
+   "latency_s": 143.2
+  }
+ }
+}

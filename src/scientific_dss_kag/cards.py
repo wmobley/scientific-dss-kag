@@ -69,3 +69,38 @@ def passage_context(retriever, mode):
             if parts:
                 context[source["id"]] = "\n".join(parts)
     return context
+
+
+NOTES_FINDINGS_PER_PAPER = 6
+NOTES_MAX_PAPERS = 30
+NOTES_FINDING_CHARS = 240
+
+
+def finding_id(source_id, index):
+    return f"{source_id}#f{index + 1}"
+
+
+def findings_digest(cards, source_ids, per_paper=NOTES_FINDINGS_PER_PAPER, max_papers=NOTES_MAX_PAPERS):
+    """What the notes planner reads (2026-12-01 explorer spec): for each kept paper, in the given order, its title and finding
+    labels with stable ids (`<source_id>#f<n>`). Labels and ids only: no summary, no passage text. Papers without a card or
+    without findings are skipped. Returns (digest, {finding_id: {"source_id", "passage_ids"}}) so a plan's ids can be checked
+    and turned into passages."""
+    by_source = {c["source_id"]: c for c in cards if c.get("source_id")}
+    digest, index = [], {}
+    for sid in list(dict.fromkeys(source_ids))[:max_papers]:
+        card = by_source.get(sid)
+        if not card:
+            continue
+        findings = []
+        for i, f in enumerate(card.get("findings") or []):
+            label = " ".join(str(f.get("label") or "").split())[:NOTES_FINDING_CHARS] if isinstance(f, dict) else ""
+            if not label:
+                continue
+            fid = finding_id(sid, i)
+            findings.append({"id": fid, "finding": label})
+            index[fid] = {"source_id": sid, "passage_ids": [p for p in f.get("passage_ids") or [] if isinstance(p, str)]}
+            if len(findings) >= per_paper:
+                break
+        if findings:
+            digest.append({"paper": " ".join((card.get("title") or sid).split())[:200], "findings": findings})
+    return digest, index

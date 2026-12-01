@@ -164,7 +164,7 @@ function select(d) {
   clear($("page-subtitle"), el("span", { class: "badge " + (d.status === "published" ? "badge-default" : "badge-secondary") }, d.status),
     el("span", { class: "badge badge-outline" }, `your role: ${d.role}`), el("span", {}, `project ${d.project_id} · ${score}${cov}`));
   $("members-project").textContent = `— project ${d.project_id}`;
-  clear($("answer")); showTab(activeTab());
+  clear($("answer")); clear($("explore-view")); exploration = null; showTab(activeTab());
 }
 
 // ---- work tabs (sidebar) ----
@@ -177,6 +177,7 @@ function activeTab() { const b = document.querySelector("[data-tab].active"); re
 function refreshTab() {
   if (!current) return;
   if (activeTab() === "review") loadReview().catch(showError("review-list"));
+  if (activeTab() === "explore") loadExplorations().catch(showError("explore-list"));
   if (activeTab() === "build") loadBuild().catch(showError("uploads"));
   if (activeTab() === "members") loadMembers().catch(showError("member-list"));
 }
@@ -452,6 +453,221 @@ async function removeMember(username) {
   catch (e) { alert(e.message); }
 }
 
+
+// ---- explore (research-question explorer: docs/design/2026-12-01-research-question-explorer.md) ----
+// Break the question down (one model call), check the parts, show the papers whose notes match each part (no model call),
+// answer each part separately (one call each, side by side), then break a part down further or ask follow-ups.
+let exploration = null, exploreOrder = [];
+const PART_STATUS = { pending: ["not answered", "badge-secondary"], running: ["answering…", "badge-secondary"], answered: ["answered", "badge-default"],
+  failed: ["no answer", "badge-warn"], stale: ["question changed", "badge-warn"] };
+const xbase = () => `/domains/${current.id}/explorations/${exploration.id}`;
+const papersPerPart = () => Number($("explore-papers").value) || 5;
+
+async function loadExplorations() {
+  const data = await api(`/domains/${current.id}/explorations`);
+  const rows = data.explorations || [];
+  clear($("explore-list"), rows.length ? el("ul", { class: "explore-saved" }, ...rows.map((x) => el("li", {},
+    el("button", { class: "ref-title", type: "button", onclick: () => openExploration(x.id) }, x.question),
+    el("span", { class: "muted" }, ` · ${x.created_by} · ${(x.created_at || "").slice(0, 10)}`),
+    x.promoted_question_id ? el("span", { class: "badge badge-outline" }, "in review questions") : "")))
+    : el("p", { class: "muted" }, "No explorations yet."));
+}
+
+async function openExploration(id) {
+  exploration = await api(`/domains/${current.id}/explorations/${id}`);
+  renderExploration();
+  $("explore-view").scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
+async function startExploration(ev) {
+  ev.preventDefault();
+  if (!current) return;
+  const question = $("explore-question").value.trim();
+  if (question.length < 3) return;
+  clear($("explore-view"), cardOf("Breaking the question down…", null, el("p", { class: "muted" }, "One model call; this takes a few seconds.")));
+  try {
+    exploration = await api(`/domains/${current.id}/explorations`, { json: { question } });
+    exploration = await api(`${xbase()}/plan`, { method: "POST" });
+    renderExploration();
+    await attachAll();
+    loadExplorations().catch(() => {});
+  } catch (e) { clear($("explore-view"), el("div", { class: "alert" }, e.message)); }
+}
+
+// The papers whose notes (summary cards) match each part: search models only, one part at a time (the pod takes one request at once).
+async function attachAll(parts) {
+  for (const p of parts || exploration.parts.filter((x) => x.kind === "part" && !x.attached.length)) {
+    try { exploration = await api(`${xbase()}/parts/${p.id}/notes`, { json: { count: papersPerPart() } }); renderExploration(); }
+    catch (e) { notice(e.message); return; }
+  }
+}
+
+async function answerParts(parts) {
+  for (const p of parts) p.status = "running";
+  renderExploration();
+  const results = await Promise.allSettled(parts.map((p) => api(`${xbase()}/parts/${p.id}/answer`, { method: "POST" })));
+  const failed = results.find((r) => r.status === "rejected");
+  exploration = await api(xbase());
+  renderExploration();
+  if (failed) notice(failed.reason.message);
+}
+
+async function exploreAction(path, options, waiting) {
+  if (waiting) notice(waiting);
+  try { exploration = await api(`${xbase()}${path}`, options); renderExploration(); }
+  catch (e) { notice(e.message); }
+}
+
+// The part's narrower questions become sub-parts, which are answered straight away (one call each).
+async function expandPart(p) {
+  try {
+    exploration = await api(`${xbase()}/parts/${p.id}/expand`, { method: "POST" });
+    await answerParts(exploration.parts.filter((c) => c.parent_id === p.id && c.kind === "subpart" && c.status !== "answered"));
+  } catch (e) { notice(e.message); }
+}
+
+function notice(message) {
+  const box = $("explore-notice");
+  if (box) clear(box, message ? el("div", { class: "alert" }, message) : "");
+}
+
+function renderExploration() {
+  if (!exploration) return clear($("explore-view"));
+  const x = exploration, byId = x.citations || {};
+  exploreOrder = [];
+  const number = (id) => { if (!exploreOrder.includes(id)) exploreOrder.push(id); return exploreOrder.indexOf(id) + 1; };
+  const cited = (node, text) => {  // [evidence-id] marks become numbered buttons shared by the whole exploration
+    let position = 0;
+    for (const mark of text.matchAll(CITATION_MARK)) {
+      const ids = mark[1].split(/\s*[,;]\s*/).filter((id) => byId[id]);
+      if (!ids.length) continue;
+      node.append(text.slice(position, mark.index).replace(/\s+$/, ""));
+      for (const id of ids) {
+        const n = number(id);
+        node.append(el("button", { class: "cite", type: "button", title: byId[id].title || id, "data-xref": String(n), onclick: () => toggleExploreReference(n) }, `[${n}]`));
+      }
+      position = mark.index + mark[0].length;
+    }
+    node.append(text.slice(position));
+    return node;
+  };
+  const tops = x.parts.filter((p) => p.kind === "part");
+  const childrenOf = (id) => x.parts.filter((p) => p.parent_id === id);
+  const node = (p) => {
+    const [statusText, badge] = PART_STATUS[p.status] || [p.status, "badge-secondary"];
+    const item = el("div", { class: "question question-compact explore-part" },
+      el("div", { class: "row" }, el("span", { class: "node-kind" }, p.kind === "followup" ? "Follow-up" : p.kind === "subpart" ? "Narrower question" : p.label),
+        el("span", { class: "badge " + badge }, statusText)),
+      el("div", { class: "question-text" }, p.question));
+    if (p.answer) for (const para of p.answer.split(/\n\s*\n/)) item.append(cited(el("p", { class: "answer-text" }), para));
+    else if (p.status === "failed") item.append(el("p", { class: "muted" }, p.failure === "abstained" ? "The papers found do not support an answer to this part." : `No answer (${p.failure || "failed"}).`));
+    if (p.kind !== "followup") {
+      const attached = p.attached || [];
+      if (attached.length) {
+        const usedNote = p.status === "answered" ? ` · ${attached.filter((a) => a.cited).length} cited by the answer` : "";
+        item.append(el("details", { class: "linked" }, el("summary", {}, `Papers whose notes match this part (${attached.length})${usedNote}`),
+          el("ul", { class: "notes" }, ...attached.map((a) => el("li", {},
+            el("div", { class: "row" }, el("strong", {}, a.title || a.source_id), a.year ? el("span", { class: "muted" }, String(a.year)) : "",
+              a.cited === true ? el("span", { class: "badge badge-default" }, "cited") : a.cited === false ? el("span", { class: "badge badge-outline" }, "not cited") : "",
+              el("button", { class: "btn btn-outline btn-xs", type: "button", title: "Remove this paper from the part",
+                onclick: () => exploreAction(`/parts/${p.id}`, { method: "PATCH", json: { remove_paper: a.source_id } }) }, "Remove")),
+            a.summary ? el("div", { class: "muted" }, a.summary) : "",
+            (a.findings || []).length ? el("ul", { class: "findings" }, ...a.findings.map((f) => el("li", {}, f))) : ""))),
+          el("p", { class: "muted" }, "Notes are model-written summaries of each paper, shown as a guide. Answers cite the papers' own passages and search the whole domain.")));
+      } else if (p.kind === "part") {
+        item.append(el("button", { class: "btn btn-outline btn-xs", type: "button", onclick: () => attachAll([p]) }, "Show papers whose notes match"));
+      }
+      const actions = el("div", { class: "row" });
+      if (p.status !== "running") actions.append(el("button", { class: "btn btn-outline btn-xs", type: "button", onclick: () => answerParts([p]) }, p.status === "answered" ? "Answer again" : "Answer"));
+      if (p.kind === "part" && p.facets.length && !childrenOf(p.id).some((c) => c.kind === "subpart"))
+        actions.append(el("button", { class: "btn btn-outline btn-xs", type: "button", onclick: () => expandPart(p) }, `Break down further (${p.facets.length})`));
+      const input = el("input", { class: "input", maxlength: "1000", placeholder: "Ask a follow-up about this part" });
+      actions.append(el("form", { class: "row followup", onsubmit: (ev) => { ev.preventDefault(); const q = input.value.trim(); if (q.length >= 3)
+        exploreAction(`/parts/${p.id}/followups`, { json: { question: q } }, "Answering the follow-up…"); } }, input, el("button", { class: "btn btn-outline btn-xs", type: "submit" }, "Ask")));
+      item.append(actions);
+    }
+    const kids = childrenOf(p.id);
+    if (kids.length) item.append(el("ol", { class: "tree" }, ...kids.map((c) => el("li", { class: "tree-node" }, node(c)))));
+    return item;
+  };
+  const unanswered = tops.filter((p) => p.status !== "answered" && p.status !== "running");
+  const head = el("div", { class: "row" },
+    unanswered.length ? el("button", { class: "btn btn-primary", type: "button", onclick: () => answerParts(unanswered) }, `Answer ${unanswered.length === tops.length ? "all parts" : `${unanswered.length} remaining parts`}`) : "",
+    el("button", { class: "btn btn-outline", type: "button", onclick: () => editBreakdown() }, "Edit breakdown"),
+    tops.some((p) => p.status === "answered") ? el("button", { class: "btn btn-outline", type: "button",
+      onclick: () => exploreAction("/overview", { method: "POST" }, "Writing an overview from the part answers…") }, x.overview ? "Rewrite overview" : "Write an overview") : "",
+    x.promoted_question_id ? el("span", { class: "badge badge-outline" }, `In review questions as ${x.promoted_question_id}`)
+      : el("button", { class: "btn btn-outline", type: "button", onclick: promoteExploration }, "Add to review questions"),
+    x.can_delete ? el("button", { class: "btn btn-destructive-outline", type: "button", onclick: deleteExploration }, "Delete") : "");
+  const overview = x.overview ? el("div", { class: "explore-overview" }, el("h3", {}, "Overview"),
+    ...x.overview.split(/\n\s*\n/).map((para) => cited(el("p", { class: "answer-text" }), para)),
+    el("p", { class: "muted" }, "Written from the part answers below, which stay the main answer.")) : "";
+  const tree = el("ol", { class: "tree" }, ...tops.map((p) => el("li", { class: "tree-node" }, node(p))));
+  const references = exploreOrder.length ? el("div", { class: "references" }, el("h3", {}, "References"),
+    el("ol", {}, ...exploreOrder.map((id, i) => { const c = byId[id] || {};
+      return el("li", { id: `xref-${i + 1}` }, el("button", { class: "ref-title", type: "button", onclick: () => toggleExploreReference(i + 1) },
+        c.title || c.source_id || id, c.year ? ` (${c.year})` : ""), el("span", { class: "muted ref-id" }, ` ${id}`)); }))) : "";
+  clear($("explore-view"), cardOf(x.question, x.axis ? `Broken down by: ${x.axis}` : "Not broken down yet",
+    el("div", { id: "explore-notice" }), head, overview, tree, references));
+}
+
+async function toggleExploreReference(n) {
+  const item = $(`xref-${n}`); if (!item) return;
+  const id = exploreOrder[n - 1];
+  for (const b of document.querySelectorAll(`.cite[data-xref="${n}"]`)) b.classList.toggle("active");
+  const open = item.querySelector(".passage");
+  if (open) { open.remove(); return; }
+  item.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  try { const p = await api(`/domains/${current.id}/passages/${encodeURIComponent(id)}`); item.append(el("div", { class: "passage" }, p.passage)); }
+  catch (e) { item.append(el("div", { class: "passage error" }, e.message)); }
+}
+
+function editBreakdown() {
+  const tops = exploration.parts.filter((p) => p.kind === "part");
+  const rows = el("div", { class: "stack-sm" });
+  const addRow = (p = {}) => {
+    const row = el("div", { class: "question question-compact breakdown-row" },
+      el("input", { class: "input", maxlength: "120", placeholder: "Short label", value: p.label || "" }),
+      el("textarea", { class: "input textarea", rows: "2", maxlength: "1000", placeholder: "The part's question" }),
+      el("textarea", { class: "input textarea", rows: "2", placeholder: "Narrower questions, one per line (up to 3)" }),
+      el("div", { class: "row" }, el("button", { class: "btn btn-destructive-outline btn-xs", type: "button", onclick: () => row.remove() }, "Remove part")));
+    row.dataset.id = p.id || "";
+    row.querySelectorAll("textarea")[0].value = p.question || "";
+    row.querySelectorAll("textarea")[1].value = (p.facets || []).join("\n");
+    rows.append(row);
+  };
+  tops.forEach(addRow);
+  const save = async () => {
+    const parts = [...rows.children].map((r) => { const [label] = r.querySelectorAll("input"); const [q, f] = r.querySelectorAll("textarea");
+      return { ...(r.dataset.id ? { id: r.dataset.id } : {}), label: label.value.trim(), question: q.value.trim(),
+        facets: f.value.split("\n").map((s) => s.trim()).filter((s) => s.length >= 3).slice(0, 3) }; }).filter((p) => p.question.length >= 3);
+    if (!parts.length || parts.length > 5) return alert("Keep between one and five parts.");
+    try {
+      exploration = await api(`${xbase()}/parts`, { method: "PUT", json: { parts } });
+      renderExploration();
+      await attachAll();
+    } catch (e) { alert(e.message); }
+  };
+  clear($("explore-view"), cardOf("Edit the breakdown", "Changing a part's question clears its answer, its papers and anything under it.", rows,
+    el("div", { class: "row" }, el("button", { class: "btn btn-outline", type: "button", onclick: () => rows.children.length < 5 ? addRow() : alert("Five parts at most.") }, "Add a part"),
+      el("button", { class: "btn btn-primary", type: "button", onclick: save }, "Save breakdown"),
+      el("button", { class: "btn btn-outline", type: "button", onclick: renderExploration }, "Cancel"))));
+}
+
+async function promoteExploration() {
+  try {
+    const out = await api(`${xbase()}/promote`, { method: "POST" });
+    exploration.promoted_question_id = out.question_id; renderExploration();
+    notice(`Added to the review questions as ${out.question_id}; it is reviewed like any other question.`);
+  } catch (e) { notice(e.message); }
+}
+
+async function deleteExploration() {
+  if (!confirm("Delete this exploration for everyone in the project?")) return;
+  try { await api(xbase(), { method: "DELETE" }); exploration = null; clear($("explore-view")); await loadExplorations(); }
+  catch (e) { notice(e.message); }
+}
+
 function toggleSidebar() {
   const collapsed = document.querySelector(".shell").classList.toggle("collapsed");
   $("sidebar-toggle").setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
@@ -465,6 +681,7 @@ $("sidebar-toggle").addEventListener("click", toggleSidebar);
 $("signin-form").addEventListener("submit", (ev) => { ev.preventDefault(); const t = $("token").value.trim(); if (t) signIn("authorization", "Bearer " + t); });
 $("dev-form").addEventListener("submit", (ev) => { ev.preventDefault(); const u = $("dev-user").value.trim(); if (u) signIn("x-dev-user", u); });
 $("ask-form").addEventListener("submit", ask);
+$("explore-form").addEventListener("submit", startExploration);
 $("upload-form").addEventListener("submit", upload);
 $("publish").addEventListener("click", publish);
 for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => showTab(b.dataset.tab));

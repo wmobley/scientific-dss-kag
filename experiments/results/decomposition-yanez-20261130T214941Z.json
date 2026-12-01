@@ -1,0 +1,71 @@
+{
+ "header": {
+  "questions": 1,
+  "arms": [
+   "plain",
+   "decompose"
+  ],
+  "repetitions": 1,
+  "answer_calls_at_most": 8,
+  "judge_calls": 11,
+  "review": "yanez",
+  "generator": "tejas",
+  "answer_model": "Qwen3-32B",
+  "search": "remote",
+  "judge_model": "gpt-oss-120b",
+  "started": "20261130T214941Z",
+  "note": "coverage: judge verdict against each linked paragraph question's reviewed reference answer; no model text here"
+ },
+ "rows": [
+  {
+   "question_id": "rq-y1",
+   "arm": "plain",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "latency_s": 35.3,
+   "model_calls": null,
+   "citations": 5,
+   "gold_recall": 0.095,
+   "coverage": null,
+   "verdicts": {
+    "y-045": "judge_failed:PipelineError",
+    "y-048": "judge_failed:PipelineError",
+    "y-052": "judge_failed:PipelineError",
+    "y-057": "judge_failed:PipelineError",
+    "y-058": "judge_failed:PipelineError"
+   },
+   "plan_alignment": null
+  },
+  {
+   "question_id": "rq-y1",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "plan_truncated",
+   "latency_s": 2.8,
+   "model_calls": 1,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": null
+  }
+ ],
+ "summary": {
+  "plain": {
+   "answers": 1,
+   "answered": 1,
+   "coverage": null,
+   "gold_recall": 0.095,
+   "latency_s": 35.3
+  },
+  "decompose": {
+   "answers": 1,
+   "answered": 0,
+   "coverage": null,
+   "gold_recall": 0.0,
+   "latency_s": 2.8
+  }
+ }
+}

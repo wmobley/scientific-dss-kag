@@ -16,6 +16,7 @@ import os
 import re
 import secrets
 import threading
+import uuid
 from dataclasses import dataclass, field
 from importlib.resources import files
 
@@ -23,11 +24,18 @@ ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{0,59}")
 USERNAME_PATTERN = re.compile(r"[A-Za-z0-9_.@-]{1,128}")
 ROLES = ("admin", "reviewer", "member")
 DOMAIN_FILES = ("domain.json", "corpus.json", "catalog.json", "pathway.json", "crosswalk.json", "entities.json", "links.json", "cards.json")
-LAYER_FILES = ("layer.json", "corpus.json", "entities.json", "links.json")
+LAYER_FILES = ("layer.json", "corpus.json", "entities.json", "links.json", "cards.json")  # cards.json: migration 004
 DOMAIN_STATUSES = ("draft", "processing", "review", "published", "archived")
 JOB_STATES = ("queued", "running", "waiting", "done", "failed", "cancelled")
 QUESTION_SETS = ("sentences", "paragraphs", "human", "research")  # research: one per gold-review section (migration 003)
 DECISIONS = ("accept", "edit", "reject")
+EXPLORATION_STATUSES = ("new", "planned", "answering", "done")
+PART_KINDS = ("part", "subpart", "followup")
+PART_STATUSES = ("pending", "running", "answered", "failed", "stale")
+EXPLORATION_FIELDS = ("axis", "status", "overview", "overview_cited", "promoted_question_id")
+PART_FIELDS = ("label", "question", "facets", "attached", "status", "answer", "cited", "failure", "position")
+EXPLORATION_ID = re.compile(r"ex-[0-9a-f]{32}")
+PART_ID = re.compile(r"p-[0-9a-f]{32}")
 
 
 class StoreError(ValueError):
@@ -165,6 +173,62 @@ class BaseStore:
         self._record_review(project_id, domain_id, question_id, reviewer, decision, edited_case, (note or "")[:1000])
         self.audit(project_id, reviewer, "question.review", {"domain": domain_id, "question": question_id, "decision": decision})
 
+    # ---- explorations (migration 004; docs/design/2026-12-01-research-question-explorer.md) ----
+    # Every read and write takes project, domain and exploration id together; ids are random (uuid4), and a mismatch is
+    # NotFound, so an id from another project or domain finds nothing.
+    def create_exploration(self, project_id, domain_id, created_by, question):
+        self._require_domain(project_id, domain_id); check_username(created_by)
+        question = " ".join(str(question or "").split())
+        if not 3 <= len(question) <= 1000:
+            raise StoreError("invalid question")
+        record = {"id": "ex-" + uuid.uuid4().hex, "project_id": project_id, "domain_id": domain_id, "created_by": created_by, "question": question,
+                  "axis": None, "status": "new", "overview": None, "overview_cited": None, "promoted_question_id": None}
+        self._create_exploration(record)
+        return self.exploration(project_id, domain_id, record["id"])
+
+    def _require_exploration(self, project_id, domain_id, exploration_id):
+        if not isinstance(exploration_id, str) or not EXPLORATION_ID.fullmatch(exploration_id) or self.exploration(project_id, domain_id, exploration_id) is None:
+            raise NotFound("unknown exploration")
+
+    def update_exploration(self, project_id, domain_id, exploration_id, **fields_):
+        self._require_exploration(project_id, domain_id, exploration_id)
+        changes = {k: v for k, v in fields_.items() if k in EXPLORATION_FIELDS}
+        if "status" in changes and changes["status"] not in EXPLORATION_STATUSES:
+            raise StoreError("invalid exploration status")
+        self._update_exploration(project_id, domain_id, exploration_id, json.loads(json.dumps(changes)))
+
+    def put_part(self, project_id, domain_id, exploration_id, part):
+        """Insert or replace one part row."""
+        self._require_exploration(project_id, domain_id, exploration_id)
+        if not isinstance(part.get("id"), str) or not PART_ID.fullmatch(part["id"]) or part.get("kind") not in PART_KINDS:
+            raise StoreError("invalid part")
+        if part.get("parent_id") is not None and not PART_ID.fullmatch(str(part["parent_id"])):
+            raise StoreError("invalid part")
+        row = {"id": part["id"], "parent_id": part.get("parent_id"), "kind": part["kind"], "position": int(part.get("position", 0)),
+               "label": str(part.get("label") or "")[:120], "question": str(part.get("question") or "")[:1000], "facets": list(part.get("facets") or [])[:3],
+               "attached": list(part.get("attached") or []), "status": part.get("status", "pending"), "answer": part.get("answer"),
+               "cited": list(part.get("cited") or []), "failure": part.get("failure")}
+        if row["status"] not in PART_STATUSES or len(row["question"]) < 3:
+            raise StoreError("invalid part")
+        self._put_part(exploration_id, json.loads(json.dumps(row)))
+
+    def update_part(self, project_id, domain_id, exploration_id, part_id, unless_status=None, **fields_):
+        """Apply the changes; with unless_status, only if the part is not in that state (False otherwise), so two requests
+        cannot both start answering the same part."""
+        self._require_exploration(project_id, domain_id, exploration_id)
+        changes = {k: v for k, v in fields_.items() if k in PART_FIELDS}
+        if "status" in changes and changes["status"] not in PART_STATUSES:
+            raise StoreError("invalid part status")
+        return self._update_part(exploration_id, part_id, json.loads(json.dumps(changes)), unless_status)
+
+    def delete_parts(self, project_id, domain_id, exploration_id, part_ids):
+        self._require_exploration(project_id, domain_id, exploration_id)
+        self._delete_parts(exploration_id, [p for p in part_ids if isinstance(p, str)])
+
+    def delete_exploration(self, project_id, domain_id, exploration_id):
+        self._require_exploration(project_id, domain_id, exploration_id)
+        self._delete_exploration(project_id, domain_id, exploration_id)
+
     # ---- jobs ----
     def create_job(self, project_id, domain_id, kind, params, requested_by):
         self._require_domain(project_id, domain_id); check_username(requested_by)
@@ -195,6 +259,7 @@ class MemoryStore(BaseStore):
         self.questions, self.reviews, self.runs, self.jobs = {}, {}, {}, {}
         self.audit_rows, self.tokens, self.usage_rows = [], {}, {}
         self._layer_versions = {}
+        self.explorations, self.parts = {}, {}
 
     # primitives
     def _create_project(self, project_id, title, created_by):
@@ -398,6 +463,59 @@ class MemoryStore(BaseStore):
             if error is not None: j["error"] = error
             j["updated_at"] = _now().isoformat()
             return True
+
+    def _create_exploration(self, record):
+        with self._lock:
+            now = _now().isoformat()
+            self.explorations[record["id"]] = {**record, "created_at": now, "updated_at": now}
+
+    def exploration(self, project_id, domain_id, exploration_id):
+        e = self.explorations.get(exploration_id) if isinstance(exploration_id, str) else None
+        return copy.deepcopy(e) if e and e["project_id"] == project_id and e["domain_id"] == domain_id else None
+
+    def domain_explorations(self, project_id, domain_id):
+        self._require_domain(project_id, domain_id)
+        return [copy.deepcopy(e) for e in sorted(self.explorations.values(), key=lambda e: e["created_at"], reverse=True)
+                if e["project_id"] == project_id and e["domain_id"] == domain_id]
+
+    def count_explorations(self, project_id, domain_id, username):
+        return sum(1 for e in self.explorations.values() if e["project_id"] == project_id and e["domain_id"] == domain_id and e["created_by"] == username)
+
+    def _update_exploration(self, project_id, domain_id, exploration_id, changes):
+        with self._lock:
+            self.explorations[exploration_id].update(changes, updated_at=_now().isoformat())
+
+    def _delete_exploration(self, project_id, domain_id, exploration_id):
+        with self._lock:
+            self.explorations.pop(exploration_id, None)
+            for key in [k for k in self.parts if k[0] == exploration_id]:
+                del self.parts[key]
+
+    def _put_part(self, exploration_id, row):
+        with self._lock:
+            now = _now().isoformat()
+            old = self.parts.get((exploration_id, row["id"]))
+            self.parts[(exploration_id, row["id"])] = {**row, "created_at": old["created_at"] if old else now, "updated_at": now}
+
+    def exploration_parts(self, project_id, domain_id, exploration_id):
+        self._require_exploration(project_id, domain_id, exploration_id)
+        rows = [copy.deepcopy(r) for (e, _), r in self.parts.items() if e == exploration_id]
+        return sorted(rows, key=lambda r: (r["position"], r["created_at"], r["id"]))
+
+    def _update_part(self, exploration_id, part_id, changes, unless_status):
+        with self._lock:
+            row = self.parts.get((exploration_id, part_id))
+            if row is None:
+                raise NotFound("unknown part")
+            if unless_status is not None and row["status"] == unless_status:
+                return False
+            row.update(changes, updated_at=_now().isoformat())
+            return True
+
+    def _delete_parts(self, exploration_id, part_ids):
+        with self._lock:
+            for pid in part_ids:
+                self.parts.pop((exploration_id, pid), None)
 
     def audit(self, project_id, username, action, detail):
         with self._lock:
@@ -710,6 +828,72 @@ class PostgresStore(BaseStore):
                                "error = COALESCE(%s, error), updated_at = now() WHERE id = %s AND (%s::text IS NULL OR state = %s)",
                                (state, step, self._j(progress), error, job_id, expected_state, expected_state))
             return cur.rowcount == 1
+
+    _EXPLORATION_COLS = ("id, project_id, domain_id, created_by, question, axis, status, overview, overview_cited, promoted_question_id, "
+                         "created_at::text, updated_at::text")
+    _PART_COLS = "id, parent_id, kind, position, label, question, facets, attached, status, answer, cited, failure, created_at::text, updated_at::text"
+
+    def _create_exploration(self, r):
+        self._q("INSERT INTO explorations (id, project_id, domain_id, created_by, question) VALUES (%s, %s, %s, %s, %s)",
+                (r["id"], r["project_id"], r["domain_id"], r["created_by"], r["question"]))
+
+    def exploration(self, project_id, domain_id, exploration_id):
+        if not isinstance(exploration_id, str) or not EXPLORATION_ID.fullmatch(exploration_id):
+            return None
+        return self._q(f"SELECT {self._EXPLORATION_COLS} FROM explorations WHERE id = %s AND project_id = %s AND domain_id = %s",
+                       (exploration_id, project_id, domain_id), one=True)
+
+    def domain_explorations(self, project_id, domain_id):
+        self._require_domain(project_id, domain_id)
+        return self._q(f"SELECT {self._EXPLORATION_COLS} FROM explorations WHERE project_id = %s AND domain_id = %s ORDER BY created_at DESC",
+                       (project_id, domain_id))
+
+    def count_explorations(self, project_id, domain_id, username):
+        row = self._q("SELECT count(*) AS n FROM explorations WHERE project_id = %s AND domain_id = %s AND created_by = %s",
+                      (project_id, domain_id, username), one=True)
+        return int(row["n"])
+
+    def _update_exploration(self, project_id, domain_id, exploration_id, changes):
+        for key, value in changes.items():  # keys come from EXPLORATION_FIELDS only
+            cast = "::jsonb" if key == "overview_cited" else ""
+            self._q(f"UPDATE explorations SET {key} = %s{cast}, updated_at = now() WHERE id = %s AND project_id = %s AND domain_id = %s",
+                    (self._j(value) if cast else value, exploration_id, project_id, domain_id))
+
+    def _delete_exploration(self, project_id, domain_id, exploration_id):
+        self._q("DELETE FROM explorations WHERE id = %s AND project_id = %s AND domain_id = %s", (exploration_id, project_id, domain_id))
+
+    def _put_part(self, exploration_id, r):
+        self._q("INSERT INTO exploration_parts (exploration_id, id, parent_id, kind, position, label, question, facets, attached, status, answer, cited, failure) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s::jsonb, %s, %s, %s::jsonb, %s) ON CONFLICT (exploration_id, id) DO UPDATE SET "
+                "parent_id = EXCLUDED.parent_id, kind = EXCLUDED.kind, position = EXCLUDED.position, label = EXCLUDED.label, question = EXCLUDED.question, "
+                "facets = EXCLUDED.facets, attached = EXCLUDED.attached, status = EXCLUDED.status, answer = EXCLUDED.answer, cited = EXCLUDED.cited, "
+                "failure = EXCLUDED.failure, updated_at = now()",
+                (exploration_id, r["id"], r["parent_id"], r["kind"], r["position"], r["label"], r["question"], self._j(r["facets"]), self._j(r["attached"]),
+                 r["status"], r["answer"], self._j(r["cited"]), r["failure"]))
+
+    def exploration_parts(self, project_id, domain_id, exploration_id):
+        self._require_exploration(project_id, domain_id, exploration_id)
+        return self._q(f"SELECT {self._PART_COLS} FROM exploration_parts WHERE exploration_id = %s ORDER BY position, created_at, id", (exploration_id,))
+
+    def _update_part(self, exploration_id, part_id, changes, unless_status):
+        if not changes:
+            return self._q("SELECT 1 AS x FROM exploration_parts WHERE exploration_id = %s AND id = %s", (exploration_id, part_id), one=True) is not None
+        jsonb = {"facets", "attached", "cited"}
+        sets = ", ".join(f"{k} = %s{'::jsonb' if k in jsonb else ''}" for k in changes)  # keys come from PART_FIELDS only
+        values = [self._j(v) if k in jsonb else v for k, v in changes.items()]
+        with self.connect() as conn:
+            cur = conn.execute(f"UPDATE exploration_parts SET {sets}, updated_at = now() WHERE exploration_id = %s AND id = %s "
+                               "AND (%s::text IS NULL OR status <> %s)", (*values, exploration_id, part_id, unless_status, unless_status))
+            if cur.rowcount == 1:
+                return True
+            exists = conn.execute("SELECT 1 FROM exploration_parts WHERE exploration_id = %s AND id = %s", (exploration_id, part_id)).fetchone()
+        if exists is None:
+            raise NotFound("unknown part")
+        return False
+
+    def _delete_parts(self, exploration_id, part_ids):
+        if part_ids:
+            self._q("DELETE FROM exploration_parts WHERE exploration_id = %s AND id = ANY(%s)", (exploration_id, part_ids))
 
     def audit(self, project_id, username, action, detail):
         self._q("INSERT INTO audit (project_id, username, action, detail) VALUES (%s, %s, %s, %s::jsonb)", (project_id, username, action, self._j(detail)))

@@ -220,3 +220,54 @@ def test_postgres_reserve_usage_under_simultaneous_requests():
     for t in threads:
         t.join()
     assert results.count(None) == 4 and pg.usage(username=user) == 4
+
+
+def _exploration_round_trip(store, project, domain, other):
+    """Explorations by project, domain and id together; one row per part; claim-while-running; cascade on delete."""
+    from scientific_dss_kag.store import StoreError
+    record = store.create_exploration(project, domain, "alice", "What kinds of methods are used here?")
+    eid = record["id"]
+    assert record["status"] == "new" and store.exploration(other, domain, eid) is None and store.exploration(project, "nope", eid) is None
+    a, b = "p-" + "a" * 32, "p-" + "b" * 32
+    store.put_part(project, domain, eid, {"id": a, "kind": "part", "position": 0, "label": "A", "question": "First part question?", "facets": ["f1"]})
+    store.put_part(project, domain, eid, {"id": b, "kind": "subpart", "parent_id": a, "position": 1, "question": "Sub part question?"})
+    assert [p["id"] for p in store.exploration_parts(project, domain, eid)] == [a, b]
+    assert store.update_part(project, domain, eid, a, unless_status="running", status="running") is True
+    assert store.update_part(project, domain, eid, a, unless_status="running", status="running") is False  # already running
+    store.update_part(project, domain, eid, a, status="answered", answer="text", cited=["ev-1"], attached=[{"source_id": "s1", "cited": True}])
+    part = store.exploration_parts(project, domain, eid)[0]
+    assert part["status"] == "answered" and part["cited"] == ["ev-1"] and part["attached"] == [{"source_id": "s1", "cited": True}]
+    store.update_exploration(project, domain, eid, axis="kinds of methods", status="planned", overview_cited=["ev-1"])
+    assert store.exploration(project, domain, eid)["overview_cited"] == ["ev-1"]
+    with pytest.raises(StoreError):
+        store.update_exploration(project, domain, eid, status="bogus")
+    with pytest.raises(NotFound):
+        store.put_part(other, domain, eid, {"id": a, "kind": "part", "question": "Other project question?"})
+    assert store.count_explorations(project, domain, "alice") == 1 and [e["id"] for e in store.domain_explorations(project, domain)] == [eid]
+    store.delete_parts(project, domain, eid, [b])
+    assert [p["id"] for p in store.exploration_parts(project, domain, eid)] == [a]
+    store.delete_exploration(project, domain, eid)
+    assert store.exploration(project, domain, eid) is None
+
+
+def test_memory_store_explorations():
+    store = MemoryStore()
+    store.create_project("p1", "P", "alice"); store.create_project("p2", "Q", "bob")
+    store.create_domain("p1", "d1", "D", "alice")
+    _exploration_round_trip(store, "p1", "d1", "p2")
+
+
+@pytest.mark.skipif(not os.environ.get("DSS_TEST_DB_PASSWORD"), reason="set DSS_TEST_DB_PASSWORD to run against a local PostgreSQL with pgvector")
+def test_postgres_store_explorations():
+    import secrets
+    from scientific_dss_kag.store import DatabaseSettings, PostgresStore
+    pg = PostgresStore(DatabaseSettings(password=os.environ["DSS_TEST_DB_PASSWORD"], port=int(os.environ.get("DSS_TEST_DB_PORT", "5439"))))
+    pg.migrate()
+    project, other = "t-" + secrets.token_hex(4), "t-" + secrets.token_hex(4)
+    pg.create_project(project, "Test", "alice"); pg.create_project(other, "Other", "bob")
+    pg.create_domain(project, project + "-d", "D", "alice")
+    _exploration_round_trip(pg, project, project + "-d", other)
+    pg.create_layer("t" + secrets.token_hex(4))  # migration 004 lets a layer hold cards.json
+    name = [n for n in pg.layer_names(project) if n.startswith("t")][-1]
+    pg.put_layer_document(name, "cards.json", {"cards": []})
+    assert pg.layer_document(name, "cards.json") == {"cards": []}
