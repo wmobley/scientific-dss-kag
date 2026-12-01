@@ -10,6 +10,7 @@ At most 1 + MAX_PARTS + 1 answer-model calls. Searches (embedder and re-scorer) 
 model failure: a failed plan or compose comes back as status "failed" with a code, a failed part becomes a gap.
 """
 import json
+from concurrent.futures import ThreadPoolExecutor
 
 from .answers import AnswerError, VistaAnswerer, _json_text, clean_text, parse_synthesis
 
@@ -87,9 +88,10 @@ class Decomposer:
     returns an object with content, finish_reason, model (the answer model)."""
 
     def __init__(self, search, chat, model, transport_error=Exception, label="decompose", max_parts=MAX_PARTS, max_facets=MAX_FACETS,
-                 part_passages=PART_PASSAGES):
+                 part_passages=PART_PASSAGES, workers=1):
         self.search, self.chat, self.model, self.transport_error, self.label = search, chat, model, transport_error, label
         self.max_parts, self.max_facets, self.part_passages = max_parts, max_facets, part_passages
+        self.workers = max(1, int(workers))  # parts answered side by side (a server with continuous batching takes them at once)
         self.answerer = VistaAnswerer(chat, model, transport_error, label=label, variant="synthesis")
 
     def _call(self, system, user, max_tokens):
@@ -107,16 +109,24 @@ class Decomposer:
             return self._failed(f"plan_{exc.code}" if not exc.code.startswith("plan_") else exc.code, [], calls)
         except self.transport_error:
             return self._failed("plan_endpoint_error", [], calls)
-        results_by_id, done = {}, []
-        for part in parts:
+        def answer_part(part):
             pooled = pool_results([self.search(q) for q in [part["question"], *part["facets"]]], self.part_passages)
+            answer = self.answerer.answer(part["question"], {"results": pooled, "corpus_hash": None})
+            return pooled, {**part, "passages": [r["evidence"]["id"] for r in pooled], "status": answer["status"],
+                            "failure": answer.get("failure"), "text": answer.get("text", ""),
+                            "cited": [c["evidence"]["id"] for c in answer.get("citations", [])]}
+
+        if self.workers > 1:
+            with ThreadPoolExecutor(max_workers=min(self.workers, len(parts))) as pool:
+                outcomes = list(pool.map(answer_part, parts))   # keeps the plan's order
+        else:
+            outcomes = [answer_part(part) for part in parts]
+        results_by_id, done = {}, []
+        for pooled, part_done in outcomes:
             for r in pooled:
                 results_by_id[r["evidence"]["id"]] = r
-            calls += 1
-            answer = self.answerer.answer(part["question"], {"results": pooled, "corpus_hash": None})
-            done.append({**part, "passages": [r["evidence"]["id"] for r in pooled], "status": answer["status"],
-                         "failure": answer.get("failure"), "text": answer.get("text", ""),
-                         "cited": [c["evidence"]["id"] for c in answer.get("citations", [])]})
+            done.append(part_done)
+        calls += len(parts)
         answered = [p for p in done if p["status"] == "answered" and p["text"]]
         if not answered:
             return {"status": "abstained", "text": "", "claims": [], "citations": [], "gaps": [p["question"] for p in done],

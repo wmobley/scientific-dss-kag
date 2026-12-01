@@ -1348,3 +1348,35 @@ Found: a domain whose `domain.json` declares no `layers` loads every layer visib
 `gw-team` silently attached it to `vbd` (10,053 passages, refused as not prepared). Fixed for `vbd` by declaring `layers: []`.
 Before this fix, an unprepared domain embedded its whole corpus inside the question and jammed the search-models pod for all
 domains; it is now refused at once (`index_not_ready`).
+
+
+## 2026-11-30: first FlexServ run of the decomposition test (job 0de0f481, partial)
+
+Job 0de0f481 (FlexServ-1.4.0, 2 h): the default Qwen3.5-0.8B and the 0.6B embedder unloaded, bge-reranker-v2-m3 and the
+0.6B embedder loaded, Qwen/Qwen3-32B loaded last (first request 502 at the 300 s gateway timeout, listed about 10 min after
+the request). `scripts/eval_decomposition.py --review yanez --generator vista --search vista`, judge gpt-oss-120b on Tejas.
+Results `experiments/results/decomposition-yanez-20261130T222023Z.json` and `...T231637Z.json` (ids and scores only).
+
+Coverage (judge verdicts against the reviewed reference answers of each research question's linked paragraph questions;
+repetition 1 only):
+
+| | y1 | y2 | y3 | y4 | y5 | y6 | y7 |
+|---|---|---|---|---|---|---|---|
+| plain | 0.60 | 0.21 | 0.32 | 0.50 | 0.38 | 0.38 | 0.00 |
+| in depth | failed (uncited text) | 0.21 | 0.43 | 0.50 | 0.38 | 0.63 | 0.00 |
+| decompose | failed | 0.00 | failed | 0.50 | failed | failed | not run |
+| plan alignment | 0.83 | 0.00 | 0.38 | 0.67 | 0.67 | 1.00 | |
+
+Gold-paper recall where decompose answered: y2 0.21 (plain 0.14), y4 0.22 (plain 0.11).
+
+What went wrong, and the fixes (commit ad23b23 and after):
+- 4 of 6 composed answers failed as unparseable: Qwen3-32B wrote the requested blank-line paragraph breaks as raw line breaks
+  inside the JSON string. `parse_synthesis` now accepts them (json strict=False), which also protects the service.
+- The run stopped twice on the client's request allowance (600 per client instance, answers, embeds, reranks and retries all
+  count). One decomposed question exhausted it in the rerun, far more than the ~47 requests expected; the cause (retries on
+  long 32B replies or uncached passage embeddings) is not known. The script now makes a fresh client per question and records
+  each answer's request count (`vista_requests`).
+- Decomposed answers took 4.5 to 7 min each; parts are now answered side by side (`--workers 5`).
+
+Reading: one repetition, with most decomposed answers failed, says nothing yet about the adoption rule. In depth matched or
+beat plain on every question it answered. The decomposition plans matched the review's own sub-questions well on 4 of 6.

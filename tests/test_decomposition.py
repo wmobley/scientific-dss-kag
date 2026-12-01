@@ -84,3 +84,18 @@ def test_failures_come_back_with_a_code(fail_on, code):
 def test_unusable_plan_is_a_coded_failure():
     out = Decomposer(fake_search, FakeChat(plan="I cannot plan this."), "fake").answer("What kinds of information can be collected?")
     assert out["status"] == "failed" and out["failure"] == "plan_unparseable" and out["model_calls"] == 1
+
+
+def test_parts_answered_side_by_side_keep_the_plan_order():
+    import threading
+    chat, seen = FakeChat(), set()
+    lock = threading.Lock()
+
+    def search(query):
+        with lock:
+            seen.add(threading.current_thread().name)
+        return fake_search(query)
+
+    out = Decomposer(search, chat, "fake", workers=3).answer("What kinds of information about a user can a system collect?")
+    assert out["status"] == "answered" and [p["label"] for p in out["parts"]] == ["Interactions", "Biometric data"]
+    assert sorted(chat.calls) == sorted(["plan", "part", "part", "compose"]) and out["model_calls"] == 4

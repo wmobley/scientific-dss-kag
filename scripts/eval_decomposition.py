@@ -81,6 +81,7 @@ def main(argv=None):
     parser.add_argument("--search", choices=["vista", "remote"], default="vista")
     parser.add_argument("--no-judge", action="store_true", help="answers only; score later")
     parser.add_argument("--start-repetition", type=int, default=1, help="number the first repetition (to continue a run)")
+    parser.add_argument("--workers", type=int, default=5, help="decompose: parts answered side by side")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     arms = [a for a in args.arms.split(",") if a]
@@ -108,7 +109,10 @@ def main(argv=None):
     if args.generator == "vista" or args.search == "vista":
         from scientific_dss_kag.inference import InferenceClient
         from scientific_dss_kag.settings import InferenceSettings
-        vista_client = InferenceClient(InferenceSettings.from_env(), attempt_budget=5000)  # searches also spend embed and rerank requests on the job
+        from scientific_dss_kag.inference import MAX_ATTEMPT_BUDGET  # noqa: F811
+        # The client allows at most MAX_ATTEMPT_BUDGET requests per instance (answers, embeds, reranks and retries all count);
+        # a fresh client is made for every question below, and each row records the requests it used (vista_requests).
+        vista_client = InferenceClient(InferenceSettings.from_env(), attempt_budget=MAX_ATTEMPT_BUDGET)
     search = search_models_from_env({**os.environ, "DSS_SEARCH_MODELS": args.search}, vista_client=vista_client)
     if args.generator == "vista":
         from scientific_dss_kag.context_inference import ClassifierError
@@ -131,7 +135,7 @@ def main(argv=None):
         if arm == "decompose":
             def part_search(query):
                 return retrieve_for(retriever, case_for(query, root), PLAIN_CONFIG, 4, embedder=embedder, strategies=strategies)
-            return Decomposer(part_search, chat, model, err).answer(root["query"])
+            return Decomposer(part_search, chat, model, err, workers=args.workers).answer(root["query"])
         config = IN_DEPTH_CONFIG if arm == "in_depth" else PLAIN_CONFIG
         retrieval = retrieve_for(retriever, case_for(root["query"], root), config, 8, embedder=embedder, strategies=strategies)
         return VistaAnswerer(chat, model, err, label=args.generator, variant="synthesis").answer(root["query"], retrieval)
@@ -146,13 +150,27 @@ def main(argv=None):
                          "judge_model": judge_chat.model if judge_chat else None, "started": stamp,
                          "note": "coverage: judge verdict against each linked paragraph question's reviewed reference answer; no model text here"},
               "rows": []}
+    def fresh_clients():
+        """A new Vista client (its attempt budget is per instance) and everything built on it, for one question."""
+        nonlocal_state["client"] = InferenceClient(InferenceSettings.from_env(), attempt_budget=MAX_ATTEMPT_BUDGET)
+        new_search = search_models_from_env({**os.environ, "DSS_SEARCH_MODELS": args.search}, vista_client=nonlocal_state["client"])
+        return new_search
+
+    nonlocal_state = {"client": vista_client}
     for rep in range(args.start_repetition, args.start_repetition + args.repetitions):
         for root, kids, linked in questions:
+            if vista_client is not None:
+                search = fresh_clients()
+                embedder.client = search
+                if args.generator == "vista":
+                    chat = nonlocal_state["client"].chat
             for arm in arms:
                 started = time.monotonic()
+                before = nonlocal_state["client"].calls if nonlocal_state["client"] is not None else None
                 answer = run_arm(arm, root)
                 latency = round(time.monotonic() - started, 1)
                 row = {"question_id": root["id"], "arm": arm, "repetition": rep, "status": answer["status"], "failure": answer.get("failure"),
+                       "vista_requests": (nonlocal_state["client"].calls - before) if before is not None else None,
                        "latency_s": latency, "model_calls": answer.get("model_calls"), "citations": len(answer.get("citations", [])),
                        "gold_recall": gold_recall(answer, root["expected_sources"]), "coverage": None, "verdicts": {}, "plan_alignment": None}
                 text = answer.get("text", "")
@@ -181,7 +199,7 @@ def main(argv=None):
                 raw.flush()
                 out_path.write_text(json.dumps(result, indent=1) + "\n")
                 print(f"rep {rep} {root['id']:6} {arm:9} {answer['status']:9} {answer.get('failure') or '':24} {latency:6.1f}s "
-                      f"calls={row['model_calls']} cov={row['coverage']} gold={row['gold_recall']} align={row['plan_alignment']}", flush=True)
+                      f"calls={row['model_calls']} requests={row['vista_requests']} cov={row['coverage']} gold={row['gold_recall']} align={row['plan_alignment']}", flush=True)
     summary = {}
     for arm in arms:
         rows = [r for r in result["rows"] if r["arm"] == arm]
