@@ -2,13 +2,10 @@
 
 ## Status
 
-Implemented on branch `react-interface` (2026-12-01; approved the same day by the user: "Great lets do it"), committed
-as `8708145` and opened as pull request #23 (https://github.com/wmobley/scientific-dss-kag/pull/23) with the user's
-approval of the commit, push and pull request, the dependency list, and the pod check before merge. The branch image
-build was started on GitHub (`workflow_dispatch`, tag `sha-8708145`); the deploy to the pod and the merge remain the
-user's steps. The spec was revised twice before approval: after the design reviewer, architect
-and skeptic read the first draft, and after a site-wide evaluation from screenshots of every tab (both recorded under
-Decisions). Deviations from the approved design are recorded under Decisions ("implementation deviations and findings").
+Implemented and deployed (2026-12-01). Pull request #23 merged as `6d38746`; the `dsskagapi` pod runs
+`ghcr.io/wmobley/scientific-dss-kag-service:sha-6d38746` and serves the interface at
+https://dsskagapi.pods.portals.tapis.io/app/. The spec was revised twice before approval (design reviewer, architect and
+skeptic; then a site-wide evaluation from screenshots); every deviation and the deploy are recorded under Decisions.
 
 Statements marked **[assumption]** are the author's estimates or inferences, not verified facts.
 
@@ -772,6 +769,33 @@ Decided: Vite dev port 5175; one pull request.
   dry run was not executed from this session (the tool refused it as a deployment action); the command is in the pull
   request and below for the user to run: `python deploy/tapis/register_pods.py --image-tag sha-8708145 --pods api`,
   then with `--apply` and `TAPIS_TOKEN` set; rollback is `--image-tag sha-d0af1c5`.
+- 2026-12-01, deploy (the user: "its merged you have permission to deploy"; a Tapis token was minted from the
+  credentials in `.env` at the user's instruction and written to `work/.portals-token`, mode 600):
+  - Image `sha-6d38746` was built by `build-images.yml` on the merge to `main` and confirmed on the registry before the
+    update. `register_pods.py --image-tag sha-6d38746 --pods api --apply`, then `GET /v3/pods/dsskagapi/restart`: a
+    `PUT` changes the definition but does not recreate the container, the restart call is a GET, and `POST` is
+    refused. The pod was back in about a minute.
+  - Incident and recovery: `register_pods.py` sends the pod's whole environment from the local shell, and the local
+    `.env.service` held a different database password and search secret than the live pods. The first update left
+    the API answering 500 on every signed-in route ("password authentication failed for user dss_api"). Recovery
+    within minutes: the real values were read from the `dsskagdb` and `dsskagsearch` pod definitions (the owner can
+    read them), the api pod was updated again with those values plus the live `DSS_PROJECT_CREATORS` and
+    `DSS_REQUIRED_REVIEWERS` (which the local file also lacked), and restarted. Hash comparison afterwards: the api
+    pod's database password and search secret match the database and search pods.
+  - Not recoverable the same way: the previous `DSS_TOKEN_KEY` had no second copy, so the api pod now runs with the
+    key from `.env.service`. The key encrypts tokens stored for job submission, which is switched off on the pod
+    (`DSS_ALLOW_JOB_SUBMISSION=0`); a token stored under the old key cannot be read and is stored again on the next
+    sign-in that needs it. `OPENAI_API_KEY` also comes from `.env.service`; a plain question against `vbd` answered
+    in 5.8 s with 4 citations, so the model path works.
+  - Verified live: `/` redirects to `/app/`; `/app/` and deep links return the page with `Cache-Control: no-store`
+    and the unchanged Content Security Policy; bundles and the Benton Sans files carry the year-long immutable header;
+    the page has no inline script or style and the stylesheet no external URL; `/service.js` and `/logos/*` are
+    gone; `/me` and `/domains` work with a Tapis token; `/auth-config` names `dsskag-prod`.
+  - Not verified from this session: the browser sign-in round trip through Tapis and a console free of policy reports
+    (needs a browser session with TACC credentials); the pages against the live domains with real data. The old
+    image `sha-d0af1c5` remains the rollback.
+  - Lesson for the deploy script: before `--apply`, compare the secret values it would send with the live pods
+    (hashes only) and carry the live values over; the script should do this itself.
 - 2026-12-01: the user chose TACC Core-Styles (https://tacc.github.io/Core-Styles/) for the look. Checked: npm
   `@tacc/core-styles` 2.59.2, MIT, pure CSS built with PostCSS, tokens in `src/lib/tokens.json`, Benton Sans shipped
   as files, `dist/` offers whole bundles and per-layer files; `base.css` pulls Roboto from Google Fonts and
