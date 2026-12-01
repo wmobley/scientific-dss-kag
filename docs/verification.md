@@ -1468,3 +1468,14 @@ Reading: on Walling the attached cards clearly beat chance. On Yanez the test is
 0.10. Parts are scored against the whole research question's papers, not per part, which favours random. The attached
 cards are therefore shown as "papers whose notes match this part", never as the evidence, as the spec says. Slow on the
 pod (about 20 minutes for 88 parts) because each part re-embedded every card; the service will embed the cards once.
+
+### Explorer deployed (2026-12-01): attaching cards was slow; fixed
+
+Deployed `sha-33293f0` to `dsskagapi` (migration 004 and grants applied; 117 `dss` and 48 `edss` cards on the shared
+layers). Live check on `dss-viz`: planning in 7 s (5 parts); attaching cards to a part returned relevant papers but took
+240–260 s every time. Cause, measured on the search-models pod: embedding 16 cards took 270 s (the embedder runs on the
+CPU in bf16), so each attach hit the 120 s client timeout twice, fell back to re-scoring the cards, and never cached the
+card vectors. Re-scoring alone is fast once the pod is free: 117 cards at full length 14.6 s, 32 cards 2.6 s. Fix: the
+explorer re-scores the cards directly with no embedding step (at most 128 cards, which covers both layers, so the ranking
+is the one the attached-cards check measured); a failed re-score is reported instead of falling back to an arbitrary
+order. Not yet verified live.

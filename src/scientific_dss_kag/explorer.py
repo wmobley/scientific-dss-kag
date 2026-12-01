@@ -194,7 +194,13 @@ def register_explorer_routes(app, *, store, member_of, get_models, cache, limits
         cards = _cards(scope, retriever)
         if not cards:
             return []
-        picked = rank_papers_by_cards(part["question"], card_docs(cards), models.embedder_of(scope["domain_id"]), models.rerank, count)
+        # No embedding step: the re-scorer reads every card directly (the first MAX_CARDS_RERANKED of them, which covers
+        # both deployed layers: 117 and 48 cards), about 15 s on the search pod. Embedding the cards there runs on a CPU
+        # (270 s for 16 cards on 2026-12-01), timed out on every request and was never cached, which made attaching take
+        # four minutes. With cards fully re-scored, an embedding pass would only choose which cards are re-scored.
+        picked = rank_papers_by_cards(part["question"], card_docs(cards), None, models.rerank, count)
+        if picked["failure"]:
+            raise RuntimeError(picked["error"] or "rerank failed")  # reported as search_unavailable, not as a silent arbitrary order
         return [{"source_id": sid, "cited": None} for sid in picked["kept"]]
 
     # ---- routes ----
