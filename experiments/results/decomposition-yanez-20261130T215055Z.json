@@ -1,0 +1,105 @@
+{
+ "header": {
+  "questions": 1,
+  "arms": [
+   "plain",
+   "decompose"
+  ],
+  "repetitions": 1,
+  "answer_calls_at_most": 8,
+  "judge_calls": 11,
+  "review": "yanez",
+  "generator": "tejas",
+  "answer_model": "Qwen3-32B",
+  "search": "remote",
+  "judge_model": "gpt-oss-120b",
+  "started": "20261130T215055Z",
+  "note": "coverage: judge verdict against each linked paragraph question's reviewed reference answer; no model text here"
+ },
+ "rows": [
+  {
+   "question_id": "rq-y1",
+   "arm": "plain",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "latency_s": 18.2,
+   "model_calls": null,
+   "citations": 5,
+   "gold_recall": 0.095,
+   "coverage": 0.5,
+   "verdicts": {
+    "y-045": "partially_agrees",
+    "y-048": "agrees",
+    "y-052": "disagrees",
+    "y-057": "partially_agrees",
+    "y-058": "partially_agrees"
+   },
+   "plan_alignment": null
+  },
+  {
+   "question_id": "rq-y1",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "latency_s": 448.9,
+   "model_calls": 7,
+   "citations": 20,
+   "gold_recall": 0.167,
+   "coverage": 0.4,
+   "verdicts": {
+    "y-045": "disagrees",
+    "y-048": "partially_agrees",
+    "y-052": "partially_agrees",
+    "y-057": "disagrees",
+    "y-058": "agrees"
+   },
+   "plan_alignment": null,
+   "plan_alignment_error": "TejasError",
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "plain": {
+   "answers": 1,
+   "answered": 1,
+   "coverage": 0.5,
+   "gold_recall": 0.095,
+   "latency_s": 18.2
+  },
+  "decompose": {
+   "answers": 1,
+   "answered": 1,
+   "coverage": 0.4,
+   "gold_recall": 0.167,
+   "latency_s": 448.9
+  }
+ }
+}

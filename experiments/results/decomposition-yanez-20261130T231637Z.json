@@ -1,0 +1,154 @@
+{
+ "header": {
+  "questions": 7,
+  "arms": [
+   "decompose"
+  ],
+  "repetitions": 1,
+  "answer_calls_at_most": 49,
+  "judge_calls": 44,
+  "review": "yanez",
+  "generator": "vista",
+  "answer_model": "Qwen/Qwen3-32B",
+  "search": "vista",
+  "judge_model": "gpt-oss-120b",
+  "started": "20261130T231637Z",
+  "note": "coverage: judge verdict against each linked paragraph question's reviewed reference answer; no model text here"
+ },
+ "rows": [
+  {
+   "question_id": "rq-y1",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "compose_endpoint_error",
+   "latency_s": 399.8,
+   "model_calls": 7,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": 0.833,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y2",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "plan_endpoint_error",
+   "latency_s": 1.2,
+   "model_calls": 1,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": null
+  },
+  {
+   "question_id": "rq-y3",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "plan_endpoint_error",
+   "latency_s": 0.0,
+   "model_calls": 1,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": null
+  },
+  {
+   "question_id": "rq-y4",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "plan_endpoint_error",
+   "latency_s": 0.0,
+   "model_calls": 1,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": null
+  },
+  {
+   "question_id": "rq-y5",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "plan_endpoint_error",
+   "latency_s": 0.0,
+   "model_calls": 1,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": null
+  },
+  {
+   "question_id": "rq-y6",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "plan_endpoint_error",
+   "latency_s": 0.0,
+   "model_calls": 1,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": null
+  },
+  {
+   "question_id": "rq-y7",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "plan_endpoint_error",
+   "latency_s": 0.0,
+   "model_calls": 1,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": null
+  }
+ ],
+ "summary": {
+  "decompose": {
+   "answers": 7,
+   "answered": 0,
+   "coverage": null,
+   "gold_recall": 0.0,
+   "latency_s": 57.3
+  }
+ }
+}

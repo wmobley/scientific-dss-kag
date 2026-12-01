@@ -1380,3 +1380,34 @@ What went wrong, and the fixes (commit ad23b23 and after):
 
 Reading: one repetition, with most decomposed answers failed, says nothing yet about the adoption rule. In depth matched or
 beat plain on every question it answered. The decomposition plans matched the review's own sub-questions well on 4 of 6.
+
+
+## 2026-12-01: decomposition test, both repetitions (jobs 0de0f481 and 7eb53838)
+
+Job 7eb53838 (models swapped as before; all three answering). Decompose repetition 1 with the axis planner, parts answered
+side by side, a fresh client per question (results `...20261201T014649Z.json`), then repetition 2 of all three arms
+(`...20261201T021036Z.json`); plain and in-depth repetition 1 from job 0de0f481 (`...20261130T222023Z.json`). Judge
+gpt-oss-120b on Tejas; 7 Yanez research questions.
+
+| arm | answered | coverage when answered | coverage, failures as 0 | gold recall | time per answer |
+|---|---|---|---|---|---|
+| plain | 14 / 14 | 0.35 | 0.35 | 0.08 | 40 s |
+| in depth | 13 / 14 | 0.37 | 0.35 | 0.08 | 73 s |
+| decompose | 9 / 14 | 0.36 | 0.23 | 0.09 when answered | 181 s |
+
+Per question, coverage repetition 1 / 2 (F failed):
+
+| | y1 | y2 | y3 | y4 | y5 | y6 | y7 |
+|---|---|---|---|---|---|---|---|
+| plain | .60/.60 | .21/.21 | .32/.36 | .50/.50 | .38/.38 | .38/.50 | 0/0 |
+| in depth | F/.70 | .21/.21 | .43/.43 | .50/.25 | .38/.50 | .63/.63 | 0/0 |
+| decompose | F/F | .42/.29 | F/.32 | .75/.75 | F/.25 | F/.50 | 0/0 |
+
+On the 9 question-repetitions where decompose answered: +0.07 coverage over plain and +0.06 over in depth on the same cell,
+carried by y2 and y4 (worse on y3 and y5, equal on y6 and y7). y7 has one linked paragraph question and scores 0 everywhere.
+Vista requests per decomposed question 27 to 47 (the earlier exhaustion did not recur).
+
+All five decompose failures were `compose_unparseable`: the saved reply for y1 (repetition 2) is a valid answer longer than
+6,000 characters, rejected by the 4,000-character written-answer limit and reported as unparseable. Fixed: an over-long
+answer now fails with its own code (`too_long`); a composed answer may run to 9,000 characters; the compose prompt asks for
+two to four sentences per part. Not adopted yet: the five failed cells need a rerun before decompose has a fair comparison.

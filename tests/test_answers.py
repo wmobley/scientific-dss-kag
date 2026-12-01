@@ -194,3 +194,14 @@ def test_synthesis_accepts_line_breaks_inside_the_json_string():
     reply = '{"status": "answered", "answer": "First point [ev-a].\n\nSecond point [ev-b].", "gaps": []}'.replace("\\n", "\n")
     fields, cited = parse_synthesis(reply, {"ev-a", "ev-b"})
     assert cited == {"ev-a", "ev-b"} and fields["text"].count("\n") == 2 and len(fields["claims"]) == 2
+
+
+def test_length_limits_have_their_own_code():
+    from scientific_dss_kag.answers import MAX_COMPOSED_CHARS, MAX_SYNTHESIS_CHARS
+    long_text = ("A supported point [ev-a]. " * 300)[: MAX_SYNTHESIS_CHARS + 500]
+    reply = json.dumps({"status": "answered", "answer": long_text.rsplit(".", 1)[0] + " [ev-a]."})
+    with pytest.raises(AnswerError) as info:
+        parse_synthesis(reply, {"ev-a"})
+    assert info.value.code == "too_long"   # a single answer keeps its limit, and says why
+    fields, _ = parse_synthesis(reply, {"ev-a"}, max_chars=MAX_COMPOSED_CHARS)   # a decomposed answer may be longer
+    assert len(fields["text"]) > MAX_SYNTHESIS_CHARS

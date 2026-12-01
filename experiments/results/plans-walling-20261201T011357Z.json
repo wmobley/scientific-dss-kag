@@ -1,0 +1,378 @@
+{
+ "header": {
+  "questions": "walling",
+  "role": "tuning",
+  "variants": [
+   "v0",
+   "axis",
+   "axis_evidence"
+  ],
+  "planner_model": "Qwen3-32B",
+  "judge_model": "gpt-oss-120b",
+  "started": "20261201T011357Z",
+  "note": "plan quality judged against the question only (no gold tree); alignment is a diagnostic"
+ },
+ "rows": [
+  {
+   "question_id": "rq-w01",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 0.2,
+   "distinct": 1.0,
+   "covers": 0.0,
+   "quality": 0.4
+  },
+  {
+   "question_id": "rq-w01",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.4,
+   "covers": 0.0,
+   "quality": 0.467
+  },
+  {
+   "question_id": "rq-w01",
+   "variant": "axis_evidence",
+   "failure": "plan_unparseable"
+  },
+  {
+   "question_id": "rq-w02",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 0.2,
+   "distinct": 0.2,
+   "covers": 0.0,
+   "quality": 0.133
+  },
+  {
+   "question_id": "rq-w02",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 0.4,
+   "distinct": 0.2,
+   "covers": 0.0,
+   "quality": 0.2
+  },
+  {
+   "question_id": "rq-w02",
+   "variant": "axis_evidence",
+   "parts": 5,
+   "on_axis": 0.6,
+   "distinct": 0.6,
+   "covers": 0.0,
+   "quality": 0.4
+  },
+  {
+   "question_id": "rq-w03",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.2,
+   "covers": 0.0,
+   "quality": 0.4
+  },
+  {
+   "question_id": "rq-w03",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 0.8,
+   "distinct": 0.4,
+   "covers": 0.0,
+   "quality": 0.4
+  },
+  {
+   "question_id": "rq-w03",
+   "variant": "axis_evidence",
+   "parts": 5,
+   "on_axis": 0.8,
+   "distinct": 0.4,
+   "covers": 0.0,
+   "quality": 0.4
+  },
+  {
+   "question_id": "rq-w04",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 0.8,
+   "distinct": 0.6,
+   "covers": 0.0,
+   "quality": 0.467
+  },
+  {
+   "question_id": "rq-w04",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 1.0,
+   "covers": 0.0,
+   "quality": 0.667
+  },
+  {
+   "question_id": "rq-w04",
+   "variant": "axis_evidence",
+   "parts": 5,
+   "on_axis": 0.8,
+   "distinct": 0.2,
+   "covers": 0.0,
+   "quality": 0.333
+  },
+  {
+   "question_id": "rq-w05",
+   "variant": "v0",
+   "parts": 2,
+   "on_axis": 1.0,
+   "distinct": 1.0,
+   "covers": 1.0,
+   "quality": 1.0
+  },
+  {
+   "question_id": "rq-w05",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.2,
+   "covers": 0.333,
+   "quality": 0.511
+  },
+  {
+   "question_id": "rq-w05",
+   "variant": "axis_evidence",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.2,
+   "covers": 0.0,
+   "quality": 0.4
+  },
+  {
+   "question_id": "rq-w06",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 0.6,
+   "distinct": 0.4,
+   "covers": 0.0,
+   "quality": 0.333
+  },
+  {
+   "question_id": "rq-w06",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 1.0,
+   "covers": 0.0,
+   "quality": 0.667
+  },
+  {
+   "question_id": "rq-w06",
+   "variant": "axis_evidence",
+   "parts": 5,
+   "on_axis": 0.8,
+   "distinct": 0.4,
+   "covers": 0.0,
+   "quality": 0.4
+  },
+  {
+   "question_id": "rq-w07",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 0.6,
+   "distinct": 0.4,
+   "covers": 0.0,
+   "quality": 0.333
+  },
+  {
+   "question_id": "rq-w07",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 1.0,
+   "covers": 0.0,
+   "quality": 0.667
+  },
+  {
+   "question_id": "rq-w07",
+   "variant": "axis_evidence",
+   "parts": 5,
+   "on_axis": 0.8,
+   "distinct": 1.0,
+   "covers": 0.0,
+   "quality": 0.6
+  },
+  {
+   "question_id": "rq-w08",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 0.4,
+   "distinct": 0.6,
+   "covers": 0.0,
+   "quality": 0.333
+  },
+  {
+   "question_id": "rq-w08",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.6,
+   "covers": 0.0,
+   "quality": 0.533
+  },
+  {
+   "question_id": "rq-w08",
+   "variant": "axis_evidence",
+   "parts": 5,
+   "on_axis": 0.8,
+   "distinct": 0.2,
+   "covers": 0.0,
+   "quality": 0.333
+  },
+  {
+   "question_id": "rq-w09",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 0.2,
+   "distinct": 1.0,
+   "covers": 0.0,
+   "quality": 0.4
+  },
+  {
+   "question_id": "rq-w09",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.4,
+   "covers": 0.0,
+   "quality": 0.467
+  },
+  {
+   "question_id": "rq-w09",
+   "variant": "axis_evidence",
+   "failure": "plan_unparseable"
+  },
+  {
+   "question_id": "rq-w10",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 0.8,
+   "distinct": 0.2,
+   "covers": 0.0,
+   "quality": 0.333
+  },
+  {
+   "question_id": "rq-w10",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.6,
+   "covers": 0.0,
+   "quality": 0.533
+  },
+  {
+   "question_id": "rq-w10",
+   "variant": "axis_evidence",
+   "failure": "plan_unparseable"
+  },
+  {
+   "question_id": "rq-w11",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 0.8,
+   "distinct": 0.4,
+   "covers": 0.0,
+   "quality": 0.4
+  },
+  {
+   "question_id": "rq-w11",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.0,
+   "covers": 0.0,
+   "quality": 0.333
+  },
+  {
+   "question_id": "rq-w11",
+   "variant": "axis_evidence",
+   "failure": "plan_unparseable"
+  },
+  {
+   "question_id": "rq-w12",
+   "variant": "v0",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.0,
+   "covers": 0.0,
+   "quality": 0.333
+  },
+  {
+   "question_id": "rq-w12",
+   "variant": "axis",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.2,
+   "covers": 0.0,
+   "quality": 0.4
+  },
+  {
+   "question_id": "rq-w12",
+   "variant": "axis_evidence",
+   "parts": 5,
+   "on_axis": 0.6,
+   "distinct": 0.2,
+   "covers": 0.0,
+   "quality": 0.267
+  },
+  {
+   "question_id": "rq-w13",
+   "variant": "v0",
+   "parts": 4,
+   "on_axis": 0.25,
+   "distinct": 1.0,
+   "covers": 0.0,
+   "quality": 0.417
+  },
+  {
+   "question_id": "rq-w13",
+   "variant": "axis",
+   "parts": 3,
+   "on_axis": 1.0,
+   "distinct": 1.0,
+   "covers": 0.0,
+   "quality": 0.667
+  },
+  {
+   "question_id": "rq-w13",
+   "variant": "axis_evidence",
+   "parts": 5,
+   "on_axis": 1.0,
+   "distinct": 0.4,
+   "covers": 0.0,
+   "quality": 0.467
+  }
+ ],
+ "summary": {
+  "v0": {
+   "plans": 13,
+   "quality": 0.406,
+   "on_axis": 0.604,
+   "distinct": 0.538,
+   "covers": 0.077,
+   "alignment": null
+  },
+  "axis": {
+   "plans": 13,
+   "quality": 0.501,
+   "on_axis": 0.938,
+   "distinct": 0.538,
+   "covers": 0.026,
+   "alignment": null
+  },
+  "axis_evidence": {
+   "plans": 9,
+   "quality": 0.4,
+   "on_axis": 0.8,
+   "distinct": 0.4,
+   "covers": 0.0,
+   "alignment": null
+  }
+ }
+}

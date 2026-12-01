@@ -121,13 +121,14 @@ Put what the evidence leaves open in gaps, and doubts about the evidence in unce
 SYNTHESIS_SHAPE_HINT = """Reply with exactly one JSON object and nothing else (no prose outside it, no code fences, no reasoning):
 {"status": "answered" | "abstained", "answer": "paragraphs separated by a blank line, with [evidence-id] citations", "gaps": ["..."], "uncertainties": ["..."]}
 Every evidence ID must be one of: """
-MAX_SYNTHESIS_CHARS = 4000
+MAX_SYNTHESIS_CHARS = 4000   # one written answer
+MAX_COMPOSED_CHARS = 9000    # a decomposed answer: one short paragraph per part (decomposition.py)
 CITATION_MARK = re.compile(r"\[\s*([A-Za-z0-9_.:-]+(?:\s*[,;]\s*[A-Za-z0-9_.:-]+)*)\s*\]")
 
 
 class SynthesizedAnswer(StrictModel):
     status: Literal["answered", "abstained"]
-    answer: str = Field(default="", max_length=MAX_SYNTHESIS_CHARS)
+    answer: str = Field(default="", max_length=MAX_COMPOSED_CHARS)  # the per-call limit is checked in parse_synthesis
     gaps: list[str] = Field(default_factory=list, max_length=10)
     uncertainties: list[str] = Field(default_factory=list, max_length=10)
 
@@ -162,7 +163,7 @@ def synthesis_claims(text):
     return [(chunk or "(cited)", list(dict.fromkeys(ids))) for chunk, ids in claims]
 
 
-def parse_synthesis(text, allowed):
+def parse_synthesis(text, allowed, max_chars=MAX_SYNTHESIS_CHARS):
     """(answer dict with the written text and derived claims, set of cited ids); AnswerError on any integrity failure."""
     json_text = _json_text(text)
     try:
@@ -176,6 +177,8 @@ def parse_synthesis(text, allowed):
             raise AnswerError("unparseable", "The reply did not match the answer shape.") from None
     if synth.status == "answered" and not synth.answer.strip():
         raise AnswerError("inconsistent_status", "Status and answer disagree.")
+    if len(synth.answer) > max_chars:  # its own code: an over-long answer used to surface as "unparseable" (2026-12-01)
+        raise AnswerError("too_long", "The answer is longer than allowed.")
     pairs = synthesis_claims(synth.answer) if synth.status == "answered" else []
     if synth.status == "answered" and not pairs:
         raise AnswerError("uncited_text", "The answer cites no evidence.")

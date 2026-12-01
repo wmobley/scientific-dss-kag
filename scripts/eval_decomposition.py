@@ -193,9 +193,9 @@ def main(argv=None):
                     except Exception as exc:
                         row["plan_alignment_error"] = type(exc).__name__
                 if answer.get("parts"):
-                    row["parts"] = [{"label": p["label"], "status": p["status"], "passages": len(p["passages"]), "cited": len(p["cited"])} for p in answer["parts"]]
+                    row["parts"] = [{"status": p["status"], "passages": len(p["passages"]), "cited": len(p["cited"])} for p in answer["parts"]]  # no model text in results
                 result["rows"].append(row)
-                raw.write(json.dumps({"question_id": root["id"], "arm": arm, "repetition": rep, "text": text,
+                raw.write(json.dumps({"question_id": root["id"], "arm": arm, "repetition": rep, "text": text, "failed_reply": answer.get("failed_reply"),
                                       "parts": [{k: p.get(k) for k in ("label", "question", "facets", "text")} for p in answer.get("parts", [])]}) + "\n")
                 raw.flush()
                 out_path.write_text(json.dumps(result, indent=1) + "\n")

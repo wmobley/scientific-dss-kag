@@ -1,0 +1,337 @@
+{
+ "header": {
+  "questions": 7,
+  "arms": [
+   "decompose"
+  ],
+  "repetitions": 1,
+  "answer_calls_at_most": 49,
+  "judge_calls": 44,
+  "review": "yanez",
+  "generator": "vista",
+  "answer_model": "Qwen/Qwen3-32B",
+  "search": "vista",
+  "judge_model": "gpt-oss-120b",
+  "started": "20261201T014649Z",
+  "plan_variant": "axis",
+  "note": "coverage: judge verdict against each linked paragraph question's reviewed reference answer; no model text here"
+ },
+ "rows": [
+  {
+   "question_id": "rq-y1",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "compose_unparseable",
+   "vista_requests": 47,
+   "latency_s": 283.9,
+   "model_calls": 7,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": 0.833,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 8
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y2",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 45,
+   "latency_s": 158.6,
+   "model_calls": 7,
+   "citations": 10,
+   "gold_recall": 0.107,
+   "coverage": 0.417,
+   "verdicts": {
+    "y-065": "judge_failed:PipelineError",
+    "y-071": "disagrees",
+    "y-073": "agrees",
+    "y-077": "partially_agrees",
+    "y-080": "disagrees",
+    "y-085": "partially_agrees",
+    "y-087": "partially_agrees"
+   },
+   "plan_alignment": 0.333,
+   "parts": [
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y3",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "compose_unparseable",
+   "vista_requests": 47,
+   "latency_s": 210.5,
+   "model_calls": 7,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": 0.125,
+   "parts": [
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y4",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 47,
+   "latency_s": 159.6,
+   "model_calls": 7,
+   "citations": 11,
+   "gold_recall": 0.111,
+   "coverage": 0.75,
+   "verdicts": {
+    "y-128": "partially_agrees",
+    "y-131": "agrees"
+   },
+   "plan_alignment": 0.667,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 8
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y5",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "compose_unparseable",
+   "vista_requests": 46,
+   "latency_s": 219.9,
+   "model_calls": 7,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": 0.667,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 3
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y6",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "failed",
+   "failure": "compose_unparseable",
+   "vista_requests": 47,
+   "latency_s": 205.6,
+   "model_calls": 7,
+   "citations": 0,
+   "gold_recall": 0.0,
+   "coverage": null,
+   "verdicts": {},
+   "plan_alignment": 1.0,
+   "parts": [
+    {
+     "status": "failed",
+     "passages": 10,
+     "cited": 0
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 4
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 2
+    }
+   ]
+  },
+  {
+   "question_id": "rq-y7",
+   "arm": "decompose",
+   "repetition": 1,
+   "status": "answered",
+   "failure": null,
+   "vista_requests": 47,
+   "latency_s": 172.2,
+   "model_calls": 7,
+   "citations": 14,
+   "gold_recall": 0.0,
+   "coverage": 0.0,
+   "verdicts": {
+    "y-177": "disagrees"
+   },
+   "plan_alignment": 0.333,
+   "parts": [
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 6
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 7
+    },
+    {
+     "status": "answered",
+     "passages": 10,
+     "cited": 5
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "decompose": {
+   "answers": 7,
+   "answered": 3,
+   "coverage": 0.389,
+   "gold_recall": 0.031,
+   "latency_s": 201.5
+  }
+ }
+}

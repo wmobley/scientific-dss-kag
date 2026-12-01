@@ -168,6 +168,10 @@ touching plain or in depth.
   the tuning set; the held-out set is not re-used for tuning. Two judge fixes were made during tuning (show facets to the
   judge; count only aspects the question names) because the first "covers" score was 0 for nearly every plan.
 
+- 2026-12-01: two repetitions on FlexServ (verification log). Where decompose answered, +0.07 coverage over plain and
+  +0.06 over in depth, carried by two questions; 5 of 14 decomposed answers failed on the written-answer length limit
+  (fixed). Decision: not adopted yet; rerun the failed cells on the next job before deciding.
+
 ## User feedback / decisions
 
 - 2026-11-30: "We would need to pull the research questions from our gold standard review papers." "ok do it."
