@@ -61,6 +61,10 @@ const BY_CODE: Record<string, (e: ApiError) => Omit<Explained, 'reasons'>> = {
     title: 'Already agreed',
     message: 'The two reviewers chose the same label, so there is nothing to settle.',
   }),
+  note_required: () => ({
+    title: 'Reason needed',
+    message: 'Say briefly why the label changes; your first, blind label is kept alongside.',
+  }),
   not_passed: () => ({
     title: 'Check not passed',
     message: 'Study design can be shown in Explore only after the check passes.',

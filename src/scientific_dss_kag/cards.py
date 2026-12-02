@@ -17,6 +17,20 @@ CARD_FIELDS = ("source_id", "title", "summary", "findings", "method_setting", "k
 # ---- paper descriptors (2026-12-01 corpus overview spec) ----
 DESIGNS = ("controlled experiment", "observational or field study", "survey or questionnaire", "case study", "qualitative study",
            "system or tool paper", "modelling or simulation", "review", "theory or position paper", "other")
+# What each design means, as given to the drafting model (scripts/draft_card_descriptors.py DESIGN_PROMPT; kept in step by
+# hand, since editing the prompt text changes its hash and makes every drafted design stale). Shown to reviewers.
+DESIGN_DEFINITIONS = {
+    "controlled experiment": "Participants or cases assigned to conditions that are compared (lab or online user experiments, A/B tests).",
+    "observational or field study": "Data observed or logged without assigning conditions (field deployments, log analyses, monitoring).",
+    "survey or questionnaire": "The main data is people's answers to a survey or questionnaire.",
+    "case study": "One or a few real cases (a site, a project, an organisation) examined in depth.",
+    "qualitative study": "Interviews, focus groups, workshops or observation analysed qualitatively.",
+    "system or tool paper": "The main contribution is a system, tool or technique, possibly with a small demonstration or evaluation.",
+    "modelling or simulation": "The main contribution is a model, algorithm run, optimisation or simulation on data.",
+    "review": "A narrative, systematic or mapping review of other work.",
+    "theory or position paper": "A conceptual framework, argument or agenda without new data.",
+    "other": "None of the above.",
+}
 QUALITY_ITEMS = {"aim": "Aim stated", "method_fit": "Method fits the aim", "data": "Data described", "checked": "Results checked",
                  "limitations": "Limitations stated"}
 GRADES = ("yes", "partly", "no", "na")

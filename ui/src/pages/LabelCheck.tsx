@@ -17,7 +17,7 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'mine', label: 'To review by me' },
   { id: 'settle', label: 'Needs settling' },
-  { id: 'agreed', label: 'Agreed' },
+  { id: 'agreed', label: 'Labelled' },
 ];
 /** The select's value for "Can't tell", which the service stores as no value. */
 const CANT_TELL = '__cant_tell__';
@@ -180,12 +180,26 @@ function ReportPanel({ domainId, view }: { domainId: string; view: LabelCheckVie
         </thead>
         <tbody>
           {report.person_vs_person ? <AgreementRow title="People vs each other" a={report.person_vs_person} /> : null}
-          <AgreementRow title="Model vs agreed label" a={report.model_vs_agreed} />
+          {report.model_vs_blind ? (
+            <AgreementRow title="Model vs your first labels (blind)" a={report.model_vs_blind} />
+          ) : null}
+          <AgreementRow
+            title={
+              report.model_vs_blind
+                ? `Model vs final labels${report.revised ? ` (${report.revised} revised)` : ''}`
+                : 'Model vs agreed label'
+            }
+            a={report.model_vs_agreed}
+          />
           <AgreementRow title="Model run 1 vs run 2" a={report.model_vs_rerun} />
         </tbody>
       </table>
       <p className="dss-small dss-muted">
-        Shown in Explore when model vs agreed label is at least {markText} and every paper is agreed.
+        Shown in Explore when model vs {report.model_vs_blind ? 'final labels' : 'agreed label'} is at least {markText}{' '}
+        and every paper has a label.{' '}
+        {report.model_vs_blind
+          ? 'Your first labels were given blind; a revision after seeing the model needs a reason, and both figures are shown.'
+          : ''}
       </p>
       <div className="dss-actions">
         {view.shown ? (
@@ -228,7 +242,8 @@ function PaperRow({
 }) {
   const meta = [p.year, p.venue].filter((x) => x != null && x !== '').join(' · ');
   const reviewers = p.review_values ?? [];
-  const final = p.settled ?? p.agreed;
+  const final = p.agreed;
+  const one = (view.reviewers_required ?? 1) === 1;
   return (
     <article className="dss-item" aria-label={p.title ?? p.source_id}>
       <p className="dss-item__text">
@@ -252,18 +267,32 @@ function PaperRow({
         <>
           <div className="dss-item__head dss-small">
             {p.needs_settle ? <Pill tone="warning">Needs settling</Pill> : null}
-            {final !== undefined && final !== null ? <Pill tone="done">Agreed: {name(final)}</Pill> : null}
+            {final != null ? (
+              p.model_matches ? (
+                <Pill tone="done">Model matches</Pill>
+              ) : (
+                <Pill tone="warning">Model differs</Pill>
+              )
+            ) : null}
+            {p.revised ? <Pill tone="queued">Revised</Pill> : null}
           </div>
           <ul className="dss-small m-0 pl-lg">
             {reviewers.map((r) => (
               <li key={r.reviewer}>
-                {r.reviewer}: {name(r.value)}
+                {r.reviewer}
+                {one ? ' (blind)' : ''}: {name(r.value)}
                 {r.note ? <span className="dss-muted"> ({r.note})</span> : null}
               </li>
             ))}
+            {p.settled != null ? (
+              <li>
+                {one ? 'Revised to' : 'Settled on'}: {name(p.settled)}
+                {p.settle_note ? <span className="dss-muted"> ({p.settle_note})</span> : null}
+              </li>
+            ) : null}
             <li>Model: {name(p.model)}</li>
           </ul>
-          {p.can_settle ? <SettleForm domainId={domainId} view={view} paper={p} /> : null}
+          {p.can_settle ? <SettleForm domainId={domainId} view={view} paper={p} one={one} /> : null}
         </>
       ) : p.can_review ? (
         <ReviewForm domainId={domainId} view={view} paper={p} name={name} />
@@ -317,6 +346,8 @@ function ReviewForm({
         </option>
         <Choices view={view} />
       </SelectField>
+      <Definition view={view} choice={choice} />
+      <Definitions view={view} />
       <TextField label="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
       {review.isError ? <ErrorMessage error={review.error} scope="inline" /> : null}
       <div>
@@ -328,28 +359,78 @@ function ReviewForm({
   );
 }
 
-function SettleForm({ domainId, view, paper: p }: { domainId: string; view: LabelCheckView; paper: LabelPaper }) {
+function Definition({ view, choice }: { view: LabelCheckView; choice: string }) {
+  const text = choice && choice !== CANT_TELL ? view.definitions?.[choice] : undefined;
+  return text ? <p className="dss-small dss-muted m-0">{text}</p> : null;
+}
+
+/** Every design with the meaning the model was given, so reviewer and model work from the same definitions. */
+function Definitions({ view }: { view: LabelCheckView }) {
+  if (!view.definitions) return null;
+  return (
+    <Disclosure summary="What each study design means" size="small">
+      <dl className="dss-small m-0">
+        {view.allowed.map((v) => (
+          <div key={v}>
+            <dt className="font-semibold">{view.labels[v] ?? v}</dt>
+            <dd className="m-0 mb-xs">{view.definitions?.[v]}</dd>
+          </div>
+        ))}
+      </dl>
+    </Disclosure>
+  );
+}
+
+function SettleForm({
+  domainId,
+  view,
+  paper: p,
+  one,
+}: {
+  domainId: string;
+  view: LabelCheckView;
+  paper: LabelPaper;
+  one: boolean;
+}) {
   const settle = useSettleLabel(domainId);
+  const [open, setOpen] = useState(!one || Boolean(p.needs_settle));
   const [choice, setChoice] = useState(p.settled === undefined || p.settled === null ? '' : p.settled);
+  const [note, setNote] = useState(p.settle_note ?? '');
+  if (!open) {
+    return (
+      <div>
+        <Button size="small" onClick={() => setOpen(true)}>
+          Change my label
+        </Button>
+      </div>
+    );
+  }
+  const needsNote = one && !note.trim();
   return (
     <form
       className="flex flex-col gap-sm"
       onSubmit={(ev) => {
         ev.preventDefault();
-        if (!choice) return;
-        settle.mutate({ sourceId: p.source_id, value: toValue(choice), note: null });
+        if (!choice || needsNote) return;
+        settle.mutate({ sourceId: p.source_id, value: toValue(choice), note: note.trim() || null });
       }}
     >
-      <SelectField label="Settle on" value={choice} onChange={(e) => setChoice(e.target.value)}>
+      <SelectField
+        label={one ? 'Change label to' : 'Settle on'}
+        value={choice}
+        onChange={(e) => setChoice(e.target.value)}
+      >
         <option value="" disabled>
           Choose a study design
         </option>
         <Choices view={view} />
       </SelectField>
+      <Definition view={view} choice={choice} />
+      {one ? <TextField label="Why (required)" value={note} onChange={(e) => setNote(e.target.value)} /> : null}
       {settle.isError ? <ErrorMessage error={settle.error} scope="inline" /> : null}
       <div>
-        <Button type="submit" size="small" busy={settle.isPending} disabled={!choice}>
-          Settle
+        <Button type="submit" size="small" busy={settle.isPending} disabled={!choice || needsNote}>
+          {one ? 'Save change' : 'Settle'}
         </Button>
       </div>
     </form>

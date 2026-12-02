@@ -290,6 +290,12 @@ export interface LabelPaper {
   review_values?: LabelReviewValue[];
   agreed?: string | null;
   settled?: string | null;
+  /** The reason given with a settled or revised label. */
+  settle_note?: string | null;
+  /** One reviewer: the label was changed after the model's was revealed (the blind label stays in review_values). */
+  revised?: boolean;
+  /** The model's label equals the final label. */
+  model_matches?: boolean;
   can_settle?: boolean;
   needs_settle?: boolean;
 }
@@ -305,6 +311,10 @@ export interface LabelReport {
   reviewers_required?: number;
   /** Null when one reviewer is required. */
   person_vs_person: Agreement | null;
+  /** One reviewer: the model against each paper's first, blind label (null with two reviewers). */
+  model_vs_blind?: Agreement | null;
+  /** Papers whose label was changed after the model's was revealed. */
+  revised?: number;
   model_vs_agreed: Agreement;
   model_vs_rerun: Agreement;
 }
@@ -317,6 +327,8 @@ export interface LabelCheckView {
   pass_mark: number;
   reviewers_required?: number;
   sample_size?: number;
+  /** What each design means, as given to the model. */
+  definitions?: Record<string, string>;
   sample: null | { size: number; seed: number; drawn_by: string; model: string | null };
   papers: LabelPaper[];
   report: LabelReport | null;

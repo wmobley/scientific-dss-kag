@@ -296,6 +296,17 @@ None open. (Revision 2 changes await approval.)
   most method lines already name the type), so the model's error rate is what matters; the person-vs-person figure is kept
   for the judgement-heavy quality grades (two reviewers, 40 papers). With 20 papers the interval is about ±17 points at
   0.80, stated as provisional. Rejected for design: two reviewers on 40 papers (the effort outweighed the value).
+- 2026-12-01, **revisions after seeing the model** (user, after the first check on `edss-dev`: 40 papers, model vs reviewer
+  45%): the green "Agreed" pill read as "correct" even when the model differed, and the reviewer wanted to change some of
+  their own labels. Now: each revealed paper says **Model matches / Model differs**; a single reviewer can **change their
+  label after the reveal with a required reason**, stored as a revision while the first, blind label is kept; the report
+  shows **model vs blind labels** and **model vs final labels** (with the number revised), and the pass mark applies to
+  the final labels. Filling in a "can't tell" is not counted as a revision. The review form now shows **the same design
+  definitions the model was given** (`cards.DESIGN_DEFINITIONS`, kept in step with the prompt by hand so its hash, and the
+  drafted designs, stay valid). Rejected: overwriting the blind label (would hide how much revisions after the reveal
+  move the score). Observation from the first check: many disagreements were category boundaries (papers *about*
+  modelling labelled "modelling or simulation" by the reviewer, defined for the model as *running* a model; mapping
+  studies and meta-analyses), which the shared definitions address.
 - 2026-12-01, revision 3 implementation notes: the explorer and the label routes share `cards.collect_cards`, which
   overrides each document's `descriptors_checked` with the domain's own decision from `label_checks`. A paper reviewed
   "can't tell" by both reviewers needs settling (no automatic agreement on an empty value). The second run covers every

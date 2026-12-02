@@ -1516,3 +1516,8 @@ PR #27 merged (`25cdae6`); migration 005 and grants applied by the user; `dsskag
 `sha-25cdae6`, AVAILABLE. `/health` 200; `GET /domains/dss-viz/labels/design` without sign-in returns 401 (route present;
 an unknown route returns 404); the served `ReviewPage` chunk contains the "Labels to check" section. Card upload and a
 signed-in check pending.
+
+### Design check with one reviewer deployed (2026-12-01)
+
+PR #28 merged (`cb3d047`); `dsskagapi` updated from `sha-25cdae6` to `sha-cb3d047`, AVAILABLE. `/health` 200; the labels
+route answers 401 without sign-in; the served `ReviewPage` chunk carries the one-reviewer text.
