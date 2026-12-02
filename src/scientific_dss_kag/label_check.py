@@ -17,7 +17,7 @@ from collections import Counter, defaultdict
 from fastapi import Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from .cards import DESIGNS, collect_cards, paper_venue
+from .cards import DESIGN_DEFINITIONS, DESIGNS, collect_cards, paper_venue
 from .domain import use_repository
 from .repository import StoreRepository
 
@@ -107,9 +107,10 @@ def paper_state(rows, source_id, required=2):
 
 
 def agreed_value(reviews, settled, required=2):
-    """One reviewer's value stands on its own when one is required; two must match; otherwise the settled value."""
-    if required == 1 and len(reviews) == 1 and reviews[0]["value"] is not None:
-        return reviews[0]["value"]
+    """With one reviewer: a revision (settled value) if made, else the review. With two: matching reviews, else the settled
+    value."""
+    if required == 1:
+        return settled if settled is not None else (reviews[0]["value"] if reviews else None)
     if required == 2 and len(reviews) == 2 and reviews[0]["value"] is not None and reviews[0]["value"] == reviews[1]["value"]:
         return reviews[0]["value"]
     return settled
@@ -117,7 +118,7 @@ def agreed_value(reviews, settled, required=2):
 
 def build_report(field, sample, cards_by_id, rows):
     cats, required = list(DESIGNS), REVIEWERS_REQUIRED[field]
-    person, model_agreed, model_rerun, agreed_count, reviewed = [], [], [], 0, 0
+    person, model_agreed, model_blind, model_rerun, agreed_count, reviewed, revised = [], [], [], [], 0, 0, 0
     for sid in sample:
         card = cards_by_id.get(sid, {})
         reviews, settled = paper_state(rows, sid, required)
@@ -126,6 +127,9 @@ def build_report(field, sample, cards_by_id, rows):
             reviewed += 1
             if required == 2:
                 person.append((reviews[0]["value"], reviews[1]["value"]))
+            else:
+                model_blind.append((card.get(field), reviews[0]["value"]))
+                revised += settled is not None and reviews[0]["value"] is not None and settled != reviews[0]["value"]  # filling a "can't tell" is not a revision
         agreed_count += agreed is not None
         model_agreed.append((card.get(field), agreed))
         model_rerun.append((card.get(field), (card.get("descriptors_rerun") or {}).get(field)))
@@ -133,7 +137,9 @@ def build_report(field, sample, cards_by_id, rows):
     complete = bool(sample) and agreed_count == len(sample)
     return {"papers": len(sample), "reviewed": reviewed, "agreed": agreed_count, "complete": complete, "pass_mark": PASS_MARKS[field],
             "reviewers_required": required, "passed": complete and mc["agree"] is not None and mc["agree"] >= PASS_MARKS[field],
-            "person_vs_person": agreement(person, cats) if required == 2 else None, "model_vs_agreed": mc, "model_vs_rerun": agreement(model_rerun, cats)}
+            "revised": revised,
+            "person_vs_person": agreement(person, cats) if required == 2 else None,
+            "model_vs_blind": agreement(model_blind, cats) if required == 1 else None, "model_vs_agreed": mc, "model_vs_rerun": agreement(model_rerun, cats)}
 
 
 # ---- routes ----
@@ -179,7 +185,7 @@ def register_label_routes(app, *, store, member_of, cache):
         drafted = sum(1 for c in cards if c.get(field) is not None)
         out = {"field": field, "allowed": list(DESIGNS), "labels": DESIGN_LABELS, "drafted": drafted, "sample": None, "papers": [],
                "report": None, "shown": False, "stale": False, "can_show": False, "pass_mark": PASS_MARKS[field],
-               "reviewers_required": REVIEWERS_REQUIRED[field], "sample_size": SAMPLE_SIZES[field]}
+               "reviewers_required": REVIEWERS_REQUIRED[field], "sample_size": SAMPLE_SIZES[field], "definitions": DESIGN_DEFINITIONS}
         if check is None:
             return out
         rows = store.label_reviews(scope["project_id"], scope["domain_id"], field)
@@ -199,9 +205,16 @@ def register_label_routes(app, *, store, member_of, cache):
                      "can_review": mine is not None or len(reviews) < required}
             if revealed:  # every required reviewer has submitted: nothing left to bias
                 matched = agreed_value(reviews, None, required)
+                agreed = agreed_value(reviews, settled, required)
+                settle_note = next((r["note"] for r in rows if r["source_id"] == sid and r["kind"] == "settle"), None)
                 entry.update({"model": card.get(field), "review_values": [{"reviewer": r["reviewer"], "value": r["value"], "note": r["note"]} for r in reviews],
-                              "agreed": agreed_value(reviews, settled, required), "settled": settled,
-                              "can_settle": matched is None, "needs_settle": matched is None and settled is None})
+                              "agreed": agreed, "settled": settled, "settle_note": settle_note,
+                              "revised": required == 1 and settled is not None and reviews[0]["value"] is not None and settled != reviews[0]["value"],
+                              "model_matches": agreed is not None and card.get(field) == agreed,
+                              # one reviewer: the label can be revised after seeing the model's, with a reason; two: only a
+                              # disagreement (or an empty value) is settled
+                              "can_settle": required == 1 or matched is None,
+                              "needs_settle": agreed is None})
             papers.append(entry)
         out.update({"sample": {"size": len(check["sample"]), "seed": check["seed"], "drawn_by": check["updated_by"], "model": check["model"]},
                     "papers": papers, "report": report, "shown": bool(check["shown"]) and not stale, "stale": stale,
@@ -263,8 +276,10 @@ def register_label_routes(app, *, store, member_of, cache):
         reviews, _ = paper_state(store.label_reviews(scope["project_id"], scope["domain_id"], field), source_id, required)
         if len(reviews) < required:
             raise HTTPException(409, {"code": "not_reviewed", "message": "The paper needs its review(s) before settling."})
-        if agreed_value(reviews, None, required) is not None:
+        if required == 2 and agreed_value(reviews, None, required) is not None:
             raise HTTPException(409, {"code": "already_agreed", "message": "The paper already has an agreed label."})
+        if required == 1 and not (body.note or "").strip():  # a revision after seeing the model's label needs a reason
+            raise HTTPException(422, {"code": "note_required", "message": "Say briefly why the label changes."})
         store.record_label(scope["project_id"], scope["domain_id"], field, source_id, "settle", scope["principal"].username, body.value, body.note)
         _audit(scope, "labels.settle", {"field": field, "paper": source_id})
         return _view(scope, field)

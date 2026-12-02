@@ -63,6 +63,7 @@ const base: LabelCheckView = {
 };
 const sampled: LabelCheckView = {
   ...base,
+  reviewers_required: 2,
   sample: { size: 2, seed: 1, drawn_by: 'alice', model: null },
   papers: [blind, revealed],
   report: {
@@ -112,6 +113,65 @@ describe('Labels to check', () => {
     expect(within(row).getByText('Model: Cohort study')).toBeInTheDocument();
     expect(within(row).getByRole('button', { name: 'Settle' })).toBeInTheDocument();
     expect(screen.getByText(/0 of 2 papers agreed · 1 reviewed by two people/)).toBeInTheDocument();
+  });
+
+  it('one reviewer: shows whether the model matches, keeps the blind label, and needs a reason to change it', async () => {
+    const user = userEvent.setup();
+    let sent: unknown = null;
+    const mine: LabelPaper = {
+      ...revealed,
+      reviews: 1,
+      review_values: [{ reviewer: 'max', value: 'rct', note: null }],
+      agreed: 'rct',
+      model: 'cohort',
+      model_matches: false,
+      revised: false,
+      can_settle: true,
+      needs_settle: false,
+    };
+    const one: LabelCheckView = {
+      ...base,
+      reviewers_required: 1,
+      definitions: { cohort: 'People followed over time.', rct: 'Assigned at random.' },
+      sample: { size: 1, seed: 7, drawn_by: 'max', model: 'm' },
+      papers: [mine],
+      report: {
+        papers: 1,
+        reviewed: 1,
+        agreed: 1,
+        complete: true,
+        passed: false,
+        pass_mark: 0.8,
+        reviewers_required: 1,
+        person_vs_person: null,
+        model_vs_blind: agreement(0),
+        revised: 0,
+        model_vs_agreed: agreement(0),
+        model_vs_rerun: agreement(1),
+      },
+    };
+    server.use(
+      http.get(url, () => HttpResponse.json(one)),
+      http.put(`${url}/papers/:sid/settle`, async ({ request }) => {
+        sent = await request.json();
+        return HttpResponse.json(one);
+      }),
+    );
+    renderApp('/domains/vbd/review?section=labels');
+    const row = await screen.findByRole('article', { name: 'Revealed paper' });
+    expect(within(row).getByText('Model differs')).toBeInTheDocument();
+    expect(within(row).queryByText(/Agreed:/)).not.toBeInTheDocument();
+    expect(within(row).getByText(/max \(blind\): Randomised trial/)).toBeInTheDocument();
+    expect(screen.getByText('Model vs your first labels (blind)')).toBeInTheDocument();
+    expect(screen.queryByText('People vs each other')).not.toBeInTheDocument();
+    await user.click(within(row).getByRole('button', { name: 'Change my label' }));
+    await user.selectOptions(within(row).getByLabelText('Change label to'), 'cohort');
+    expect(within(row).getByText('People followed over time.')).toBeInTheDocument();
+    const save = within(row).getByRole('button', { name: 'Save change' });
+    expect(save).toBeDisabled(); // a reason is required
+    await user.type(within(row).getByLabelText('Why (required)'), 'it follows a cohort');
+    await user.click(save);
+    expect(sent).toEqual({ value: 'cohort', note: 'it follows a cohort' });
   });
 
   it('enables the show button only when the service says it can be shown', async () => {

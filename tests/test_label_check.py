@@ -88,13 +88,19 @@ def test_one_reviewer_design_check_report_and_show(env):
     wrong = next(d for d in DESIGNS if d != model[first])
     row = next(p for p in client.put(f"{URL}/papers/{first}", json={"value": wrong}, headers=as_("rita")).json()["papers"] if p["source_id"] == first)
     assert row["revealed"] and row["model"] == model[first] and row["agreed"] == wrong and not row["needs_settle"]  # one review stands
+    assert row["model_matches"] is False and row["can_settle"] and not row["revised"]
     assert client.put(f"{URL}/papers/{first}", json={"value": wrong}, headers=as_("ravi")).status_code == 409  # already reviewed
-    assert client.put(f"{URL}/papers/{first}/settle", json={"value": model[first]}, headers=as_("ravi")).status_code == 409  # nothing to settle
+    out = client.put(f"{URL}/papers/{first}/settle", json={"value": model[first]}, headers=as_("rita"))
+    assert out.status_code == 422 and out.json()["detail"]["code"] == "note_required"  # a revision needs a reason
+    row = next(p for p in client.put(f"{URL}/papers/{first}/settle", json={"value": model[first], "note": "it is a review"}, headers=as_("rita")).json()["papers"]
+               if p["source_id"] == first)
+    assert row["agreed"] == model[first] and row["revised"] and row["model_matches"] and row["settle_note"] == "it is a review"
+    assert row["review_values"][0]["value"] == wrong  # the blind label is kept
 
     row = next(p for p in client.put(f"{URL}/papers/{second}", json={"value": None, "note": "unclear"}, headers=as_("ravi")).json()["papers"]
                if p["source_id"] == second)
     assert row["needs_settle"] and row["agreed"] is None  # "can't tell" needs settling
-    row = next(p for p in client.put(f"{URL}/papers/{second}/settle", json={"value": model[second]}, headers=as_("rosa")).json()["papers"]
+    row = next(p for p in client.put(f"{URL}/papers/{second}/settle", json={"value": model[second], "note": "read the methods"}, headers=as_("rosa")).json()["papers"]
                if p["source_id"] == second)
     assert row["agreed"] == model[second]
 
@@ -102,7 +108,8 @@ def test_one_reviewer_design_check_report_and_show(env):
         view = client.put(f"{URL}/papers/{sid}", json={"value": model[sid]}, headers=as_("rita")).json()
     report = view["report"]
     assert report["complete"] and report["person_vs_person"] is None and report["model_vs_rerun"]["agree"] == 1.0
-    assert report["model_vs_agreed"]["agree"] == round((len(sample) - 1) / len(sample), 3)
+    assert report["model_vs_agreed"]["agree"] == 1.0 and report["revised"] == 1
+    assert report["model_vs_blind"]["agree"] == round((len(sample) - 2) / (len(sample) - 1), 3)  # blind: one miss; "can't tell" left out
     assert report["passed"] is (report["model_vs_agreed"]["agree"] >= 0.80) and view["can_show"] is report["passed"]
 
     eid, plan = _planned(client, user="rita")
