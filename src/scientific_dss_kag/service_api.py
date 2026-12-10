@@ -7,7 +7,9 @@ search models (Vista job, search-models pod or in-process) and the answer model 
 before any model call and fail closed. Logs never contain question, passage, answer or token text.
 """
 import contextlib
+import dataclasses
 import hashlib
+import json
 import logging
 import os
 import re
@@ -68,6 +70,7 @@ class Limits:
     project_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_PROJECT_DAILY", 2000))
     in_depth_user_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_IN_DEPTH_USER_DAILY", 40))
     explore_user_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_EXPLORE_USER_DAILY", 140))  # explorer calls; set before production
+    search_user_daily: int = field(default_factory=lambda: _int_env("DSS_CAP_SEARCH_USER_DAILY", 500))  # /search; no chat call
     upload_bytes: int = field(default_factory=lambda: _int_env("DSS_UPLOAD_MAX_BYTES", 50 * 1024 * 1024))
     uploads_per_domain: int = field(default_factory=lambda: _int_env("DSS_UPLOADS_PER_DOMAIN", 400))
 
@@ -142,6 +145,11 @@ class AskRequest(BaseModel):
     query: str = Field(min_length=3, max_length=2000)
     mode: Literal["plain", "in_depth"] = "plain"
     k: int = Field(default=8, ge=1, le=12)
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(min_length=3, max_length=500)
+    k: int = Field(default=10, ge=1, le=20)
 
 
 class ProjectRequest(BaseModel):
@@ -565,6 +573,39 @@ def create_service_app(store=None, authenticator=None, models=None, upload_dir=N
         return {"mode": body.mode, "experimental": body.mode == "in_depth", "answer": answer,
                 "citations": [_citation(r) for r in retrieval.get("results", [])], "scorecard": card}
 
+    @app.post("/domains/{domain_id}/search")
+    def search(body: SearchRequest, scope=Depends(member_of("member"))):
+        """Passages for a query, with no chat call and no answer: for agents that cite what they find. Same retrieval as a
+        plain question (embedding and the cross-encoder), its own daily count, and the audit holds no query text."""
+        project_id, domain_id, user = scope["project_id"], scope["domain_id"], scope["principal"].username
+        record = store.domain(project_id, domain_id)
+        if record["status"] != "published" and scope["role"] == "member":
+            raise HTTPException(404, {"code": "not_found", "message": "No such domain."})
+        hit = store.reserve_usage(user, project_id, "search", 1, user_daily=limits.user_daily, project_daily=limits.project_daily,
+                                  kind_daily=limits.search_user_daily)
+        if hit is not None:
+            raise HTTPException(429, {"code": "daily_limit", "message": "The daily search limit is reached; try again tomorrow."})
+        models = dataclasses.replace(get_models(), answer_chat=_refuse_chat)
+        with use_repository(StoreRepository(store, project_id)):
+            retriever = cache.get(project_id, domain_id)
+            try:
+                retrieval = _search(retriever, models, SimpleNamespace(query=body.query, k=body.k, mode="plain"))
+            except VectorsNotReady:
+                store.add_usage(user, project_id, "search", -1)
+                raise HTTPException(503, {"code": "index_not_ready", "message": "This domain's search index is not ready yet."}) from None
+            except SearchNeedsChat:
+                store.add_usage(user, project_id, "search", -1)
+                raise HTTPException(409, {"code": "search_needs_chat",
+                                          "message": "This domain's search would need a chat model call; use /ask."}) from None
+            except Exception as exc:
+                store.add_usage(user, project_id, "search", -1)
+                log.warning("search failed: %s", type(exc).__name__)
+                raise HTTPException(503, {"code": "search_unavailable", "message": "The search models are not reachable; try again shortly."}) from None
+        results = retrieval.get("results", [])
+        store.audit(project_id, user, "search", {"domain": domain_id, "results": len(results)})
+        return {"corpus_version": _corpus_version(retrieval), "mode": PLAIN_CONFIG,
+                "results": [_search_result(r) for r in results]}
+
     # ---- research-question explorer (explorer.py) ----
     from .explorer import register_explorer_routes
     register_explorer_routes(app, store=store, member_of=member_of, get_models=get_models, cache=cache, limits=limits, search=_search)
@@ -658,6 +699,26 @@ def _answer(models, query, retrieval):
     from .answers import VistaAnswerer
     # "synthesis": one written answer to the question with in-text citations (the research benchmarks keep the claim list)
     return VistaAnswerer(models.answer_chat, models.answer_model, models.transport_error, label="tejas", variant="synthesis").answer(query, retrieval)
+
+
+class SearchNeedsChat(Exception):
+    """The retrieval tried to call the chat model, which the search route never does."""
+
+
+def _refuse_chat(*_args, **_kwargs):
+    raise SearchNeedsChat()
+
+
+def _corpus_version(retrieval):
+    """A short, stable label of exactly what was searched: the domain corpus hash and its layers' hashes."""
+    parts = {"domain": retrieval.get("corpus_hash"), **(retrieval.get("layer_hashes") or {})}
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def _search_result(result):
+    e, source = result.get("evidence", {}), result.get("source") or {}
+    return {"passage_id": e.get("id"), "source_id": e.get("source_id"), "title": source.get("title"), "year": source.get("year"),
+            "doi": source.get("doi"), "score": result.get("score"), "layer": result.get("layer"), "support": "full_text"}
 
 
 def _citation(result):

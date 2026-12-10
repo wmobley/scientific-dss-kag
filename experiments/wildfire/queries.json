@@ -1,0 +1,254 @@
+{
+ "version": 1,
+ "created": "2026-12-10",
+ "status": "draft for the user's review",
+ "source": "iDSS wildfire sensemaking: lexicon v1 groups, new vocabulary per phase, narrative frame keywords (summaries only, no transcript text)",
+ "filters": {
+  "types": [
+   "article",
+   "review"
+  ],
+  "has_abstract": true,
+  "language": "en",
+  "per_query": 30
+ },
+ "queries": [
+  {
+   "id": "debris-removal",
+   "query": "wildfire debris removal",
+   "from": "lexicon: Debris Removal; frames P1-P4 (debris removal, removal)",
+   "phases": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ]
+  },
+  {
+   "id": "hazardous-ash",
+   "query": "post-wildfire ash hazardous materials asbestos cleanup",
+   "from": "lexicon: Chemical Engineering (hazardous materials); frame P1 (asbestos)",
+   "phases": [
+    "P1"
+   ]
+  },
+  {
+   "id": "insurance-underinsurance",
+   "query": "wildfire homeowners insurance underinsurance claims",
+   "from": "lexicon: Insurance Claims; frames P2 (underinsured, receipts, depreciation)",
+   "phases": [
+    "P1",
+    "P2",
+    "P4"
+   ]
+  },
+  {
+   "id": "living-expenses",
+   "query": "displacement additional living expenses housing after wildfire",
+   "from": "frames P2-P3 (additional living expenses, disaster assistance center)",
+   "phases": [
+    "P2",
+    "P3"
+   ]
+  },
+  {
+   "id": "damage-assessment",
+   "query": "wildfire structure damage assessment",
+   "from": "lexicon: Insurance Claims (damage assessment)",
+   "phases": [
+    "P1"
+   ]
+  },
+  {
+   "id": "financial-assistance",
+   "query": "disaster loans financial assistance household recovery after wildfire",
+   "from": "lexicon: Financial Assistance; new words P4 (sba, loan, disbursement)",
+   "phases": [
+    "P1",
+    "P4"
+   ]
+  },
+  {
+   "id": "duplication-of-benefits",
+   "query": "duplication of benefits disaster assistance insurance recovery",
+   "from": "new words P4 (duplication)",
+   "phases": [
+    "P4"
+   ]
+  },
+  {
+   "id": "donations",
+   "query": "donations and community funds allocation after wildfire",
+   "from": "lexicon: Financial Assistance (donations)",
+   "phases": [
+    "P1"
+   ]
+  },
+  {
+   "id": "building-codes",
+   "query": "rebuilding after wildfire building codes",
+   "from": "lexicon: Civil Engineering (building codes); frame P3 (code)",
+   "phases": [
+    "P3"
+   ]
+  },
+  {
+   "id": "ember-resistant",
+   "query": "ember-resistant home construction wildland-urban interface",
+   "from": "lexicon: Civil Engineering (construction materials); frame P4 (embers)",
+   "phases": [
+    "P4"
+   ]
+  },
+  {
+   "id": "permits-setbacks",
+   "query": "post-wildfire rebuilding permits zoning setbacks height",
+   "from": "new words P2 (setback, height, footprint, fencing); frame P3 (setback, height)",
+   "phases": [
+    "P2",
+    "P3"
+   ]
+  },
+  {
+   "id": "accessory-dwellings",
+   "query": "accessory dwelling units post-disaster housing recovery",
+   "from": "new words P2-P3 (accessory, adu, dwellings); frame P4 (accessory)",
+   "phases": [
+    "P2",
+    "P3",
+    "P4"
+   ]
+  },
+  {
+   "id": "energy-rebuild",
+   "query": "energy efficient rebuilding after wildfire incentives heat pumps",
+   "from": "new words P3 (passive, induction, pump, rebates, incentives, star); frames P3-P4 (energy)",
+   "phases": [
+    "P3",
+    "P4"
+   ]
+  },
+  {
+   "id": "smoke-air-quality",
+   "query": "wildfire smoke indoor air quality homes",
+   "from": "lexicon: Earth Sciences (air quality); frame P3 (air quality)",
+   "phases": [
+    "P1",
+    "P3"
+   ]
+  },
+  {
+   "id": "drinking-water",
+   "query": "drinking water contamination after wildfire distribution systems",
+   "from": "lexicon: Earth Sciences (water quality); frame P1 (potable water)",
+   "phases": [
+    "P1",
+    "P2"
+   ]
+  },
+  {
+   "id": "septic",
+   "query": "septic systems and wastewater after wildfire",
+   "from": "frames P1-P3 (septic)",
+   "phases": [
+    "P1",
+    "P2",
+    "P3"
+   ]
+  },
+  {
+   "id": "utility-restoration",
+   "query": "gas and electric utility restoration after wildfire",
+   "from": "lexicon: Infrastructure Restoration; frame P1 (relight, gas)",
+   "phases": [
+    "P1"
+   ]
+  },
+  {
+   "id": "mental-health",
+   "query": "mental health after wildfire community recovery",
+   "from": "lexicon: Community Support (mental health support)",
+   "phases": [
+    "P1",
+    "P2"
+   ]
+  },
+  {
+   "id": "shelter-temporary-housing",
+   "query": "temporary housing and shelters for wildfire evacuees",
+   "from": "lexicon: Community Support (shelters); Community Members (evacuees)",
+   "phases": [
+    "P1"
+   ]
+  },
+  {
+   "id": "evacuation-accountability",
+   "query": "wildfire evacuation missing persons accountability",
+   "from": "lexicon: Search And Rescue (missing persons)",
+   "phases": [
+    "P1"
+   ]
+  },
+  {
+   "id": "emergency-alerts",
+   "query": "wildfire emergency alerts warning communication cell landline",
+   "from": "frame P1 (cell, landline, system)",
+   "phases": [
+    "P1"
+   ]
+  },
+  {
+   "id": "incident-command",
+   "query": "incident command coordination wildfire disaster recovery governance",
+   "from": "lexicon: Decision Makers (incident command, emergency management)",
+   "phases": [
+    "P1"
+   ]
+  },
+  {
+   "id": "property-values",
+   "query": "home values and housing market after wildfire",
+   "from": "new words P4 (sales, market, values, appraisal)",
+   "phases": [
+    "P4"
+   ]
+  },
+  {
+   "id": "tax-assessment",
+   "query": "property tax assessment appeals after disaster",
+   "from": "new words P4 (appeal, appeals, appraisal, exemption); frame P4 (tax credit)",
+   "phases": [
+    "P4"
+   ]
+  },
+  {
+   "id": "fraud-scams",
+   "query": "contractor fraud and scams after disasters",
+   "from": "frames P1-P2 (scams); new words P4 (criminal)",
+   "phases": [
+    "P1",
+    "P2",
+    "P4"
+   ]
+  },
+  {
+   "id": "resident-surveys",
+   "query": "surveys of residents needs assessment after wildfire",
+   "from": "new words P2-P3 (survey, poll, outreach)",
+   "phases": [
+    "P2",
+    "P3"
+   ]
+  },
+  {
+   "id": "rebuild-rates",
+   "query": "household decisions to rebuild or relocate after wildfire",
+   "from": "lexicon: Infrastructure Restoration (rebuilding efforts); frames P2-P4 (builder, build, housing)",
+   "phases": [
+    "P2",
+    "P3",
+    "P4"
+   ]
+  }
+ ]
+}

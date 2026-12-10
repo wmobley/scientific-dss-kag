@@ -12,6 +12,38 @@ approvals listed at the end.
 | reviewer | Everything a member can, on draft domains too; review drafted questions; add questions written from scratch |
 | admin | Everything a reviewer can; delete any exploration in the project; add or remove members; create domains; set the review and its reference list; start, cancel and retry pipeline jobs; publish |
 
+### Search (passages without an answer model, 2026-12-10)
+
+`POST /domains/{domain_id}/search` with `{"query": "...", "k": 10}` (query 3 to 500 characters, k 1 to 20) returns the best-matching passages of a domain without calling an answer model. It uses the plain retrieval setting (embedding search, then the cross-encoder re-scorer); no chat model is called, so it does not count against the Tejas daily limits.
+
+- Who: members of the project; a domain that is not published answers 404 to members, as for questions.
+- Response: `corpus_version` (a short hash of the domain's corpus and layers, so a caller can tell when results may change), `mode` (the retrieval setting used) and `results`, each with `passage_id`, `source_id`, `title`, `year`, `doi`, `score`, `layer` and `support` (`full_text`).
+- Daily limit: its own count, `DSS_CAP_SEARCH_USER_DAILY` (500 per user); over it the route answers 429 `daily_limit`.
+- Errors: 503 `index_not_ready` while the domain's vectors are not built, 503 `search_unavailable` for other retrieval failures, 409 `search_needs_chat` if the setting would ever need a chat call. A failed search does not use up the daily count.
+- Audit: records the domain and the number of results, never the query text.
+
+### Ingest with a FlexServ job you started (2026-12-10)
+
+The deployed worker cannot start a FlexServ job yet: sign-in keeps no refresh token, and FlexServ and its Vista system are
+not visible on the `portals` tenant (both answer 404 there; the jobs so far ran on `public`). Until that is fixed, an admin
+runs the same `process` job from their own machine against the live database, using a FlexServ job they started:
+
+1. `scripts/upload_wildfire_domain.py --token-file <portals token, 0600> --create` (dry run), then with `--apply`. It
+   creates the project and domain if missing, sets the reference list (no base review), uploads each PDF with its
+   reference key, and keeps a copy of each upload in `work/uploads/<project>/<domain>/<upload id>.pdf`.
+2. `POST /domains/{domain_id}/jobs` with `{"kind": "process"}` (admin).
+3. Start a FlexServ job on Vista serving the drafting model and `Qwen/Qwen3-Embedding-0.6B`; write its details with
+   `scientific-dss vista-discover --job <uuid> --write-env work/vista.env`, then add `DSS_INFER_EMBEDDING_MODEL`.
+4. With the `dss_worker` database settings, `DSS_UPLOAD_DIR=work/uploads` and `DSS_DATA_DIR=work/seed`:
+   `python -m scientific_dss_kag.worker --attach-env work/vista.env --skip-steps draft_questions`. It runs one job, never
+   submits or cancels a Vista job, and records `vista.attached` in the audit (no token). `draft_questions` is skipped
+   because a domain built from a paper list has no review to draft from.
+5. The embed step writes `work/seed/vectors/domains/<domain>/vista-Qwen-Qwen3-Embedding-0.6B.json`; upload it to the
+   `dsskagvectors` volume as in `deploy/README.md` step 7, then restart the query service pod so it reads the new corpus
+   and vectors.
+
+Reviewers and admins can search a draft domain; it need not be published for the project's own agent.
+
 ### Explore (research-question explorer, 2026-12-01)
 
 The **Explore** tab takes a broad research question and:
@@ -101,6 +133,7 @@ The whole stack in containers (database, migrations, query service, worker, sear
 | `DSS_ANSWER_MODEL` | `Qwen3-32B` | answer model on Tejas |
 | `DSS_CAP_USER_DAILY`, `DSS_CAP_PROJECT_DAILY`, `DSS_CAP_IN_DEPTH_USER_DAILY` | 200, 2000, 40 | daily Tejas calls (an in-depth question counts 2) |
 | `DSS_CAP_EXPLORE_USER_DAILY` | 140 | daily explorer calls per user (planning, part answers, follow-ups, overviews; to be set before production) |
+| `DSS_CAP_SEARCH_USER_DAILY` | 500 | daily passage searches per user (no Tejas call) |
 | `DSS_UPLOAD_DIR`, `DSS_UPLOAD_MAX_BYTES`, `DSS_UPLOADS_PER_DOMAIN` | `data/uploads`, 50 MB, 400 | uploaded papers |
 | `DSS_PUBLISH_MIN_QUESTIONS`, `DSS_PUBLISH_MIN_COVERAGE` | 20, 0.6 | publish gate |
 | `DSS_PROJECT_CREATORS` | empty | usernames allowed to create projects |

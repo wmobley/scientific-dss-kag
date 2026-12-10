@@ -89,6 +89,23 @@ export interface Answer {
 
 export type AskMode = 'plain' | 'in_depth';
 
+export interface SearchResult {
+  passage_id: string;
+  source_id: string;
+  title: string | null;
+  year: number | null;
+  doi: string | null;
+  score: number | null;
+  layer: string | null;
+  support: 'full_text' | 'abstract';
+}
+
+export interface SearchResponse {
+  corpus_version: string;
+  mode: string;
+  results: SearchResult[];
+}
+
 export interface AskResponse {
   mode: AskMode;
   experimental: boolean;
