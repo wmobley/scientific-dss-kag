@@ -494,11 +494,11 @@ class MemoryStore(BaseStore):
         self._require_domain(project_id, domain_id)
         return [copy.deepcopy(j) for j in sorted(self.jobs.values(), key=lambda j: j["created_at"]) if j["domain_id"] == domain_id]
 
-    def claim_job(self, kinds=None):
-        """The oldest queued job (optionally of the given kinds), marked running; None if there is none."""
+    def claim_job(self, kinds=None, job_id=None):
+        """The oldest queued job (optionally of the given kinds, or only `job_id`), marked running; None if there is none."""
         with self._lock:
             for j in sorted(self.jobs.values(), key=lambda j: j["created_at"]):
-                if j["state"] == "queued" and (kinds is None or j["kind"] in kinds):
+                if j["state"] == "queued" and (kinds is None or j["kind"] in kinds) and (job_id is None or j["id"] == job_id):
                     j["state"], j["updated_at"] = "running", _now().isoformat()
                     return copy.deepcopy(j)
         return None
@@ -893,11 +893,12 @@ class PostgresStore(BaseStore):
         self._require_domain(project_id, domain_id)
         return self._q(f"SELECT {self._JOB_COLS} FROM jobs WHERE domain_id = %s AND project_id = %s ORDER BY created_at", (domain_id, project_id))
 
-    def claim_job(self, kinds=None):
+    def claim_job(self, kinds=None, job_id=None):
         with self.connect() as conn:
             row = conn.execute("UPDATE jobs SET state = 'running', updated_at = now() WHERE id = (SELECT id FROM jobs WHERE state = 'queued' "
-                               "AND (%s::text[] IS NULL OR kind = ANY(%s)) ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING id, project_id",
-                               (kinds, kinds)).fetchone()
+                               "AND (%s::text[] IS NULL OR kind = ANY(%s)) AND (%s::text IS NULL OR id = %s) "
+                               "ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING id, project_id",
+                               (kinds, kinds, job_id, job_id)).fetchone()
         return self.job(row[1], row[0]) if row else None
 
     def _update_job(self, job_id, state, step, progress, error, expected_state=None):

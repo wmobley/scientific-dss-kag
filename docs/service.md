@@ -35,9 +35,11 @@ runs the same `process` job from their own machine against the live database, us
 3. Start a FlexServ job on Vista serving the drafting model and `Qwen/Qwen3-Embedding-0.6B`; write its details with
    `scientific-dss vista-discover --job <uuid> --write-env work/vista.env`, then add `DSS_INFER_EMBEDDING_MODEL`.
 4. With the `dss_worker` database settings, `DSS_UPLOAD_DIR=work/uploads` and `DSS_DATA_DIR=work/seed`:
-   `python -m scientific_dss_kag.worker --attach-env work/vista.env --skip-steps draft_questions`. It runs one job, never
+   `python -m scientific_dss_kag.worker --attach-env work/vista.env --job <job id> --skip-steps draft_questions`. It claims only
+   that job (without `--job` it would take the oldest queued job of any domain), never
    submits or cancels a Vista job, and records `vista.attached` in the audit (no token). `draft_questions` is skipped
-   because a domain built from a paper list has no review to draft from.
+   because a domain built from a paper list has no review to draft from. A domain of ~165 full papers passes the 20 MB
+   corpus limit (each paper's text is stored whole and as passages): set `DSS_MAX_CORPUS_BYTES` (e.g. 67108864) for the run.
 5. The embed step writes `work/seed/vectors/domains/<domain>/vista-Qwen-Qwen3-Embedding-0.6B.json`; upload it to the
    `dsskagvectors` volume as in `deploy/README.md` step 7, then restart the query service pod so it reads the new corpus
    and vectors.

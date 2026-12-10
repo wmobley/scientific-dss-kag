@@ -134,8 +134,15 @@ def _corpus(ctx, job):
     return ctx.store.document(project, domain, "corpus.json") or _empty_corpus()
 
 
+def _corpus_limit():
+    """MAX_CORPUS_BYTES, or DSS_MAX_CORPUS_BYTES when set (a paper-list domain of ~165 full texts passes 20 MB: each paper's
+    text is stored once whole and once as passages)."""
+    value = os.environ.get("DSS_MAX_CORPUS_BYTES", "").strip()
+    return int(value) if value.isdigit() and int(value) > 0 else MAX_CORPUS_BYTES
+
+
 def _put_corpus(ctx, job, corpus):
-    if len(json.dumps(corpus)) > MAX_CORPUS_BYTES:
+    if len(json.dumps(corpus)) > _corpus_limit():
         raise PipelineError("corpus_too_large", "the corpus would exceed its size limit")
     project, domain = _scope(job)
     with repository(ctx, job):
@@ -499,6 +506,7 @@ def _embed_to_vector_file(ctx, job, domain, evidence, chunk=256):
     the file live search reads, so the domain answers without embedding its corpus inside a request. Passages already in
     the file are not embedded again; the file is saved after each chunk, so a cancelled or failed job keeps its progress."""
     from .inference import VistaEmbeddings
+    evidence = [e for e in evidence if (e.passage or "").strip()]  # the client refuses empty strings; they cannot be found anyway
     embedder = VistaEmbeddings(ctx.embed_client, cache_dir=Path(ctx.vector_cache_root) / domain)
     before = embedder.missing_count(evidence)
     for start in range(0, len(evidence), chunk):

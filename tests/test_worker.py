@@ -761,3 +761,39 @@ def test_an_attached_job_ingests_a_list_built_domain_without_submitting(tmp_path
 def test_skip_steps_rejects_unknown_step_names():
     with pytest.raises(SystemExit):
         worker.main(["--skip-steps", "draft_question"])
+
+
+def test_a_named_job_is_the_only_one_claimed(tmp_path):
+    store = make_store(tmp_path)
+    older = queue(store, "check")
+    mine = queue(store, "benchmark")
+    assert store.claim_job(kinds=list(worker.JOB_KINDS), job_id=mine["id"])["id"] == mine["id"]
+    assert store.job(PROJECT, older["id"])["state"] == "queued"  # the older job is left alone
+    assert store.claim_job(job_id="job-000000000000") is None
+
+
+def test_attach_needs_a_named_job():
+    with pytest.raises(SystemExit):
+        worker.main(["--attach-env", "work/vista.env"])
+
+
+def test_corpus_limit_can_be_raised_for_one_run(monkeypatch):
+    assert pipelines._corpus_limit() == pipelines.MAX_CORPUS_BYTES
+    monkeypatch.setenv("DSS_MAX_CORPUS_BYTES", "67108864")
+    assert pipelines._corpus_limit() == 67108864
+    monkeypatch.setenv("DSS_MAX_CORPUS_BYTES", "lots")
+    assert pipelines._corpus_limit() == pipelines.MAX_CORPUS_BYTES
+
+
+def test_attached_clients_build_a_real_inference_client(tmp_path):
+    settings = worker.read_attach_env(_attach_file(tmp_path))
+    ctx = worker._attached_clients(settings, Context(store=MemoryStore()))
+    assert ctx.embed_client.settings.embedding_model == EMBEDDER and ctx.embedding_model == EMBEDDER
+    ctx.close()
+
+
+def test_submitted_vista_clients_build_a_real_inference_client(monkeypatch):
+    monkeypatch.setenv("DSS_INFER_EMBEDDING_MODEL", EMBEDDER)
+    ctx = worker._inference_clients("https://vista.tacc.utexas.edu:60303/v1", JOB_TOKEN, Context(store=MemoryStore()))
+    assert ctx.embed_client is not None
+    ctx.close()
