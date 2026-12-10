@@ -79,11 +79,24 @@ _USAGE_SQL = ("SELECT COALESCE(sum(calls), 0) AS n FROM usage WHERE day = COALES
               "AND (%s::text IS NULL OR project_id = %s) AND (%s::text IS NULL OR kind = %s)")
 
 
+# Usage kinds that are not chat-model calls: searches embed the question and rerank, and never write an answer. They have
+# their own daily count (kind_daily) and never use up the model-call allowance of the user or the project.
+NOT_MODEL_CALLS = ("search",)
+
+
 def _limit_hit(usage, username, project_id, kind, calls, user_daily, project_daily, kind_daily):
     """Which daily limit *calls* more would pass, given a usage(username=, project_id=, kind=) reader; None if none."""
-    if usage(username=username) + calls > user_daily:
+    if kind in NOT_MODEL_CALLS:
+        if kind_daily is not None and usage(username=username, kind=kind) + calls > kind_daily:
+            return "kind"
+        return None
+
+    def model_calls(**who):
+        return usage(**who) - sum(usage(**who, kind=k) for k in NOT_MODEL_CALLS)
+
+    if model_calls(username=username) + calls > user_daily:
         return "user"
-    if usage(project_id=project_id) + calls > project_daily:
+    if model_calls(project_id=project_id) + calls > project_daily:
         return "project"
     if kind_daily is not None and usage(username=username, kind=kind) + calls > kind_daily:
         return "kind"

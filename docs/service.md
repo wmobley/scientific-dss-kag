@@ -12,6 +12,16 @@ approvals listed at the end.
 | reviewer | Everything a member can, on draft domains too; review drafted questions; add questions written from scratch |
 | admin | Everything a reviewer can; delete any exploration in the project; add or remove members; create domains; set the review and its reference list; start, cancel and retry pipeline jobs; publish |
 
+### Search (passages without an answer model, 2026-12-10)
+
+`POST /domains/{domain_id}/search` with `{"query": "...", "k": 10}` (query 3 to 500 characters, k 1 to 20) returns the best-matching passages of a domain without calling an answer model. It uses the plain retrieval setting (embedding search, then the cross-encoder re-scorer); no chat model is called, so it does not count against the Tejas daily limits.
+
+- Who: members of the project; a domain that is not published answers 404 to members, as for questions.
+- Response: `corpus_version` (a short hash of the domain's corpus and layers, so a caller can tell when results may change), `mode` (the retrieval setting used) and `results`, each with `passage_id`, `source_id`, `title`, `year`, `doi`, `score`, `layer` and `support` (`full_text`).
+- Daily limit: its own count, `DSS_CAP_SEARCH_USER_DAILY` (500 per user); over it the route answers 429 `daily_limit`.
+- Errors: 503 `index_not_ready` while the domain's vectors are not built, 503 `search_unavailable` for other retrieval failures, 409 `search_needs_chat` if the setting would ever need a chat call. A failed search does not use up the daily count.
+- Audit: records the domain and the number of results, never the query text.
+
 ### Explore (research-question explorer, 2026-12-01)
 
 The **Explore** tab takes a broad research question and:
@@ -101,6 +111,7 @@ The whole stack in containers (database, migrations, query service, worker, sear
 | `DSS_ANSWER_MODEL` | `Qwen3-32B` | answer model on Tejas |
 | `DSS_CAP_USER_DAILY`, `DSS_CAP_PROJECT_DAILY`, `DSS_CAP_IN_DEPTH_USER_DAILY` | 200, 2000, 40 | daily Tejas calls (an in-depth question counts 2) |
 | `DSS_CAP_EXPLORE_USER_DAILY` | 140 | daily explorer calls per user (planning, part answers, follow-ups, overviews; to be set before production) |
+| `DSS_CAP_SEARCH_USER_DAILY` | 500 | daily passage searches per user (no Tejas call) |
 | `DSS_UPLOAD_DIR`, `DSS_UPLOAD_MAX_BYTES`, `DSS_UPLOADS_PER_DOMAIN` | `data/uploads`, 50 MB, 400 | uploaded papers |
 | `DSS_PUBLISH_MIN_QUESTIONS`, `DSS_PUBLISH_MIN_COVERAGE` | 20, 0.6 | publish gate |
 | `DSS_PROJECT_CREATORS` | empty | usernames allowed to create projects |

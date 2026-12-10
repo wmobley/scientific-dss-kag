@@ -6,6 +6,7 @@
 import type {
   AskMode,
   AskResponse,
+  SearchResponse,
   AuthConfig,
   Decision,
   DomainDetail,
@@ -108,6 +109,9 @@ export const api = {
   passage: (id: string, evidenceId: string) => request<Passage>(`/domains/${enc(id)}/passages/${enc(evidenceId)}`),
   ask: (id: string, query: string, mode: AskMode) =>
     request<AskResponse>(`/domains/${enc(id)}/ask`, { json: { query, mode } }),
+  /** Passages for a query with no answer and no chat call (for agents); its own daily count. */
+  search: (id: string, query: string, k = 10) =>
+    request<SearchResponse>(`/domains/${enc(id)}/search`, { json: { query, k } }),
   benchmark: (id: string) => request<{ runs: unknown[]; scorecard: unknown }>(`/domains/${enc(id)}/benchmark`),
 
   createProject: (id: string, title: string) => request<unknown>('/projects', { json: { id, title } }),
