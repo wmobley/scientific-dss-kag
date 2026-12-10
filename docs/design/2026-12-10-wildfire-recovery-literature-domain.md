@@ -217,6 +217,22 @@ flowchart LR
 - **Alternatives rejected:** Using `/ask` as the agent's search.
 - **Impact on implementation:** Section 6.
 
+### 2026-12-10 — Ingest through the service's own job, with a FlexServ job the user starts
+
+- **Decision (user):** ingest the papers with FlexServ through the service's `process` job (extract, match references,
+  cards, embed), not a locally built layer. Because the deployed worker cannot start FlexServ (no refresh token is kept;
+  FlexServ and Vista answer 404 on the `portals` tenant), the worker runs from the user's machine and attaches to a
+  FlexServ job the user started (`--attach-env`). The fully deployed path (code-flow sign-in with stored refresh tokens,
+  FlexServ reachable from `portals`, the worker pod, job submission on) needs its own design and TACC's help.
+- **Found and fixed on the way:** the embed step wrote only the database vector table, but live search reads each
+  domain's vector file; it now also writes that file. Matched papers now take the list's year and DOI as well as its title.
+- **Reference list:** the 360 screened "include" papers, keyed by OpenAlex id; uploads carry that key.
+- **Rights (user, 2026-12-10):** acceptable for now because use stays with the user and UT colleagues and no model outside
+  TACC sees the text. Conditions: project members are UT people only; only TACC-hosted models (FlexServ on Vista, Tejas)
+  process the text; PDFs are the open-access copies OpenAlex names, fetched one at a time with a pause, never through UT's
+  library proxy (UT warns automated downloading can suspend access for the whole university). Revisit before adding anyone
+  outside UT or any outside model; UT guidance treats a searchable full-text RAG database as needing its own licence review.
+
 ## User feedback / decisions
 
 The user asked for this spec on 2026-12-10 ("write the literature companion spec while frames run"). Not yet reviewed.

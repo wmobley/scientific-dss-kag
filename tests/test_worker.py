@@ -202,6 +202,8 @@ def test_coverage_counts_matched_papers_and_lists_the_missing(tmp_path):
     assert by_id["u-c"].get("reference_key") is None and not by_id["u-c"].get("match")  # the garbled paper never counts toward coverage
     titles = {s["title"] for s in store.document(PROJECT, DOMAIN, "corpus.json")["sources"]}
     assert "Aquifer compaction under sustained pumping stress" in titles  # sources take the reference's title
+    by_title = {s["title"]: s for s in store.document(PROJECT, DOMAIN, "corpus.json")["sources"]}
+    assert by_title["Radar interferometry for basin scale subsidence mapping"]["doi"] == "10.5555/def.12"  # and its DOI
 
 
 def test_coverage_without_a_reference_list_says_so(tmp_path):
@@ -681,3 +683,81 @@ def test_vault_round_trips_with_the_real_cipher_and_keeps_no_plaintext():
         token_vault.load_refresh_token(store, "alice", other)
     with pytest.raises(token_vault.VaultError):
         token_vault.encryptor_from_env({})
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# an operator-attached FlexServ job and the domain vector file (2026-12-10, wildfire-recovery ingest)
+
+EMBEDDER = "Qwen/Qwen3-Embedding-0.6B"
+JOB_TOKEN = "flexserv-job-token-abc"
+
+
+class FakeEmbedClient:
+    """InferenceClient's embedding surface: settings.embedding_model and embed(texts) -> (vectors, usage)."""
+
+    def __init__(self):
+        self.settings = type("S", (), {"embedding_model": EMBEDDER})()
+        self.batches = 0
+
+    def embed(self, texts):
+        self.batches += 1
+        return [[float(len(t) % 7), 1.0] for t in texts], {"prompt_tokens": len(texts)}
+
+
+def test_embed_writes_the_vector_file_live_search_reads(tmp_path):
+    store = make_store(tmp_path)
+    ctx, job = run_extract_and_match(store, tmp_path)
+    client = FakeEmbedClient()
+    ctx = ctx.with_models(embed_client=client, vector_cache_root=tmp_path / "vectors")
+    first = pipelines.embed(ctx, job)
+    path = tmp_path / "vectors" / DOMAIN / "vista-Qwen-Qwen3-Embedding-0.6B.json"
+    data = json.loads(path.read_text())
+    assert first["vector_file"]["embedded"] == first["passages"] == len(data["rows"]) > 0
+    assert data["embedding_model"] == EMBEDDER and set(data["rows"][0]) == {"id", "source_hash", "vector"}
+    assert "compaction" not in path.read_text()  # ids, hashes and numbers only
+    again = pipelines.embed(ctx, job)
+    assert again["vector_file"] == {**first["vector_file"], "embedded": 0, "already": first["passages"]}
+
+
+def _attach_file(tmp_path, mode=0o600, **drop):
+    values = {"DSS_INFER_BASE_URL": "https://vista.tacc.utexas.edu:60706", "DSS_INFER_MODEL": "Qwen/Qwen3-32B",
+              "DSS_INFER_API_KEY": JOB_TOKEN, "DSS_INFER_EMBEDDING_MODEL": EMBEDDER}
+    path = tmp_path / "vista.env"
+    path.write_text("".join(f"{k}={v}\n" for k, v in values.items() if k not in drop))
+    path.chmod(mode)
+    return path
+
+
+def test_attach_file_must_be_private_and_complete(tmp_path):
+    assert worker.read_attach_env(_attach_file(tmp_path)).embedding_model == EMBEDDER
+    with pytest.raises(worker.VistaError, match="0600"):
+        worker.read_attach_env(_attach_file(tmp_path, mode=0o644))
+    with pytest.raises(worker.VistaError, match="DSS_INFER_EMBEDDING_MODEL"):
+        worker.read_attach_env(_attach_file(tmp_path, DSS_INFER_EMBEDDING_MODEL=1))
+
+
+def test_an_attached_job_ingests_a_list_built_domain_without_submitting(tmp_path):
+    store = make_store(tmp_path)
+    store.put_document(PROJECT, DOMAIN, "domain.json", {"name": DOMAIN, "title": "Wildfire", "layers": [], "references": REFERENCES})  # no review
+    client = FakeEmbedClient()
+    seen = {}
+
+    def clients(settings, ctx):
+        seen["settings"] = settings
+        return ctx.with_models(embed_client=client, embed_texts=lambda texts: client.embed(texts)[0], embedding_model=EMBEDDER)
+
+    vista = worker.AttachedVista(store, _attach_file(tmp_path), clients=clients)
+    ctx = make_ctx(store, tmp_path, vector_cache_root=tmp_path / "vectors")
+    queue(store, "process")
+    done = worker.run_once(store, ctx, vista, skip_steps=frozenset({"draft_questions"}))
+    assert done["state"] == "done", done["error"]
+    assert done["progress"]["steps"]["draft_questions"] == {"skipped": "operator"}
+    assert done["progress"]["steps"]["embed"]["vector_file"]["embedded"] > 0
+    assert seen["settings"].api_key == JOB_TOKEN
+    attached = [r for r in store.audit_rows if r["action"] == "vista.attached"]
+    assert len(attached) == 1 and JOB_TOKEN not in json.dumps(store.audit_rows)
+
+
+def test_skip_steps_rejects_unknown_step_names():
+    with pytest.raises(SystemExit):
+        worker.main(["--skip-steps", "draft_question"])

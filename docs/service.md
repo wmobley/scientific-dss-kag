@@ -22,6 +22,28 @@ approvals listed at the end.
 - Errors: 503 `index_not_ready` while the domain's vectors are not built, 503 `search_unavailable` for other retrieval failures, 409 `search_needs_chat` if the setting would ever need a chat call. A failed search does not use up the daily count.
 - Audit: records the domain and the number of results, never the query text.
 
+### Ingest with a FlexServ job you started (2026-12-10)
+
+The deployed worker cannot start a FlexServ job yet: sign-in keeps no refresh token, and FlexServ and its Vista system are
+not visible on the `portals` tenant (both answer 404 there; the jobs so far ran on `public`). Until that is fixed, an admin
+runs the same `process` job from their own machine against the live database, using a FlexServ job they started:
+
+1. `scripts/upload_wildfire_domain.py --token-file <portals token, 0600> --create` (dry run), then with `--apply`. It
+   creates the project and domain if missing, sets the reference list (no base review), uploads each PDF with its
+   reference key, and keeps a copy of each upload in `work/uploads/<project>/<domain>/<upload id>.pdf`.
+2. `POST /domains/{domain_id}/jobs` with `{"kind": "process"}` (admin).
+3. Start a FlexServ job on Vista serving the drafting model and `Qwen/Qwen3-Embedding-0.6B`; write its details with
+   `scientific-dss vista-discover --job <uuid> --write-env work/vista.env`, then add `DSS_INFER_EMBEDDING_MODEL`.
+4. With the `dss_worker` database settings, `DSS_UPLOAD_DIR=work/uploads` and `DSS_DATA_DIR=work/seed`:
+   `python -m scientific_dss_kag.worker --attach-env work/vista.env --skip-steps draft_questions`. It runs one job, never
+   submits or cancels a Vista job, and records `vista.attached` in the audit (no token). `draft_questions` is skipped
+   because a domain built from a paper list has no review to draft from.
+5. The embed step writes `work/seed/vectors/domains/<domain>/vista-Qwen-Qwen3-Embedding-0.6B.json`; upload it to the
+   `dsskagvectors` volume as in `deploy/README.md` step 7, then restart the query service pod so it reads the new corpus
+   and vectors.
+
+Reviewers and admins can search a draft domain; it need not be published for the project's own agent.
+
 ### Explore (research-question explorer, 2026-12-01)
 
 The **Explore** tab takes a broad research question and:

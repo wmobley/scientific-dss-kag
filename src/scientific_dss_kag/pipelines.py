@@ -77,6 +77,8 @@ class Context:
     embed_texts: object = None
     embedding_model: str = ""
     vector_store: object = None
+    embed_client: object = None           # the Vista InferenceClient (embed() and settings.embedding_model), for the vector file
+    vector_cache_root: object = None      # DSS_DATA_DIR/vectors/domains: where live search reads each domain's vectors
     answerer: object = None
     search_provider: object = None        # callable(retriever) -> object with embedding_scores, or None (offline search)
     strategies_factory: object = None     # callable(retriever) -> strategies.RetrievalStrategies, or None
@@ -349,16 +351,20 @@ def match_references(ctx, job):
             ctx.store.update_upload(project, domain, up["id"], match={"status": "duplicate", "of": claimed[key]})
         else:
             claimed[key] = up["id"]
-            titles[source_id] = by_key[key].get("title")
+            titles[source_id] = by_key[key]
             ctx.store.update_upload(project, domain, up["id"], reference_key=key, match={"status": "matched", "by": how, "reference": key})
     missing = [{k: r.get(k) for k in ("key", "title", "doi")} for r in references if r["key"] not in claimed]
     coverage = {"matched": len(claimed), "total": len(references), "missing": missing, "text": f"{len(claimed)} of {len(references)} cited papers", "at": _now()}
     _merge_domain_json(ctx, job, coverage=coverage)
     retitled = False
     for source in corpus["sources"]:
-        title = titles.get(source["id"])
+        reference = titles.get(source["id"]) or {}
+        title = reference.get("title")
         if title and source.get("title") != title:
             source["title"], retitled = " ".join(str(title).split())[:300], True
+        for field_name in ("year", "doi"):  # the list's year and DOI, so search results and date limits can use them
+            if reference.get(field_name) and not source.get(field_name):
+                source[field_name], retitled = reference[field_name], True
     if retitled:
         _put_corpus(ctx, job, corpus)
     return {"matched": len(claimed), "total": len(references), "missing": len(missing)}
@@ -461,14 +467,20 @@ def cards(ctx, job):
 def embed(ctx, job):
     """Embed the reviewed passages and replace the domain's pgvector index; skipped (with a note) when no vector database is set."""
     project, domain = _scope(job)
-    if ctx.vector_store is None:
+    writes_file = ctx.vector_cache_root is not None and ctx.embed_client is not None
+    if ctx.vector_store is None and not writes_file:
         return {"skipped": "no vector database configured"}
-    embed_texts, model = _need(ctx, "embed_texts"), ctx.embedding_model
     with repository(ctx, job):
         retriever = ctx.retriever_factory(project, domain)
     reviewed = [e for e in retriever.evidence if e.review_status == "reviewed"]
     if not reviewed:
         return {"passages": 0, "note": "no reviewed passages"}
+    result = {}
+    if writes_file:
+        result["vector_file"] = _embed_to_vector_file(ctx, job, domain, reviewed)
+    if ctx.vector_store is None:
+        return {"passages": len(reviewed), **result}
+    embed_texts, model = _need(ctx, "embed_texts"), ctx.embedding_model
     for row in ctx.vector_store.status(domain):
         if row["embedding_model"] == model and row["rows"] == len(reviewed) and row["corpus_hash"] == retriever.corpus_hash:
             return {"passages": len(reviewed), "model": model, "note": "index already current"}
@@ -479,7 +491,23 @@ def embed(ctx, job):
     if len(vectors) != len(reviewed):
         raise PipelineError("embedding_count", "the embedder returned the wrong number of vectors")
     ctx.vector_store.replace_domain(domain, model, retriever.corpus_hash, [(e.id, e.source_hash, v) for e, v in zip(reviewed, vectors)])
-    return {"passages": len(reviewed), "model": model, "dimension": len(vectors[0])}
+    return {"passages": len(reviewed), "model": model, "dimension": len(vectors[0]), **result}
+
+
+def _embed_to_vector_file(ctx, job, domain, evidence, chunk=256):
+    """Write the domain's vector file (`<vector_cache_root>/<domain>/vista-<model>.json`: ids, source hashes and numbers),
+    the file live search reads, so the domain answers without embedding its corpus inside a request. Passages already in
+    the file are not embedded again; the file is saved after each chunk, so a cancelled or failed job keeps its progress."""
+    from .inference import VistaEmbeddings
+    embedder = VistaEmbeddings(ctx.embed_client, cache_dir=Path(ctx.vector_cache_root) / domain)
+    before = embedder.missing_count(evidence)
+    for start in range(0, len(evidence), chunk):
+        check_cancel(ctx, job)
+        embedder.embed_missing(evidence[start:start + chunk])
+    if embedder.missing_count(evidence):
+        raise PipelineError("embedding_count", "some passages are still without vectors")
+    return {"embedded": before, "already": len(evidence) - before, "model": ctx.embed_client.settings.embedding_model,
+            "file": embedder.cache_path.name}
 
 
 # ---------------------------------------------------------------------------------------------------------------------

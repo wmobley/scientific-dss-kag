@@ -21,10 +21,12 @@ DSS_TOKEN_KEY (token_vault.py), plus the usual OPENAI_*/DSS_GATEWAY_* and DSS_TA
 import argparse
 import contextlib
 import dataclasses
+import json
 import logging
 import os
 import signal
 import time
+from pathlib import Path
 
 from . import pipelines, tapis_submit
 from .pipelines import Cancelled, Context, PipelineError
@@ -72,8 +74,10 @@ def _error_text(step, exc):
     return f"{step}: {type(exc).__name__}"
 
 
-def run_once(store, ctx, vista=None):
-    """Claim one job and run its remaining steps. Returns the job as stored afterwards, or None when nothing was queued."""
+def run_once(store, ctx, vista=None, skip_steps=frozenset()):
+    """Claim one job and run its remaining steps. Returns the job as stored afterwards, or None when nothing was queued.
+    `skip_steps` (operator option, e.g. draft_questions for a domain built from a paper list with no review) are recorded
+    as done with {"skipped": "operator"} instead of running."""
     job = store.claim_job(kinds=list(JOB_KINDS))
     if job is None:
         return None
@@ -88,6 +92,10 @@ def run_once(store, ctx, vista=None):
             session_ctx = None
             for step in [s for s in steps if s not in done]:
                 _set_state(store, job, state="running", step=step)
+                if step in skip_steps:
+                    done.append(step)
+                    details[step] = {"skipped": "operator"}
+                    continue
                 step_ctx = ctx
                 if needs_vista(job, step):
                     if vista is None:
@@ -193,6 +201,64 @@ def _inference_clients(base_url, job_token, ctx):
     derived = ctx.with_models(chat_a=lambda messages, max_tokens: client.chat(messages, max_tokens=max_tokens, timeout=300).content,
                               embed_texts=(lambda texts: client.embed(texts)[0]) if embedding_model else ctx.embed_texts,
                               embedding_model=embedding_model or ctx.embedding_model)
+    derived = derived.with_models(embed_client=client if embedding_model else None)
+    derived.close = client.close
+    return derived
+
+
+class AttachedVista:
+    """Use a FlexServ job the operator already started and found with `scientific-dss vista-discover --write-env FILE`,
+    instead of submitting one: for running the worker from the operator's machine while the deployed worker cannot submit
+    (no stored refresh token; FlexServ runs on the `public` tenant). It never submits, waits for or cancels a job; the
+    operator owns the job. FILE must be a 0600 regular file with DSS_INFER_BASE_URL, DSS_INFER_MODEL, DSS_INFER_API_KEY and
+    DSS_INFER_EMBEDDING_MODEL (vista-discover writes the first three; add the embedder's name). The token is never logged."""
+
+    def __init__(self, store, env_file, clients=None):
+        self.store, self.env_file, self.clients = store, Path(env_file), clients or _attached_clients
+        self.settings = read_attach_env(self.env_file)
+
+    @contextlib.contextmanager
+    def session(self, job, ctx):
+        self.store.audit(job["project_id"], job["requested_by"], "vista.attached",
+                         {"pipeline_job": job["id"], "model": self.settings.model, "embedding_model": self.settings.embedding_model})
+        vista_ctx = self.clients(self.settings, ctx)
+        try:
+            yield vista_ctx
+        finally:
+            closer = getattr(vista_ctx, "close", None)
+            if closer:
+                closer()
+
+
+def read_attach_env(path):
+    """InferenceSettings from an attach file; refuses a symlink, a file others can read, or a missing key."""
+    import stat
+    from dotenv import dotenv_values
+    from .settings import InferenceSettings
+    path = Path(path)
+    if path.is_symlink() or not path.is_file():
+        raise VistaError("attach_file", "the attach file must be a regular file, not a symlink")
+    if stat.S_IMODE(path.stat().st_mode) & 0o077:
+        raise VistaError("attach_file", "the attach file must have mode 0600")
+    values = dotenv_values(path)
+    keys = ("DSS_INFER_BASE_URL", "DSS_INFER_MODEL", "DSS_INFER_API_KEY", "DSS_INFER_EMBEDDING_MODEL")
+    missing = [k for k in keys if not (values.get(k) or "").strip()]
+    if missing:
+        raise VistaError("attach_file", f"the attach file lacks {', '.join(missing)}")
+    try:
+        return InferenceSettings(base_url=values["DSS_INFER_BASE_URL"].strip(), model=values["DSS_INFER_MODEL"].strip(),
+                                 api_key=values["DSS_INFER_API_KEY"].strip(), embedding_model=values["DSS_INFER_EMBEDDING_MODEL"].strip())
+    except ValueError:
+        raise VistaError("attach_file", "the attach file has an invalid URL or model name") from None
+
+
+def _attached_clients(settings, ctx):
+    """The attached job's chat model as model A and its embedder, through the audited InferenceClient."""
+    from .inference import InferenceClient
+    client = InferenceClient(settings, attempt_budget=100000)
+    derived = ctx.with_models(chat_a=lambda messages, max_tokens: client.chat(messages, max_tokens=max_tokens, timeout=300).content,
+                              embed_texts=lambda texts: client.embed(texts)[0], embedding_model=settings.embedding_model,
+                              embed_client=client)
     derived.close = client.close
     return derived
 
@@ -269,12 +335,12 @@ def vista_from_env(store, credential_for):
                        max_minutes=int(os.environ.get("DSS_VISTA_MAX_MINUTES", "") or 120), wait_seconds=60 * int(os.environ.get("DSS_VISTA_WAIT_MINUTES", "") or 30))
 
 
-def run_forever(store, ctx, vista=None, poll=5.0, max_backoff=60.0, sleep=time.sleep, stop=lambda: False):
+def run_forever(store, ctx, vista=None, poll=5.0, max_backoff=60.0, sleep=time.sleep, stop=lambda: False, skip_steps=frozenset()):
     """Claim and run jobs until `stop()`; idle sleeps `poll` seconds; unexpected errors back off exponentially up to `max_backoff`."""
     delay = poll
     while not stop():
         try:
-            job = run_once(store, ctx, vista)
+            job = run_once(store, ctx, vista, skip_steps)
             delay = poll
             if job is not None:
                 continue
@@ -287,21 +353,29 @@ def run_forever(store, ctx, vista=None, poll=5.0, max_backoff=60.0, sleep=time.s
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Run the domain ingestion worker.")
     parser.add_argument("--once", action="store_true", help="run at most one job and exit")
+    parser.add_argument("--attach-env", type=Path, help="use the running FlexServ job in this 0600 env file instead of submitting one (implies --once)")
+    parser.add_argument("--skip-steps", default="", help="comma-separated steps to record as skipped, e.g. draft_questions")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
+    skip = frozenset(s.strip() for s in args.skip_steps.split(",") if s.strip())
+    unknown = skip - {step for steps in JOB_KINDS.values() for step in steps}
+    if unknown:
+        parser.error(f"unknown steps: {', '.join(sorted(unknown))}")
+    from .service_api import vector_cache_root
     from .store import store_from_env
     store = store_from_env()
-    ctx = context_from_env(store)
+    ctx = context_from_env(store).with_models(vector_cache_root=vector_cache_root())
 
     def no_credentials(username):
         raise PipelineError("no_credential_provider", "this deployment has no way to turn a stored refresh token into an access token yet")
-    vista = vista_from_env(store, no_credentials)
-    if args.once:
-        run_once(store, ctx, vista)
+    vista = AttachedVista(store, args.attach_env) if args.attach_env else vista_from_env(store, no_credentials)
+    if args.once or args.attach_env:
+        job = run_once(store, ctx, vista, skip_steps=skip)
+        print(json.dumps({"job": (job or {}).get("id"), "state": (job or {}).get("state"), "error": (job or {}).get("error")}))
         return 0
     stopping = []
     signal.signal(signal.SIGTERM, lambda *_: stopping.append(True))
-    run_forever(store, ctx, vista, poll=float(os.environ.get("DSS_WORKER_POLL_SECONDS", "") or 5), stop=lambda: bool(stopping))
+    run_forever(store, ctx, vista, skip_steps=skip, poll=float(os.environ.get("DSS_WORKER_POLL_SECONDS", "") or 5), stop=lambda: bool(stopping))
     return 0
 
 
