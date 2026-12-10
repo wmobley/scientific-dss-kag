@@ -74,11 +74,11 @@ def _error_text(step, exc):
     return f"{step}: {type(exc).__name__}"
 
 
-def run_once(store, ctx, vista=None, skip_steps=frozenset()):
+def run_once(store, ctx, vista=None, skip_steps=frozenset(), job_id=None):
     """Claim one job and run its remaining steps. Returns the job as stored afterwards, or None when nothing was queued.
     `skip_steps` (operator option, e.g. draft_questions for a domain built from a paper list with no review) are recorded
     as done with {"skipped": "operator"} instead of running."""
-    job = store.claim_job(kinds=list(JOB_KINDS))
+    job = store.claim_job(kinds=list(JOB_KINDS), job_id=job_id)
     if job is None:
         return None
     steps = JOB_KINDS.get(job["kind"])
@@ -193,11 +193,11 @@ def _tapis_discover(settings, transport):
 
 def _inference_clients(base_url, job_token, ctx):
     """The default clients: the job's chat model as model A and its embedder, through the audited InferenceClient."""
-    from .inference import InferenceClient
+    from .inference import MAX_ATTEMPT_BUDGET, InferenceClient
     from .settings import InferenceSettings
     model = ctx.model_ids.get("drafter") or "Qwen/Qwen3-32B"
     embedding_model = os.environ.get("DSS_INFER_EMBEDDING_MODEL", "").strip()
-    client = InferenceClient(InferenceSettings(base_url=base_url, model=model, api_key=job_token, embedding_model=embedding_model), attempt_budget=100000)
+    client = InferenceClient(InferenceSettings(base_url=base_url, model=model, api_key=job_token, embedding_model=embedding_model), attempt_budget=MAX_ATTEMPT_BUDGET)
     derived = ctx.with_models(chat_a=lambda messages, max_tokens: client.chat(messages, max_tokens=max_tokens, timeout=300).content,
                               embed_texts=(lambda texts: client.embed(texts)[0]) if embedding_model else ctx.embed_texts,
                               embedding_model=embedding_model or ctx.embedding_model)
@@ -253,9 +253,10 @@ def read_attach_env(path):
 
 
 def _attached_clients(settings, ctx):
-    """The attached job's chat model as model A and its embedder, through the audited InferenceClient."""
-    from .inference import InferenceClient
-    client = InferenceClient(settings, attempt_budget=100000)
+    """The attached job's chat model as model A and its embedder, through the audited InferenceClient. Its call budget is the
+    client's maximum (600): ~19,000 passages at 32 per call fit; a run that uses it up is resumed by the next run."""
+    from .inference import MAX_ATTEMPT_BUDGET, InferenceClient
+    client = InferenceClient(settings, attempt_budget=MAX_ATTEMPT_BUDGET)
     derived = ctx.with_models(chat_a=lambda messages, max_tokens: client.chat(messages, max_tokens=max_tokens, timeout=300).content,
                               embed_texts=lambda texts: client.embed(texts)[0], embedding_model=settings.embedding_model,
                               embed_client=client)
@@ -354,9 +355,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Run the domain ingestion worker.")
     parser.add_argument("--once", action="store_true", help="run at most one job and exit")
     parser.add_argument("--attach-env", type=Path, help="use the running FlexServ job in this 0600 env file instead of submitting one (implies --once)")
+    parser.add_argument("--job", help="claim only this job id (required with --attach-env, so an operator run never takes another job)")
     parser.add_argument("--skip-steps", default="", help="comma-separated steps to record as skipped, e.g. draft_questions")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
+    if args.attach_env and not args.job:
+        parser.error("--attach-env needs --job: name the job this run may claim")
     skip = frozenset(s.strip() for s in args.skip_steps.split(",") if s.strip())
     unknown = skip - {step for steps in JOB_KINDS.values() for step in steps}
     if unknown:
@@ -370,7 +374,7 @@ def main(argv=None):
         raise PipelineError("no_credential_provider", "this deployment has no way to turn a stored refresh token into an access token yet")
     vista = AttachedVista(store, args.attach_env) if args.attach_env else vista_from_env(store, no_credentials)
     if args.once or args.attach_env:
-        job = run_once(store, ctx, vista, skip_steps=skip)
+        job = run_once(store, ctx, vista, skip_steps=skip, job_id=args.job)
         print(json.dumps({"job": (job or {}).get("id"), "state": (job or {}).get("state"), "error": (job or {}).get("error")}))
         return 0
     stopping = []
