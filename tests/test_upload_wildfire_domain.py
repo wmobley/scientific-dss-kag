@@ -32,6 +32,34 @@ def test_references_take_included_papers_only():
     assert refs == [{"key": "W1", "title": "Debris: volume after fire", "doi": "10.1/x", "year": 2020}, {"key": "W2", "title": "Soil"}]
 
 
+def test_a_paper_in_two_rounds_is_listed_once():
+    both = {"candidates": SCREENED["candidates"] + [dict(SCREENED["candidates"][0], title="Again")]}
+    assert [r["key"] for r in u.references(both)] == ["W1", "W2"]
+
+
+def test_main_joins_every_rounds_screened_file(tmp_path, capsys):
+    one, two = tmp_path / "one.json", tmp_path / "two.json"
+    one.write_text(json.dumps({"candidates": SCREENED["candidates"][:1]}))
+    two.write_text(json.dumps({"candidates": SCREENED["candidates"][1:]}))
+    pdfs = _args(tmp_path).pdfs
+    u.main(["--token-file", str(tmp_path / "unused"), "--screened", str(one), str(two), "--pdfs", str(pdfs)])
+    report = json.loads(capsys.readouterr().out)
+    assert report["references"] == 2 and report["pdfs_ready"] == 1 and report["mode"].startswith("dry run")
+
+
+def test_only_downloaded_lists_papers_with_a_pdf(tmp_path):
+    args = _args(tmp_path, apply=False)
+    args.only_downloaded = True
+    assert u.run(args, SCREENED, None)["references"] == 1
+
+
+def test_a_list_over_the_request_limit_stops_before_sending(tmp_path):
+    big = {"candidates": [{"openalex_id": f"W{i}", "title": "t" * 400, "screen": {"decision": "include"}}
+                          for i in range(400)]}
+    with pytest.raises(u.UploadError, match="only-downloaded"):
+        u.run(_args(tmp_path, apply=False), big, None)
+
+
 def test_dry_run_sends_nothing(tmp_path):
     result = u.run(_args(tmp_path, apply=False), SCREENED, service=None)
     assert result["references"] == 2 and result["pdfs_ready"] == 1 and "dry run" in result["mode"]

@@ -15,7 +15,11 @@ never counts as include. Calls are spaced at least 60/--per-minute seconds apart
 Writes data/candidates/wildfire-recovery/screened.json and spot-check.csv (20 includes and 20 excludes drawn with a
 fixed seed, for the user to mark). All local under /data/.
 
-Usage: scripts/screen_candidates.py [--env-file PATH] [--model NAME] [--per-minute 20] [--limit N]
+A query may carry a `theme` (for example the information need it was drafted for); papers are then screened against
+that theme instead of the query text. `--dir` and `--queries` point a later round at its own folder and query file.
+
+Usage: scripts/screen_candidates.py [--env-file PATH] [--model NAME] [--per-minute 20] [--limit N] [--dir PATH]
+    [--queries PATH]
 """
 import argparse
 import csv
@@ -65,7 +69,7 @@ def load_env_file(path):
 
 
 def themes(spec):
-    return {q["id"]: q["query"] for q in spec["queries"]}
+    return {q["id"]: q.get("theme") or q["query"] for q in spec["queries"]}
 
 
 def paper_block(item, theme_text):
@@ -162,13 +166,16 @@ def main(argv=None):
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--per-minute", type=float, default=20.0)
     parser.add_argument("--limit", type=int, default=None, help="screen only the first N (a dry check)")
+    parser.add_argument("--dir", type=Path, default=CANDIDATES, help="folder with seeds.json (default: %(default)s)")
+    parser.add_argument("--queries", type=Path, default=QUERIES, help="query file (default: %(default)s)")
     args = parser.parse_args(argv)
+    folder = args.dir
 
     from scientific_dss_kag.settings import OpenAISettings
     from scientific_dss_kag.tejas_chat import TejasChat
 
-    seeds = json.loads((CANDIDATES / "seeds.json").read_text())
-    theme_text = themes(json.loads(QUERIES.read_text()))
+    seeds = json.loads((folder / "seeds.json").read_text())
+    theme_text = themes(json.loads(args.queries.read_text()))
     items = seeds["candidates"]
 
     def theme_of(item):
@@ -198,11 +205,11 @@ def main(argv=None):
     report = {"screened": len(screened), **counts, "calls": calls, "reported_tokens": tokens,
               "include_with_pdf_url": sum(it["screen"]["decision"] == "include" and bool(it.get("pdf_url"))
                                           for it in screened)}
-    (CANDIDATES / "screened.json").write_text(json.dumps({
+    (folder / "screened.json").write_text(json.dumps({
         "created": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "model": args.model, "summary": report, "candidates": screened}, indent=1))
     rows = spot_check([it for it in screened if it["screen"]["by"] != "rule"], random.Random(SEED))
-    with open(CANDIDATES / "spot-check.csv", "w", newline="", encoding="utf-8") as handle:
+    with open(folder / "spot-check.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]) if rows else ["openalex_id"])
         writer.writeheader()
         writer.writerows(rows)
