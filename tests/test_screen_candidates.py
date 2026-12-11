@@ -84,3 +84,9 @@ def test_the_prompt_never_carries_more_than_the_trimmed_abstract():
     long = item("W1")
     long["abstract"] = "x" * 5000
     assert len(screen.prompt([long], lambda i: "theme")) < screen.ABSTRACT_CHARS + 200
+
+
+def test_a_query_theme_replaces_the_query_text_when_given():
+    spec = {"queries": [{"id": "a", "query": "debris volume after wildfire", "theme": "How much fire debris there is"},
+                        {"id": "b", "query": "wildfire debris removal"}]}
+    assert screen.themes(spec) == {"a": "How much fire debris there is", "b": "wildfire debris removal"}

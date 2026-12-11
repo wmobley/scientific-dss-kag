@@ -46,6 +46,21 @@ runs the same `process` job from their own machine against the live database, us
 
 Reviewers and admins can search a draft domain; it need not be published for the project's own agent.
 
+**Adding a later round of papers** (for example, papers for one phase's information needs):
+- `scripts/wildfire_seeds.py --queries <round>/queries.json --out <round>/seeds.json --known <earlier seeds.json>`
+  drops papers that earlier rounds already found.
+- `scripts/screen_candidates.py --dir <round> --queries <round>/queries.json` screens each paper against its query's
+  `theme`.
+- `scripts/download_wildfire_pdfs.py --screened <round>/screened.json` downloads the open copies.
+- `scripts/find_repository_copies.py --screened <every round's screened.json>`, then `--merge`, retries papers whose
+  download failed, or that had no link, using other open copies OpenAlex lists (repositories first).
+- `scripts/upload_wildfire_domain.py --screened <every round's screened.json> --only-downloaded` uploads the new PDFs.
+  The references route replaces the whole list, and a JSON request is capped at 64 KB, so list every round and keep
+  only papers with a PDF.
+
+Then run a new `process` job as above. Only new passages are embedded. At about 36,500 passages the query pod needed
+6 GB of memory: it holds the vectors as Python lists, about 2.5 GB at peak while loading. A search took 14-17 seconds.
+
 ### Explore (research-question explorer, 2026-12-01)
 
 The **Explore** tab takes a broad research question and:

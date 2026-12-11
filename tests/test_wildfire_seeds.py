@@ -51,3 +51,12 @@ def test_the_query_file_names_each_theme_once_and_starts_from_wildfire_terms():
     assert len(ids) == len(set(ids)) and 20 <= len(ids) <= 30
     for q in data["queries"]:
         assert q["query"].strip() and q["from"].strip() and q["phases"]
+
+
+def test_papers_from_earlier_rounds_are_dropped_and_counted(tmp_path):
+    earlier = tmp_path / "round1.json"
+    earlier.write_text(json.dumps({"candidates": [{"openalex_id": "W1"}]}))
+    merged = {"W1": {"openalex_id": "W1"}, "W2": {"openalex_id": "W2"}}
+    assert seeds.drop_known(merged, [earlier]) == 1
+    assert list(merged) == ["W2"]
+    assert seeds.drop_known(merged, []) == 0

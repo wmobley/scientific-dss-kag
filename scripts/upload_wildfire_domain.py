@@ -3,7 +3,9 @@
 
 Through the service's own routes, as a signed-in user (a portals Tapis token in a 0600 file):
 1. `--create`: create the project and the domain (both are skipped if they already exist).
-2. Set the domain's reference list to the screened "include" papers (key = OpenAlex id), with no base review.
+2. Set the domain's reference list to the screened "include" papers (key = OpenAlex id), with no base review. The
+   route replaces the whole list, so pass every round's screened file (`--screened a.json b.json`); a paper found in
+   more than one round is listed once.
 3. Upload each downloaded PDF with its reference key, skipping papers already uploaded.
 4. Keep a local copy of each uploaded PDF at <mirror>/<project>/<domain>/<upload id>.pdf, the layout the worker reads
    (DSS_UPLOAD_DIR), so `python -m scientific_dss_kag.worker --attach-env ...` can run from this machine.
@@ -29,6 +31,7 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://dsskagapi.pods.portals.tapis.io"
+MAX_JSON_BYTES = 64 * 1024  # the service's limit on a JSON request (service_api.MAX_JSON_BYTES)
 TITLES = {"project": "iDSS wildfire recovery", "domain": "Wildfire recovery literature"}
 
 
@@ -44,11 +47,15 @@ def read_token(path):
 
 
 def references(screened):
-    out = []
+    out, seen = [], set()
     for paper in screened["candidates"]:
         if (paper.get("screen") or {}).get("decision") != "include":
             continue
-        ref = {"key": paper["openalex_id"].rsplit("/", 1)[-1], "title": (paper.get("title") or "")[:500] or None,
+        key = paper["openalex_id"].rsplit("/", 1)[-1]
+        if key in seen:
+            continue
+        seen.add(key)
+        ref = {"key": key, "title": (paper.get("title") or "")[:500] or None,
                "doi": (paper.get("doi") or "").replace("https://doi.org/", "")[:200] or None}
         if isinstance(paper.get("year"), int) and 1800 <= paper["year"] <= 2100:
             ref["year"] = paper["year"]
@@ -86,6 +93,12 @@ def run(args, screened, service, out=print):
     refs = references(screened)
     downloads = json.loads((args.pdfs / "downloads.json").read_text())
     ready = {key: rec for key, rec in downloads.items() if rec.get("ok") and (args.pdfs / f"{key}.pdf").is_file()}
+    if getattr(args, "only_downloaded", False):
+        refs = [r for r in refs if r["key"] in ready]
+    size = len(json.dumps({"review_upload": None, "references": refs}))
+    if size > MAX_JSON_BYTES:
+        raise UploadError(f"the reference list is {size} bytes, over the service's {MAX_JSON_BYTES}; "
+                          "try --only-downloaded")
     wanted = {r["key"] for r in refs}
     ready = {k: v for k, v in ready.items() if k in wanted}
     if not args.apply:
@@ -139,14 +152,17 @@ def main(argv=None):
     parser.add_argument("--token-file", type=Path, required=True)
     parser.add_argument("--project", default="idss-wildfire")
     parser.add_argument("--domain", default="wildfire-recovery")
-    parser.add_argument("--screened", type=Path, default=ROOT / "data/candidates/wildfire-recovery/screened.json")
+    parser.add_argument("--screened", type=Path, nargs="+", default=[ROOT / "data/candidates/wildfire-recovery/screened.json"],
+                        help="every round's screened file; the reference list is replaced with all of them")
     parser.add_argument("--pdfs", type=Path, default=ROOT / "data/pdfs/wildfire-recovery")
     parser.add_argument("--mirror", type=Path, default=ROOT / "work/uploads")
     parser.add_argument("--create", action="store_true", help="create the project and domain first")
+    parser.add_argument("--only-downloaded", action="store_true",
+                        help="list only papers with a downloaded PDF (keeps a large list under the request limit)")
     parser.add_argument("--apply", action="store_true", help="send the requests (default: dry run)")
     args = parser.parse_args(argv)
     try:
-        screened = json.loads(args.screened.read_text())
+        screened = {"candidates": [c for path in args.screened for c in json.loads(path.read_text())["candidates"]]}
         service = Service(read_token(args.token_file)) if args.apply else None
         print(json.dumps(run(args, screened, service)))
     except UploadError as exc:

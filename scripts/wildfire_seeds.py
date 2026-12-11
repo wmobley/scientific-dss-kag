@@ -9,10 +9,14 @@ The Marshall Fire exclusion: a candidate whose title, abstract or keywords menti
 Colorado, Boulder, Superior, Louisville, 2021 or 2022 is excluded. One that mentions "Marshall Fire" without those
 words is kept and flagged `marshall_borderline` for the user's spot check.
 
-GET only, to api.openalex.org, generic client name with no email address. Writes
-data/candidates/wildfire-recovery/seeds.json (local; /data/ is not committed).
+A later round (for example queries the iDSS agent drafted from one phase's information needs) passes its own query
+file and output path, and `--known` candidate files from earlier rounds: papers already found there are dropped, so a
+round holds only new papers.
 
-Usage: scripts/wildfire_seeds.py [--per-query 30]
+GET only, to api.openalex.org, generic client name with no email address. Writes
+data/candidates/wildfire-recovery/seeds.json by default (local; /data/ is not committed).
+
+Usage: scripts/wildfire_seeds.py [--per-query 30] [--queries PATH] [--out PATH] [--known PATH ...]
 """
 import argparse
 import datetime
@@ -111,10 +115,22 @@ def search(client, query, per_query, pause=0.2, tries=4):
     raise RuntimeError(f"OpenAlex kept answering {response.status_code}")
 
 
-def summary(merged, n_queries):
+def drop_known(merged, known_paths):
+    """Remove candidates already found in earlier rounds' candidate files; returns how many were dropped."""
+    known = set()
+    for path in known_paths:
+        known |= {c["openalex_id"] for c in json.loads(Path(path).read_text())["candidates"]}
+    dropped = [key for key in merged if key in known]
+    for key in dropped:
+        del merged[key]
+    return len(dropped)
+
+
+def summary(merged, n_queries, already_known=0):
     items = list(merged.values())
     return {
         "queries": n_queries,
+        "already_known": already_known,
         "candidates": len(items),
         "excluded_marshall": sum(i["marshall"] == "excluded" for i in items),
         "borderline_marshall": sum(i["marshall"] == "borderline" for i in items),
@@ -126,8 +142,11 @@ def summary(merged, n_queries):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--per-query", type=int, default=None, help="results per query (default: queries.json)")
+    parser.add_argument("--queries", type=Path, default=QUERIES, help="query file (default: %(default)s)")
+    parser.add_argument("--out", type=Path, default=OUT, help="candidates file to write (default: %(default)s)")
+    parser.add_argument("--known", type=Path, nargs="*", default=[], help="earlier rounds' candidate files to skip")
     args = parser.parse_args(argv)
-    spec = json.loads(QUERIES.read_text())
+    spec = json.loads(args.queries.read_text())
     per_query = args.per_query or spec.get("filters", {}).get("per_query", 30)
     results = {}
     with httpx.Client(timeout=60, follow_redirects=True, trust_env=False,
@@ -136,9 +155,9 @@ def main(argv=None):
             results[q["id"]] = search(client, q["query"], per_query)
             print(f"{q['id']:28s} {len(results[q['id']]):3d}", flush=True)
     merged = merge(results)
-    report = summary(merged, len(spec["queries"]))
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({
+    report = summary(merged, len(spec["queries"]), drop_known(merged, args.known))
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps({
         "created": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "queries_version": spec.get("version"), "per_query": per_query, "summary": report,
         "candidates": sorted(merged.values(), key=lambda c: c["openalex_id"]),
