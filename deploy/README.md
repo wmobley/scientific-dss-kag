@@ -48,7 +48,10 @@ to change them later, `ALTER ROLE` inside the database or remove the `db-data` v
    https://portals.tapis.io/v3/pods/volumes/dsskagvectors/upload/domains/<d>/vista-Qwen-Qwen3-Embedding-0.6B.json`.
    The upload cannot create folders, so the service creates `domains/<d>/` itself (at start for every domain, and when a
    domain is created); a 30 MB upload took 13 s.
-8. Keep `DSS_ALLOW_JOB_SUBMISSION=0` until the first job submission has been approved.
+8. Keep `DSS_ALLOW_JOB_SUBMISSION=0` until the first job submission has been approved. FlexServ jobs run on the portals
+   system `vista-flexserv-dss`; create it once with `POST https://portals.tapis.io/v3/systems` and the body in
+   `deploy/tapis/vista-flexserv.system.json`, and give each submitting user a TMS key (`docs/service.md`). Set
+   `DSS_TAPIS_ALLOCATION` for the worker.
 
 ## Deployed (2026-11-30)
 
