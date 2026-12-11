@@ -23,14 +23,24 @@ import httpx
 from .settings import MODEL_PATTERN
 from .tapis_jobs import UUID
 
-# Both tenants named in the design: the `public` tenant ran the FlexServ jobs so far, pods live on `portals` (open question 2).
+# Both tenants named in the design. Since 2026-12-11 FlexServ-1.4.0 is on `portals`, where the pods live, and runs on
+# `vista-flexserv-dss` (deploy/tapis/vista-flexserv.system.json): the app names no system, and portals' own Vista systems run
+# Singularity only, not the app's ZIP runtime. The system signs in as the submitting Tapis user with that user's TMS key.
 ALLOWED_SUBMIT_HOSTS = frozenset({"public.tapis.io", "portals.tapis.io"})
 ENABLE_ENV = "DSS_ALLOW_JOB_SUBMISSION"
-APP_ID, APP_VERSION, EXEC_SYSTEM = "FlexServ-1.4.0", "1.4.0", "vista-test-nairr"
-# The app arguments that worked in the 2026-11 runs; `--model-name` and `--enable-https` are added per job.
-BASE_APP_ARGS = ("--serving-profile decode", "--attn-implementation sdpa", "--dtype bfloat16", "--continuous-batching true",
-                 "--cb-hybrid-cache auto", "--model-timeout 186400", "--quantization none", "--trust-remote-code false")
+ALLOCATION_ENV = "DSS_TAPIS_ALLOCATION"  # the TACC allocation charged (Slurm -A); required to submit
+APP_ID, APP_VERSION, EXEC_SYSTEM = "FlexServ-1.4.0", "1.4.0", "vista-flexserv-dss"
+# The app arguments that worked in the 2026-11 runs and the 2026-12-11 portals job, under the app's own argument names: an
+# unnamed or differently named argument makes Tapis add the app's default as well, so the job gets the flag twice.
+# `modelName` and `enableHttps` are added per job.
+BASE_APP_ARGS = (("servingProfile", "--serving-profile decode"), ("attnImplementation", "--attn-implementation sdpa"),
+                 ("dtype", "--dtype bfloat16"), ("continuousBatching", "--continuous-batching true"), ("cbHybridCache", "--cb-hybrid-cache auto"),
+                 ("modelTimeout", "--model-timeout 186400"), ("quantization", "--quantization none"), ("trustRemoteCode", "--trust-remote-code false"))
+# Scheduler options under the app's names, so they replace its defaults (the app's own allocation is a `<< allocation >>` placeholder).
+SCHEDULER_PROFILE = ("TACC Scheduler Profile", "--tapis-profile tacc-apptainer")
+ALLOCATION_OPTION = "TACC Resource Allocation"
 QUEUE_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}")
+ALLOCATION_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}")
 MAX_MINUTES = 120  # the gh-dev queue's wall clock
 MAX_RESPONSE_BYTES = 256 * 1024
 TIMEOUT = 30
@@ -47,6 +57,14 @@ class SubmitError(RuntimeError):
 
 def submissions_enabled():
     return os.environ.get(ENABLE_ENV, "").strip() == "1"
+
+
+def allocation():
+    """DSS_TAPIS_ALLOCATION, or SubmitError: without -A Slurm on Vista refuses the job (the app's default is a placeholder)."""
+    value = os.environ.get(ALLOCATION_ENV, "").strip()
+    if not ALLOCATION_PATTERN.fullmatch(value):
+        raise SubmitError("no_allocation", f"Set {ALLOCATION_ENV} to the TACC allocation the job is charged to.")
+    return value
 
 
 @dataclass(frozen=True)
@@ -85,7 +103,7 @@ def _check_uuid(value):
     return value
 
 
-def flexserv_request(model, queue, max_minutes, name="dss-flexserv"):
+def flexserv_request(model, queue, max_minutes, account, name="dss-flexserv"):
     """The job submission body. Validates every value that reaches Tapis."""
     if not isinstance(model, str) or not re.fullmatch(MODEL_PATTERN, model):
         raise SubmitError("bad_request", "The model is not a valid model identifier.")
@@ -93,9 +111,13 @@ def flexserv_request(model, queue, max_minutes, name="dss-flexserv"):
         raise SubmitError("bad_request", "The queue name is not valid.")
     if type(max_minutes) is not int or not 1 <= max_minutes <= MAX_MINUTES:
         raise SubmitError("bad_request", f"max_minutes must be a whole number from 1 to {MAX_MINUTES}.")
-    args = list(BASE_APP_ARGS) + [f"--model-name {model}", "--enable-https"]
+    if not isinstance(account, str) or not ALLOCATION_PATTERN.fullmatch(account):
+        raise SubmitError("no_allocation", "The allocation name is not valid.")
+    args = list(BASE_APP_ARGS) + [("modelName", f"--model-name {model}"), ("enableHttps", "--enable-https")]
+    scheduler = [SCHEDULER_PROFILE, (ALLOCATION_OPTION, f"-A {account}")]
     return {"name": name, "appId": APP_ID, "appVersion": APP_VERSION, "execSystemId": EXEC_SYSTEM, "execSystemLogicalQueue": queue,
-            "maxMinutes": max_minutes, "parameterSet": {"appArgs": [{"name": f"arg{i}", "arg": a} for i, a in enumerate(args)]}}
+            "maxMinutes": max_minutes, "parameterSet": {"appArgs": [{"name": n, "arg": a} for n, a in args],
+                                                        "schedulerOptions": [{"name": n, "arg": a} for n, a in scheduler]}}
 
 
 class _Call:
@@ -160,7 +182,7 @@ def submit_flexserv(credential, settings, model, queue, max_minutes, *, audit, t
     def run():
         if not submissions_enabled():
             raise SubmitError("disabled", DISABLED_MESSAGE)
-        body = flexserv_request(model, queue, max_minutes)
+        body = flexserv_request(model, queue, max_minutes, allocation())
         call = _Call(credential, settings, transport)
         try:
             data = call.request("POST", "/v3/jobs/submit", body)

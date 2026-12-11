@@ -24,9 +24,16 @@ approvals listed at the end.
 
 ### Ingest with a FlexServ job you started (2026-12-10)
 
-The deployed worker cannot start a FlexServ job yet: sign-in keeps no refresh token, and FlexServ and its Vista system are
-not visible on the `portals` tenant (both answer 404 there; the jobs so far ran on `public`). Until that is fixed, an admin
-runs the same `process` job from their own machine against the live database, using a FlexServ job they started:
+The deployed worker cannot start a FlexServ job yet, because sign-in keeps no refresh token. Until that is fixed, an admin runs
+the same `process` job from their own machine against the live database, using a FlexServ job they started.
+
+Since 2026-12-11 FlexServ-1.4.0 is on `portals` and runs on the system `vista-flexserv-dss`
+(`deploy/tapis/vista-flexserv.system.json`), which is also what the worker submits to. The app names no system of its own, and
+portals' Vista systems (`vista`, `vista.tms`) run Singularity only, not the app's ZIP runtime. The system signs in as the
+submitting Tapis user with that user's own TMS key, made once per user with
+`POST /v3/systems/credential/vista-flexserv-dss/user/<username>?createTmsKeys=true` (body `{}`). Start the job with the
+app's own argument names (`modelName`, `servingProfile`, ...) and the scheduler options `TACC Scheduler Profile` and
+`TACC Resource Allocation` (`-A <allocation>`), as `tapis_submit.flexserv_request` builds them. Then:
 
 1. `scripts/upload_wildfire_domain.py --token-file <portals token, 0600> --create` (dry run), then with `--apply`. It
    creates the project and domain if missing, sets the reference list (no base review), uploads each PDF with its
@@ -138,6 +145,7 @@ The whole stack in containers (database, migrations, query service, worker, sear
 | `DSS_PUBLISH_MIN_QUESTIONS`, `DSS_PUBLISH_MIN_COVERAGE` | 20, 0.6 | publish gate |
 | `DSS_PROJECT_CREATORS` | empty | usernames allowed to create projects |
 | `DSS_ALLOW_JOB_SUBMISSION` | `0` | `1` lets the worker submit Vista jobs on a user's behalf |
+| `DSS_TAPIS_ALLOCATION` | empty | TACC allocation the worker's Vista jobs are charged to (Slurm `-A`); submitting fails without it |
 
 ## Verified so far (2026-11-22)
 
@@ -180,5 +188,5 @@ The whole stack in containers (database, migrations, query service, worker, sear
 3. **Pods:** registering the pods (`deploy/tapis/register_pods.py --apply`).
 4. **Jobs on users' behalf:** turning on job submission (`DSS_ALLOW_JOB_SUBMISSION=1`) for the first real Vista job submitted
    for a user.
-5. **Answers from outside:** the tenant question (FlexServ jobs run on `public`, sign-in is on `portals`) and UT Libraries'
+5. **Answers from outside:** UT Libraries' (the tenant question is settled: FlexServ and sign-in are both on `portals` since 2026-12-11)
    text-mining terms.

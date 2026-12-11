@@ -25,6 +25,7 @@ def credential():
 @pytest.fixture
 def enabled(monkeypatch):
     monkeypatch.setenv("DSS_ALLOW_JOB_SUBMISSION", "1")
+    monkeypatch.setenv("DSS_TAPIS_ALLOCATION", "BCS24008")
 
 
 @pytest.fixture
@@ -77,11 +78,14 @@ def test_submit_sends_user_token_and_flexserv_arguments(credential, audit_rows, 
     assert request.headers["X-Tapis-Token"] == TOKEN  # the credential's token, never the settings' one
     assert SETTINGS_TOKEN not in str(request.headers)
     body = json.loads(request.content)
-    assert body["appId"] == "FlexServ-1.4.0" and body["execSystemId"] == "vista-test-nairr"
+    assert body["appId"] == "FlexServ-1.4.0" and body["execSystemId"] == "vista-flexserv-dss"
     assert body["execSystemLogicalQueue"] == "gh-dev" and body["maxMinutes"] == 90
-    args = [a["arg"] for a in body["parameterSet"]["appArgs"]]
-    assert "--model-name Qwen/Qwen3-32B" in args and "--enable-https" in args
-    assert "--serving-profile decode" in args and "--quantization none" in args
+    args = {a["name"]: a["arg"] for a in body["parameterSet"]["appArgs"]}
+    assert args["modelName"] == "--model-name Qwen/Qwen3-32B" and args["enableHttps"] == "--enable-https"
+    assert args["servingProfile"] == "--serving-profile decode" and args["quantization"] == "--quantization none"
+    assert not any(name.startswith("arg") for name in args)  # the app's own names, so Tapis adds no second copy of a default
+    scheduler = {o["name"]: o["arg"] for o in body["parameterSet"]["schedulerOptions"]}
+    assert scheduler == {"TACC Scheduler Profile": "--tapis-profile tacc-apptainer", "TACC Resource Allocation": "-A BCS24008"}
     assert len(audit_rows) == 1 and audit_rows[0][0] == "tapis.submit"
     assert audit_rows[0][1] == {"user": "alice", "model": "Qwen/Qwen3-32B", "queue": "gh-dev", "max_minutes": 90, "outcome": "ok", "job": UUID, "status": "PENDING"}
 
@@ -209,3 +213,21 @@ def test_only_this_module_issues_write_requests():
         if path.name in ("tapis_submit.py", "policy.py"):
             continue
         assert "/v3/jobs/submit" not in path.read_text(), path.name
+
+
+@pytest.mark.parametrize("value", ["", "  ", "-A X", "BCS 24008", "a;rm", "x" * 41])
+def test_submit_needs_a_valid_allocation(value, credential, audit_rows, enabled, monkeypatch):
+    monkeypatch.setenv("DSS_TAPIS_ALLOCATION", value)
+    calls = []
+    with pytest.raises(SubmitError) as err:
+        submit(credential, audit_rows, server({}, calls))
+    assert err.value.code == "no_allocation" and calls == []
+    assert audit_rows[0][1]["outcome"] == "failed" and audit_rows[0][1]["code"] == "no_allocation"
+
+
+def test_the_exec_system_definition_matches_the_submitted_system():
+    system = json.loads((ROOT / "deploy" / "tapis" / "vista-flexserv.system.json").read_text())
+    assert system["id"] == tapis_submit.EXEC_SYSTEM
+    assert {r["runtimeType"] for r in system["jobRuntimes"]} >= {"ZIP"}  # FlexServ-1.4.0 is a ZIP app
+    assert system["effectiveUserId"] == "${apiUserId}" and system["defaultAuthnMethod"] == "TMS_KEYS"  # each user's own key
+    assert "gh-dev" in {q["name"] for q in system["batchLogicalQueues"]}

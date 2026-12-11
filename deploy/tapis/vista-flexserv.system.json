@@ -1,0 +1,31 @@
+{
+  "id": "vista-flexserv-dss",
+  "description": "Vista for FlexServ-1.4.0 on the portals tenant (domain evidence service ingestion). Copy of public-tenant vista-test-nairr: ZIP and Singularity runtimes, TMS keys per Tapis user.",
+  "systemType": "LINUX",
+  "host": "vista.tacc.utexas.edu",
+  "port": 22,
+  "effectiveUserId": "${apiUserId}",
+  "defaultAuthnMethod": "TMS_KEYS",
+  "rootDir": "/",
+  "canExec": true,
+  "canRunBatch": true,
+  "enableCmdPrefix": true,
+  "jobRuntimes": [
+    {"runtimeType": "ZIP"},
+    {"runtimeType": "SINGULARITY"}
+  ],
+  "jobWorkingDir": "HOST_EVAL($SCRATCH)/tapis/${JobUUID}",
+  "batchScheduler": "SLURM",
+  "batchSchedulerProfile": "tacc-apptainer",
+  "batchDefaultLogicalQueue": "gh-dev",
+  "batchLogicalQueues": [
+    {"name": "gh-dev", "hpcQueueName": "gh-dev", "maxJobsPerUser": 2, "minNodeCount": 1, "maxNodeCount": 8,
+     "minCoresPerNode": 1, "maxCoresPerNode": 72, "minMemoryMB": 1, "maxMemoryMB": 256000, "minMinutes": 1, "maxMinutes": 120},
+    {"name": "gh", "hpcQueueName": "gh", "maxJobsPerUser": 20, "minNodeCount": 1, "maxNodeCount": 64,
+     "minCoresPerNode": 1, "maxCoresPerNode": 72, "minMemoryMB": 1, "maxMemoryMB": 256000, "minMinutes": 1, "maxMinutes": 2880},
+    {"name": "gh-shared", "hpcQueueName": "gh-shared", "maxJobsPerUser": 20, "minNodeCount": 1, "maxNodeCount": 64,
+     "minCoresPerNode": 1, "maxCoresPerNode": 72, "minMemoryMB": 1, "maxMemoryMB": 256000, "minMinutes": 1, "maxMinutes": 2880},
+    {"name": "gg", "hpcQueueName": "gg", "maxJobsPerUser": 20, "minNodeCount": 1, "maxNodeCount": 32,
+     "minCoresPerNode": 1, "maxCoresPerNode": 144, "minMemoryMB": 1, "maxMemoryMB": 256000, "minMinutes": 1, "maxMinutes": 2880}
+  ]
+}

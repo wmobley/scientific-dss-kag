@@ -491,3 +491,14 @@ Verdicts: architect "proceed with changes", skeptic "revise", security "revise".
   `domain-service`.
 
 (to be filled in review; decisions already given by the user are recorded under Decisions with "(user)")
+
+### 2026-12-11: FlexServ jobs move to `portals`
+
+- **Decision (user):** build a Tapis system on `portals` for the FlexServ app now published there, and point the worker at it.
+- `vista-flexserv-dss` (`deploy/tapis/vista-flexserv.system.json`) copies the `public` system `vista-test-nairr`: ZIP and
+  Singularity runtimes, Slurm with the `tacc-apptainer` profile, queues gh-dev, gh, gh-shared, gg. Its effective user is the
+  calling Tapis user and it signs in with each user's TMS key, so jobs run under their own accounts.
+- Open question 2 (tenants) is settled: sign-in, pods and FlexServ are all on `portals`. The refresh-token gap remains, so
+  the deployed worker still cannot submit on its own.
+- First run on it: FlexServ job `e3e2eb14` on gh-dev embedded 4,118 passages for `wildfire-recovery` (job `job-f2f031ac5d1d`).
+

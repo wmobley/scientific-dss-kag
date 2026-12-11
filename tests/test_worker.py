@@ -613,6 +613,7 @@ def test_real_submit_cancel_path_over_a_mock_transport(tmp_path, monkeypatch):
             pytest.fail("must not run")
     assert requests == []  # nothing reached Tapis while disabled
     monkeypatch.setenv("DSS_ALLOW_JOB_SUBMISSION", "1")
+    monkeypatch.setenv("DSS_TAPIS_ALLOCATION", "BCS24008")
     with pytest.raises(RuntimeError):
         with real.session(job, make_ctx(store, tmp_path)):
             raise RuntimeError("boom")
